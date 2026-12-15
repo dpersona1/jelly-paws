@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>젤리 꾹! 발톱 톡!</title>
 <style>
 :root{--pink:#ffd6e0;--pink2:#ff9fb8;--pink3:#ff6f93;--cream:#fff6e6;--mint:#c9f2de;--mint2:#7fd6ad;--lav:#e6dbff;--lav2:#b9a2f0;--brown:#5b3a29;--brown2:#8a5a44;--gold:#ffcf5a;--red:#e8505b;--sky:#d6ecff}
@@ -253,7 +253,7 @@ button.dodgeNow[hidden]{display:none!important}
 #play #prefs{grid-area:1/6/3/7}
 #play .meter{grid-area:2/1/3/6;height:21px;border:1.5px solid #704753;background:#fff8f2}
 #play .meter #bP{border-radius:0}
-#play .bands{position:absolute;inset:0;display:grid;grid-template-columns:50% 35% 15%;align-items:stretch;font:800 12px/1 system-ui;text-align:center;color:#594651}
+#play .bands{position:absolute;inset:0;display:grid;grid-template-columns:30% 20% 50%;align-items:stretch;font:800 12px/1 system-ui;text-align:center;color:#594651}
 #play .bands b{display:grid;place-items:center;box-sizing:border-box;font-weight:800}
 #play .bands b+b{border-left:2px solid #694251}#play .bands b:nth-child(2){min-width:0;font-size:clamp(9px,2.8vw,12px);letter-spacing:-.45px;white-space:nowrap}
 #play .meter[data-tier="1"] b:first-child,#play .meter[data-tier="1.5"] b:nth-child(2),#play .meter[data-tier="2"] b:last-child{color:#202c37;background:#ffda534d;font-weight:950}
@@ -360,17 +360,23 @@ dialog.prize.solar{border-color:#ffe09b;background:radial-gradient(circle,#ffefa
 const CONFIG = {
   // 10,000칸 정수 추첨 (일반, 레어, 에픽, 레전더리, 미스틱, 시크릿, 이터널)
   rarityWeights: [5500, 2800, 1200, 400, 90, 9, 1],
-  hardness:      [12,25,55,270,320,365,410],
+  hardness:      [11,18,95,285,335,385,435],
   baseTime: 30,
   rarityBonus:   [0,50,200,450,700,1000,2000],
-  // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=벌칙(초)
+  // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=못 피했을 때 깎이는 인내심(초)
+  // 계산(별빛 +0, 퍼펙트 6번 기준): 한 판 약 15초 + 기술 약 3번. 다 피하면 ×1.5, 70% 피하면 대체로 통과, 하나도 못 피하면 실패
   boss: {
-    fire:   { every: 6.5, warn: 1.3, act: 1.5, pen: 3, safeX: 362 },   // 태워: 불 뿜을 때 발톱깎이를 오른쪽 바깥으로 빼기
-    ice:    { every: 7.5, warn: 1.1, act: 2.5, pen: 0 },               // 서리비늘 용묘: 꽁꽁 얼려서 잠시 못 깎게(시간은 흐름)
-    thunder:{ every: 4.5, warn: 1.0, act: 0.35, pen: 2, r: 34 },       // 뇌운 그리폰냥: 번개 표시 자리에서 피하기
-    devil:  { every: 8, warn: 0.9, act: 3.5, pen: 0, fake: 0.16, peek: 0.8 }   // 악마냥: 가짜 분홍 살로 속임(peek초마다 진짜가 번쩍)
+    fire:   { every: 4.5, warn: 1.2, act: 1.5, pen: 5, safeX: 362 },     // 태워: 불 뿜을 때 발톱깎이를 오른쪽 바깥으로 빼기
+    ice:    { every: 5, warn: 1.0, act: 4.5, pen: 0 },                    // 서리비늘 용묘: 꽁꽁 얼려서 잠시 못 깎게(시간은 흐름)
+    thunder:{ every: 4, warn: 0.9, act: 0.35, pen: 5, r: 34 },         // 뇌운 그리폰냥: 번개 표시 자리에서 피하기
+    devil:  { every: 5.5, warn: 0.9, act: 3.5, pen: 0, fake: 0.16, peek: 0.8 },  // 악마냥: 가짜 분홍 살로 속임(peek초마다 진짜가 번쩍)
+    poison: { every: 4.5, warn: 1.0, act: 1.4, pen: 5, r: 46 },        // 독꼬리 키메라: 독침 웅덩이, 머무르면 인내심 −5초
+    holy:   { every: 4.5, warn: 0.8, act: 1.6, pen: 0 },               // 천사냥: 눈부신 빛으로 잠깐 화면이 하얗게
+    wind:   { every: 4, warn: 0.9, act: 1.8, pen: 0, push: 80 },       // 흑갈기 사자왕: 포효 바람이 발톱깎이를 분홍 쪽(왼쪽)으로 민다(초당 px)
+    bubble: { every: 4.5, warn: 0.8, act: 2.6, pen: 0, n: 9 },           // 심해 인어냥: 거품이 떠올라 시야를 가린다
+    firstDelay: 1.5                                                    // 발톱을 확대한 뒤 첫 기술까지 최소 대기(초)
   },
-  riddle: { showMs: 4500, penaltySec: 3, bonus: 1.5 },   // 스핑크스: 순서 보여주는 시간, 틀리면 인내심 −3, 다 맞히면 코인 ×1.5
+  riddle: { showMs: 4500, penaltySec: 3, bonus: 1.5 },   // 스핑크스: 순서 보여주는 시간, 틀리면 인내심 −3초, 다 맞히면 코인 ×1.5
   challengeFee:  [0, 0, 0, 0, 0, 0, 0],   // 레전더리 이상 도전비(레전더리 150코인: 성공률 31% 이상이면 이득)
   roulette: [[1, 45], [2, 33], [3, 15], [5, 6], [10, 1]],   // 도전비를 낸 판의 성공 보상 룰렛 [배수, 확률%] — ×10은 1%(100번에 1번), 평균 약 2배
   warnSec: 5,
@@ -399,9 +405,14 @@ const CONFIG = {
 
   toolOrder: ['peach', 'mint', 'acorn', 'puff', 'moon', 'rainbow', 'gummy', 'star', 'meteor', 'crown', 'fairy'],
   upgradeMax: 10,
-  wear: { cut: 1, hardCut: 2, hardThreshold: 40, miss: 1, hurt: 5, perfectFreeChance: 0.5 },
+  wear: { cut: 1, hardCut: 2, hardThreshold: 30, miss: 1, hurt: 5, perfectFreeChance: 0.5 },
   wearTiers: [[0.5, 1.0], [0.2, 0.9], [0, 0.7]],   // (잔량비 > a) → 배율 b
-  scoreMult: [[10, 2.0], [8, 1.5], [6, 1.2], [0, 1.0]],
+  levelEaseMaxRarity: 1,   // 레벨 완화는 커먼·레어까지만. 에픽(사자 등) 이상은 Lv.2부터 등급 강도 그대로
+  levelEase: [1, 1, 0.4, 0.55, 0.7, 0.85],   // 집사 레벨별 발톱 강도 배율 [_, Lv.1, Lv.2, …] — Lv.6부터 1(등급 강도 그대로). Lv.1은 어디든 한 번에 잘림
+  basicDeep: { score: 8, hits: [6, 8, 11, 13, 14, 15, 16] },   // 기본 발톱깎이(복숭아)로 Lv.2부터 안쪽(점수 8~10)을 자를 때 등급별 필요 횟수 [커먼…이터널] → 모시기(80점)는 매우 어렵지만 불가능하진 않게
+  tipScore: 3,    // 점수 1~3 자리(발톱 끝)는 어떤 고양이든 한 번에 잘림 · Lv.1 고양이는 모든 자리가 한 번
+  spotReset: 2,   // 금 간 자리에서 점수 2칸 이상 떨어진 곳을 자르면 그 자리는 처음부터
+  scoreMult: [[10, 0.8], [8, 0.9], [6, 1.0], [4, 1.3], [0, 1.6]],   // 자른 위치의 힘 배율 [점수 이상, 배율] — 발톱 끝은 쉽게(×1.6), 분홍 가까이는 단단하게(×0.8)
   kitRatio: 0.3, dupToFrags: 2,
   items: { snack: 30, chickenSec: 3, hourglassSec: 5, perStage: 2 },
   capsule: {cost:100,pity:99},
@@ -446,9 +457,9 @@ function fmtTime(ms) { const d = new Date(ms); return localDate(ms) + ' ' + Stri
 const L = {
 ko: {
   title: '젤리 꾹! 발톱 톡!', maker: '제작 냥이시대', start: '시작하기', howto: '게임 방법', introReplay: '소개 보기', settings: '설정',
-  bossRow: '보스 기믹', bossDesc_fire: '🔥 불꽃 브레스: 불을 뿜을 땐 발톱깎이를 오른쪽 초록 칸으로 빼요 (안 빼면 인내심 −3)', bossDesc_ice: '❄️ 서리 숨결: 냉기가 모이면 오른쪽 초록 칸으로 피해요. 얼면 2.5초 못 깎고, 톡톡 치면 빨리 녹아요', bossDesc_thunder: '⚡ 낙뢰: 번개 표시가 뜬 자리에서 발톱깎이를 피해요 (맞으면 인내심 −2)', bossDesc_devil: '😈 악마의 속임수: 분홍 살이 실제보다 짧아 보여요! 가끔 번쩍 보이는 진짜 위치를 믿으세요', bossDesc_riddle: '🏺 수수께끼: 처음 보여주는 순서대로 발가락을 골라요 (다 맞히면 코인 ×1.5)',
-  boss_warn_fire: '🔥 불꽃이 모인다! 피하기를 눌러요!', boss_warn_ice: '❄️ 냉기가 모인다! 피하기를 눌러요!', boss_warn_thunder: '⚡ 번개! 피하기를 눌러요!', boss_warn_devil: '😈 악마가 히죽 웃는다…', boss_safe: '안전', boss_dodge: '휴~ 피했다!', boss_hit_fire: '앗 뜨거! 인내심 −{n}', boss_hit_thunder: '찌릿! 인내심 −{n}', boss_frozen: '❄️ 꽁꽁 얼었다! 녹을 때까지 못 깎아요', boss_frozenShort: '얼음', boss_stuck: '꽁꽁 얼어서 안 깎여요!', boss_iceBreak: '쨍! 얼음을 깼어요', boss_mirror: '😈 분홍 살이 진짜일까…?', boss_mirrorShort: '속임수', boss_tooHot: '너무 뜨거워요! 불이 꺼질 때까지 기다려요',
-  riddleTitle: '스핑크스의 수수께끼: 순서대로 깎아라', riddleMemo: '순서를 기억하세요! {n}', riddleOk: '수수께끼를 풀었다! 코인 ×1.5', riddleWrong: '순서가 틀렸다… 인내심 −{n}', riddleFail: '수수께끼 실패… 그래도 다섯 발톱을 마저!', resRiddle: '스핑크스의 수수께끼 해결! 코인 ×{m}',
+  bossRow: '보스 기믹', bossDesc_poison: '☠ 독침: ☠ 표시 칸에 독 웅덩이가 생겨요. 발톱깎이를 칸 밖으로 빼요 (머무르면 인내심 −5초)', bossDesc_holy: '✨ 눈부신 빛: 잠깐 화면이 하얗게 번쩍여요. 칼날 위치를 기억해 두세요', bossDesc_wind: '🌪 사자왕의 포효: 바람이 발톱깎이를 분홍 쪽으로 밀어요! 오른쪽으로 버텨요', bossDesc_bubble: '🫧 심해 거품: 거품이 떠올라 발톱을 가려요. 거품 사이로 깎아요', boss_warn_poison: '☠ 독침이 날아온다! 표시된 곳을 피해요!', boss_warn_holy: '✨ 빛이 모인다… 눈부셔요!', boss_warn_wind: '🌪 사자왕이 숨을 들이쉰다!', boss_warn_bubble: '🫧 거품이 몰려온다!', boss_hit_poison: '독에 쏘였다! 인내심 −{n}초', boss_blind: '눈부셔!', boss_pushed: '바람에 밀린다!', bossDesc_fire: '🔥 불꽃 브레스: 불을 뿜을 땐 발톱깎이를 오른쪽 초록 칸으로 빼요 (안 빼면 인내심 −5초)', bossDesc_ice: '❄️ 서리 숨결: 냉기가 모이면 오른쪽 초록 칸으로 피해요. 얼면 4.5초 못 깎고, 톡톡 치면 빨리 녹아요', bossDesc_thunder: '⚡ 낙뢰: 번개 표시가 뜬 자리에서 발톱깎이를 피해요 (맞으면 인내심 −5초)', bossDesc_devil: '😈 악마의 속임수: 분홍 살이 실제보다 짧아 보여요! 가끔 번쩍 보이는 진짜 위치를 믿으세요', bossDesc_riddle: '🏺 수수께끼: 처음 보여주는 순서대로 발가락을 골라요 (다 맞히면 코인 ×1.5)',
+  boss_warn_fire: '🔥 불꽃이 모인다! 피하기를 눌러요!', boss_warn_ice: '❄️ 냉기가 모인다! 피하기를 눌러요!', boss_warn_thunder: '⚡ 번개! 피하기를 눌러요!', boss_warn_devil: '😈 악마가 히죽 웃는다…', boss_safe: '안전', boss_dodge: '휴~ 피했다!', boss_hit_fire: '앗 뜨거! 인내심 −{n}초', boss_hit_thunder: '찌릿! 인내심 −{n}초', boss_frozen: '❄️ 꽁꽁 얼었다! 녹을 때까지 못 깎아요', boss_frozenShort: '얼음', boss_stuck: '꽁꽁 얼어서 안 깎여요!', boss_iceBreak: '쨍! 얼음을 깼어요', boss_mirror: '😈 분홍 살이 진짜일까…?', boss_mirrorShort: '속임수', boss_tooHot: '너무 뜨거워요! 불이 꺼질 때까지 기다려요',
+  riddleTitle: '스핑크스의 수수께끼: 순서대로 깎아라', riddleMemo: '순서를 기억하세요! {n}', riddleOk: '수수께끼를 풀었다! 코인 ×1.5', riddleWrong: '순서가 틀렸다… 인내심 −{n}초', riddleFail: '수수께끼 실패… 그래도 다섯 발톱을 마저!', resRiddle: '스핑크스의 수수께끼 해결! 코인 ×{m}',
   offClaw: '발톱에 안 맞았어요! 위아래를 맞춰요', 
   feeRow: '도전비', feeVal: '{c}코인 (도전할 때 내요)', rlRow: '성공 보상 룰렛', rlVal: '코인 ×1 ~ ×10', payQ: '✨ {r} 등장! ✨<br>코인 {c}개로 도전하시겠습니까?', payYes: '예', payNo: '아니오', payHint: '다섯 발톱을 모두 다듬으면 보상 룰렛을 돌려 코인이 최대 10배! 실패하면 도전비는 돌아오지 않아요.', payGo: '{c}코인 내고 도전!', noCoinFee: '코인이 부족해요. {c}코인이 필요해요.', giveUp: '포기하기', giveUpQ: '정말 포기할까요?', giveUpHint: '고양이가 떠나고 이번 만남의 보상은 없어요. 도전비는 들지 않아요.', giveUpYes: '포기할래요', keepGo: '조금 더 고민할래요', rlTitle: '보상 룰렛!', rlWin: '×{m}! 코인 {c}개 획득!', rlSpin: '두근두근…',
   howtoPics: ['① 살롱에서 고양이를 만나요', '② 젤리를 1초 꾹 누르면 발톱이 쑥!', '③ 높이와 위치를 맞추고 톡! 하얀 끝만 잘라요', '④ 분홍색에 닿으면 즉시 실패예요', '⑤ 발톱 5개를 모두 다듬어야 보상!', '⑥ 천천히 줄어드는 인내심을 지켜요!'], howtoMore: '자세한 규칙 보기', tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
@@ -469,7 +480,7 @@ ko: {
   warnMove: '움찔!', warnPull: '발을 빼려 해요!', calm: '닭가슴살로 진정 중', blocked: '털실로 방해를 막았어요!',
   hurtMsg: '이 고양이는 당신에게 상처를 입었어요.', timeoutMsg: '시간이 다 되어 고양이가 떠났어요…', patienceMsg: '인내심이 바닥나 고양이가 떠났어요…', skipMsg: '이번 고양이는 그냥 보내 줬어요.',
   toolBrokeMsg: '{t}이(가) 고장 나서 일반 복숭아로 바꿨어요!', passConfirm: '패스하면 이번 판의 점수와 보상은 0이에요. 패스할까요?',
-  success: '다섯 발톱 완주!', resScore: '획득 점수', resCoins: '획득 코인', resBox: '{b} 상자 +{c}', resPerfect: '퍼펙트 보너스 +{c}', resGift: '{n}의 선물: 간식 1개', resWear: '장비 마모', resNothing: '점수·코인·상자·선물 모두 0', resHurtScore: '이번 판 기록 −20점 · 상처 1마리',
+  success: '다섯 발톱 완주!', resScore: '획득 점수', resCoins: '획득 코인', resBox: '{b} 상자 +{c}', resPerfect: '퍼펙트 보너스 +{c}', resGift: '{n}의 선물: 간식 1개', resWear: '장비 마모', resNothing: '점수·코인·상자·선물 모두 0', resNothingHurt: '코인·상자·선물은 받지 못했어요', resHurtScore: '점수 {s}점 (상처를 줘서 감점) · 누적 점수에도 반영돼요',
   highfive: '하이파이브!', adoptQ: '집사가 되어 주시겠어요?', adoptYes: '모시겠습니다!', adoptNo: '다음 만남으로',
   nameTitle: '이름을 지어 주세요', namePh: '고양이 이름 (최대 12자)', nameSave: '이 이름으로 모시기', nameEmpty: '이름을 입력해 주세요.',
   careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 0이 되면 72시간 현관에서 기다리다 떠나요.',
@@ -529,9 +540,9 @@ ko: {
 },
 en: {
   title: 'Jelly Squish! Claw Snip!', maker: 'Made by 냥이시대', start: 'Start', howto: 'How to Play', introReplay: 'Watch Intro', settings: 'Settings',
-  bossRow: 'Boss trick', bossDesc_fire: '🔥 Fire breath: pull the clipper into the green zone on the right (or Patience −3)', bossDesc_ice: '❄️ Frost breath: dodge to the green zone when the chill gathers. Frozen = no cutting for 2.5s; tap to thaw faster', bossDesc_thunder: '⚡ Lightning: move away from the marked spot (hit = Patience −2)', bossDesc_devil: "😈 Devil's trick: the pink quick looks shorter than it is! Trust the real one that flashes", bossDesc_riddle: '🏺 Riddle: pick toes in the order shown at the start (all right = coins ×1.5)',
-  boss_warn_fire: '🔥 Flames gathering! Tap Dodge!', boss_warn_ice: '❄️ A chill gathers! Tap Dodge!', boss_warn_thunder: '⚡ Lightning incoming! Dodge!', boss_warn_devil: '😈 The devil grins…', boss_safe: 'SAFE', boss_dodge: 'Phew, dodged!', boss_hit_fire: 'Ouch, hot! Patience −{n}', boss_hit_thunder: 'Zap! Patience −{n}', boss_frozen: '❄️ Frozen solid! Wait for it to thaw', boss_frozenShort: 'Frozen', boss_stuck: 'Frozen — it will not cut!', boss_iceBreak: 'Crack! Ice broken', boss_mirror: '😈 Is that pink real…?', boss_mirrorShort: 'Trick', boss_tooHot: 'Too hot! Wait for the fire to die down',
-  riddleTitle: "Sphinx's riddle: trim in order", riddleMemo: 'Remember the order! {n}', riddleOk: 'Riddle solved! Coins ×1.5', riddleWrong: 'Wrong order… Patience −{n}', riddleFail: 'Riddle failed… finish all five anyway!', resRiddle: "Solved the Sphinx's riddle! Coins ×{m}",
+  bossRow: 'Boss trick', bossDesc_poison: '☠ Venom sting: a poison pool appears on the ☠ zone. Move the clipper out (stay in and lose 5s of patience)', bossDesc_holy: '✨ Blinding light: the screen flashes white for a moment. Remember where your blade is', bossDesc_wind: '🌪 Lion King roar: wind pushes the clipper toward the pink! Hold it to the right', bossDesc_bubble: '🫧 Deep-sea bubbles: bubbles float up and hide the claw. Snip between them', boss_warn_poison: '☠ Venom incoming! Avoid the marked zone!', boss_warn_holy: '✨ Light is gathering… so bright!', boss_warn_wind: '🌪 The Lion King draws a breath!', boss_warn_bubble: '🫧 Bubbles rising!', boss_hit_poison: 'Stung by venom! Patience −{n}s', boss_blind: 'So bright!', boss_pushed: 'Blown by the wind!', bossDesc_fire: '🔥 Fire breath: pull the clipper into the green zone on the right (or Patience −5s)', bossDesc_ice: '❄️ Frost breath: dodge to the green zone when the chill gathers. Frozen = no cutting for 4.5s; tap to thaw faster', bossDesc_thunder: '⚡ Lightning: move away from the marked spot (hit = Patience −5s)', bossDesc_devil: "😈 Devil's trick: the pink quick looks shorter than it is! Trust the real one that flashes", bossDesc_riddle: '🏺 Riddle: pick toes in the order shown at the start (all right = coins ×1.5)',
+  boss_warn_fire: '🔥 Flames gathering! Tap Dodge!', boss_warn_ice: '❄️ A chill gathers! Tap Dodge!', boss_warn_thunder: '⚡ Lightning incoming! Dodge!', boss_warn_devil: '😈 The devil grins…', boss_safe: 'SAFE', boss_dodge: 'Phew, dodged!', boss_hit_fire: 'Ouch, hot! Patience −{n}s', boss_hit_thunder: 'Zap! Patience −{n}s', boss_frozen: '❄️ Frozen solid! Wait for it to thaw', boss_frozenShort: 'Frozen', boss_stuck: 'Frozen — it will not cut!', boss_iceBreak: 'Crack! Ice broken', boss_mirror: '😈 Is that pink real…?', boss_mirrorShort: 'Trick', boss_tooHot: 'Too hot! Wait for the fire to die down',
+  riddleTitle: "Sphinx's riddle: trim in order", riddleMemo: 'Remember the order! {n}', riddleOk: 'Riddle solved! Coins ×1.5', riddleWrong: 'Wrong order… Patience −{n}s', riddleFail: 'Riddle failed… finish all five anyway!', resRiddle: "Solved the Sphinx's riddle! Coins ×{m}",
   offClaw: 'Missed the claw! Line it up', 
   feeRow: 'Entry fee', feeVal: '{c} coins (paid when you start)', rlRow: 'Reward roulette', rlVal: 'Coins ×1 – ×10', payQ: '✨ A {r} cat appeared! ✨<br>Challenge for {c} coins?', payYes: 'Yes', payNo: 'No', payHint: 'Trim all five claws and spin the reward roulette for up to 10× coins! The fee is not returned if you fail.', payGo: 'Pay {c} & start!', noCoinFee: 'Not enough coins. You need {c}.', giveUp: 'Give up', giveUpQ: 'Give up on this cat?', giveUpHint: 'The cat will leave and there is no reward. No fee is charged.', giveUpYes: 'Give up', keepGo: 'Let me think', rlTitle: 'Reward Roulette!', rlWin: '×{m}! {c} coins!', rlSpin: 'Spinning…',
   howtoPics: ['① Meet a cat in the salon', '② Hold a jelly bean 1s to pop a claw!', '③ Slide, then snip only the white tip', '④ Touch the pink and it fails at once', '⑤ Trim all 5 claws to get rewards!', '⑥ Keep the cat patient!'], howtoMore: 'Full rules', tapSkip: 'Tap for next · Skip at top right',
@@ -552,7 +563,7 @@ en: {
   warnMove: 'Twitch!', warnPull: 'Trying to pull away!', calm: 'Calmed by chicken', blocked: 'Yarn blocked the disturbance!',
   hurtMsg: 'This cat got hurt by you.', timeoutMsg: 'Time ran out and the cat left…', patienceMsg: 'Out of patience, the cat left…', skipMsg: 'You passed on this cat.',
   toolBrokeMsg: '{t} broke! Switched to the basic Peach.', passConfirm: 'If you pass, this round\'s score and rewards are 0. Pass?',
-  success: 'All five claws done!', resScore: 'Score', resCoins: 'Coins', resBox: '{b} box +{c}', resPerfect: 'Perfect bonus +{c}', resGift: 'Gift from {n}: 1 snack', resWear: 'Tool wear', resNothing: 'Score, coins, boxes and gifts are all 0', resHurtScore: 'Recorded −20 pts · 1 hurt cat',
+  success: 'All five claws done!', resScore: 'Score', resCoins: 'Coins', resBox: '{b} box +{c}', resPerfect: 'Perfect bonus +{c}', resGift: 'Gift from {n}: 1 snack', resWear: 'Tool wear', resNothing: 'Score, coins, boxes and gifts are all 0', resNothingHurt: 'No coins, boxes or gifts this time', resHurtScore: 'Score {s} pts (penalty for hurting) · counts toward your total',
   highfive: 'High five!', adoptQ: 'Will you be my butler?', adoptYes: 'I\'d be honored!', adoptNo: 'Next cat',
   nameTitle: 'Give a name', namePh: 'Cat name (max 12)', nameSave: 'Welcome home with this name', nameEmpty: 'Please enter a name.',
   careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; at 0 the cat waits at the door for 72 hours, then leaves.',
@@ -612,9 +623,9 @@ en: {
 },
 ja: {
   title: 'ぷにっと！ツメちょん！', maker: '制作 냥이시대', start: 'はじめる', howto: 'あそびかた', introReplay: 'オープニング', settings: '設定',
-  bossRow: 'ボスギミック', bossDesc_fire: '🔥 炎のブレス：火を吹くときは爪切りを右の緑ゾーンへ（逃げないとがまん−3）', bossDesc_ice: '❄️ 霜の息：冷気が集まったら右の緑ゾーンへ。凍ると2.5秒切れない、トントンで早く溶ける', bossDesc_thunder: '⚡ 落雷：マークの場所から爪切りをよけよう（当たるとがまん−2）', bossDesc_devil: '😈 悪魔のだまし：ピンクが本物より短く見える！ときどき光る本当の位置を信じて', bossDesc_riddle: '🏺 謎かけ：最初に見せる順番で指を選ぼう（全部正解でコイン×1.5）',
-  boss_warn_fire: '🔥 炎が集まる！よけるを押して！', boss_warn_ice: '❄️ 冷気が集まる！よけるを押して！', boss_warn_thunder: '⚡ 雷が落ちる！よけて！', boss_warn_devil: '😈 悪魔がにやり…', boss_safe: '安全', boss_dodge: 'ふぅ、よけた！', boss_hit_fire: 'あちっ！ がまん−{n}', boss_hit_thunder: 'ビリッ！ がまん−{n}', boss_frozen: '❄️ カチコチ！溶けるまで切れない', boss_frozenShort: '氷', boss_stuck: '凍って切れない！', boss_iceBreak: 'パリン！氷を割った', boss_mirror: '😈 そのピンクは本物…？', boss_mirrorShort: 'だまし', boss_tooHot: '熱すぎる！火が消えるまで待って',
-  riddleTitle: 'スフィンクスの謎：順番どおりに切れ', riddleMemo: '順番を覚えて！ {n}', riddleOk: '謎が解けた！コイン×1.5', riddleWrong: '順番ちがい… がまん−{n}', riddleFail: '謎は失敗… でも5本ぜんぶ整えよう！', resRiddle: 'スフィンクスの謎を解いた！コイン×{m}',
+  bossRow: 'ボスギミック', bossDesc_poison: '☠ 毒針：☠の場所に毒だまりができるよ。爪切りを外に出してね（いるとがまん−5秒）', bossDesc_holy: '✨ まぶしい光：一瞬画面が真っ白に光るよ。刃の位置を覚えておこう', bossDesc_wind: '🌪 獅子王の咆哮：風が爪切りをピンク側へ押すよ！右へふんばって', bossDesc_bubble: '🫧 深海の泡：泡が浮かんで爪をかくすよ。泡のすき間から切ろう', boss_warn_poison: '☠ 毒針が来る！印の場所をよけて！', boss_warn_holy: '✨ 光が集まる…まぶしい！', boss_warn_wind: '🌪 獅子王が息を吸い込む！', boss_warn_bubble: '🫧 泡が押し寄せる！', boss_hit_poison: '毒にさされた！がまん−{n}秒', boss_blind: 'まぶしい！', boss_pushed: '風に押される！', bossDesc_fire: '🔥 炎のブレス：火を吹くときは爪切りを右の緑ゾーンへ（逃げないとがまん−5秒）', bossDesc_ice: '❄️ 霜の息：冷気が集まったら右の緑ゾーンへ。凍ると4.5秒切れない、トントンで早く溶ける', bossDesc_thunder: '⚡ 落雷：マークの場所から爪切りをよけよう（当たるとがまん−5秒）', bossDesc_devil: '😈 悪魔のだまし：ピンクが本物より短く見える！ときどき光る本当の位置を信じて', bossDesc_riddle: '🏺 謎かけ：最初に見せる順番で指を選ぼう（全部正解でコイン×1.5）',
+  boss_warn_fire: '🔥 炎が集まる！よけるを押して！', boss_warn_ice: '❄️ 冷気が集まる！よけるを押して！', boss_warn_thunder: '⚡ 雷が落ちる！よけて！', boss_warn_devil: '😈 悪魔がにやり…', boss_safe: '安全', boss_dodge: 'ふぅ、よけた！', boss_hit_fire: 'あちっ！ がまん−{n}秒', boss_hit_thunder: 'ビリッ！ がまん−{n}秒', boss_frozen: '❄️ カチコチ！溶けるまで切れない', boss_frozenShort: '氷', boss_stuck: '凍って切れない！', boss_iceBreak: 'パリン！氷を割った', boss_mirror: '😈 そのピンクは本物…？', boss_mirrorShort: 'だまし', boss_tooHot: '熱すぎる！火が消えるまで待って',
+  riddleTitle: 'スフィンクスの謎：順番どおりに切れ', riddleMemo: '順番を覚えて！ {n}', riddleOk: '謎が解けた！コイン×1.5', riddleWrong: '順番ちがい… がまん−{n}秒', riddleFail: '謎は失敗… でも5本ぜんぶ整えよう！', resRiddle: 'スフィンクスの謎を解いた！コイン×{m}',
   offClaw: '爪に当たってない！上下を合わせて', 
   feeRow: '挑戦料', feeVal: '{c}コイン（挑戦するときに支払い）', rlRow: '成功ごほうびルーレット', rlVal: 'コイン ×1〜×10', payQ: '✨ {r}が登場！ ✨<br>コイン{c}枚で挑戦しますか？', payYes: 'はい', payNo: 'いいえ', payHint: '爪5本をぜんぶ整えたらルーレットでコインが最大10倍！失敗すると挑戦料は戻りません。', payGo: '{c}コイン払って挑戦！', noCoinFee: 'コインが足りません。{c}コイン必要です。', giveUp: 'あきらめる', giveUpQ: '本当にあきらめる？', giveUpHint: 'ねこは帰ってしまい、今回のごほうびはありません。挑戦料はかかりません。', giveUpYes: 'あきらめる', keepGo: 'もう少し考える', rlTitle: 'ごほうびルーレット！', rlWin: '×{m}！コイン{c}枚！', rlSpin: 'ドキドキ…',
   howtoPics: ['① サロンで猫に会おう', '② 肉球を1秒ぎゅっと押すと爪がにゅっ！', '③ 上下左右に合わせてパチン！白い先だけ', '④ ピンクに触れたら即失敗', '⑤ 爪5本ぜんぶ整えたらごほうび！', '⑥ がまんが切れる前に！'], howtoMore: 'くわしいルール', tapSkip: 'タップでつぎへ · スキップは右上',
@@ -635,7 +646,7 @@ ja: {
   warnMove: 'ぴくっ！', warnPull: '足を引っこめそう！', calm: 'ささみで落ち着き中', blocked: '毛糸でじゃまを防いだ！',
   hurtMsg: 'この猫はあなたにケガをさせられました。', timeoutMsg: '時間切れで猫は帰ってしまった…', patienceMsg: 'がまんの限界で猫は帰ってしまった…', skipMsg: '今回の猫はパスしました。',
   toolBrokeMsg: '{t}が壊れたので、ふつうのピーチに切り替えたよ！', passConfirm: 'パスするとこの回のスコアと報酬は0になります。パスしますか？',
-  success: '5本ぜんぶ完走！', resScore: '獲得スコア', resCoins: '獲得コイン', resBox: '{b}ボックス +{c}', resPerfect: 'パーフェクトボーナス +{c}', resGift: '{n}からのプレゼント：おやつ1個', resWear: '道具の摩耗', resNothing: 'スコア・コイン・ボックス・プレゼントはすべて0', resHurtScore: '今回の記録 −20点・ケガ1匹',
+  success: '5本ぜんぶ完走！', resScore: '獲得スコア', resCoins: '獲得コイン', resBox: '{b}ボックス +{c}', resPerfect: 'パーフェクトボーナス +{c}', resGift: '{n}からのプレゼント：おやつ1個', resWear: '道具の摩耗', resNothing: 'スコア・コイン・ボックス・プレゼントはすべて0', resNothingHurt: 'コイン・ボックス・プレゼントはもらえませんでした', resHurtScore: 'スコア {s}点（ケガをさせた減点）・累計スコアにも反映されます',
   highfive: 'ハイタッチ！', adoptQ: 'しもべになってくれますか？', adoptYes: 'お仕えします！', adoptNo: '次の出会いへ',
   nameTitle: '名前をつけてね', namePh: '猫の名前（12文字まで）', nameSave: 'この名前でお迎え', nameEmpty: '名前を入力してね。',
   careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、0になると72時間玄関で待ったあと旅立ちます。',
@@ -1751,10 +1762,12 @@ function renderMounts(t) {
    STORAGE — 닉네임별 기록, 새 localStorage 키, 저장 실패 알림
    ===================================================================== */
 let DB = null, storeOK = true, storeVerified = false;
-function freshDB() { return { v: 1, lang: null, introSeen: false, sound: true, music: true, current: null, players: {} }; }
+function freshDB() { return { v: 1, lang: null, introSeen: false, sound: true, music: true, current: null, players: Object.create(null) }; }
+function cleanPlayers(d) { if (d && d.players && typeof d.players === 'object') d.players = Object.assign(Object.create(null), d.players); return d; }   // 'constructor' 같은 닉네임도 안전하게
+function keepBroken(raw) { try { if (raw) localStorage.setItem(SAVE_KEY + '.broken', raw); } catch (e) { } }   // 읽지 못한 저장은 덮어쓰기 전에 따로 남긴다
 function loadDB() {
-  try { const s = localStorage.getItem(SAVE_KEY); DB = s ? JSON.parse(s) : freshDB(); if (!DB || typeof DB !== 'object' || !DB.players) DB = freshDB(); Object.values(DB.players).forEach(ensureTools); }
-  catch (e) { DB = freshDB(); storeOK = false; }
+  let s = null; try { s = localStorage.getItem(SAVE_KEY); DB = s ? cleanPlayers(JSON.parse(s)) : freshDB(); if (!DB || typeof DB !== 'object' || !DB.players || typeof DB.players !== 'object') { keepBroken(s); DB = freshDB(); } Object.values(DB.players).forEach(ensureTools); }
+  catch (e) { keepBroken(s); DB = freshDB(); storeOK = false; }
 }
 function saveDB() {
   try {
@@ -1770,10 +1783,10 @@ function saveDB() {
   }
 }
 /* 여러 탭: 중요한 동작 직전에 저장소에서 다시 읽어 최신 상태 기준으로 처리 */
-function readStored() { if (!storeOK) return null; try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && d.players ? d : null; } catch (e) { return null; } }
+function readStored() { if (!storeOK) return null; try { const d = cleanPlayers(JSON.parse(localStorage.getItem(SAVE_KEY))); return d && d.players ? d : null; } catch (e) { return null; } }
 function refreshFromStorage() {
   if (!storeOK) return;
-  try { const s = localStorage.getItem(SAVE_KEY); if (!s) return; const d = JSON.parse(s); if (d && d.players) { const cur = DB.current; DB = d; if (!DB.current) DB.current = cur; } } catch (e) { }
+  try { const s = localStorage.getItem(SAVE_KEY); if (!s) return; const d = cleanPlayers(JSON.parse(s)); if (d && d.players) { const cur = DB.current; DB = d; if (!DB.current) DB.current = cur; } } catch (e) { }
 }
 function updateStoreWarn() { const w = $('#storeWarn'); if (!w) return; w.hidden = storeOK; $('#storeWarnTxt').textContent = t('storeFail'); $('#storeBackupBtn').textContent = t('backup'); }
 const P = () => (DB && DB.current && DB.players[DB.current]) || null;
@@ -2069,7 +2082,7 @@ function createStage(p, force) {
   const ap = genAppearance(rarity, randSeed(), p.lastSig, force);
   p.lastSig = apSignature(ap);
   const pers = genPersonality(r, rarity);
-  const [low,high]=range9[rarity],hard=Math.floor(r.range(low,high+1))
+  const [low,high]=range9[rarity],lv=levelOf(p),hard=Math.max(1,Math.floor(Math.floor(r.range(low,high+1))*(rarity<=CONFIG.levelEaseMaxRarity?(CONFIG.levelEase[lv]??1):1)))
   const claws = [];
   for (let i = 0; i < 5; i++) claws.push({ hard, rem:hard, done: false, score: null, cuts: 0, quick: Math.round(r.range(0.36, 0.5) * 100) / 100, bend: Math.round(r.range(0.7, 1.2) * 100) / 100, mag: false, cutAt: null });
   const now = Clock.now();
@@ -2077,7 +2090,7 @@ function createStage(p, force) {
   return p.stage;
 }
 function stageTime(st) { return CONFIG.baseTime; }
-function expectedCuts(p,st,toolId){const hard=st.claws[0].hard;return Math.ceil(hard/cut9(effPower(p,toolId,0),CONFIG.tools[toolId].tier,st.rarity,hard,toolType(toolId),1,master9(p,toolId)))}
+function expectedCuts(p,st,toolId){if(st.level<=1)return 1;const hard=st.claws[0].hard;return Math.ceil(hard/cut9(effPower(p,toolId,0),CONFIG.tools[toolId].tier,st.rarity,hard,toolType(toolId),1,master9(p,toolId)))}
 function difficultyStars(p, st, toolId) {
   const pb = PERS_BASE[st.pers.base], tp = PERS_TEMP[st.pers.temp];
   const cuts = expectedCuts(p, st, toolId); const need = 5 * (1.3 + cuts * 0.4);
@@ -2102,7 +2115,7 @@ function startStage(p, st) {
 }
 function stageScoreSum(st) { return 2*st.claws.reduce((a, c) => a + (c.done ? c.score : 0), 0); }
 function patiencePct(st){return Math.min(100,Math.max(0,Math.floor((st.patience||0)+1e-8)))}
-function patienceRate(pct){return pct>=85?2:pct>=50?1.5:1}
+function patienceRate(pct){return pct>=50?2:pct>=30?1.5:1}   // 남은 인내심 50%↑ ×2(약 15초 안), 30%↑ ×1.5(약 21초 안)
 function settle(p, st, outcome) {
  if(outcome==='success' && !(st.claws.length===5 && st.claws.every(c=>c.done&&c.rem<=0)))outcome='skip';
   // 다른 탭/새로고침에서 이미 정산된 판이면 저장본을 따르고 다시 지급하지 않는다
@@ -2243,7 +2256,7 @@ function drawToolEmblem(g, id, x, y, r) {
   g.restore();
 }
 function drawToolIcon(g, id) {
-  const T = CONFIG.tools[id], col = T.col, colD = T.colD, ty = T.type; g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = OUT; g.lineWidth = 3.5;
+  const T = CONFIG.tools[id], col = T.col, colD = T.colD, ty = T.type; g.save(); glamBack(g, T.tier, 42, 44, 0.6, 0.95); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = OUT; g.lineWidth = 3.5;
   if (ty === 'scissors') {   // X자 칼날 + 아래 고리 두 개
     for (const s of [-1, 1]) { g.save(); g.translate(42, 40); g.rotate(s * 0.45); g.beginPath(); g.moveTo(-5, 6); g.lineTo(0, -36); g.lineTo(5, 6); g.closePath(); g.fillStyle = '#e8eef5'; g.fill(); g.stroke();
       g.beginPath(); g.ellipse(0, 22, 9, 11, 0, 0, 7); g.lineWidth = 7; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 4; g.strokeStyle = col; g.stroke(); g.restore(); }
@@ -2258,7 +2271,9 @@ function drawToolIcon(g, id) {
     g.fillStyle = '#ffb3c8'; g.beginPath(); g.moveTo(20, 24); g.lineTo(22, 12); g.lineTo(30, 20); g.fill(); g.beginPath(); g.moveTo(64, 24); g.lineTo(62, 12); g.lineTo(54, 20); g.fill();
     drawToolEmblem(g, id, 42, 46, 19);
   }
-  if (T.tier === 3) { g.fillStyle = '#fff6b0'; starPath(g, 12, 12, 6); g.fill(); g.lineWidth = 1.5; g.strokeStyle = colD; g.stroke(); }
+  if (T.tier >= 3) { glamCrown(g, T.tier, 14, 16, 20, 0.6); for (let i = 0; i < T.tier - 2; i++) { g.fillStyle = i % 2 ? '#ffffff' : (GLAM[T.tier] || '#fff6b0'); starPath(g, 70 - i * 9, 12 + (i % 2) * 6, 4); g.fill(); } }
+  else if (T.tier >= 1) glamGem(g, T.tier, 13, 13, 5 + T.tier);
+  if (T.tier >= 1) { g.lineWidth = T.tier >= 3 ? 3 : 2; g.strokeStyle = T.tier >= 5 ? glamHue(0.6, 1) : GLAM[T.tier]; rrect(g, 2, 2, 80, 80, 14); g.stroke(); }
   g.restore();
 }
 function toolBadge(id) { const ty = CONFIG.tools[id].type; return { clipper: '✂', scissors: '✄', nipper: '🔧' }[ty] + ' ' + t('type_' + ty); }
@@ -2812,7 +2827,7 @@ SCREENS.card = {
         <tr><th>${t('card_calm')}</th><td>${Math.round(st.pers.calm * 100)}%</td></tr>
         <tr><th>${t('card_hard')}</th><td>${st.claws[0].hard}</td></tr>
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)})</td></tr>
-        <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
+        <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
         <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.baseCoins + bonus })}</td></tr>
         ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
@@ -2954,12 +2969,74 @@ function drawClawShape(c, x0, cy, L, hw, quick, bend, o) {
   (o.cracks || []).forEach(cs => { if (cs > end) return; const x = x0 + cs * L, yc = cy + clawCenterY(cs, bend), hh = clawHalf(cs, hw); c.strokeStyle = OUT; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, yc - hh); c.lineTo(x + 3, yc - hh * 0.3); c.lineTo(x - 2, yc + hh * 0.2); c.lineTo(x + 1, yc + hh * 0.7); c.stroke(); });
   c.restore();
 }
+
+/* ---------- 등급별 발톱깎이 꾸밈: 0 일반 · 1 레어 · 2 에픽 · 3 레전더리 · 4 시크릿 · 5 이터널 — 높을수록 화려하게 ---------- */
+const GLAM = { 1: '#b8c6d6', 2: '#b48cff', 3: '#ffcf3a', 4: '#6ff5e0', 5: '#ff9cf0' };
+function glamHue(t, i) { return 'hsl(' + Math.round((t * 90 + i * 60) % 360) + ',95%,68%)'; }
+function gemPath(g, x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r * 0.75, y); g.lineTo(x, y + r); g.lineTo(x - r * 0.75, y); g.closePath(); }
+function glamBack(g, tier, cx, cy, t, s) {   // 뒤쪽: 후광 · 고리 · 날개
+  if (tier < 2) return; g.save();
+  const glow = { 2: '185,150,255', 3: '255,205,70', 4: '110,245,225', 5: '255,170,250' }[tier], R = (40 + tier * 6) * s, pulse = 0.85 + 0.15 * Math.sin(t * 3);
+  const rg = g.createRadialGradient(cx, cy, 4 * s, cx, cy, R * pulse); rg.addColorStop(0, 'rgba(' + glow + ',.55)'); rg.addColorStop(1, 'rgba(' + glow + ',0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R * pulse, 0, 7); g.fill();
+  if (tier >= 5) {   // 이터널: 무지개 깃털 날개
+    for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
+      g.save(); g.translate(cx + sd * 14 * s, cy - 4 * s); g.rotate(sd * (-0.35 + i * 0.3) + Math.sin(t * 4) * 0.08 * sd); g.scale(1.5, 1.5);
+      const lg = g.createLinearGradient(0, 0, sd * 34 * s, 0); lg.addColorStop(0, '#ffffff'); lg.addColorStop(1, glamHue(t, i));
+      g.fillStyle = lg; g.strokeStyle = 'rgba(120,80,160,.55)'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(sd * (16 - i * 2) * s, 0, (18 - i * 2) * s, 5 * s, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+    }
+  }
+  if (tier === 4) for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {   // 시크릿: 수정 날개
+    g.save(); g.translate(cx + sd * 14 * s, cy - 2 * s); g.rotate(sd * (-0.2 + i * 0.35)); g.fillStyle = 'rgba(180,255,245,.75)'; g.strokeStyle = 'rgba(40,150,140,.8)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(sd * (30 - i * 6) * s, -5 * s); g.lineTo(sd * (24 - i * 5) * s, 4 * s); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  if (tier >= 4) {   // 시크릿 이상: 기울어진 빛의 고리
+    g.save(); g.translate(cx, cy); g.rotate(-0.35); g.lineWidth = 2.4 * s;
+    g.strokeStyle = tier >= 5 ? glamHue(t, 0) : 'rgba(150,255,240,.9)'; g.beginPath(); g.ellipse(0, 0, 38 * s, 12 * s, 0, Math.PI, 2 * Math.PI); g.stroke(); g.restore();
+  }
+  g.restore();
+}
+function glamAura(g, tier, cx, cy, t) {   // 에픽 이상: 손잡이까지 감싸는 빛, 레전더리 이상: 주위를 도는 반짝이
+  if (tier < 2) return; g.save();
+  const glow = { 2: '185,150,255', 3: '255,205,70', 4: '110,245,225', 5: '255,170,250' }[tier], rx = 26 + tier * 5, ry = 78 + tier * 6;
+  g.translate(cx, cy); g.save(); g.scale(1, ry / rx);
+  const rg = g.createRadialGradient(0, 0, 2, 0, 0, rx); rg.addColorStop(0, 'rgba(' + glow + ',' + (0.22 + tier * 0.05) + ')'); rg.addColorStop(1, 'rgba(' + glow + ',0)');
+  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+  if (tier >= 3) for (let i = 0; i < tier * 3; i++) {
+    const a = t * (1.2 + (i % 3) * 0.3) + i * 2.399, x = Math.cos(a) * rx * 0.9, y = Math.sin(a) * ry * 0.85, tw = 0.5 + 0.5 * Math.sin(t * 6 + i);
+    g.globalAlpha = 0.35 + 0.65 * tw; g.fillStyle = tier >= 5 ? glamHue(t, i) : i % 3 ? '#ffffff' : 'rgb(' + glow + ')'; starPath(g, x, y, 2 + tw * 2.5 + (tier - 3)); g.fill();
+  }
+  g.restore();
+}
+function glamRim(g, tier, hw, top, bot, t) {   // 얼굴판 테두리: 은 → 보라 → 금 → 청록 → 무지개
+  if (tier < 1) return; g.save();
+  g.lineWidth = tier >= 3 ? 2.8 : 2; g.strokeStyle = tier >= 5 ? glamHue(t, 1) : GLAM[tier];
+  rrect(g, -hw + 2, top + 2, hw * 2 - 4, bot - top - 4, hw * 0.82); g.stroke();
+  if (tier >= 2) for (const sd of [-1, 1]) { g.fillStyle = tier >= 5 ? glamHue(t, sd + 2) : GLAM[tier]; gemPath(g, sd * (hw - 4), (top + bot) / 2 + 6, 2.6 + tier * 0.3); g.fill(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 0.8; g.stroke(); }
+  g.restore();
+}
+function glamCrown(g, tier, x, y, w, t) {   // 레전더리 이상: 왕관 / 이터널: 떠 있는 고리
+  g.save(); g.lineJoin = 'round';
+  if (tier >= 5) { g.strokeStyle = glamHue(t, 3); g.lineWidth = 2.6; g.globalAlpha = 0.9; g.beginPath(); g.ellipse(x, y - 9 + Math.sin(t * 3) * 1.5, w * 0.6, w * 0.18, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+  const h = w * 0.55, lg = g.createLinearGradient(x, y - h, x, y);
+  lg.addColorStop(0, tier === 4 ? '#e8fffb' : '#fff3a8'); lg.addColorStop(1, tier === 4 ? '#3fcfb8' : tier >= 5 ? '#ff8ad8' : '#e0a020');
+  g.beginPath(); g.moveTo(x - w / 2, y); g.lineTo(x - w / 2, y - h * 0.6); g.lineTo(x - w / 4, y - h * 0.25); g.lineTo(x, y - h); g.lineTo(x + w / 4, y - h * 0.25); g.lineTo(x + w / 2, y - h * 0.6); g.lineTo(x + w / 2, y); g.closePath();
+  g.fillStyle = lg; g.fill(); g.strokeStyle = OUT; g.lineWidth = 1.2; g.stroke();
+  g.fillStyle = tier === 4 ? '#ffffff' : tier >= 5 ? glamHue(t, 2) : '#ff4d6d'; gemPath(g, x, y - h * 0.32, w * 0.11); g.fill();
+  if (tier >= 4) for (let i = 0; i < 2; i++) { const a = t * 2.4 + i * Math.PI; g.fillStyle = tier >= 5 ? glamHue(t, i + 4) : '#b8fff4'; gemPath(g, x + Math.cos(a) * w * 0.85, y - h * 0.4 + Math.sin(a) * h * 0.5, 2.4); g.fill(); }
+  g.restore();
+}
+function glamGem(g, tier, x, y, r) {   // 레어·에픽: 작은 보석
+  g.save(); g.fillStyle = tier === 1 ? '#8fd0ff' : '#c49bff'; gemPath(g, x, y, r); g.fill(); g.strokeStyle = OUT; g.lineWidth = 1; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.85)'; gemPath(g, x - r * 0.2, y - r * 0.35, r * 0.3); g.fill(); g.restore();
+}
 function drawClipperTool(c, x, y, toolId, t) {
   // 고양이 얼굴 모양 단두대식 발톱깎이: 가운데 창으로 발톱이 지나가고, 창 안의 칼날 선이 자르는 위치
   const T = CONFIG.tools[toolId], vw = T.view, bt = T.blade;
   const col = T.col, colD = T.colD, ty = T.type, up = (P() && P().tools[toolId] && P().tools[toolId].up) || 0;
-  if (T.tier === 3 || up >= 5) {   // 레전더리/강화 +5 이상: 반짝이는 기운
-    c.save(); c.translate(x, y); for (let i = 0; i < (T.tier === 3 ? 6 : 3); i++) { const a = t * 1.6 + i * 1.05, r = 34 + Math.sin(t * 3 + i) * 4; c.globalAlpha = 0.55 + 0.4 * Math.sin(t * 5 + i); c.fillStyle = i % 2 ? '#ffffff' : colD; starPath(c, Math.cos(a) * r, Math.sin(a) * r * 0.8 + 10, 2.6); c.fill(); } c.restore(); }
+  glamAura(c, T.tier, x, y + 42, t);
+  glamBack(c, T.tier, x, y - 8, t, 1);
+  if (T.tier >= 3 || up >= 5) {   // 레전더리 이상/강화 +5 이상: 반짝이는 기운(등급이 높을수록 많이)
+    c.save(); c.translate(x, y); for (let i = 0; i < (T.tier >= 3 ? 3 + T.tier : 3); i++) { const a = t * 1.6 + i * 1.05, r = 34 + Math.sin(t * 3 + i) * 4; c.globalAlpha = 0.55 + 0.4 * Math.sin(t * 5 + i); c.fillStyle = i % 2 ? '#ffffff' : colD; starPath(c, Math.cos(a) * r, Math.sin(a) * r * 0.8 + 10, 2.6); c.fill(); } c.restore(); }
   c.save(); c.translate(x, y); c.lineJoin = 'round'; c.lineCap = 'round';
   const hw = bt / 2 + 6 + 5 * vw, wy = 21, top = -wy - 12 - 4 * vw, bot = wy + 14;
   const wob = Math.sin(t * 3) * 0.6;
@@ -2984,22 +3061,26 @@ function drawClipperTool(c, x, y, toolId, t) {
   for (const [dx, dy] of [[-0.22, -0.12], [-0.08, -0.24], [0.08, -0.24], [0.22, -0.12]]) { c.beginPath(); c.arc(px + dx * gw, py + dy * gw, gw * 0.065, 0, 7); c.fill(); }
   // 하트 장식 끈
   c.strokeStyle = OUT; c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, gl); c.quadraticCurveTo(6, gl + 10, 2, gl + 16); c.stroke();
-  c.fillStyle = '#ff9fb8'; heartPath(c, 2, gl + 21, 6); c.fill(); c.strokeStyle = OUT; c.lineWidth = 1.6; c.stroke();
+  if (T.tier >= 2) { c.fillStyle = T.tier >= 5 ? glamHue(t, 2) : GLAM[T.tier]; gemPath(c, 2, gl + 22, 6 + T.tier); c.fill(); c.strokeStyle = OUT; c.lineWidth = 1.4; c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; gemPath(c, 0.5, gl + 19, 2); c.fill(); }
+  else { c.fillStyle = '#ff9fb8'; heartPath(c, 2, gl + 21, 6); c.fill(); c.strokeStyle = OUT; c.lineWidth = 1.6; c.stroke(); }
+  if (T.tier >= 2) for (const f of T.tier >= 4 ? [0.12, 0.3, 0.72, 0.9] : [0.15, 0.85]) { c.fillStyle = T.tier >= 5 ? glamHue(t, f * 6) : T.tier >= 3 ? '#ffcf3a' : '#b48cff'; rrect(c, -gw / 2 + 0.5, gl * f - 2.5, gw - 1, 5, 2.5); c.fill(); c.strokeStyle = OUT; c.lineWidth = 1; c.stroke(); }
   c.restore();
   }
   // 머리(고양이 귀 + 둥근 얼굴판) — 가운데 창은 뚫려 있어 발톱이 보임
   const ear = (s) => { c.moveTo(s * (hw - 1), top + 8); c.lineTo(s * (hw - 1) + s * 2, top - 9 - 2 * vw); c.lineTo(s * (hw * 0.25), top + 1); };
-  c.beginPath(); ear(-1); ear(1); c.fillStyle = col; c.strokeStyle = OUT; c.lineWidth = 2.4; c.fill(); c.stroke();
+  let face = col; if (T.tier >= 3) { face = c.createLinearGradient(0, top - 10, 0, bot); face.addColorStop(0, '#ffffff'); face.addColorStop(0.35, col); face.addColorStop(1, T.tier >= 5 ? glamHue(t, 5) : colD); }
+  c.beginPath(); ear(-1); ear(1); c.fillStyle = face; c.strokeStyle = OUT; c.lineWidth = 2.4; c.fill(); c.stroke();
   c.fillStyle = '#ffb3c8'; c.beginPath(); c.moveTo(-(hw - 3), top + 6); c.lineTo(-(hw - 2), top - 4 - vw); c.lineTo(-(hw * 0.45), top + 2); c.closePath(); c.fill();
   c.beginPath(); c.moveTo(hw - 3, top + 6); c.lineTo(hw - 2, top - 4 - vw); c.lineTo(hw * 0.45, top + 2); c.closePath(); c.fill();
   const ww = bt / 2 + 3;
   c.beginPath(); rrectSub(c, -hw, top, hw * 2, bot - top, hw * 0.9); rrectSub(c, -ww, -wy, ww * 2, wy * 2, ww * 0.9);
-  c.fillStyle = col; c.fill('evenodd'); c.strokeStyle = OUT; c.lineWidth = 2.4; c.stroke();
+  c.fillStyle = face; c.fill('evenodd'); c.strokeStyle = OUT; c.lineWidth = 2.4; c.stroke();
   c.save(); c.beginPath(); rrectSub(c, -hw, top, hw * 2, bot - top, hw * 0.9); rrectSub(c, -ww, -wy, ww * 2, wy * 2, ww * 0.9); c.clip('evenodd');
   const hg = c.createLinearGradient(-hw, 0, hw, 0); hg.addColorStop(0, 'rgba(255,255,255,.55)'); hg.addColorStop(0.4, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(150,120,200,.18)'); c.fillStyle = hg; c.fillRect(-hw, top, hw * 2, bot - top);
   c.restore();
   // 창 테두리(은색 금속)
   c.strokeStyle = '#c9d3de'; c.lineWidth = 1.6; rrect(c, -ww + 1, -wy + 1, ww * 2 - 2, wy * 2 - 2, ww * 0.8); c.stroke();
+  glamRim(c, T.tier, hw, top, bot, t);
   // 작은 얼굴(창 위아래)
   c.fillStyle = OUT; c.beginPath(); c.arc(-ww - 3.2 - 2 * vw, top + 9, 1.7, 0, 7); c.arc(ww + 3.2 + 2 * vw, top + 9, 1.7, 0, 7); c.fill();
   c.fillStyle = 'rgba(255,150,180,.6)'; c.beginPath(); c.ellipse(-ww - 4 - 2 * vw, top + 14, 2.6, 1.6, 0, 0, 7); c.ellipse(ww + 4 + 2 * vw, top + 14, 2.6, 1.6, 0, 0, 7); c.fill();
@@ -3017,6 +3098,7 @@ function drawClipperTool(c, x, y, toolId, t) {
   else if (toolId === 'crown') { c.fillStyle = '#fff6b0'; c.beginPath(); c.moveTo(dx - 4, dy + 2); c.lineTo(dx - 4, dy - 2); c.lineTo(dx - 2, dy); c.lineTo(dx, dy - 3); c.lineTo(dx + 2, dy); c.lineTo(dx + 4, dy - 2); c.lineTo(dx + 4, dy + 2); c.closePath(); c.fill(); c.strokeStyle = colD; c.lineWidth = 0.8; c.stroke(); }
   else if (toolId === 'fairy') { c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(dx - 1.5, dy, 1.6, 3, -0.6, 0, 7); c.ellipse(dx + 1.5, dy, 1.6, 3, 0.6, 0, 7); c.fill(); }
   else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(dx, dy, 1.8, 0, 7); c.fill(); }
+  if (T.tier >= 3) glamCrown(c, T.tier, 0, top - 4, 24 + (T.tier - 3) * 4, t); else if (T.tier >= 1) glamGem(c, T.tier, 0, top - 5, 3.5 + T.tier);
   c.restore();
 }
 const thumbText=(ko,en,ja)=>({ko,en,ja}[LANG]||ko)
@@ -3050,11 +3132,11 @@ function thumbPad(cv,read,write,cut,min,max,height){
 }
 
 function evading(){return !!(Game.boss&&Game.boss.away&&Game.boss.state!=='idle'&&Game.phase==='zoom'&&!Game.ending)}
-for(const k of ['fire','ice','thunder'])CONFIG.boss[k].warn=2
+for(const k of ['fire','ice','thunder','poison'])CONFIG.boss[k].warn=2
 function touchControls(cv,fit){
  const dodge=document.createElement('button')
  dodge.className='dodgeNow';dodge.hidden=true;cv.parentElement.append(dodge)
- const safeBoss=b=>b&&['fire','ice','thunder'].includes(b.kind)
+ const safeBoss=b=>b&&['fire','ice','thunder','poison'].includes(b.kind)
  dodge.onclick=()=>{
  const b=Game.boss
  if(Game.phase!=='zoom'||Game.ending||!safeBoss(b)||b.state!=='warn'||evading()||stg().patience<=0)return
@@ -3154,14 +3236,15 @@ function drawDisruption(c, nowS) {
 function coach(st,n){
  if(!st.guide||Game.ending||n<=st.taught)return
  st.taught=n
+ const L3=(ko,en,ja)=>thumbText(ko,en,ja)
  const step=[
- ['젤리 하나를 꾹 눌러요','앞발의 작은 분홍 젤리 하나를 1초 동안 누르고, 발톱이 나오면 손을 떼세요.','다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','젤리 눌러보기'],
- ['분홍색을 피해요','흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 분홍색에 닿으면 바로 실패해요.','마우스는 자를 곳을 클릭하세요. 터치는 원하는 방향으로 밀어 조준하고 손을 뗀 뒤 다시 톡 누르세요. 발이 움직이면 잠시 기다려도 돼요.','첫 발톱 깎기'],
- ['첫 발톱 성공!','지금 '+stageScoreSum(st)+'점이에요. 발톱당 최고 20점, 다섯 개 합계 80점이 목표예요.','완주하면 코인을 받아요. 남은 인내심이 85% 이상이면 2배, 50~84%면 1.5배예요. 젤리를 처음 꾹 누르는 동안은 인내심이 줄지 않아요.','계속하기']
+ [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 1초 동안 누르고, 발톱이 나오면 손을 떼세요.','Hold one small pink toe bean for 1 second, then let go when the claw comes out.','前足の小さなピンクの肉球を1秒押して、爪が出たら指を離してね。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Items below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに合計2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
+ [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('마우스는 자를 곳을 클릭하세요. 터치는 원하는 방향으로 밀어 조준하고 손을 뗀 뒤 다시 톡 누르세요. 발이 움직이면 잠시 기다려도 돼요.','With a mouse, click where to cut. On touch, drag to aim, lift your finger, then tap again. If the paw moves, it is fine to wait.','マウスは切る場所をクリック。タッチは好きな方向にずらして狙い、指を離してからもう一度タップ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
+ [L3('첫 발톱 성공!','First claw done!','最初の爪、成功！'),L3('지금 '+stageScoreSum(st)+'점이에요. 발톱당 최고 20점, 다섯 개 합계 80점이 목표예요.','You have '+stageScoreSum(st)+' pts. Each claw is worth up to 20; aim for 80 across all five.','いま'+stageScoreSum(st)+'点。爪1本で最高20点、5本合計80点が目標だよ。'),L3('완주하면 코인을 받아요. 남은 인내심이 50% 이상이면 2배, 30~49%면 1.5배예요. 빨리빨리 깎을수록 이득이에요. 젤리를 처음 꾹 누르는 동안은 인내심이 줄지 않아요.','Finish to earn coins: ×2 with 50%+ patience left, ×1.5 with 30–49%. The faster, the better. Patience does not drop while you first hold a toe bean.','完走するとコインがもらえるよ。残りの忍耐が50%以上なら2倍、30〜49%なら1.5倍。テキパキ切るほどお得だよ。最初に肉球を長押ししている間は忍耐が減らないよ。'),L3('계속하기','Continue','続ける')]
  ][n]
  const popup=document.createElement('dialog')
  popup.className='coach'
- popup.innerHTML='<b>첫 집사 수업　'+(n+1)+' / 3</b><h2>'+step[0]+'</h2><p>'+step[1]+'</p><p>'+step[2]+'</p><button class="btn pink">'+step[3]+'</button><button class="btn sm">안내 건너뛰기</button>'
+ popup.innerHTML='<b>'+L3('첫 집사 수업','First lesson','はじめてのお世話')+'　'+(n+1)+' / 3</b><h2>'+step[0]+'</h2><p>'+step[1]+'</p><p>'+step[2]+'</p><button class="btn pink">'+step[3]+'</button><button class="btn sm">'+L3('안내 건너뛰기','Skip guide','案内をスキップ')+'</button>'
  $('#play').append(popup)
  const at=performance.now(),b=Game.boss
  st.paused=true
@@ -3255,19 +3338,21 @@ SCREENS.play = {
   leave() { this._observer?.disconnect(); this._persist?.();window.removeEventListener('pagehide',this._persist);document.removeEventListener('visibilitychange',this._persist); if (this._fit) window.removeEventListener('resize', this._fit); }
 };
 // V8 | Equipment, shop and retry
-const range9=[[8,16],[20,30],[45,65],[245,295],[300,340],[345,385],[390,430]]
+const range9=[[8,14],[14,22],[80,110],[260,310],[310,360],[360,410],[410,460]]
 function cut9(power,tier,r,hard,type,mult,master=false){
  const k=tier===0&&r>=2?(r===2?.65:.45):1
  let dmg=power*k*mult
- if(type.hard&&hard>=40)dmg=Math.round(dmg*type.hard)
- if(master&&r===3)dmg=Math.min(220,Math.max(dmg/mult,150))*mult
- else if(r>=3)dmg=Math.min(dmg,hard*(mult>=2?.55:.44))
+ if(type.hard&&hard>=CONFIG.wear.hardThreshold)dmg=Math.round(dmg*type.hard)
+ if(master&&r===3)dmg=Math.max(dmg,Math.ceil(Math.ceil(hard/2)*mult/depthMin()-1e-9))
+ else if(r>=3)dmg=Math.min(dmg,hard*.55)
  return Math.max(1,Math.floor(dmg))
 }
+function depthMin(){return Math.min(...CONFIG.scoreMult.map(x=>x[1]))}
+function depthMax(){return Math.max(...CONFIG.scoreMult.map(x=>x[1]))}
 function master9(p,id){return CONFIG.tools[id].tier>=3&&p.tools[id].up===10&&wearMul(p,id)===1}
 function preview9(p,id,r,h){
  const damage=k=>cut9(effPower(p,id,0),CONFIG.tools[id].tier,r,h,toolType(id),k,master9(p,id))
- const lo=Math.ceil(h/damage(2)),hi=Math.ceil(h/damage(1))
+ const lo=1,hi=CONFIG.tools[id].tier===0?CONFIG.basicDeep.hits[r]:Math.ceil(h/damage(depthMin()))   // 발톱 끝은 늘 1번, 가장 깊은 퍼펙트는 hi번
  return lo===hi?String(lo):lo+'–'+hi
 }
 function forge9(el,p){
@@ -3415,6 +3500,7 @@ function updateHud(p, st) {
 }
 // Each claw gets a single allowance for the required hold and input lock.
 function activeSeconds(st,game,nowS,dt){
+ if(game.phase==='zoom'&&st.sel==null)return 0   // 발톱을 다 깎고 발로 돌아가는 연출(0.65초) 동안은 인내심이 줄지 않는다
  const hold=game.phase==='paw'&&game.hold
  const zoom=game.phase==='zoom'&&st.sel!=null
  if(!hold&&!zoom)return dt
@@ -3463,7 +3549,7 @@ function onUp() {
   const p = P(), st = p.stage; st.sel = H.i;
   const RD = st.riddle; if (RD && !RD.fail && !RD.done.includes(H.i)) {
     if (RD.order[RD.idx] === H.i) { RD.idx++; RD.done.push(H.i); Snd.play('riddleOk'); if (RD.idx >= 5) { Game.msg = { txt: t('riddleOk'), until: performance.now() / 1000 + 1.6 }; } }
-    else { RD.fail = true; st.patience=Math.max(0,st.patience-CONFIG.riddle.penaltySec); Snd.play('riddleNg'); Game.msg = { txt: t('riddleWrong', { n: CONFIG.riddle.penaltySec }), until: performance.now() / 1000 + 1.8 }; if (Game.J) { Game.J.shake = 8; Game.J.shakeT = performance.now() / 1000; } }
+    else { RD.fail = true; st.patience=Math.max(0,st.patience-CONFIG.riddle.penaltySec*(st.drain||100/CONFIG.baseTime)); Snd.play('riddleNg'); Game.msg = { txt: t('riddleWrong', { n: CONFIG.riddle.penaltySec }), until: performance.now() / 1000 + 1.8 }; if (Game.J) { Game.J.shake = 8; Game.J.shakeT = performance.now() / 1000; } }
   }
   if (st.magNext) { st.claws[H.i].mag = true; st.magNext = false; } saveDB();
   // 손을 뗀 이벤트 자체는 절단을 일으키지 않는다 → 확대 전환 + 입력 무시 구간
@@ -3576,7 +3662,7 @@ function useSkill(id) {
 function revealing(nowS) { return Game.revealUntil && nowS < Game.revealUntil; }
 function sleeping(nowS) { return Game.sleepUntil && nowS < Game.sleepUntil; }
 /* ---------- 전설 보스 기믹 ---------- */
-const BOSS_OF = { taewo: 'fire', frostwyrm: 'ice', stormgriff: 'thunder', devilcat: 'devil', pharaoh: 'riddle' };
+const BOSS_OF = { taewo: 'fire', frostwyrm: 'ice', stormgriff: 'thunder', devilcat: 'devil', pharaoh: 'riddle', venomchimera: 'poison', angelcat: 'holy', blackmane: 'wind', abyssmer: 'bubble' };
 function bossActive(kind) { const B = Game.boss; return B && B.kind === kind && B.state === 'act'; }
 function bossMirror(x) { return x; }
 function bossQuick(cl, nowS) {   // 악마의 속임수: 분홍 살이 실제보다 짧아 보인다. 가끔 진짜 위치가 번쩍 보임
@@ -3585,10 +3671,12 @@ function bossQuick(cl, nowS) {   // 악마의 속임수: 분홍 살이 실제보
 }
 function bossTick(p, st, nowS) {
   const B = Game.boss; if (!B || B.kind === 'riddle') return; const C = CONFIG.boss[B.kind];
-  if (Game.phase !== 'zoom') { if (B.state !== 'idle') { B.state = 'idle'; B.next = nowS + 2; } else B.next = Math.max(B.next, nowS + 1.5); return; }   // 발가락 고를 땐 쉬어 감
+  if (Game.phase !== 'zoom') { if (B.state !== 'idle') { B.state = 'idle'; B.next = nowS + 1; } else B.next = Math.max(B.next, nowS + CONFIG.boss.firstDelay); B.lt = nowS; return; }   // 발가락 고를 땐 쉬어 가고, 확대하면 곧 기술
+  const dt = Math.min(0.1, Math.max(0, nowS - (B.lt || nowS))); B.lt = nowS;
   if (B.state === 'idle' && nowS >= B.next) {
     B.state = 'warn'; B.t0 = nowS; B.hit = false;
-    if (B.kind === 'thunder') B.x = CLAW.x0 + 50 + Math.random() * (CLAW.L - 80) + Game.lastOx;
+    if (B.kind === 'thunder' || B.kind === 'poison') B.x = CLAW.x0 + 50 + Math.random() * (CLAW.L - 80) + Game.lastOx;
+    if (B.kind === 'bubble') B.seed = Math.random() * 1000;
     Game.msg = { txt: t('boss_warn_' + B.kind), until: nowS + C.warn + 0.2 }; Snd.play('warn');
   } else if (B.state === 'warn' && nowS - B.t0 >= C.warn) {
     if(st.yarn>0){st.yarn--;B.state='idle';B.next=nowS+C.every;saveDB();toast(t('blocked'));return}
@@ -3601,16 +3689,21 @@ function bossTick(p, st, nowS) {
       else { B.thaw = 0; Snd.play('el_ice'); Game.msg = { txt: t('boss_frozen'), until: nowS + 1.4 }; }
     }
     if (B.kind === 'devil') { Snd.play('el_dark'); Game.msg = { txt: t('boss_mirror'), until: nowS + 1.6 }; }
+    if (B.kind === 'holy') Snd.play('perfect');
+    if (B.kind === 'wind') Snd.play('hiss');
+    if (B.kind === 'bubble' || B.kind === 'poison') Snd.play('miss');
   } else if (B.state === 'act') {
+    if (B.kind === 'poison' && !evading() && !B.hit && Math.abs(Game.bladeX - B.x) < C.r) bossHit(st, nowS, C.pen, 'poison');
+    if (B.kind === 'wind' && !evading()) Game.bladeX = Math.max(0, Game.bladeX - C.push * dt);
     if (B.kind === 'fire' && !evading() && !B.hit && nowS - B.t0 > 0.2 && Game.bladeX < C.safeX) bossHit(st, nowS, C.pen, 'fire');
-    if (nowS - B.t0 >= C.act - (B.kind === 'ice' ? (B.thaw || 0) : 0)) { B.state = 'idle'; B.next = nowS + C.every * (0.85 + Math.random() * 0.3); if (B.kind === 'fire' && !B.hit) Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
+    if (nowS - B.t0 >= C.act - (B.kind === 'ice' ? (B.thaw || 0) : 0)) { B.state = 'idle'; B.next = nowS + C.every * (0.85 + Math.random() * 0.3); if ((B.kind === 'fire' || B.kind === 'poison') && !B.hit) Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
   }
 }
 function bossHit(st, nowS, pen, kind) {
   const B = Game.boss; B.hit = true;
-  if (Game.shield) { Game.shield = false; Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); return; } if (pen) st.patience=Math.max(0,st.patience-pen);
+  if (Game.shield) { Game.shield = false; Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); return; } if (pen) st.patience=Math.max(0,st.patience-pen*(st.drain||100/CONFIG.baseTime));
   Game.msg = { txt: t('boss_hit_' + kind, { n: pen }), until: nowS + 1.3 }; Snd.play('hissSoft');
-  if (Game.J) { Game.J.shake = 10; Game.J.shakeT = nowS; Game.J.flash = 0.6; Game.J.flashT = nowS; Game.J.flashCol = kind === 'fire' ? '#ff6a3d' : '#fff36a'; } saveDB();
+  if (Game.J) { Game.J.shake = 10; Game.J.shakeT = nowS; Game.J.flash = 0.6; Game.J.flashT = nowS; Game.J.flashCol = kind === 'fire' ? '#ff6a3d' : kind === 'poison' ? '#8fe36a' : '#fff36a'; } saveDB();
 }
 function drawBoss(c, nowS) {
   const B = Game.boss; if (!B || B.kind === 'riddle' || B.state === 'idle') return; const C = CONFIG.boss[B.kind], k = (nowS - B.t0) / (B.state === 'warn' ? C.warn : C.act);
@@ -3640,6 +3733,27 @@ function drawBoss(c, nowS) {
       for (let i = 0; i < 26; i++) { const e = i % 4, a = (i * 47) % (e % 2 ? LH : LW), d = 8 + (i * 13) % 26; if (e === 0) c.fillRect(a, 0, 6, d); else if (e === 1) c.fillRect(LW - d, a, d, 6); else if (e === 2) c.fillRect(a, LH - d, 6, d); else c.fillRect(0, a, d, 6); }
       c.font = '900 18px sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#fff'; const tx = '❄ ' + t('boss_frozenShort') + ' ' + Math.max(0, C.act - (B.thaw || 0) - (nowS - B.t0)).toFixed(1) + '  ' + t('boss_tapThaw');
       c.strokeText(tx, LW / 2, 84); c.fillStyle = '#3a8ec0'; c.fillText(tx, LW / 2, 84); }
+  } else if (B.kind === 'poison') {   // 독침: 표시된 칸에 독 웅덩이
+    const x = B.x;
+    if (B.state === 'warn') { c.globalAlpha = 0.45 + 0.35 * Math.sin(nowS * 20); c.strokeStyle = '#4c9a2a'; c.lineWidth = 3; c.setLineDash([6, 5]); c.strokeRect(x - C.r, 130, C.r * 2, 220); c.setLineDash([]);
+      c.fillStyle = 'rgba(143,227,106,.28)'; c.fillRect(x - C.r, 130, C.r * 2, 220); c.globalAlpha = 1; c.font = '900 22px sans-serif'; c.textAlign = 'center'; c.fillText('☠', x, 124); }
+    else { c.globalAlpha = 0.5 * (1 - k * 0.5); c.fillStyle = '#8fe36a'; c.fillRect(x - C.r, 130, C.r * 2, 220);
+      for (let i = 0; i < 16; i++) { c.globalAlpha = 0.7; c.fillStyle = i % 2 ? '#5fbf3a' : '#c6f59a'; c.beginPath(); c.arc(x - C.r + ((i * 29) % (C.r * 2)), 340 - ((nowS * 60 + i * 37) % 210), 4 + (i % 3) * 3, 0, 7); c.fill(); } }
+  } else if (B.kind === 'holy') {   // 눈부신 빛: 화면이 하얗게 번쩍
+    if (B.state === 'warn') { for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + nowS * 2, r = 120 * (1 - (nowS - B.t0) / C.warn); c.globalAlpha = 0.8; c.fillStyle = '#ffe98a'; starPath(c, LW / 2 + Math.cos(a) * r, LH / 2 + Math.sin(a) * r, 5); c.fill(); } }
+    else { const g = c.createRadialGradient(LW / 2, LH / 2, 10, LW / 2, LH / 2, LW * 0.8); g.addColorStop(0, 'rgba(255,255,255,.97)'); g.addColorStop(1, 'rgba(255,246,200,.88)');
+      c.globalAlpha = k < 0.75 ? 1 : (1 - k) * 4; c.fillStyle = g; c.fillRect(0, 0, LW, LH);
+      c.globalAlpha = 0.9; c.font = '900 16px sans-serif'; c.textAlign = 'center'; c.fillStyle = '#d4a020'; c.fillText('✨ ' + t('boss_blind'), LW / 2, 84); }
+  } else if (B.kind === 'wind') {   // 포효 바람: 왼쪽으로 부는 바람줄
+    if (B.state === 'warn') { c.globalAlpha = 0.5 + 0.4 * Math.sin(nowS * 18); c.font = '900 28px sans-serif'; c.textAlign = 'center'; c.fillStyle = '#7a5a2a'; c.fillText('⇠ ⇠ ⇠', LW / 2, 120); }
+    else { c.strokeStyle = 'rgba(120,90,50,.45)'; c.lineWidth = 3; c.lineCap = 'round';
+      for (let i = 0; i < 18; i++) { const y = 120 + (i * 41) % 240, x = LW - ((nowS * 520 + i * 97) % (LW + 120)); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 50 + (i % 3) * 20, y + Math.sin(i) * 3); c.stroke(); }
+      c.globalAlpha = 0.95; c.font = '900 15px sans-serif'; c.textAlign = 'center'; c.fillStyle = '#7a5a2a'; c.fillText('🌪 ' + t('boss_pushed'), LW / 2, 84); }
+  } else if (B.kind === 'bubble') {   // 거품: 둥실 떠오르며 시야를 가림
+    if (B.state === 'warn') { for (let i = 0; i < 6; i++) { c.globalAlpha = 0.5; c.strokeStyle = '#7cc8ea'; c.lineWidth = 2; c.beginPath(); c.arc(60 + i * 70, LH - 20 - (nowS - B.t0) * 30, 6, 0, 7); c.stroke(); } }
+    else for (let i = 0; i < C.n; i++) { const sd = (B.seed || 0) + i * 61.7, bx = 40 + (sd * 7.3) % (LW - 80) + Math.sin(nowS * 2 + i) * 14, by = LH + 40 - ((nowS - B.t0) * (70 + (i % 4) * 25) + (i * 53) % 120) % (LH + 80), r = 26 + (i % 3) * 12;
+      c.globalAlpha = 0.82; const g = c.createRadialGradient(bx - r * 0.35, by - r * 0.35, 2, bx, by, r); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.5, 'rgba(190,232,255,.85)'); g.addColorStop(1, 'rgba(120,190,235,.75)');
+      c.fillStyle = g; c.beginPath(); c.arc(bx, by, r, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.stroke(); }
   } else if (B.kind === 'devil') {
     if (B.state === 'warn') { c.globalAlpha = 0.2 + 0.2 * Math.sin(nowS * 18); c.fillStyle = '#6b4a8a'; c.fillRect(0, 0, LW, LH); }
     else { c.globalAlpha = 0.1 + 0.05 * Math.sin(nowS * 6); c.fillStyle = '#9a6cf0'; c.fillRect(0, 0, LW, LH);
@@ -3701,7 +3815,8 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   const yC = CLAW.y + Game.lastOy + clawCenterY(clamp((bx - Game.lastOx - CLAW.x0) / CLAW.L, 0, 1), cl.bend);   // 칼날 위치의 발톱 중심 높이
   if (auto) Game.bladeY = yC;
   Game.chopT = nowS;
-  if (Math.abs(Game.bladeY - yC) > CONFIG.aim.tol) {   // 위아래로 발톱을 벗어나면 허공을 자른다(아프지 않음)
+  const shown = Game.alAt && Game.alAt.x === bx && Game.alAt.y === Game.bladeY;   // 방금 화면에 '맞음'(예상 점수)으로 그린 자리 그대로면 그 판정을 따른다
+  if (!shown && Math.abs(Game.bladeY - yC) > CONFIG.aim.tol) {   // 위아래로 발톱을 벗어나면 허공을 자른다(아프지 않음)
     if (nowS - Game.lastCutAt < CONFIG.rapidMs / 1000) return; Game.lastCutAt = nowS;
     if(CONFIG.tools[p.equipped].max!==null){st.wear+=CONFIG.wear.miss;applyWear(p,p.equipped,CONFIG.wear.miss)} st.patience = Math.max(0,st.patience-CONFIG.missPatience); Game.msg = { txt: t('offClaw'), until: nowS + 0.7 }; Snd.play('miss'); juice('miss', bx, Game.bladeY, nowS); if (Game.J) Game.J.combo = 0; saveDB(); return;
   }
@@ -3734,6 +3849,11 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   const perkP = st.repSnap && st.repSnap.perk === 'power' ? CONFIG.perks.power : 0;
   let power=cut9(effPower(p,toolId,perkP),CONFIG.tools[toolId].tier,st.rarity,cl.hard,toolType(toolId),multFor(score,st),master9(p,toolId))
   if(auto&&st.rarity<3)power=Math.max(power,cl.rem)
+  if (cl.spot != null && Math.abs(score - cl.spot) >= CONFIG.spotReset && cl.rem < cl.hard) { cl.rem = cl.hard; cl.cracks = []; }   // 다른 자리로 옮기면 그 자리 발톱을 처음부터 자른다(끝에서 깎아 두고 안쪽에서 한 번에 퍼펙트 방지)
+  cl.spot = score;
+  const basicDeep = CONFIG.tools[toolId].tier === 0 && st.level > 1 && score >= CONFIG.basicDeep.score;
+  if (basicDeep) power = cl.hard / CONFIG.basicDeep.hits[st.rarity] + 1e-9;   // 강도와 상관없이 정확히 hits번
+  if (score <= CONFIG.tipScore || st.level <= 1) power = Math.max(power, cl.rem);   // 발톱 끝은 어떤 난이도든, Lv.1 고양이는 어디든 한 번에 잘린다
   cl.rem -= power; cl.cuts++;
   
   let cost = cl.hard >= CONFIG.wear.hardThreshold ? CONFIG.wear.hardCut : CONFIG.wear.cut;
@@ -3749,7 +3869,7 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
     if (st.claws.every(x => x.done)) return endStage('success');
     setTimeout(() => { if (Game.stageId === st.id && !Game.ending) Game.phase = 'paw'; }, 650);
   } else {
-    cl.cracks = (cl.cracks || []).concat([s]).slice(-6); Snd.play('crack'); juice('crack', bx, CLAW.y + Game.lastOy, nowS); Game.msg = { txt: t('crack'), until: nowS + 0.6 }; Game.fx.push({ kind: 'spark', x: bx, y: CLAW.y + Game.lastOy, t0: nowS });
+    cl.cracks = (cl.cracks || []).concat([s]).slice(-6); Snd.play('crack'); juice('crack', bx, CLAW.y + Game.lastOy, nowS); Game.msg = { txt: basicDeep ? thumbText('기본 발톱깎이로는 안쪽이 잘 안 잘려요','The basic clipper struggles this deep','基本の爪切りでは奥はなかなか切れない') : t('crack'), until: nowS + (basicDeep ? 1.1 : 0.6) }; Game.fx.push({ kind: 'spark', x: bx, y: CLAW.y + Game.lastOy, t0: nowS });
     saveDB(); if (broke) toast(t('toolBrokeMsg', { t: tsub('tools_', toolId) }));
   }
 }
@@ -3804,7 +3924,7 @@ function drawPlay(c, p, st, nowS) {
   c.setTransform(PLAYS, 0, 0, PLAYS, 0, 0); c.clearRect(0, 0, LW, LH);
   const [shx, shy] = shakeOff(nowS); c.setTransform(PLAYS, 0, 0, PLAYS, shx * PLAYS, shy * PLAYS);
   pastelBg(c, LW, LH, nowS * 0.5);
-  const showGuide = st.level === 1;
+  const showGuide = st.level === 1 || LAB;   // 연습장은 늘 안내선
   if (Game.phase === 'paw' || Game.ending && Game.ending.outcome !== 'hurt' && Game.phase !== 'zoom') {
     const H = Game.hold;
     if(!st.riddle)drawCat(c, st.ap, 50, Math.max(68,PAW_CY()-pawSize()*1.02), .78, { t: nowS, mood: H ? 'normal' : 'happy', lookX: 1.5 });
@@ -3838,7 +3958,7 @@ function drawPlay(c, p, st, nowS) {
       const localL = (bx - ox) - bt / 2; const xq = CLAW.x0 + cl.quick * CLAW.L; const danger = localL <= xq;const outside = bx-ox+bt/2<CLAW.x0||localL>CLAW.x0+CLAW.L;
       const lineCol = guide ? (danger ? '#e8505b' : '#3fae7a') : 'rgba(91,58,41,.55)';
       const yC = CLAW.y + oy + clawCenterY(clamp((bx - ox - CLAW.x0) / CLAW.L, 0, 1), cl.bend);
-      const al = !outside && Math.abs(Game.bladeY - yC) <= CONFIG.aim.tol; if (al && !Game.aligned) Snd.play('hold'); Game.aligned = al;
+      const al = !outside && Math.abs(Game.bladeY - yC) <= CONFIG.aim.tol; if (al && !Game.aligned) Snd.play('hold'); Game.aligned = al; Game.alAt = al ? { x: bx, y: Game.bladeY, dy: Game.bladeY - yC } : null;
       const yB = Game.bladeY, ck = (nowS - Game.chopT) / 0.14, chop = ck >= 0 && ck < 1 ? Math.sin(ck * Math.PI) : 0;
       // 위에서 내려다본 그림자: 발톱 위에 깎이 자리가 비친다
       c.save(); c.globalAlpha = al ? 0.28 : 0.14; c.fillStyle = al ? '#3fae7a' : '#5b3a29'; c.beginPath(); c.ellipse(bx, yC, bt / 2 + 14, 9, 0, 0, 7); c.fill(); c.restore();
@@ -3931,7 +4051,7 @@ SCREENS.result = {
     }
     const msg = { hurt: t('hurtMsg'), timeout: t('timeoutMsg'), patience: t('patienceMsg'), skip: t('skipMsg') }[res.outcome];
     el.innerHTML = `<h2>${res.outcome === 'hurt' ? '💔' : '🍃'} ${esc(msg)}</h2>${catCanvas(200, 170)}
-      <div class="card" style="width:100%"><p>${t('resNothing')}</p>${res.outcome === 'hurt' ? `<p><b>${t('resHurtScore')}</b></p>` : ''}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
+      <div class="card" style="width:100%">${res.outcome === 'hurt' ? `<p>${t('resNothingHurt')}</p><p><b>${t('resHurtScore', { s: res.score < 0 ? '−' + Math.abs(res.score) : res.score })}</b></p>` : `<p>${t('resNothing')}</p>`}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
       <button class="btn big" id="rsOk">${t('toSalon')}</button>`;
     mountCat($('canvas', el), st.ap, { mood: 'sad', flip: res.outcome !== 'hurt', pose: 'sit' });
     retryOffer(el,p,st);$('#rsOk', el).onclick = () => { clearStage(P()); show('salon'); };
@@ -4646,7 +4766,7 @@ SCREENS.lab={
  const p=DB.players['연습집사']||newPlayer('연습집사');DB.current=p.nick;DB.players[p.nick]=p
  Object.entries(p.tools).forEach(([id,x])=>{if(!x.own){x.own=true;x.dur=toolMax(id)}})
  p.equipped=labTool
- const a=ARCH_BY_ID[species],stage=createStage(p,{rarity:a.r,arch:a.id});stage.claws.forEach(c=>{c.rem=c.hard=CONFIG.hardness[a.r]})
+ const a=ARCH_BY_ID[species],stage=createStage(p,{rarity:a.r,arch:a.id});stage.level=Math.max(stage.level,CONFIG.levelEase.length);stage.claws.forEach(c=>{c.rem=c.hard=CONFIG.hardness[a.r]})   /* 연습장은 등급 강도 그대로(Lv.6) */
  const options=r=>beasts.filter(x=>x.r===r).map(x=>'<option value="'+x.id+'" '+(x.id===species?'selected':'')+'>'+tn(BREEDS[x.breed])+'</option>').join('')
  el.innerHTML=`<h2>발톱 깎기 테스트</h2>
  <div class="row c"><button id="legend" class="btn ${a.r===3?'gold':''}">레전더리 9종</button><button id="wild" class="btn ${a.r===2?'mint':''}">에픽 8종</button></div>
@@ -4656,7 +4776,7 @@ SCREENS.lab={
  <p style="margin:8px 0;font-size:14px">${BOSS_OF[a.id]?t('bossDesc_'+BOSS_OF[a.id]):persName(stage.pers)}</p>
  </div>
  <label>연습용 강화 단계 <select id="trialLevel">${Array.from({length:11},(_,i)=>'<option value="'+i+'" '+(p.tools[labTool].up===i?'selected':'')+'>+'+i+'</option>').join('')}</select> · 흔들림 감소 ${+(steady9(p,labTool)*100).toFixed(1)}%</label><select aria-label="발톱깎이" id="labTool">${CONFIG.toolOrder.map(id=>'<option value="'+id+'" '+(id===labTool?'selected':'')+'>'+tsub('tools_',id)+' · 절삭력 '+effPower(p,id,0)+'</option>').join('')}</select>
- <div style="text-align:center">인내심 85%부터 ×2 · 50%부터 ×1.5 · 발톱 강도 ${stage.claws[0].hard} · 발톱당 ${preview9(p,labTool,stage.rarity,stage.claws[0].hard)}회</div>
+ <div style="text-align:center">인내심 50%부터 ×2 · 30%부터 ×1.5 · 발톱 강도 ${stage.claws[0].hard} · 발톱당 ${preview9(p,labTool,stage.rarity,stage.claws[0].hard)}회</div>
  <div id="pack"></div><label style="text-align:center"><input type="checkbox" id="withGuide" ${DB.taught?'':'checked'}> 첫판 안내 · 다섯 발톱 완주 + 80점 이상이면 집사!</label>
  <button class="btn pink big" id="tryNow">발톱 깎기 시작</button><div class="small" style="text-align:center">도전비 무료 · 본게임 기록과 분리 · 새로고침으로 재선택</div><button id="labCats" class="btn sm">내가 모시는 고양이</button>`
  mountCat(el.querySelector('canvas'),stage.ap,{mood:'normal'})
