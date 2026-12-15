@@ -361,21 +361,21 @@ dialog.prize.solar{border-color:#ffe09b;background:radial-gradient(circle,#ffefa
 const CONFIG = {
   // 10,000칸 정수 추첨 (일반, 레어, 에픽, 레전더리, 미스틱, 시크릿, 이터널)
   rarityWeights: [5500, 2800, 1200, 400, 90, 9, 1],
-  hardness:      [11,18,95,285,335,385,435],
+  hardness:      [11,18,65,145,175,205,235],
   baseTime: 30,
   rarityBonus:   [0,50,200,450,700,1000,2000],
   // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=못 피했을 때 깎이는 인내심(초)
   // 계산(별빛 +0, 퍼펙트 6번 기준): 한 판 약 15초 + 기술 약 3번. 다 피하면 ×1.5, 70% 피하면 대체로 통과, 하나도 못 피하면 실패
   boss: {
-    fire:   { every: 4.5, warn: 1.2, act: 1.5, pen: 5, safeX: 362 },     // 태워: 불 뿜을 때 발톱깎이를 오른쪽 바깥으로 빼기
-    ice:    { every: 5, warn: 1.0, act: 4.5, pen: 0 },                    // 서리비늘 용묘: 꽁꽁 얼려서 잠시 못 깎게(시간은 흐름)
-    thunder:{ every: 4, warn: 0.9, act: 0.35, pen: 5, r: 34 },         // 뇌운 그리폰냥: 번개 표시 자리에서 피하기
-    devil:  { every: 5.5, warn: 0.9, act: 3.5, pen: 0, fake: 0.16, peek: 0.8 },  // 악마냥: 가짜 분홍 살로 속임(peek초마다 진짜가 번쩍)
-    poison: { every: 4.5, warn: 1.0, act: 1.4, pen: 5, r: 46 },        // 독꼬리 키메라: 독침 웅덩이, 머무르면 인내심 −5초
-    holy:   { every: 4.5, warn: 0.8, act: 1.6, pen: 0 },               // 천사냥: 눈부신 빛으로 잠깐 화면이 하얗게
-    wind:   { every: 4, warn: 0.9, act: 1.8, pen: 0, push: 80 },       // 흑갈기 사자왕: 포효 바람이 발톱깎이를 분홍 쪽(왼쪽)으로 민다(초당 px)
-    bubble: { every: 4.5, warn: 0.8, act: 2.6, pen: 0, n: 9 },           // 심해 인어냥: 거품이 떠올라 시야를 가린다
-    firstDelay: 1.5                                                    // 발톱을 확대한 뒤 첫 기술까지 최소 대기(초)
+    fire:   { every: 6, warn: 1.2, act: 1.5, pen: 5, safeX: 362 },     // 태워: 불 뿜을 때 발톱깎이를 오른쪽 바깥으로 빼기
+    ice:    { every: 6.5, warn: 1.0, act: 4.5, pen: 0 },                    // 서리비늘 용묘: 꽁꽁 얼려서 잠시 못 깎게(시간은 흐름)
+    thunder:{ every: 5.5, warn: 0.9, act: 0.35, pen: 5, r: 34 },         // 뇌운 그리폰냥: 번개 표시 자리에서 피하기
+    devil:  { every: 7, warn: 0.9, act: 3.5, pen: 0, fake: 0.16, peek: 0.8 },  // 악마냥: 가짜 분홍 살로 속임(peek초마다 진짜가 번쩍)
+    poison: { every: 6, warn: 1.0, act: 1.4, pen: 5, r: 46 },        // 독꼬리 키메라: 독침 웅덩이, 머무르면 인내심 −5초
+    holy:   { every: 6, warn: 0.8, act: 1.6, pen: 0 },               // 천사냥: 눈부신 빛으로 잠깐 화면이 하얗게
+    wind:   { every: 5.5, warn: 0.9, act: 1.8, pen: 0, push: 80 },       // 흑갈기 사자왕: 포효 바람이 발톱깎이를 분홍 쪽(왼쪽)으로 민다(초당 px)
+    bubble: { every: 6, warn: 0.8, act: 2.6, pen: 0, n: 9 },           // 심해 인어냥: 거품이 떠올라 시야를 가린다
+    firstDelay: 2                                                    // 발톱을 확대한 뒤 첫 기술까지 최소 대기(초)
   },
   riddle: { showMs: 4500, penaltySec: 3, bonus: 1.5 },   // 스핑크스: 순서 보여주는 시간, 틀리면 인내심 −3초, 다 맞히면 코인 ×1.5
   challengeFee:  [0, 0, 0, 0, 0, 0, 0],   // 레전더리 이상 도전비(레전더리 150코인: 성공률 31% 이상이면 이득)
@@ -410,7 +410,7 @@ const CONFIG = {
   wearTiers: [[0.5, 1.0], [0.2, 0.9], [0, 0.7]],   // (잔량비 > a) → 배율 b
   levelEaseMaxRarity: 1,   // 레벨 완화는 커먼·레어까지만. 에픽(사자 등) 이상은 Lv.2부터 등급 강도 그대로
   levelEase: [1, 1, 0.4, 0.55, 0.7, 0.85],   // 집사 레벨별 발톱 강도 배율 [_, Lv.1, Lv.2, …] — Lv.6부터 1(등급 강도 그대로). Lv.1은 어디든 한 번에 잘림
-  basicDeep: { score: 8, hits: [6, 8, 11, 13, 14, 15, 16] },   // 기본 발톱깎이(복숭아)로 Lv.2부터 안쪽(점수 8~10)을 자를 때 등급별 필요 횟수 [커먼…이터널] → 모시기(80점)는 매우 어렵지만 불가능하진 않게
+  basicDeep: { score: 8, hits: [2, 4, 6, 8, 9, 10, 11] }, capRatio: [1, 0.75, 0.5, 0.38, 0.3, 0.25],   // V9.5: 등급별 최대 타격 수 [커먼…이터널]. 기본 발톱깎이는 Lv.2부터 안쪽(점수 8~10)에서 정확히 이만큼, 높은 등급 발톱깎이일수록 1번씩 적게(capHits)
   tipScore: 3,    // 점수 1~3 자리(발톱 끝)는 어떤 고양이든 한 번에 잘림 · Lv.1 고양이는 모든 자리가 한 번
   spotReset: 2,   // 금 간 자리에서 점수 2칸 이상 떨어진 곳을 자르면 그 자리는 처음부터
   scoreMult: [[10, 0.8], [8, 0.9], [6, 1.0], [4, 1.3], [0, 1.6]],   // 자른 위치의 힘 배율 [점수 이상, 배율] — 발톱 끝은 쉽게(×1.6), 분홍 가까이는 단단하게(×0.8)
@@ -3346,21 +3346,22 @@ SCREENS.play = {
   leave() { this._observer?.disconnect(); this._persist?.();window.removeEventListener('pagehide',this._persist);document.removeEventListener('visibilitychange',this._persist); if (this._fit) window.removeEventListener('resize', this._fit); }
 };
 // V8 | Equipment, shop and retry
-const range9=[[8,14],[14,22],[80,110],[260,310],[310,360],[360,410],[410,460]]
+const range9=[[8,14],[14,22],[55,75],[130,160],[160,190],[190,220],[220,250]]   // V9.5: 에픽 이상 크게 완화(일반·에픽 클리퍼로도 할 만하게)
 function cut9(power,tier,r,hard,type,mult,master=false){
  const k=tier===0&&r>=2?(r===2?.65:.45):1
  let dmg=power*k*mult
  if(type.hard&&hard>=CONFIG.wear.hardThreshold)dmg=Math.round(dmg*type.hard)
- if(master&&r===3)dmg=Math.max(dmg,Math.ceil(Math.ceil(hard/2)*mult/depthMin()-1e-9))
+ if(master&&r===3)dmg=Math.min(Math.max(dmg,Math.ceil(Math.ceil(hard/2)*mult/depthMin()-1e-9)),Math.ceil(hard/2)*mult/depthMin()+1e-9)   // 전설 +10 장인: 안쪽 퍼펙트는 정확히 2번
  else if(r>=3)dmg=Math.min(dmg,hard*.55)
  return Math.max(1,Math.floor(dmg))
 }
+function capHits(tier,r){return Math.max(r>=3?2:1,Math.round(CONFIG.basicDeep.hits[r]*CONFIG.capRatio[tier]))}   // 어떤 자리든 이 횟수 안에 잘린다(기본 × 등급 배율 capRatio)
 function depthMin(){return Math.min(...CONFIG.scoreMult.map(x=>x[1]))}
 function depthMax(){return Math.max(...CONFIG.scoreMult.map(x=>x[1]))}
 function master9(p,id){return CONFIG.tools[id].tier>=3&&p.tools[id].up===10&&wearMul(p,id)===1}
 function preview9(p,id,r,h){
  const damage=k=>cut9(effPower(p,id,0),CONFIG.tools[id].tier,r,h,toolType(id),k,master9(p,id))
- const lo=1,hi=CONFIG.tools[id].tier===0?CONFIG.basicDeep.hits[r]:Math.ceil(h/damage(depthMin()))   // 발톱 끝은 늘 1번, 가장 깊은 퍼펙트는 hi번
+ const lo=1,hi=CONFIG.tools[id].tier===0?CONFIG.basicDeep.hits[r]:Math.min(capHits(CONFIG.tools[id].tier,r),Math.ceil(h/damage(depthMin())))   // 발톱 끝은 늘 1번, 가장 깊은 퍼펙트는 hi번
  return lo===hi?String(lo):lo+'–'+hi
 }
 function forge9(el,p){
@@ -3861,6 +3862,7 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   cl.spot = score;
   const basicDeep = CONFIG.tools[toolId].tier === 0 && st.level > 1 && score >= CONFIG.basicDeep.score;
   if (basicDeep) power = cl.hard / CONFIG.basicDeep.hits[st.rarity] + 1e-9;   // 강도와 상관없이 정확히 hits번
+  else power = Math.max(power, cl.hard / capHits(CONFIG.tools[toolId].tier, st.rarity) + 1e-9);   // 어느 발톱깎이든 capHits번 안에 잘린다(기본은 가운데도 안쪽보다 오래 걸리지 않게)
   if (score <= CONFIG.tipScore || st.level <= 1) power = Math.max(power, cl.rem);   // 발톱 끝은 어떤 난이도든, Lv.1 고양이는 어디든 한 번에 잘린다
   cl.rem -= power; cl.cuts++;
   
