@@ -31,6 +31,7 @@ h2{font-size:21px}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brown)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.pink{background:var(--pink)}.btn.mint{background:var(--mint)}.btn.lav{background:var(--lav)}.btn.gold{background:#ffe8a3}.btn.cream{background:var(--cream)}
+.nkRow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(0,0,0,.08)}.nkRow .nkDate{flex:1}.nkRow .nkDel{white-space:nowrap}
 .btn.sm{font-size:13px;padding:5px 9px;border-radius:12px;box-shadow:0 3px 0 var(--brown)}
 .btn.big{font-size:20px;padding:14px 18px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -465,7 +466,7 @@ ko: {
   howtoPics: ['① 살롱에서 고양이를 만나요', '② 젤리를 1초 꾹 누르면 발톱이 쑥!', '③ 높이와 위치를 맞추고 톡! 하얀 끝만 잘라요', '④ 분홍색에 닿으면 즉시 실패예요', '⑤ 발톱 5개를 모두 다듬어야 보상!', '⑥ 천천히 줄어드는 인내심을 지켜요!'], howtoMore: '자세한 규칙 보기', tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
   skip: '건너뛰기 ▶▶', next: '다음', back: '뒤로', home: '홈', ok: '확인', cancel: '취소', close: '닫기', yes: '네', no: '아니요',
   intro: ['오늘, 처음으로 고양이 발톱을 깎아 보기로 했어요.', '그런데… 도대체 어디까지 깎아야 하죠?', '말랑한 젤리를 꾹 누르면 발톱이 쏙!', '투명한 발톱 속 분홍 조직은 절대 건드리면 안 돼요.', '초보 집사의 첫 손질, 지금 시작합니다!'],
-  nickTitle: '집사 이름을 알려 주세요', nickPh: '닉네임 (최대 12자)', nickGo: '이 이름으로 시작', nickSaved: '저장된 집사', nickEmpty: '닉네임을 입력해 주세요.', localRank: '로컬 순위 (이 브라우저)',
+  nickTitle: '집사 이름을 알려 주세요', nickPh: '닉네임 (최대 12자)', nickGo: '이 이름으로 시작', nickSaved: '저장된 집사', nickLast: '마지막 저장 {d}', nickDel: '지우기', nickDelQ: '‘{n}’ 집사를 지울까요?', nickDelWarn: '해당 데이터가 삭제됩니다.\n코인·고양이·장비·기록이 모두 사라지고 되돌릴 수 없어요.', nickDelYes: '삭제', nickDeleted: '‘{n}’ 집사를 지웠어요', nickEmpty: '닉네임을 입력해 주세요.', localRank: '로컬 순위 (이 브라우저)',
   salon: '살롱', meet: '오늘의 고양이 만나러 가기 🐾', resumeMeet: '기다리는 고양이에게 돌아가기', resumePlay: '진행 중인 손질로 돌아가기 ⏱',
   myCats: '내가 모시는 고양이', room: '고양이 방', capsule: '캡슐 뽑기', workshop: '집사의 공방', records: '기록', bag: '가방',
   missing: '보고 싶어 하는 고양이 {n}마리', coins: '코인', level: '레벨', rank: '직급', streak: '연승',
@@ -548,7 +549,7 @@ en: {
   howtoPics: ['① Meet a cat in the salon', '② Hold a jelly bean 1s to pop a claw!', '③ Slide, then snip only the white tip', '④ Touch the pink and it fails at once', '⑤ Trim all 5 claws to get rewards!', '⑥ Keep the cat patient!'], howtoMore: 'Full rules', tapSkip: 'Tap for next · Skip at top right',
   skip: 'Skip ▶▶', next: 'Next', back: 'Back', home: 'Home', ok: 'OK', cancel: 'Cancel', close: 'Close', yes: 'Yes', no: 'No',
   intro: ['Today I decided to trim a cat\'s claws for the very first time.', 'But… how far am I supposed to cut?', 'Squish the soft jelly bean and the claw pops out!', 'Never touch the pink quick inside the clear claw.', 'A beginner butler\'s first trim starts now!'],
-  nickTitle: 'What should we call you?', nickPh: 'Nickname (max 12)', nickGo: 'Start with this name', nickSaved: 'Saved butlers', nickEmpty: 'Please enter a nickname.', localRank: 'Local ranking (this browser)',
+  nickTitle: 'What should we call you?', nickPh: 'Nickname (max 12)', nickGo: 'Start with this name', nickSaved: 'Saved butlers', nickLast: 'Last saved {d}', nickDel: 'Delete', nickDelQ: 'Delete butler “{n}”?', nickDelWarn: 'This data will be deleted.\nCoins, cats, tools and records will all be gone and cannot be restored.', nickDelYes: 'Delete', nickDeleted: 'Deleted “{n}”', nickEmpty: 'Please enter a nickname.', localRank: 'Local ranking (this browser)',
   salon: 'Salon', meet: 'Meet today\'s cat 🐾', resumeMeet: 'Back to the waiting cat', resumePlay: 'Back to the trim in progress ⏱',
   myCats: 'My Cats', room: 'Cat Room', capsule: 'Capsule', workshop: 'Butler\'s Workshop', records: 'Records', bag: 'Bag',
   missing: '{n} cat(s) miss you', coins: 'Coins', level: 'Level', rank: 'Rank', streak: 'Streak',
@@ -631,7 +632,7 @@ ja: {
   howtoPics: ['① サロンで猫に会おう', '② 肉球を1秒ぎゅっと押すと爪がにゅっ！', '③ 上下左右に合わせてパチン！白い先だけ', '④ ピンクに触れたら即失敗', '⑤ 爪5本ぜんぶ整えたらごほうび！', '⑥ がまんが切れる前に！'], howtoMore: 'くわしいルール', tapSkip: 'タップでつぎへ · スキップは右上',
   skip: 'スキップ ▶▶', next: 'つぎへ', back: 'もどる', home: 'ホーム', ok: 'OK', cancel: 'キャンセル', close: 'とじる', yes: 'はい', no: 'いいえ',
   intro: ['今日、はじめて猫のツメを切ってみることにしました。', 'でも…どこまで切ればいいの？', 'ぷにぷに肉球をぎゅっと押すと、ツメがにゅっ！', '透明なツメの中のピンク色の部分には、絶対にふれちゃダメ。', '新米しもべの初めてのお手入れ、スタート！'],
-  nickTitle: 'しもべの名前をおしえてね', nickPh: 'ニックネーム（12文字まで）', nickGo: 'この名前ではじめる', nickSaved: '保存済みのしもべ', nickEmpty: 'ニックネームを入力してね。', localRank: 'ローカルランキング（このブラウザ）',
+  nickTitle: 'しもべの名前をおしえてね', nickPh: 'ニックネーム（12文字まで）', nickGo: 'この名前ではじめる', nickSaved: '保存済みのしもべ', nickLast: '最終保存 {d}', nickDel: '削除', nickDelQ: '「{n}」を削除しますか？', nickDelWarn: 'このデータは削除されます。\nコイン・ねこ・道具・記録がすべて消え、元に戻せません。', nickDelYes: '削除', nickDeleted: '「{n}」を削除しました', nickEmpty: 'ニックネームを入力してね。', localRank: 'ローカルランキング（このブラウザ）',
   salon: 'サロン', meet: '今日の猫に会いに行く 🐾', resumeMeet: '待っている猫のところへ', resumePlay: '途中のお手入れに戻る ⏱',
   myCats: 'うちの猫さま', room: 'ねこ部屋', capsule: 'カプセル', workshop: 'しもべの工房', records: '記録', bag: 'かばん',
   missing: '会いたがっている猫 {n}匹', coins: 'コイン', level: 'レベル', rank: '称号', streak: '連勝',
@@ -2623,13 +2624,20 @@ SCREENS.nick = {
     const names = Object.keys(DB.players);
     const rank = names.map(n => DB.players[n]).sort((a, b) => b.best - a.best || b.score - a.score).slice(0, 10);
     el.innerHTML = `<h2>${t('nickTitle')}</h2><div class="card"><input type="text" id="nkIn" maxlength="12" placeholder="${esc(t('nickPh'))}"><div class="row c" style="margin-top:8px"><button class="btn pink" id="nkGo">${t('nickGo')}</button><button class="btn sm" id="nkBack">${t('back')}</button></div></div>
-      ${names.length ? `<div class="card"><b>${t('nickSaved')}</b><div class="row" style="margin-top:6px">${names.map(n => `<button class="btn sm mint nkPick" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
+      ${names.length ? `<div class="card"><b>${t('nickSaved')}</b><div class="row" style="margin-top:6px">${names.map(n => `<div class="nkRow"><button class="btn sm mint nkPick" data-n="${esc(n)}">${esc(n)}</button><span class="muted small nkDate">${esc(t('nickLast', { d: fmtTime(DB.players[n].savedAt || DB.players[n].created) }))}</span><button class="btn sm nkDel" data-n="${esc(n)}" aria-label="${esc(t('nickDel') + ' ' + n)}">🗑 ${t('nickDel')}</button></div>`).join('')}</div></div>` : ''}
       <div class="card lav"><b>${t('localRank')}</b><table><tr><th>#</th><th>${t('nickPh').split(' ')[0]}</th><th>${t('best')}</th><th>${t('totalScore')}</th></tr>${rank.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.nick)}</td><td>${p.best}</td><td>${p.score}</td></tr>`).join('')}</table><div class="muted small">${t('storageNote')}</div></div>`;
     const go = n => { n = String(n || '').trim().slice(0, 12); if (!n) return toast(t('nickEmpty')); if (!DB.players[n]) DB.players[n] = newPlayer(n); DB.current = n; saveDB(); Snd.play('pop'); enterSalon(); };
     $('#nkGo', el).onclick = () => go($('#nkIn', el).value);
     $('#nkIn', el).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(e.target.value); };
     $('#nkBack', el).onclick = () => show('title');
     $$('.nkPick', el).forEach(b => b.onclick = () => go(b.dataset.n));
+    $$('.nkDel', el).forEach(b => b.onclick = () => {   // 저장된 집사 지우기: 경고 팝업에서 [삭제]를 눌러야만 지운다
+      const n = b.dataset.n, pl = DB.players[n]; if (!pl) return;
+      modal(`<h3 style="text-align:center">${esc(t('nickDelQ', { n }))}</h3><p class="small" style="text-align:center;white-space:pre-line;color:#c0392b;font-weight:700">⚠ ${esc(t('nickDelWarn'))}</p><p class="muted small" style="text-align:center">${esc(t('nickLast', { d: fmtTime(pl.savedAt || pl.created) }))}</p><div class="row c"><button class="btn pink" id="ndYes">${t('nickDelYes')}</button><button class="btn" id="ndNo">${t('cancel')}</button></div>`, m => {
+        $('#ndNo', m).onclick = closeModal;
+        $('#ndYes', m).onclick = () => { closeModal(); Reflect.deleteProperty(DB.players, n); if (DB.current === n) DB.current = null; saveDB(); Snd.play('pop'); toast(t('nickDeleted', { n })); show('nick'); };
+      });
+    });
   }
 };
 function enterSalon() {
