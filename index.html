@@ -389,16 +389,16 @@ const CONFIG = {
   aim: { tol: 15, snap: 15 },   // 발톱깎이 자유 이동: 발톱 중심선과 위아래 ±tol 안이어야 잘림, snap 안이면 딸깍 맞물림
   tools: {   // type: clipper(무난) · scissors(깊게 싹둑, 흔들림↑) · nipper(힘 세고 딱딱한 발톱에 강함, 마모↑) / nip: 캣닙 속성치 범위 / skill: 레전더리 액티브 스킬
     peach:   { tier: 0, type: 'clipper',  power: 10, steady: 0.00, max: null, repair: 0,   blade: 7, view: 1.00, nip: [0, 0],   col: '#ffc9b3', colD: '#f29b7c' },
-    mint:    { tier: 1, type: 'clipper',  power: 20, steady: 0.20, max: 150,  repair: 100, blade: 5, view: 0.85, nip: [5, 20],  col: '#b4efd8', colD: '#6fcca8' },
-    acorn:   { tier: 1, type: 'scissors', power: 18, steady: 0.12, max: 140,  repair: 100, blade: 6, view: 0.85, nip: [5, 20],  col: '#e9c79a', colD: '#b8864a' },
-    puff:    { tier: 1, type: 'nipper',   power: 20, steady: 0.15, max: 110,  repair: 110, blade: 4, view: 0.85, nip: [5, 20],  col: '#f4f0ff', colD: '#b9addb' },
-    moon:    { tier: 2, type: 'clipper',  power: 35, steady: 0.40, max: 100,  repair: 250, blade: 4, view: 0.70, nip: [15, 40], col: '#dccfff', colD: '#a994e8' },
-    rainbow: { tier: 2, type: 'scissors', power: 30, steady: 0.30, max: 95,   repair: 250, blade: 5, view: 0.70, nip: [15, 40], col: '#ffd6ec', colD: '#e88ab8' },
-    gummy:   { tier: 2, type: 'nipper',   power: 34, steady: 0.35, max: 80,   repair: 260, blade: 3, view: 0.70, nip: [15, 40], col: '#ffb8a0', colD: '#e8785a' },
-    star:    { tier: 3, type: 'clipper',  power: 60, steady: 0.65, max: 60,   repair: 500, blade: 3, view: 0.55, nip: [35, 80], col: '#ffe69a', colD: '#eebb45', skill: 'reveal',  fx: 'star' },
-    meteor:  { tier: 3, type: 'scissors', power: 50, steady: 0.55, max: 55,   repair: 500, blade: 4, view: 0.55, nip: [35, 80], col: '#c8d8ff', colD: '#7f95e0', skill: 'perfect', fx: 'rainbow' },
-    crown:   { tier: 3, type: 'nipper',   power: 55, steady: 0.60, max: 50,   repair: 520, blade: 3, view: 0.55, nip: [35, 80], col: '#ffd35a', colD: '#d99a20', skill: 'shield',  fx: 'gold' },
-    fairy:   { tier: 3, type: 'clipper',  power: 52, steady: 0.60, max: 60,   repair: 500, blade: 3, view: 0.55, nip: [50, 95], col: '#c8f5b8', colD: '#6cc05a', skill: 'sleep',   fx: 'catnip' }
+    mint:    { tier: 1, type: 'clipper',  power: 15, steady: 0.20, max: 150,  repair: 150, blade: 5, view: 0.85, nip: [5, 20],  col: '#b4efd8', colD: '#6fcca8' },
+    acorn:   { tier: 1, type: 'scissors', power: 14, steady: 0.12, max: 140,  repair: 150, blade: 6, view: 0.85, nip: [5, 20],  col: '#e9c79a', colD: '#b8864a' },
+    puff:    { tier: 1, type: 'nipper',   power: 15, steady: 0.15, max: 110,  repair: 170, blade: 4, view: 0.85, nip: [5, 20],  col: '#f4f0ff', colD: '#b9addb' },
+    moon:    { tier: 2, type: 'clipper',  power: 22, steady: 0.40, max: 100,  repair: 500, blade: 4, view: 0.70, nip: [15, 40], col: '#dccfff', colD: '#a994e8' },
+    rainbow: { tier: 2, type: 'scissors', power: 19, steady: 0.30, max: 95,   repair: 500, blade: 5, view: 0.70, nip: [15, 40], col: '#ffd6ec', colD: '#e88ab8' },
+    gummy:   { tier: 2, type: 'nipper',   power: 21, steady: 0.35, max: 80,   repair: 520, blade: 3, view: 0.70, nip: [15, 40], col: '#ffb8a0', colD: '#e8785a' },
+    star:    { tier: 3, type: 'clipper',  power: 32, steady: 0.65, max: 60,   repair: 1200, blade: 3, view: 0.55, nip: [35, 80], col: '#ffe69a', colD: '#eebb45', skill: 'reveal',  fx: 'star' },
+    meteor:  { tier: 3, type: 'scissors', power: 27, steady: 0.55, max: 55,   repair: 1200, blade: 4, view: 0.55, nip: [35, 80], col: '#c8d8ff', colD: '#7f95e0', skill: 'perfect', fx: 'rainbow' },
+    crown:   { tier: 3, type: 'nipper',   power: 29, steady: 0.60, max: 50,   repair: 1250, blade: 3, view: 0.55, nip: [35, 80], col: '#ffd35a', colD: '#d99a20', skill: 'shield',  fx: 'gold' },
+    fairy:   { tier: 3, type: 'clipper',  power: 28, steady: 0.60, max: 60,   repair: 1200, blade: 3, view: 0.55, nip: [50, 95], col: '#c8f5b8', colD: '#6cc05a', skill: 'sleep',   fx: 'catnip' }
   },
   toolTypes: { clipper: { pow: 1, sway: 1, wear: 1 }, scissors: { pow: 1.5, sway: 1.35, wear: 1 }, nipper: { pow: 1.2, hard: 1.5, sway: 1, wear: 1.6 } },
   catnip: { calm: 0.5, time: 0.3, maxRoll: 0.04 },   // 캣닙 100일 때 움직임 −50%, 시간 +30% / 레전더리는 4% 확률로 100
@@ -410,10 +410,11 @@ const CONFIG = {
   wearTiers: [[0.5, 1.0], [0.2, 0.9], [0, 0.7]],   // (잔량비 > a) → 배율 b
   levelEaseMaxRarity: 1,   // 레벨 완화는 커먼·레어까지만. 에픽(사자 등) 이상은 Lv.2부터 등급 강도 그대로
   levelEase: [1, 1, 0.4, 0.55, 0.7, 0.85],   // 집사 레벨별 발톱 강도 배율 [_, Lv.1, Lv.2, …] — Lv.6부터 1(등급 강도 그대로). Lv.1은 어디든 한 번에 잘림
-  basicDeep: { score: 8, hits: [2, 4, 6, 8, 9, 10, 11] }, capRatio: [1, 0.75, 0.5, 0.38, 0.3, 0.25],   // V9.5: 등급별 최대 타격 수 [커먼…이터널]. 기본 발톱깎이는 Lv.2부터 안쪽(점수 8~10)에서 정확히 이만큼, 높은 등급 발톱깎이일수록 1번씩 적게(capHits)
+  basicDeep: { score: 8, hits: [2, 4, 6, 8, 9, 10, 11] }, capRatio: [1, 0.8, 0.62, 0.48, 0.4, 0.34],   // V9.5: 등급별 최대 타격 수 [커먼…이터널]. 기본 발톱깎이는 Lv.2부터 안쪽(점수 8~10)에서 정확히 이만큼, 높은 등급 발톱깎이일수록 1번씩 적게(capHits)
   tipScore: 3,    // 점수 1~3 자리(발톱 끝)는 어떤 고양이든 한 번에 잘림 · Lv.1 고양이는 모든 자리가 한 번
   spotReset: 2,   // 금 간 자리에서 점수 2칸 이상 떨어진 곳을 자르면 그 자리는 처음부터
   scoreMult: [[10, 0.8], [8, 0.9], [6, 1.0], [4, 1.3], [0, 1.6]],   // 자른 위치의 힘 배율 [점수 이상, 배율] — 발톱 끝은 쉽게(×1.6), 분홍 가까이는 단단하게(×0.8)
+  bloomSec: 1,   // 이터널 오로라: 안쪽 퍼펙트로 발톱을 마칠 때마다 인내심 +1초
   kitRatio: 0.3, dupToFrags: 2,
   items: { snack: 30, chickenSec: 3, hourglassSec: 5, perStage: 2 },
   capsule: {cost:100,pity:99},
@@ -426,8 +427,8 @@ const CONFIG = {
   secretHouseChance: 0.35,
   chimeraChance: 0.05            // 레전더리 고양이 중 키메라가 나올 확률(전체로는 약 0.2%, 500번에 1번꼴)
 };
-for(const [id,tier,power,color] of [['nova',4,82,'#7efbe5'],['aurora',5,105,'#f2aeff']]){
- CONFIG.tools[id]={...CONFIG.tools.star,tier,power,col:color,colD:tier===4?'#21988d':'#9151d0',max:70,repair:tier*200}
+for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2aeff']]){   // V9.6: 82→46, 105→66 (전체 곡선에 맞춤) + 고유 능력 passive
+ CONFIG.tools[id]={...CONFIG.tools.star,tier,power,col:color,colD:tier===4?'#21988d':'#9151d0',max:70,repair:tier===4?3000:6000,passive:tier===4?'guard':'bloom'}
  CONFIG.toolOrder.push(id)
 }
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
@@ -525,7 +526,7 @@ ko: {
   tools_: { peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', nipUp: '(캣닙 {a} → {b} 갱신!)',
-  skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
+    passive_guard: '별빛 수호', passive_bloom: '오로라 꽃', passiveDesc_guard: '레전더리 기술을 한 판에 1번 자동으로 막아요', passiveDesc_bloom: '안쪽 퍼펙트로 자를 때마다 인내심 +1초', passiveGo_guard: '🌟 별빛 수호! 기술을 막았어요', skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
   skillGo_reveal: '⭐ 3초 동안 진짜 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
   box_: { bronze: '브론즈', silver: '실버', gold: '골드' },
   fur_: { short: '단모', medium: '중모', long: '장모', xlong: '초장모' }, tex_: { straight: '곧은 털', fluffy: '솜털', curly: '곱슬', shaggy: '복슬털' },
@@ -608,7 +609,7 @@ en: {
   tools_: { peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', nipUp: '(Catnip {a} → {b}!)',
-  skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
+    passive_guard: 'Starlight Guard', passive_bloom: 'Aurora Bloom', passiveDesc_guard: 'Blocks one legendary trick per round automatically', passiveDesc_bloom: '+1s patience for every deep perfect cut', passiveGo_guard: '🌟 Starlight Guard blocked it!', skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
   skillGo_reveal: '⭐ The real quick shows for 3s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
   box_: { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
   fur_: { short: 'Shorthair', medium: 'Medium hair', long: 'Longhair', xlong: 'Extra long' }, tex_: { straight: 'Straight', fluffy: 'Fluffy', curly: 'Curly', shaggy: 'Shaggy' },
@@ -691,7 +692,7 @@ ja: {
   tools_: { peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', nipUp: '（またたび {a} → {b} 更新！）',
-  skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
+    passive_guard: '星のまもり', passive_bloom: 'オーロラの花', passiveDesc_guard: 'レジェンドの技を1回だけ自動でふせぐよ', passiveDesc_bloom: '奥でパーフェクトするたびにがまん+1秒', passiveGo_guard: '🌟 星のまもり！技をふせいだ', skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
   skillGo_reveal: '⭐ 3秒間、本当のピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
   box_: { bronze: 'ブロンズ', silver: 'シルバー', gold: 'ゴールド' },
   fur_: { short: '短毛', medium: '中毛', long: '長毛', xlong: '超長毛' }, tex_: { straight: 'ストレート', fluffy: 'ふわ毛', curly: 'カール', shaggy: 'もこもこ' },
@@ -3355,13 +3356,13 @@ function cut9(power,tier,r,hard,type,mult,master=false){
  else if(r>=3)dmg=Math.min(dmg,hard*.55)
  return Math.max(1,Math.floor(dmg))
 }
-function capHits(tier,r){return Math.max(r>=3?2:1,Math.round(CONFIG.basicDeep.hits[r]*CONFIG.capRatio[tier]))}   // 어떤 자리든 이 횟수 안에 잘린다(기본 × 등급 배율 capRatio)
+function capHits(tier,r,up=0){return Math.max(r>=3?2:1,Math.round(CONFIG.basicDeep.hits[r]*CONFIG.capRatio[tier]*100/forgeScale[up||0]))}   // 어떤 자리든 이 횟수 안에 잘린다(기본 × 등급 배율 capRatio ÷ 강화 배율, +10이면 절반)
 function depthMin(){return Math.min(...CONFIG.scoreMult.map(x=>x[1]))}
 function depthMax(){return Math.max(...CONFIG.scoreMult.map(x=>x[1]))}
 function master9(p,id){return CONFIG.tools[id].tier>=3&&p.tools[id].up===10&&wearMul(p,id)===1}
 function preview9(p,id,r,h){
  const damage=k=>cut9(effPower(p,id,0),CONFIG.tools[id].tier,r,h,toolType(id),k,master9(p,id))
- const lo=1,hi=CONFIG.tools[id].tier===0?CONFIG.basicDeep.hits[r]:Math.min(capHits(CONFIG.tools[id].tier,r),Math.ceil(h/damage(depthMin())))   // 발톱 끝은 늘 1번, 가장 깊은 퍼펙트는 hi번
+ const up=p.tools[id].up||0,lo=1,hi=CONFIG.tools[id].tier===0?capHits(0,r,up):Math.min(capHits(CONFIG.tools[id].tier,r,up),Math.ceil(h/damage(depthMin())))   // 발톱 끝은 늘 1번, 가장 깊은 퍼펙트는 hi번
  return lo===hi?String(lo):lo+'–'+hi
 }
 function forge9(el,p){
@@ -3695,6 +3696,7 @@ function bossTick(p, st, nowS) {
     if (B.kind === 'ice') {   // 피하기: 얼기 직전에 발톱깎이를 오른쪽 안전 칸으로 빼면 안 언다 / 왕관 방패도 막음
       if (evading() || Game.bladeX >= CONFIG.boss.fire.safeX) { B.state = 'idle'; B.next = nowS + C.every; Game.msg = { txt: t('boss_dodge'), until: nowS + 0.9 }; }
       else if (Game.shield) { Game.shield = false; B.state = 'idle'; B.next = nowS + C.every; Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); }
+      else if (guardBlock(st, nowS)) { B.state = 'idle'; B.next = nowS + C.every; }
       else { B.thaw = 0; Snd.play('el_ice'); Game.msg = { txt: t('boss_frozen'), until: nowS + 1.4 }; }
     }
     if (B.kind === 'devil') { Snd.play('el_dark'); Game.msg = { txt: t('boss_mirror'), until: nowS + 1.6 }; }
@@ -3708,8 +3710,11 @@ function bossTick(p, st, nowS) {
     if (nowS - B.t0 >= C.act - (B.kind === 'ice' ? (B.thaw || 0) : 0)) { B.state = 'idle'; B.next = nowS + C.every * (0.85 + Math.random() * 0.3); if ((B.kind === 'fire' || B.kind === 'poison') && !B.hit) Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
   }
 }
+function passiveOf() { const p = P(); return p && CONFIG.tools[p.equipped] && CONFIG.tools[p.equipped].passive; }
+function guardBlock(st, nowS) { if (passiveOf() !== 'guard' || st.guardUsed) return false; st.guardUsed = true; Game.msg = { txt: t('passiveGo_guard'), until: nowS + 1.3 }; Snd.play('perfect'); saveDB(); return true; }   // 별빛 수호: 한 판에 1번
 function bossHit(st, nowS, pen, kind) {
   const B = Game.boss; B.hit = true;
+  if (guardBlock(st, nowS)) return;
   if (Game.shield) { Game.shield = false; Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); return; } if (pen) st.patience=Math.max(0,st.patience-pen*(st.drain||100/CONFIG.baseTime));
   Game.msg = { txt: t('boss_hit_' + kind, { n: pen }), until: nowS + 1.3 }; Snd.play('hissSoft');
   if (Game.J) { Game.J.shake = 10; Game.J.shakeT = nowS; Game.J.flash = 0.6; Game.J.flashT = nowS; Game.J.flashCol = kind === 'fire' ? '#ff6a3d' : kind === 'poison' ? '#8fe36a' : '#fff36a'; } saveDB();
@@ -3861,8 +3866,9 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   if (cl.spot != null && Math.abs(score - cl.spot) >= CONFIG.spotReset && cl.rem < cl.hard) { cl.rem = cl.hard; cl.cracks = []; }   // 다른 자리로 옮기면 그 자리 발톱을 처음부터 자른다(끝에서 깎아 두고 안쪽에서 한 번에 퍼펙트 방지)
   cl.spot = score;
   const basicDeep = CONFIG.tools[toolId].tier === 0 && st.level > 1 && score >= CONFIG.basicDeep.score;
-  if (basicDeep) power = cl.hard / CONFIG.basicDeep.hits[st.rarity] + 1e-9;   // 강도와 상관없이 정확히 hits번
-  else power = Math.max(power, cl.hard / capHits(CONFIG.tools[toolId].tier, st.rarity) + 1e-9);   // 어느 발톱깎이든 capHits번 안에 잘린다(기본은 가운데도 안쪽보다 오래 걸리지 않게)
+  const upNow = p.tools[toolId].up || 0;
+  if (basicDeep) power = cl.hard / capHits(0, st.rarity, upNow) + 1e-9;   // 강도와 상관없이 정확히 hits번
+  else power = Math.max(power, cl.hard / capHits(CONFIG.tools[toolId].tier, st.rarity, upNow) + 1e-9);   // 어느 발톱깎이든 capHits번 안에 잘린다(기본은 가운데도 안쪽보다 오래 걸리지 않게)
   if (score <= CONFIG.tipScore || st.level <= 1) power = Math.max(power, cl.rem);   // 발톱 끝은 어떤 난이도든, Lv.1 고양이는 어디든 한 번에 잘린다
   cl.rem -= power; cl.cuts++;
   
@@ -3871,6 +3877,7 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   const broke = applyWear(p, toolId, cost); if (CONFIG.tools[toolId].max !== null) st.wear += cost;
   const s = clamp((localX - CLAW.x0) / CLAW.L, 0, 1);
   if (cl.rem <= 0) {   // 마지막 절단으로만 가채점
+    if (score === 10 && CONFIG.tools[toolId].passive === 'bloom') { st.patience = Math.min(100, st.patience + (st.drain || 100 / CONFIG.baseTime) * CONFIG.bloomSec); juice('perfect', bx, CLAW.y + Game.lastOy - 20, nowS, score); }   // 오로라 꽃
     cl.done = true; cl.score = score; cl.cutAt = s; Game.pieces.push({ s0: s, t0: nowS, ox: Game.lastOx, oy: Game.lastOy, quick: cl.quick, bend: cl.bend });
     Snd.play('chop'); Snd.play(score === 10 ? 'perfect' : 'snip'); juice(score === 10 ? 'perfect' : 'cut', bx, CLAW.y + Game.lastOy, nowS, score);
     if (score >= 8) { Game.J.combo++; Game.J.comboT = nowS; } else Game.J.combo = 0; if (score >= 7) Snd.play('purr'); else if (score <= 3) Snd.play('hissSoft'); Game.msg = { txt: (score === 10 ? t('perfect') + ' ' : '') + t('clawDone', { s: 2*score }), until: nowS + 1.2 };
@@ -4517,7 +4524,7 @@ SCREENS.workshop = {
     const toolRow = id => { const tl = p.tools[id], m = toolMax(id); if (!tl.own) return `<div class="card"><b>${esc(tsub('tools_', id))}</b> <span class="tag">${t('notOwned')}</span></div>`;
       const pct = m === null ? 100 : Math.round(tl.dur / m * 100); const cost = repairCost(p, id); const kitTo = m === null ? 0 : Math.min(m, tl.dur + Math.ceil(m * CONFIG.kitRatio));
       return `<div class="card"><div class="row"><b>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}</b>${p.equipped === id ? `<span class="tag">${t('equipped')}</span>` : ''}${toolBroken(p, id) ? `<span class="tag" style="background:#ffd0d4">${t('toolBroken')}</span>` : ''}</div>
-        <div class="small">${toolBadge(id)} · 🌿 ${t('nipLbl')} ${tl.nip || 0}${CONFIG.tools[id].skill ? ' · ✨ ' + t('skill_' + CONFIG.tools[id].skill) : ''}</div>
+        <div class="small">${toolBadge(id)} · 🌿 ${t('nipLbl')} ${tl.nip || 0}${CONFIG.tools[id].skill ? ' · ✨ ' + t('skill_' + CONFIG.tools[id].skill) : ''}${CONFIG.tools[id].passive ? ' · 💠 ' + t('passive_' + CONFIG.tools[id].passive) + ' — ' + t('passiveDesc_' + CONFIG.tools[id].passive) : ''}</div>
         <div class="small">${t('power')} ${CONFIG.tools[id].power} ×${forgeScale[tl.up]/100} → ${effPower(p, id, 0)} (${Math.round(wearMul(p, id) * 100)}%) · ${t('steady')} ${Math.round(steady9(p,id) * 100)}%</div>
         <div class="bar" style="margin:4px 0"><i style="width:${pct}%;background:${pct > 50 ? '#7fd6ad' : pct > 20 ? '#ffcf5a' : '#ff6f93'}"></i></div><div class="small">${t('dur')} ${m === null ? t('unlimited') : tl.dur + '/' + m}</div>
         ${m !== null ? `<div class="small">${t('before')} ${tl.dur}/${m} → ${t('after')} ${m}/${m} · ${t('cost')} ${cost}🪙</div>` : ''}
