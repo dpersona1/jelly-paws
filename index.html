@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>젤리 꾹! 발톱 톡!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffe2e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="발톱 톡!">
 <style>
 :root{--pink:#ffd6e0;--pink2:#ff9fb8;--pink3:#ff6f93;--cream:#fff6e6;--mint:#c9f2de;--mint2:#7fd6ad;--lav:#e6dbff;--lav2:#b9a2f0;--brown:#5b3a29;--brown2:#8a5a44;--gold:#ffcf5a;--red:#e8505b;--sky:#d6ecff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -182,6 +189,9 @@ details.card summary{cursor:pointer;font-weight:900}
 .garden-list .btn,#sMeet{border:3px solid #653f49;border-radius:18px;box-shadow:0 5px #653f49,inset 0 -5px #8d43551f,inset 0 4px #ffffff50}
 .garden-list .link{background:none;color:#65414a;font:700 15px inherit;font-weight:800;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .maker{color:#77444f;font-size:13px;letter-spacing:2px}
+.hero-install{font:inherit;font-size:13px;font-weight:800;color:#65414a;background:#fffdf7;border:2px solid #805d68;border-radius:999px;padding:5px 13px;box-shadow:0 2px #805d68;cursor:pointer;touch-action:manipulation}
+.hero-install:hover{background:#ffe2e4}.hero-install:active{transform:translateY(2px);box-shadow:none}
+.hero-install[hidden]{display:none}
 #learn{background:linear-gradient(#cdf2f1,#fff0dd);border-radius:22px;touch-action:none;cursor:crosshair;width:min(100%,50vh);flex-shrink:0}
 #practiceDots{color:#bc4562;font-weight:bold}
 #sc-practice{justify-content:safe center;gap:14px}
@@ -2234,7 +2244,7 @@ function show(name, args) {if(LAB&&['salon','title','card','intro'].includes(nam
 }
 function rerender() { if (!CUR.name) return; if (SCREENS[CUR.name].relabel) SCREENS[CUR.name].relabel(); else show(CUR.name, CUR.args); }
 let toastTimer = null;
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
+function toast(msg, ms = 2200) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), ms); }
 function modal(html, bind) { const m = $('#modal'), b = $('#modalBox'); b.innerHTML = html; m.hidden = false; if (bind) bind(b); return b; }
 function closeModal() { $('#modal').hidden = true; $('#modalBox').innerHTML = ''; }
 function confirmBox(msg, onYes, yes, no) { modal(`<p style="white-space:pre-line">${esc(msg)}</p><div class="row c"><button class="btn pink" id="cfY">${esc(yes || t('yes'))}</button><button class="btn" id="cfN">${esc(no || t('no'))}</button></div>`, b => { $('#cfY', b).onclick = () => { closeModal(); onYes(); }; $('#cfN', b).onclick = closeModal; }); }
@@ -2710,14 +2720,30 @@ addEventListener("resize",gardenScene);gardenScene()
 
 
 const gardenText=(kr,en,ja)=>({ko:kr,en,ja}[LANG]||kr)
+/* ---------- 홈 화면에 바로가기(앱 설치) ---------- */
+let installPrompt=null
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+const hideInstall=()=>{const b=document.getElementById('tInstall');if(b)b.hidden=true}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
+window.addEventListener('appinstalled',()=>{installPrompt=null;hideInstall();toast(gardenText('설치했어요! 홈 화면의 발바닥 아이콘으로 열어 보세요.','Installed! Open it from the paw icon on your home screen.','インストールしました！ホーム画面の肉球アイコンから開いてね。'),5000)})
+async function installApp(){
+ Snd.play('pop')
+ if(installPrompt){const p=installPrompt;installPrompt=null;p.prompt();const r=await p.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')hideInstall();return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ toast(ios?gardenText('사파리 아래쪽 공유 버튼(□↑) → \'홈 화면에 추가\'를 눌러 주세요.','In Safari, tap the Share button (□↑) at the bottom → \'Add to Home Screen\'.','Safari下の共有ボタン(□↑) →「ホーム画面に追加」を押してね。')
+  :gardenText('브라우저 메뉴(⋮)에서 \'앱 설치\' 또는 \'홈 화면에 추가\'를 눌러 주세요.','Open the browser menu (⋮) and choose \'Install app\' or \'Add to Home screen\'.','ブラウザのメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を押してね。'),6000)
+}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
 const gardenPractice=()=>gardenText("젤리 연습장","Practice","練習モード")
 SCREENS.title={render(el){
  el.classList.add('center')
  el.innerHTML=`<strong class="garden-label">✦ JELLY PAWS ✦</strong><h1 class="garden-title">${gardenText("젤리 꾹! <em>발톱 톡!</em>","Paw & <em>Snip!</em>","ぷにっ！<em>パチッ！</em>")}</h1>
+ <button type="button" class="hero-install" id="tInstall"${isStandalone()?' hidden':''}>📲 ${gardenText('홈 화면에 바로가기','Add to Home Screen','ホーム画面に追加')}</button>
  <canvas id="trio" width="320" height="124"></canvas>
  <div class="garden-list"><button class="btn pink big" id="tStart">▶　${t('start')}</button><div class="grid2"><button class="btn mint" id="lesson">${gardenPractice()}</button><button class="btn cream" id="tHow">${t('howto')}</button></div>
  <div class="row c"><button class="link" id="tIntro">${t('introReplay')}</button><button class="link" id="tSet">${t('settings')}</button></div></div>
  <div class="maker">♥　${esc(t('maker'))}　♥</div>`
+ $('#tInstall').onclick=installApp
  $('#tStart').onclick=()=>{Snd.play('pop');show('nick')}
  $('#tHow').onclick=()=>show('howto',{back:'title'})
  $('#tIntro').onclick=()=>show('intro')
