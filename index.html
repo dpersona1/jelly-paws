@@ -2457,7 +2457,8 @@ const CAFE_WEEKS = [
 const CAFE_INFO = {   // 카페 고양이 이름·소개
   mocha: { name: N('모카', 'Mocha', 'モカ'), intro: N('블루 바이 스코티시 폴드 · 접힌 귀, 동그란 호박색 눈, 통통한 몸', 'Blue bicolor Scottish Fold · folded ears, round amber eyes, chubby', 'ブルーバイカラーのスコティッシュフォールド・折れ耳、丸い琥珀色の目、ぽっちゃり') }
 };
-const CAFE_RARITY = 1;   // 냥이시대 식구들의 실제 난이도: 레어(발톱 강도·흔들림·보상 모두 레어 기준)
+const CAFE_RARITY = 1;   // 냥이시대 식구들의 기준 등급: 레어(보상 등은 레어 기준)
+const CAFE_EASE = { hard: [10, 15], sway: 0.85 };   // 난이도는 레어보다 조금 쉽게: 발톱 강도 10~15(레어 14~22), 흔들림 85% — 매장에서 잠깐 즐기고 받을 수 있게
 const CAFE_TITLE = N('냥이시대 식구', 'Nyangisidae Family', 'ニャンイシデの家族');   // 냥이시대 특별 칭호
 function cafeTitle() { return CAFE_TITLE[LANG] || CAFE_TITLE.ko; }
 function rarLabel(r, cafe) { return cafe ? '✨ ' + cafeTitle() : tsub('rar', RARITIES[r]); }   // 등급 글자: 냥이시대 식구는 등급 대신 특별 칭호
@@ -2493,6 +2494,7 @@ async function cafeRedeem(p, code) {   // 결과: { ok, cat } 또는 { err: 'bad
   const backup = JSON.stringify(DB), lastSig = p.lastSig, clover = p.clover;
   const st = createStage(p, { rarity: CAFE_RARITY, arch: w.arch });   // 바로 등록하지 않고, 발톱 깎기 판을 연다
   p.lastSig = lastSig; p.clover = clover;   // 카페 고양이는 평소 뽑기 흐름(클로버·직전 모습)에 영향 주지 않음
+  { const lv = levelOf(p), f = CONFIG.levelEase[lv] ?? 1, h = Math.max(1, Math.floor(Math.floor(CAFE_EASE.hard[0] + Math.random() * (CAFE_EASE.hard[1] - CAFE_EASE.hard[0] + 1)) * f)); st.claws.forEach(c => { c.hard = c.rem = h; }); }   // 레어보다 조금 무른 발톱
   st.ap = genAppearanceOnce(CAFE_RARITY, w.seed, { arch: w.arch }); st.pers = genPersonality(makeRng(w.seed), CAFE_RARITY); st.rarity = CAFE_RARITY; st.cafe = w.from; st.cafeName = nm;
   if (!saveDB()) { DB = JSON.parse(backup); return { err: 'bad' }; }   // 저장 실패 시 원래대로
   return { ok: true, stage: st, name: nm };
@@ -3561,7 +3563,7 @@ function stg() { const p = P(); return p && p.stage; }
 function intensity(p, st, nowS) {
   const pb = PERS_BASE[st.pers.base], tp = PERS_TEMP[st.pers.temp];
   if (st.calmUntil > Clock.now()) return 0;
-  const amp = [0.55, 0.75, 0.95, 1.2, 1.4, 1.6, 1.8][st.rarity] * (1 + 0.07 * (st.level - 1));
+  const amp = [0.55, 0.75, 0.95, 1.2, 1.4, 1.6, 1.8][st.rarity] * (1 + 0.07 * (st.level - 1)) * (st.cafe ? CAFE_EASE.sway : 1);   // 냥이시대 식구는 덜 흔들림
   const perk = st.repSnap && st.repSnap.perk === 'steady' ? CONFIG.perks.steady : 0;
   const nip = 1 - CONFIG.catnip.calm * nipOf(p, p.equipped) / 100;
   return amp * pb.amp * tp.mul * (1 - st.pers.calm) * (1 - steady9(p,p.equipped)) * toolType(p.equipped).sway * nip * (1 - perk);
