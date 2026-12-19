@@ -49,6 +49,8 @@ h2{font-size:21px}
 .card{background:#fffdf8;border:3px solid var(--brown);border-radius:18px;padding:10px 12px;box-shadow:0 4px 0 rgba(91,58,41,.35)}
 .card.pink{background:#fff0f4}.card.mint{background:#effcf5}.card.lav{background:#f6f1ff}
 .muted{opacity:.75;font-size:13px}
+.card.cafeCard{background:#f7f0ff;border:2px solid #b99ae6}.card.cafeHead{background:#efe4ff;border:2px solid #b99ae6}.cafeNow{color:#7a45c0;font-weight:800;margin-top:4px}.tabs .cafeTabBtn{border-color:#b99ae6;color:#7a45c0}.tabs .cafeTabBtn.on{background:#d9c4f7}
+.cafeName{display:inline-block;color:#7a45c0;background:#efe4ff;border:2px solid #b99ae6;border-radius:999px;padding:0 7px;font-weight:900;font-size:.85em;vertical-align:middle}
 .tag{display:inline-block;border:2px solid var(--brown);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;background:#fff;margin:1px}
 .r-common{background:#f1ece4}.r-rare{background:#cfe8ff}.r-epic{background:#e3d0ff}.r-legendary{background:#ffe08a}.r-mystic{background:#b8f0e8}.r-secret{background:linear-gradient(90deg,#ffd0e0,#d6c8ff,#c8f7ff)}.r-eternal{background:linear-gradient(90deg,#ffe08a,#ffc0e0,#b8f0ff,#d8ffb8)}
 input[type=text]{font:inherit;font-size:18px;border:3px solid var(--brown);border-radius:14px;padding:9px 12px;width:100%;background:#fff;color:var(--brown)}
@@ -514,6 +516,13 @@ ko: {
   wsDesc: '발톱깎이 내구도는 다음 스테이지와 재접속 후에도 남아요. 일반 복숭아는 무료·무제한이에요.', dupList: '중복 장비',
   stats: '누적 기록', totalScore: '누적 점수', best: '최고점', s_success: '성공', s_hurt: '상처', s_timeout: '시간 초과', s_patience: '인내심 소진', s_skip: '건너뛰기', daily: '날짜별 기록', plays: '판',
   ranks: ['견습 집사', '초보 집사', '숙련 집사', '베테랑 집사', '명예 집사', '전설의 집사'],
+  cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
+  cafeWelcomeT: '☕ 냥이시대 식구가 왔어요!', cafeWelcome: '{name}{ga} 집사님네 식구가 되었어요.\n발톱도 깎아 주고 많이 예뻐해 주세요!', cafeSee: '식구들 보기',
+  cafeBad: 'QR 코드를 확인하지 못했어요. 매장에 붙은 QR을 다시 찍어 주세요.', cafeOld: '이번 주 QR이 아니에요. 냥이시대에 붙은 이번 주 QR을 찍어 주세요.', cafeGot: '이번 주 식구는 이미 받았어요. 다음 주에 또 놀러 오세요!', cafeHave: '{name}{ga} 벌써 집사님네 식구예요!', cafeNoCrypto: '이 브라우저에서는 QR을 확인할 수 없어요. Chrome이나 Safari로 열어 주세요.',
+  kakaoT: '카카오톡 안에서 열렸어요', kakaoD: '카카오톡 안에서는 기록이 평소 브라우저와 따로 저장돼요.\n다른 브라우저로 열어서 받으면 평소 하던 게임에 식구가 들어가요.', kakaoOpen: '다른 브라우저로 열기', kakaoHere: '여기서 받기',
+  restoreTitle: '기록이 사라졌나요?', restoreDesc: '예전에 저장해 둔 백업 파일(jelly-paws_….json)을 고르면 고양이와 기록이 그대로 돌아와요.', restoreBtn: '📂 백업 파일로 되살리기',
+  bkNudgeT: '기록 지키기 💾', bkNudge: '휴대폰의 인터넷 기록을 지우면 게임 기록도 함께 지워질 수 있어요.\n백업 파일을 저장해 두면 언제든 되살릴 수 있어요.', bkNever: '아직 백업한 적이 없어요.', bkLast: '마지막 백업: {d}', bkSave: '백업 파일 저장', bkLater: '나중에',
+  iosTipT: '아이폰은 홈 화면에 추가해 주세요', iosTip: 'Safari에서 그냥 하면 7일 동안 안 열었을 때 기록이 지워질 수 있어요.\n아래 공유 버튼 → ‘홈 화면에 추가’로 설치하면 기록이 안전해요.', iosOk: '알겠어요',
   exportBtn: '내 기록 내보내기', importBtn: '저장 파일 불러오기', exported: '기록 파일을 저장했어요.', importBad: '파일이 손상되었거나 형식이 맞지 않아요. 기존 기록은 그대로예요.', importDup: '같은 이름의 기록이 있어요.\n기존: 고양이 {a}마리 · 저장일 {d1}\n파일: 고양이 {b}마리 · 저장일 {d2}',
   importAs: '다른 이름으로 복원', importReplace: '기존 기록 교체', importDone: '불러오기 완료!', newNickFor: '복원할 새 닉네임', switchNick: '집사 바꾸기', sound: '소리', bgmLabel: '배경음', sfxLabel: '효과음', on: '켜짐', off: '꺼짐',
   storeFail: '저장 실패! 임시 플레이 중', backup: '백업', storeFull: '저장 공간이 부족해 저장하지 못했어요.',
@@ -597,6 +606,13 @@ en: {
   wsDesc: 'Clipper durability carries across stages and sessions. The basic Peach is free and unlimited.', dupList: 'Duplicate tools',
   stats: 'Totals', totalScore: 'Total score', best: 'Best', s_success: 'Success', s_hurt: 'Hurt', s_timeout: 'Timeout', s_patience: 'Out of patience', s_skip: 'Skipped', daily: 'Daily log', plays: 'plays',
   ranks: ['Apprentice Butler', 'Novice Butler', 'Skilled Butler', 'Veteran Butler', 'Honored Butler', 'Legendary Butler'],
+  cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
+  cafeWelcomeT: '☕ A Nyangisidae cat has arrived!', cafeWelcome: '{name} is now part of your family.\nTrim their claws and give them lots of love!', cafeSee: 'See family',
+  cafeBad: 'Could not read this QR code. Please scan the QR code in the café again.', cafeOld: 'This is not this week\'s QR code. Please scan this week\'s code at Nyangisidae.', cafeGot: 'You already welcomed this week\'s cat. Come again next week!', cafeHave: '{name} is already part of your family!', cafeNoCrypto: 'This browser cannot check the QR code. Please open it in Chrome or Safari.',
+  kakaoT: 'Opened inside KakaoTalk', kakaoD: 'Inside KakaoTalk, records are saved separately from your usual browser.\nOpen it in another browser so the cat joins your usual game.', kakaoOpen: 'Open in another browser', kakaoHere: 'Get it here',
+  restoreTitle: 'Lost your records?', restoreDesc: 'Pick a backup file you saved before (jelly-paws_….json) and your cats and records come back.', restoreBtn: '📂 Restore from backup file',
+  bkNudgeT: 'Protect your records 💾', bkNudge: 'Clearing your phone\'s browsing data can also erase your game records.\nSave a backup file so you can restore them anytime.', bkNever: 'You have not made a backup yet.', bkLast: 'Last backup: {d}', bkSave: 'Save backup file', bkLater: 'Later',
+  iosTipT: 'On iPhone, add to Home Screen', iosTip: 'In Safari, records can be erased if you do not open the game for 7 days.\nTap Share → “Add to Home Screen” to keep them safe.', iosOk: 'Got it',
   exportBtn: 'Export my records', importBtn: 'Load save file', exported: 'Save file downloaded.', importBad: 'The file is damaged or invalid. Your existing records are unchanged.', importDup: 'A record with this name exists.\nCurrent: {a} cats · saved {d1}\nFile: {b} cats · saved {d2}',
   importAs: 'Restore under another name', importReplace: 'Replace existing', importDone: 'Loaded!', newNickFor: 'New nickname to restore as', switchNick: 'Switch butler', sound: 'Sound', bgmLabel: 'Music', sfxLabel: 'SFX', on: 'On', off: 'Off',
   storeFail: 'Save failed! Temporary play', backup: 'Backup', storeFull: 'Storage is full; could not save.',
@@ -680,6 +696,13 @@ ja: {
   wsDesc: 'ツメ切りの耐久度は次のステージや再起動後も残ります。ふつうのピーチは無料・無制限です。', dupList: 'ダブり道具',
   stats: '累計記録', totalScore: '累計スコア', best: '最高点', s_success: '成功', s_hurt: 'ケガ', s_timeout: '時間切れ', s_patience: 'がまん切れ', s_skip: 'スキップ', daily: '日別記録', plays: '回',
   ranks: ['見習いしもべ', '新米しもべ', '熟練しもべ', 'ベテランしもべ', '名誉しもべ', '伝説のしもべ'],
+  cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
+  cafeWelcomeT: '☕ ニャンイシデの家族が来ました！', cafeWelcome: '{name}がおうちの家族になりました。\n爪も切ってたくさんかわいがってね！', cafeSee: '家族を見る',
+  cafeBad: 'QRコードを確認できませんでした。お店のQRをもう一度読み取ってください。', cafeOld: '今週のQRではありません。ニャンイシデの今週のQRを読み取ってください。', cafeGot: '今週の家族はもう迎えました。来週また遊びに来てね！', cafeHave: '{name}はもうおうちの家族です！', cafeNoCrypto: 'このブラウザではQRを確認できません。ChromeかSafariで開いてください。',
+  kakaoT: 'カカオトークの中で開きました', kakaoD: 'カカオトークの中では、記録がいつものブラウザとは別に保存されます。\n別のブラウザで開いて受け取ると、いつものゲームに家族が入ります。', kakaoOpen: '別のブラウザで開く', kakaoHere: 'ここで受け取る',
+  restoreTitle: '記録が消えましたか？', restoreDesc: '前に保存したバックアップファイル（jelly-paws_….json）を選ぶと、猫と記録が元に戻ります。', restoreBtn: '📂 バックアップから復元',
+  bkNudgeT: '記録を守ろう 💾', bkNudge: 'スマホの閲覧履歴を消すと、ゲームの記録も消えることがあります。\nバックアップファイルを保存しておけば、いつでも復元できます。', bkNever: 'まだバックアップしていません。', bkLast: '最後のバックアップ：{d}', bkSave: 'バックアップを保存', bkLater: 'あとで',
+  iosTipT: 'iPhoneはホーム画面に追加してね', iosTip: 'Safariのままだと、7日間開かないと記録が消えることがあります。\n共有ボタン →「ホーム画面に追加」でインストールすると安全です。', iosOk: 'わかった',
   exportBtn: '記録をエクスポート', importBtn: 'セーブファイルを読み込む', exported: '記録ファイルを保存しました。', importBad: 'ファイルが壊れているか形式が違います。既存の記録はそのままです。', importDup: '同じ名前の記録があります。\n既存：猫{a}匹・保存日 {d1}\nファイル：猫{b}匹・保存日 {d2}',
   importAs: '別の名前で復元', importReplace: '既存の記録を置き換え', importDone: '読み込み完了！', newNickFor: '復元する新しいニックネーム', switchNick: 'しもべを切り替え', sound: 'サウンド', bgmLabel: 'BGM', sfxLabel: '効果音', on: 'オン', off: 'オフ',
   storeFail: '保存失敗！一時プレイ中', backup: 'バックアップ', storeFull: '保存容量が足りず保存できませんでした。',
@@ -748,6 +771,7 @@ const FAM = {
   lilac:    ['#c9b8c4', '#d2c3cd', '#bfadb9', '#dacbd4', '#c4b2bf'],
   seal:     ['#4b3328', '#553a2e', '#3f2a21', '#5c4034', '#47302a'],
   gold:     ['#e8b04a', '#f0bd5c', '#dba43f', '#f3c76c', '#e0a840'],
+  mochablue: ['#a7a3a9'],
   tawny:    ['#c99558', '#d4a466', '#bd8a4e', '#dcae74', '#c4904f'],
   sand:     ['#e7d3a8', '#eedcb5', '#dfc99c', '#f2e2c0', '#e2cfa2'],
   pale:     ['#e9ecef', '#eef0f2', '#e2e6ea', '#f3f4f6', '#dde2e6']
@@ -772,7 +796,7 @@ const PAT_NAMES = {
   solid: N('단색', 'Solid', '単色'), cow: N('젖소 무늬', 'Cow pattern', '牛柄'), tuxedo: N('턱시도', 'Tuxedo', 'タキシード'), calico: N('삼색이', 'Calico', '三毛'),
   tortie: N('톨티(카오스)', 'Tortoiseshell', 'サビ'), mackerel: N('고등어 태비', 'Mackerel tabby', 'サバトラ'), cheese: N('치즈 태비', 'Ginger tabby', '茶トラ'),
   classic: N('클래식 태비', 'Classic tabby', 'クラシックタビー'), spotted: N('스팟 태비', 'Spotted tabby', 'スポテッドタビー'), ticked: N('틱드 태비', 'Ticked tabby', 'ティックドタビー'),
-  bicolor: N('바이컬러', 'Bicolor', 'バイカラー'), van: N('반 무늬', 'Van', 'ヴァン'), harlequin: N('할리퀸', 'Harlequin', 'ハーレクイン'),
+  bicolor: N('바이컬러', 'Bicolor', 'バイカラー'), tabbywhite: N('태비 앤 화이트', 'Tabby & white', 'キジ白'), van: N('반 무늬', 'Van', 'ヴァン'), harlequin: N('할리퀸', 'Harlequin', 'ハーレクイン'),
   point: N('컬러포인트', 'Colorpoint', 'ポイント'), mitted: N('미티드', 'Mitted', 'ミテッド'), bipoint: N('바이컬러 포인트', 'Bicolor point', 'バイカラーポイント'),
   lynxpoint: N('링크스 포인트', 'Lynx point', 'リンクスポイント'), smoke: N('스모크', 'Smoke', 'スモーク'), shaded: N('셰이디드', 'Shaded', 'シェーデッド'),
   chinchilla: N('친칠라', 'Chinchilla', 'チンチラ'), rosette: N('로제트 반점', 'Rosettes', 'ロゼット'), marbled: N('마블', 'Marbled', 'マーブル'),
@@ -833,6 +857,8 @@ const ARCH = [
   A('abyssinian', 1, 'house', { pats: ['solid'], fam: ['cinnamon', 'brown', 'fawn', 'tawny', 'chocolate'], eyes: ['green', 'amber', 'hazel'], ears: ['tall'], bigEar: true, bodies: ['slim'] }),
   A('birman', 1, 'house', { pats: ['mitted'], fam: ['cream', 'white', 'sand'], ptDark: ['seal', 'bluegray', 'chocolate', 'lilac', 'gray'], eyes: ['blue'], fur: ['long'], tex: ['fluffy'], tails: ['fluffy'] }),
   A('burmese', 1, 'house', { pats: ['solid'], fam: ['chocolate', 'brown', 'lilac', 'bluegray'], eyes: ['yellow'], bodies: ['stout', 'normal'] }),
+  // ── 냥이시대 카페 고양이: 매장 QR로만 받는다(무작위 뽑기에서 제외) ──
+  A('mocha', 2, 'cafe', { breed: 'scottish', cafe: true, pats: ['tabbywhite'], fam: ['mochablue'], eyes: ['amber'], fur: ['short'], tex: ['straight'], ears: ['normal'], tails: ['long'], bodies: ['chubby'] }),
   A('scottish', 1, 'house', { pats: ['solid', 'bicolor', 'classic', 'mackerel', 'calico', 'cheese', 'shaded'], fam: ['bluegray', 'gray', 'cream', 'white', 'silver', 'brown', 'red', 'black'], eyes: ['amber', 'yellow', 'green', 'blue'], fur: ['short'], tex: ['straight'], ears: ['normal'], bodies: ['chubby', 'stout'] }),
   A('exotic', 1, 'house', { pats: ['solid', 'bicolor', 'cheese', 'calico', 'shaded', 'classic', 'point', 'smoke'], fam: ['cream', 'white', 'gray', 'red', 'honey', 'bluegray', 'black', 'silver', 'lilac'], eyes: ['amber', 'blue'], fur: ['short'], tex: ['fluffy'], ears: ['normal'], bodies: ['chubby'] }),
   A('chartreux', 1, 'house', { pats: ['solid'], fam: ['bluegray'], eyes: ['amber'], bodies: ['stout'] }),
@@ -976,6 +1002,8 @@ const PAT = {
              marks(r, ap) { ap.tailRings = r.i(3, 5); ap.swirl = r.range(0.25, 0.45); return []; } },
   spotted: { col: (r, a) => { const b = pickCol(r, a.fam.filter(f => !['black', 'white'].includes(f)).concat(['gold'])); return { base: b, dark: darkOf(b, 0.55) }; },
              marks(r) { const m = []; for (let i = 0; i < 12; i++) m.push(blob(r, 'b', -0.8, 0.8, -0.7, 0.7, 0.08, 0.13)); for (let i = 0; i < 3; i++) m.push(blob(r, 'h', -0.6, 0.6, -0.7, -0.2, 0.06, 0.09)); return m; } },
+  tabbywhite: { col: (r, a) => { const b = pickCol(r, a.fam); return { base: b, dark: darkOf(b, 0.32), white: pickCol(r, ['white']) }; }, fixed: { white: ['white'] },
+             marks(r, ap) { ap.stripes = 6; ap.stripeW = 0.07; ap.tailRings = 4; return []; } },
   ticked:  { col: (r, a) => { const b = pickCol(r, a.fam); return { base: b, dark: darkOf(b, 0.4) }; }, marks: () => [] },
   bicolor: { col: (r, a) => ({ base: pickCol(r, a.fam.filter(f => f !== 'white').length ? a.fam.filter(f => f !== 'white') : ['gray']), white: pickCol(r, ['white']) }), fixed: { white: ['white'] },
              marks(r, ap) { ap.whiteAmt = r.range(0.35, 0.75); return []; } },
@@ -1032,7 +1060,7 @@ function rollRarity(rng, mods) {
 }
 function genAppearanceOnce(rarity, seed, opt) {
   const r = makeRng(seed);
-  let pool = ARCH.filter(a => a.r === rarity && !a.chimera);
+  let pool = ARCH.filter(a => a.r === rarity && !a.chimera && a.kind !== 'cafe');   // 카페 고양이는 무작위로 나오지 않는다
   const chims = ARCH.filter(a => a.r === rarity && a.chimera);
   let arch = (chims.length && (!pool.length || r.chance(CONFIG.chimeraChance))) ? r.pick(chims) : r.pick(pool), houseSpecial = false;
   if (rarity >= 5 && r.chance(CONFIG.secretHouseChance)) { arch = r.pick(ARCH.filter(a => a.kind === 'house')); houseSpecial = true; }
@@ -1186,10 +1214,13 @@ const WILD_LOOK = {
   puma:       { round: true, head: 0.92, puma: true }, pumacub: { round: true, head: 0.94, puma: true },
   lynx:       { ruff: 0.85, tuft: 9 }, snowlynx: { ruff: 0.9, tuft: 9 }
 };
+const CAFE_LOOK = {   // 카페 고양이 고유 특징
+  mocha: { noseDot: true, big: 1.08, tailLenMul: 0.67, choker: '#b98cf2', pendant: '#fff3c4' }   // 모카: 왼쪽 콧구멍 옆 작은 점, 통통, 냥이시대 연보라 초커 + '모카' 이름표 펜던트
+};
 const LOOK_CACHE = new WeakMap();
 function lookOf(ap) {   // 품종 생김새를 반영한 사본 (집고양이만, 레전더리·야생은 그대로)
   if (!ap || !ap.arch) return ap; const arch = ARCH_BY_ID[ap.arch]; if (!arch) return ap;
-  const L = arch.kind === 'house' ? BREED_LOOK[ap.breed] : (arch.kind === 'wild' || arch.kind === 'fantasy') ? WILD_LOOK[ap.arch] : null; if (!L) return ap;
+  const L = arch.kind === 'cafe' ? Object.assign({}, BREED_LOOK[ap.breed], CAFE_LOOK[ap.arch]) : arch.kind === 'house' ? BREED_LOOK[ap.breed] : (arch.kind === 'wild' || arch.kind === 'fantasy') ? WILD_LOOK[ap.arch] : null; if (!L) return ap;
   let q = LOOK_CACHE.get(ap); if (q && q._v === ap.seed) return q;
   q = Object.assign(Object.create(Object.getPrototypeOf(ap)), ap);
   q._v = ap.seed; q._look = L;
@@ -1202,6 +1233,7 @@ function lookOf(ap) {   // 품종 생김새를 반영한 사본 (집고양이만
   if (L.fold) { q.fold = true; q.earTilt = 0; }
   if (L.legs === 'short') q.shortLeg = true;
   if (L.tailMul) q.tailThick = ap.tailThick * L.tailMul;
+  if (L.tailLenMul) q.tailLen = ap.tailLen * L.tailLenMul;   // 꼬리 길이 배율(카페 고양이 맞춤)
   if (LONG_BREEDS.includes(ap.breed) && (ap.fur === 'short' || ap.fur === 'medium')) q.fur = 'long';   // 장모종은 항상 털이 길게
   if (L.face === 'round') q.cheek = Math.max(q.cheek, 0.9);
   if (ap.fur === 'xlong' || ap.fur === 'long') q.tailThick = Math.max(q.tailThick, ap.tailThick * 1.35);
@@ -1317,6 +1349,11 @@ function paintPattern(g, ap, part, G) {
       const r = makeRng(ap.seed + (H ? 7 : 9)); for (let i = 0; i < 60; i++) E(g, cx + r.range(-1, 1) * rx, cy + r.range(-1, 1) * ry, 0.7, 0.7, D, 0, 0.35);
       if (H) { M(1.1, 0.7); E(g, G.hx, G.hy + G.ry * 0.62, 6, 3.6, shade(B, 0.35), 0, 0.8); } else line(g, [[G.bx, G.by - G.bry], [G.bx, G.by - G.bry * 0.3]], 2, D, 0.6);
       break; }
+    case 'tabbywhite':   // 태비 앤 화이트: 이마 M·볼 줄무늬 + 얼굴 가운데 흰 역V, 몸은 등 줄무늬 + 흰 가슴·배
+      if (H) { M(1.4); foreLines(0.9); cheekStripes(1.2, 2); poly(g, [[G.hx, G.hy - G.ry * 0.3], [G.hx - G.rx * 0.62, G.hy + G.ry * 1.15], [G.hx + G.rx * 0.62, G.hy + G.ry * 1.15]], W); muzzleW(1.05); }
+      else if (G.side) { bodyStripes(5, 0.55, 0); E(g, G.bx + G.brx * 0.1, G.by + G.bry * 0.95, G.brx * 0.78, G.bry * 0.55, W); E(g, G.bx + G.brx * 0.72, G.by + G.bry * 0.45, G.brx * 0.26, G.bry * 0.6, W); }   // 옆모습: 흰색은 배 아래쪽과 가슴만
+      else { bodyStripes(5, 0.55, 0); E(g, G.bx, G.by + G.bry * 0.2, G.brx * 0.62, G.bry * 1.05, W); }
+      break;
     case 'bicolor': case 'socks': case 'locket': case 'blaze':
       if (P === 'bicolor') { const w = ap.whiteAmt; if (H) { poly(g, [[G.hx, G.hy - G.ry * (0.05 + w * 0.3)], [G.hx - G.rx * (0.5 + w), G.hy + G.ry * 1.1], [G.hx + G.rx * (0.5 + w), G.hy + G.ry * 1.1]], W); muzzleW(1); } else E(g, G.bx, G.by + G.bry * 0.25, G.brx * (0.45 + w * 0.5), G.bry * 0.95, W); }
       if (P === 'locket' && !H) E(g, G.bx, G.by - G.bry * 0.45, G.brx * ap.locket * 1.4, G.bry * ap.locket * 1.6, W);
@@ -1364,7 +1401,7 @@ function partColor(ap, where, idx) {   // 귀·발·꼬리 색 결정
     return C_(ap, 'base');
   }
   if (where === 'paw') {
-    if (['tuxedo', 'socks', 'mitted', 'bipoint', 'bicolor'].includes(P)) return C_(ap, 'white');
+    if (['tuxedo', 'socks', 'mitted', 'bipoint', 'bicolor', 'tabbywhite'].includes(P)) return C_(ap, 'white');
     if (P === 'cow') return ap.pawDark[idx] ? C_(ap, 'dark') : C_(ap, 'base');
     if (['point', 'lynxpoint'].includes(P)) return C_(ap, 'dark');
     return C_(ap, 'base');
@@ -1387,6 +1424,29 @@ function earGeom(ap, G, side, o) {
   return { b1, b2, apex, mid };
 }
 
+const CAFE_BRAND = N('냥이시대', 'Nyangisidae', 'ニャンイシデ');   // 냥이시대 고양이 카페
+function isCafeCat(c) { const a = c && c.ap && ARCH_BY_ID[c.ap.arch]; return !!(a && a.kind === 'cafe'); }
+function cafeBrand() { return CAFE_BRAND[LANG] || CAFE_BRAND.ko; }
+function nameH(c) { return (isCafeCat(c) ? `<span class="cafeName">${cafeBrand()}</span> ` : '') + esc(c.name); }   // 이름 HTML: 카페 고양이는 앞에 보라 이름표
+function nameT(c) { return (isCafeCat(c) ? cafeBrand() + ' ' : '') + c.name; }
+function drawChoker(g, ap, G, side) {   // 카페 고양이 초커: 연보라 띠 + 동그란 이름표 펜던트
+  const L = ap._look; if (!L || !L.choker) return;
+  const x = side ? G.hx - G.rx * 0.45 : G.hx, y = G.hy + G.ry * (side ? 1.12 : 1.2), w = side ? G.rx * 0.4 : G.rx * 0.56;   // 턱선 바로 아래(얼굴과 안 겹치게)
+  line(g, [[x - w, y - 2.5], [x, y + 1], [x + w, y - 2.5]], 6, OUT); line(g, [[x - w, y - 2.5], [x, y + 1], [x + w, y - 2.5]], 4.2, L.choker);
+    const px0 = side ? x + w * 0.55 : x, py = y + 5; E(g, px0, py, 4.6, 4.6, OUT); E(g, px0, py, 3.6, 3.6, L.pendant); E(g, px0, py, 1.9, 1.9, L.choker); E(g, px0 - 1.2, py - 1.3, 0.9, 0.9, '#ffffff');
+}
+function drawFoldEars(g, ap, G) {   // 스코티시 폴드 앞모습: 정수리 양쪽에 앞으로 폭 접혀 내려온 귀 덮개
+  if (!ap.fold) return;
+  for (const side of [-1, 1]) {
+    const col = mix(partColor(ap, 'ear', side < 0 ? 0 : 1), C_(ap, 'dark'), 0.55), a = -Math.PI / 2 + side * 0.62;
+    const at = (ang, r) => [G.hx + Math.cos(ang) * G.rx * r, G.hy + Math.sin(ang) * G.ry * r];
+    const p1 = at(a - side * 0.42, 0.9), q = at(a + side * 0.05, 1.62), p2 = at(a + side * 0.4, 0.95), tip = at(a + side * 0.16, 0.72);
+    const flap = () => { g.beginPath(); g.moveTo(p1[0], p1[1]); g.quadraticCurveTo(q[0] - side * 3, q[1] - 3, p2[0], p2[1]); g.quadraticCurveTo(lerp(p2[0], tip[0], 0.5) + side * 1.5, lerp(p2[1], tip[1], 0.5), tip[0], tip[1]); g.quadraticCurveTo(lerp(p1[0], tip[0], 0.5) - side * 1, lerp(p1[1], tip[1], 0.5), p1[0], p1[1]); g.closePath(); };
+    flap(); g.lineWidth = 2.6; g.strokeStyle = OUT; g.stroke(); g.fillStyle = col; g.fill();
+    g.save(); flap(); g.clip(); E(g, tip[0], tip[1] - 1, G.rx * 0.13, G.ry * 0.12, shade(col, -0.22)); g.restore();   // 접힌 끝 그늘
+    line(g, [[lerp(p1[0], p2[0], 0.12), lerp(p1[1], p2[1], 0.12) + 1.5], [lerp(q[0], tip[0], 0.32), lerp(q[1], tip[1], 0.32)], [lerp(p1[0], p2[0], 0.88), lerp(p1[1], p2[1], 0.88) + 1.5]], 1.4, shade(col, -0.35));   // 접힌 주름
+  }
+}
 function drawEars(g, ap, G, o) {
   for (const side of [-1, 1]) {
     const e = earGeom(ap, G, side, o), idx = side < 0 ? 0 : 1;
@@ -1399,7 +1459,8 @@ function drawEars(g, ap, G, o) {
       E(g, c[0] - side * 0.4, c[1] + 1.2, R * 0.55, R * 0.48, mix(C_(ap, 'base'), '#ffffff', 0.6));
       continue;
     }
-    if (ap.fold) {   // 스코티시 폴드: 귀 끝이 앞으로 폭 접힌 작은 귀
+    if (ap.fold) continue;   // 접힌 귀는 머리 위에 drawFoldEars로 그린다
+    if (ap.fold) {
       const m = e.mid, tip = [lerp(m[0], e.apex[0], 1.1) + side * 1.5, lerp(m[1], e.apex[1], 0.95) + 3.5];
       g.beginPath(); g.moveTo(e.b1[0], e.b1[1]); g.quadraticCurveTo(lerp(e.b1[0], e.apex[0], 0.9), e.apex[1] - 2, tip[0], tip[1]); g.quadraticCurveTo(lerp(e.b2[0], e.apex[0], 0.6), lerp(e.b2[1], e.apex[1], 0.4), e.b2[0], e.b2[1]); g.closePath();
       g.fillStyle = col; g.fill(); g.strokeStyle = OUT; g.lineWidth = 2.6; g.stroke();
@@ -1587,6 +1648,7 @@ function drawFace(g, ap, G, o) {   // 찹쌀떡 도트 얼굴: 작은 점 눈 + 
   const ny = hy + ry * (flat ? 0.27 : 0.36);
   px(hx - 1, ny, 1, 1, '#f08a9c');
   if (flat) { px(hx - 2, ny - 2, 2, 1, mix(C_(ap, 'base'), '#5b3a29', 0.35)); }   // 눌린 코 주름
+  if (ap._look && ap._look.noseDot) px(hx - 3, ny, 1, 1, '#5d4b4f');
   if (ap._look && ap._look.round) px(hx - 3, ny, 3, 1, '#c97a7a');   // 맹수: 넓은 코
   if (ap.tear) for (const s of [-1, 1]) { const x0 = hx + s * (eyX - 3), y0 = eyY + 4, x1 = hx + s * 4, y1 = ny + 4, n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 2)); for (let k = 0; k <= n; k++) px(lerp(x0, x1, k / n) - 1, lerp(y0, y1, k / n), 1, 1, INK); }   // 치타: 눈에서 입까지 검은 눈물 줄
   if (angry) { px(hx - 3, ny + 2, 3, 2, INK); px(hx - 3, ny + 2, 1, 1, '#ffffff'); px(hx + 1, ny + 2, 1, 1, '#ffffff'); }   // 하악! 벌린 입과 송곳니
@@ -1813,7 +1875,7 @@ function drawCatSide(g, ap, G, o) {
   const t = G.t, run = o.run ? 1.6 : 1, cyc = t * 9 * run, bob = Math.abs(Math.sin(cyc)) * 1.6;
   const base = C_(ap, 'base'), pawCol = partColor(ap, 'paw', 0);
   const low = ap.shortLeg ? 7 : 0;   // 먼치킨: 옆모습에서 다리가 짧다
-  const S = Object.assign({}, G, { bx: BX - 5, by: BY - 5 - bob + low, brx: 23 * (ap.shortLeg ? 1.1 : 1), bry: 10.5, hx: BX + 20, hy: HY + 5 - bob + low * 0.8, rx: 16 * Math.min(1.15, ap.headW), ry: 14 });
+  const S = Object.assign({}, G, { bx: BX - 5, by: BY - 5 - bob + low, brx: 23 * (ap.shortLeg ? 1.1 : 1), bry: 10.5, hx: BX + 20, hy: HY + 5 - bob + low * 0.8, rx: 16 * Math.min(1.15, ap.headW), ry: 14, side: true });
   const leg = (x, ph, far) => {   // 통통한 다리: 둥근 기둥 + 동그란 발
     const sw = Math.sin(cyc + ph) * 4.5, lift = Math.max(0, Math.cos(cyc + ph)) * 3, x2 = x + sw, y2 = FOOT_Y - lift, top = S.by + 1, W = 5.6;
     const col = far ? shade(base, -0.12) : base, pc = far ? shade(pawCol, -0.1) : pawCol, ang = Math.atan2(x2 - x, y2 - top);
@@ -1859,10 +1921,9 @@ function drawCatSide(g, ap, G, o) {
   const eh = (ap.ear === 'big' ? 13 : ap.ear === 'fold' ? 4 : 9.5) * (ap._look && ap._look.ear ? ap._look.ear : 1) * (ap.bigEar ? 1.15 : 1);
   ear(S.hx - 8, eh, 5.5 * (eh > 12 ? 1.15 : 1), -2, true);
   drawMane(g, ap, S, true); drawRuff(g, ap, Object.assign({}, S, { hx: S.hx - 3 }));   // 사자 갈기 · 장모 목털
-  // 머리
   headPath(g, ap, S, 2.2); g.fillStyle = OUT; g.fill(); headPath(g, ap, S); g.fillStyle = base; g.fill();
   g.save(); headPath(g, ap, S); g.clip(); paintPattern(g, ap, 'h', Object.assign({}, S, { hx: S.hx + S.rx * 0.5, rx: S.rx * 0.8 })); furTexture(g, ap, 'h', S); softShade(g, ap, 'h', S); g.restore();   // 옆모습: 주둥이·얼굴 무늬는 앞쪽으로
-  ear(S.hx + 2, eh, 6 * (eh > 12 ? 1.15 : 1), 1.5, false); drawHorns2(g, ap, S, true);
+  ear(S.hx + 2, eh, 6 * (eh > 12 ? 1.15 : 1), 1.5, false); drawHorns2(g, ap, S, true); drawChoker(g, ap, S, true);
   // 얼굴(옆): 눈 하나, 볼터치, 코끝
   const D = 2, px = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x / D) * D, Math.round(y / D) * D, w * D, h * D); };
   const blink = (t + ap.ph.blink) % ap.ph.blinkP < 0.13, ex = S.hx + S.rx * 0.38, ey = S.hy - 1;
@@ -1909,7 +1970,7 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   headPath(g, ap, G, 2.2); g.fillStyle = OUT; g.fill();
   headPath(g, ap, G); g.fillStyle = C_(ap, 'base'); g.fill();
   g.save(); headPath(g, ap, G); g.clip(); paintPattern(g, ap, 'h', G); furTexture(g, ap, 'h', G); softShade(g, ap, 'h', G); furFx(g, ap, 'h', G); g.restore();
-  drawFace(g, ap, G, o); drawHorns2(g, ap, G, false); drawBreath(g, ap, G, o, false);
+  drawFoldEars(g, ap, G); drawFace(g, ap, G, o); drawChoker(g, ap, G, false); drawHorns2(g, ap, G, false); drawBreath(g, ap, G, o, false);
   if (of.neck) drawOutfitNeck(g, of.neck, G);
   if (of.face) drawOutfitFace(g, of.face, ap, G);
   if (of.head) drawOutfitHead(g, of.head, ap, G, o);
@@ -1919,7 +1980,7 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   drawAura(g, ap, G, true);
   if (of.effect) drawOutfitEffect(g, of.effect, G.t);
   if (o.silhouette) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = o.silhouette; g.fillRect(0, 0, OW, OH); g.globalCompositeOperation = 'source-over'; }
-  g.setTransform(1, 0, 0, 1, 0, 0); dotify(g, OFF.width, OFF.height, [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.6)]);
+  g.setTransform(1, 0, 0, 1, 0, 0); dotify(g, OFF.width, OFF.height, [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.6)].concat(ap._look && ap._look.choker ? [ap._look.choker, ap._look.pendant, mix(ap._look.choker, '#ffffff', 0.55)] : []));
   ctx.save();
   {   // 또렷한 도트: 스프라이트 1도트 = 화면 격자(kd픽셀)의 정수배로 맞추고 위치도 격자에 붙인다
     const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, kd = gridOf(ctx.canvas);
@@ -2379,6 +2440,81 @@ function registerCat(p, name) {
   st.registered = true; p.cats.push(cat); p.stage = null; saveDB();
   return { cat };
 }
+/* ── 냥이시대 카페 QR: 매주 바뀌는 비밀 코드의 ‘지문(SHA-256)’만 게임에 둔다. 코드 자체는 사장님 PC에만 있다. ──
+   from~to(그 날짜 포함, 휴대폰 날짜 기준) 동안만 받을 수 있고(to가 null이면 다음 고양이가 시작될 때까지), 한 집사는 그 주에 한 번만 받는다. */
+const CAFE_WEEKS = [
+  { from: '2026-12-19', to: null, arch: 'mocha', seed: 2024, h: 'cfd6d64b2fc7778cce74b2a1e64ab8111e135cbff134048497903f7860328400' }
+];
+const CAFE_INFO = {   // 카페 고양이 이름·소개
+  mocha: { name: N('모카', 'Mocha', 'モカ'), intro: N('블루 바이 스코티시 폴드 · 접힌 귀, 동그란 호박색 눈, 통통한 몸', 'Blue bicolor Scottish Fold · folded ears, round amber eyes, chubby', 'ブルーバイカラーのスコティッシュフォールド・折れ耳、丸い琥珀色の目、ぽっちゃり') }
+};
+const CAFE_PENDING_KEY = 'jellyPaws.cafePending';   // QR로 들어온 코드(이번 접속 동안만, 받으면 지운다)
+function cafeActive(now) {   // 지금 받을 수 있는 고양이: 시작한 것 중 가장 최근 것(끝 날짜가 있으면 그날까지)
+  const d = localDate(now || Clock.now());
+  const on = CAFE_WEEKS.filter(w => d >= w.from && (!w.to || d <= w.to)).sort((a, b) => a.from < b.from ? 1 : -1);
+  return on[0] || null;
+}
+function cafeText(arch, k) { const i = CAFE_INFO[arch]; return i ? (i[k][LANG] || i[k].ko) : ''; }
+async function cafeHash(code) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('jellypaws-cafe|' + code)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function cafeTakePending() { let c = null; try { c = sessionStorage.getItem(CAFE_PENDING_KEY); } catch (e) { } return c; }
+function cafeClearPending() { try { sessionStorage.removeItem(CAFE_PENDING_KEY); } catch (e) { } }
+function cafeFromHash() {   // 주소의 #cafe=코드 를 꺼내 기억하고, 주소창에서는 지운다(공유·북마크로 코드가 퍼지지 않게)
+  const m = /^#cafe=([A-Za-z0-9]{6,32})$/.exec(location.hash || ''); if (!m) return false;
+  try { sessionStorage.setItem(CAFE_PENDING_KEY, m[1].toUpperCase()); } catch (e) { }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  return true;
+}
+async function cafeRedeem(p, code) {   // 결과: { ok, cat } 또는 { err: 'bad' | 'old' | 'got' | 'have' | 'crypto' }
+  if (!p) return { err: 'bad' };
+  if (!(window.crypto && crypto.subtle)) return { err: 'crypto' };
+  const h = await cafeHash(String(code || '').toUpperCase());
+  const w = CAFE_WEEKS.find(x => x.h === h); if (!w) return { err: 'bad' };
+  if (cafeActive() !== w) return { err: 'old' };
+  refreshFromStorage(); p = P(); p.cafeGot = p.cafeGot || {};
+  if (p.cafeGot[w.from]) return { err: 'got' };
+  const arch = ARCH_BY_ID[w.arch]; if (!arch) return { err: 'bad' };
+  const nm = cafeText(w.arch, 'name').slice(0, 12);
+  if (aliveCats(p).some(c => c.ap && c.ap.arch === w.arch)) { p.cafeGot[w.from] = 'have'; saveDB(); return { err: 'have', name: nm }; }
+  const now = nowEff(p), ap = genAppearanceOnce(arch.r, w.seed, { arch: w.arch });
+  const cat = {
+    id: 'cafe_' + w.arch + '_' + w.from + '_' + Math.random().toString(36).slice(2, 8), firstName: nm, name: nm, ap, firstAp: JSON.parse(JSON.stringify(ap)),
+    outfit: {}, firstOutfit: {}, rarity: arch.r, pers: genPersonality(makeRng(w.seed), arch.r), perk: PERK_IDS[Math.floor(Math.random() * PERK_IDS.length)],
+    metAt: now, adoptedAt: now, baseAff: CONFIG.aff.start, lastInteract: now, acts: {}, daysTogether: 0, dayMark: null, unlocked: [],
+    left: false, leftAt: null, farewellShown: false, cafe: w.from
+  };
+  const backup = JSON.stringify(DB);
+  p.cats.push(cat); p.cafeGot[w.from] = cat.id;
+  if (!saveDB()) { DB = JSON.parse(backup); return { err: 'bad' }; }   // 저장 실패 시 원래대로
+  return { ok: true, cat };
+}
+function cafeWelcome(cat) {
+  modal(`<h3 style="text-align:center">${t('cafeWelcomeT')}</h3><canvas id="cfCv" class="dotcv" style="width:100%;height:190px"></canvas><p style="text-align:center"><b>${nameH(cat)}</b></p><p class="small" style="text-align:center;white-space:pre-line">${t('cafeWelcome', nameP(cat.name))}</p><div class="row c"><button class="btn pink" id="cfSee">${t('cafeSee')}</button><button class="btn" id="cfX">${t('close')}</button></div>`, b => {
+    mountCat($('#cfCv', b), cat.ap, { mood: 'happy' });
+    $('#cfSee', b).onclick = () => { closeModal(); show('cats', { tab: 'cafe' }); }; $('#cfX', b).onclick = closeModal;
+  });
+  Snd.play('pop');
+}
+function cafeCheck() {   // 살롱에 들어왔을 때: QR로 받은 코드가 있으면 처리. 처리했으면 true
+  const code = cafeTakePending(), p = P(); if (!code || !p) return false;
+  const run = () => { cafeClearPending(); cafeRedeem(P(), code).then(r => {
+    if (r.ok) return cafeWelcome(r.cat);
+    const msg = { bad: 'cafeBad', old: 'cafeOld', got: 'cafeGot', have: 'cafeHave', crypto: 'cafeNoCrypto' }[r.err] || 'cafeBad';
+    modal(`<p style="text-align:center;white-space:pre-line">☕ ${t(msg, nameP(r.name || ''))}</p><div class="row c"><button class="btn" id="cfOk">${t('close')}</button></div>`, b => { $('#cfOk', b).onclick = closeModal; });
+  }).catch(() => toast(t('cafeBad'))); };
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {   // 카카오톡 안 브라우저는 저장 공간이 따로라서 먼저 안내
+    modal(`<h3 style="text-align:center">💬 ${t('kakaoT')}</h3><p class="small" style="text-align:center;white-space:pre-line">${t('kakaoD')}</p><div class="row c"><button class="btn pink" id="kkOpen">${t('kakaoOpen')}</button><button class="btn" id="kkHere">${t('kakaoHere')}</button></div>`, b => {
+      $('#kkOpen', b).onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname + '#cafe=' + code); };
+      $('#kkHere', b).onclick = () => { closeModal(); run(); };
+    });
+    return true;
+  }
+  run(); return true;
+}
+function cafeListHTML(p) {   // ‘냥이시대 식구들’ 탭: 받은 식구만 하나씩 채워진다(실루엣·빈칸 없음)
+  const fam = p.cats.filter(isCafeCat);
+  return `<div class="card cafeHead"><b>☕ ${t('cafeHeadT')}</b><div class="small">${t('cafeHeadD')}</div>${cafeActive() ? `<div class="small cafeNow">✨ ${t('cafeNow')}</div>` : ''}</div>
+    <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div><div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
+}
 function clearStage(p) { refreshFromStorage(); p = P(); if (p.stage && (p.stage.settled || p.stage.state !== 'play')) { p.stage = null; saveDB(); } }
 
 /* ---------- 캡슐 / 제작 / 공방 ---------- */
@@ -2837,6 +2973,9 @@ SCREENS.nick = {
     const go = n => { n = String(n || '').trim().slice(0, 12); if (!n) return toast(t('nickEmpty')); if (!DB.players[n]) DB.players[n] = newPlayer(n); DB.current = n; saveDB(); Snd.play('pop'); enterSalon(); };
     $('#nkGo', el).onclick = () => go($('#nkIn', el).value);
     $('#nkIn', el).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(e.target.value); };
+    el.insertAdjacentHTML('beforeend', `<div class="card mint"><b>${t('restoreTitle')}</b><div class="small" style="margin:4px 0 8px">${t('restoreDesc')}</div><button class="btn" id="nkRestore">${t('restoreBtn')}</button><input type="file" id="nkFile" hidden></div>`);
+    $('#nkRestore', el).onclick = () => $('#nkFile', el).click();   // 인터넷 기록을 지워 저장이 사라졌어도 백업 파일로 되살린다
+    $('#nkFile', el).onchange = e => { const f = e.target.files[0]; if (f) importSaveFile(f); e.target.value = ''; };
     $('#nkBack', el).onclick = () => show('title');
     $$('.nkPick', el).forEach(b => b.onclick = () => go(b.dataset.n));
     $$('.nkDel', el).forEach(b => b.onclick = () => {   // 저장된 집사 지우기: 경고 팝업에서 [삭제]를 눌러야만 지운다
@@ -2848,9 +2987,20 @@ SCREENS.nick = {
     });
   }
 };
+function saveGuard(p) {   // 기록 지키기 안내: 아이폰 홈 화면 안내 → 백업 알림, 하루에 한 번만
+  if (LAB || !p) return;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const app = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (ios && !app && !DB.iosTipSeen) { DB.iosTipSeen = true; saveDB(); return modal(`<h3 style="text-align:center">📱 ${t('iosTipT')}</h3><p class="small" style="white-space:pre-line;text-align:center">${t('iosTip')}</p><div class="row c"><button class="btn pink" id="ioOk">${t('iosOk')}</button></div>`, b => { $('#ioOk', b).onclick = closeModal; }); }
+  const today = localDate(Clock.now()), week = 7 * 24 * 3600 * 1000;
+  if (!aliveCats(p).length || p.bkAsked === today || (p.lastBackup && Clock.now() - p.lastBackup < week)) return;
+  p.bkAsked = today; saveDB();
+  modal(`<h3 style="text-align:center">${t('bkNudgeT')}</h3><p class="small" style="white-space:pre-line;text-align:center">${t('bkNudge')}</p><p class="muted small" style="text-align:center">${p.lastBackup ? t('bkLast', { d: localDate(p.lastBackup) }) : t('bkNever')}</p><div class="row c"><button class="btn pink" id="bkGo">💾 ${t('bkSave')}</button><button class="btn" id="bkNo">${t('bkLater')}</button></div>`, b => {
+    $('#bkGo', b).onclick = () => { closeModal(); exportSave(P()); }; $('#bkNo', b).onclick = closeModal; });
+}
 function enterSalon() {
   const p = P(); if (!p) return show('nick');
-  processDepartures(p); saveDB();
+  processDepartures(p); saveDB(); setTimeout(() => { if (!cafeCheck()) saveGuard(P()); }, 400);
   if (p.stage && p.stage.state === 'play' && !p.stage.settled) return show('play');
   if (p.stage && p.stage.settled) return show('result');
   show('salon');
@@ -4323,16 +4473,18 @@ SCREENS.cats = {
     alive.sort((a, b) => { const wa = a.s.status !== 'ok' ? 0 : 1, wb = b.s.status !== 'ok' ? 0 : 1; if (wa !== wb) return wa - wb; return catSort === 'aff' ? a.s.aff - b.s.aff : b.c.lastInteract - a.c.lastInteract; });
     const gone = p.cats.filter(c => c.left);
     el.innerHTML = `<div class="row"><button class="btn sm" id="cBack">${t('back')}</button><h2 style="flex:1">${t('myCats')}</h2></div>
-      <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">${t('myCats')} (${alive.length})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button></div>
-      ${tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
-      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${esc(c.name)}</b> ${rarTag(c.rarity)} ${p.rep === c.id ? `<span class="tag">${t('repHome')}</span>` : ''}
+      <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">${t('myCats')} (${alive.length})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
+      ${tab === 'cafe' ? cafeListHTML(p) : tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
+      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${rarTag(c.rarity)} ${p.rep === c.id ? `<span class="tag">${t('repHome')}</span>` : ''}
         <div class="small">${esc(apLabel(c.ap))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
         <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b> · ${t('lastCare')} ${localDate(c.lastInteract)}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
         ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(c.name))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(c.name), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card">${t('noCats')}</div>`}</div>`
       : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
     $('#cBack', el).onclick = () => show('salon');
-    $('#tbL', el).onclick = () => show('cats', { tab: 'list' }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem' });
-    if (tab === 'list') {
+    $('#tbL', el).onclick = () => show('cats', { tab: 'list' }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem' }); $('#tbF', el).onclick = () => show('cats', { tab: 'cafe' });
+    if (tab === 'cafe') {
+      $$('.cafeCard', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.cafe); if (!c) return; if (c.left) { mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); } else { const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status) }); r.onclick = () => show('catDetail', { id: c.id }); } });
+    } else if (tab === 'list') {
       $('#soA', el).onclick = () => { catSort = 'aff'; show('cats'); }; $('#soR', el).onclick = () => { catSort = 'recent'; show('cats'); };
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); r.onclick = () => show('catDetail', { id: c.id }); });
     } else {
@@ -4380,7 +4532,7 @@ SCREENS.catDetail = {
     const c = p.cats.find(x => x.id === args.id); if (!c || c.left) { saveDB(); return show('cats'); }
     const now = nowEff(p), s = catState(c, now), today = localDate(now);
     const mode = args.mode || 'care'; let anim = { kind: null, t0: 0 };
-    el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${esc(c.name)}</h2>${p.rep === c.id ? `<span class="tag">${t('isRep')}</span>` : ''}</div>
+    el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${nameH(c)}</h2>${p.rep === c.id ? `<span class="tag">${t('isRep')}</span>` : ''}</div>
       <div class="card" style="text-align:center"><canvas class="catcv" id="dCv" style="width:100%;height:230px"></canvas>
       <div class="small">${esc(apLabel(c.ap))} ${rarTag(c.rarity)} · ${esc(persName(c.pers))}</div>
       <div class="bar" style="margin:6px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
@@ -4502,7 +4654,7 @@ function roomControls(el,p,RC){
  if(!cat){panel.innerHTML='<div class="card pink">'+t('noCats')+'</div>';return}
  const now=nowEff(p),a=care9(cat,now),st=catState(cat,now),low=a.v.indexOf(Math.min(...a.v))
  const level=1+Math.floor(a.xp/50)
- panel.innerHTML=`<div class="row"><select id="choose9" aria-label="${t('myCats')}">${roster.map(c=>'<option value="'+esc(c.id)+'" '+(cat===c?'selected':'')+'>'+esc(c.name)+'</option>').join('')}</select>
+ panel.innerHTML=`<div class="row"><select id="choose9" aria-label="${t('myCats')}">${roster.map(c=>'<option value="'+esc(c.id)+'" '+(cat===c?'selected':'')+'>'+esc(nameT(c))+'</option>').join('')}</select>
  <button class="btn sm lav" id="detail9">${t('dress')}</button><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b></div>
  ${st.status==='warn'?'<div class="card small trustCard">⚠ '+t('trustMsg',nameP(cat.name))+'</div>':''}
  <div class="row lifeLine"><b>Lv.${level} · ${level>=6?tr('단짝','Best friend','親友'):level>=3?tr('친구','Friend','友達'):tr('새 식구','New friend','家族')}</b><progress max="50" value="${a.xp%50}"></progress><small>${a.xp%50}/50 XP</small></div>
@@ -4629,15 +4781,15 @@ SCREENS.room = {
         }
         items.push({ y: sortY, draw: () => drawCat(c, cat.ap, x, y, cs, o) });
         const top = y - (o.pose === 'sleep' ? 62 : o.pose === 'walk' ? 64 : 80) * cs;
-        labels.push({ x, y: top, txt: (cat===focus?'♥ ':'')+cat.name + (o.pose === 'sleep' ? ' 💤' : '') });
+        labels.push({ x, y: top, cafe: isCafeCat(cat), txt: (cat===focus?'♥ ':'')+nameT(cat) + (o.pose === 'sleep' ? ' 💤' : '') });
       });
       items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
       // 이름표: 머리 위에, 글자는 도트화 뒤 또렷하게
       const dprL = Math.min(2, window.devicePixelRatio || 1), fpx = Math.round(15 * dprL), ph = fpx + 8 * dprL;
       c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
       labels.forEach(L => { const tw = c.measureText(L.txt).width + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4), ly = Math.max(ph + 4, L.y);
-        c.fillStyle = '#fffcf4'; c.strokeStyle = OUT; c.lineWidth = 2 * dprL; c.beginPath(); c.roundRect(lx - tw / 2, ly - ph, tw, ph, ph / 2); c.fill(); c.stroke();
-        c.fillStyle = OUT; c.fillText(L.txt, lx, ly - ph / 2 + 1); });
+        c.fillStyle = L.cafe ? '#efe4ff' : '#fffcf4'; c.strokeStyle = L.cafe ? '#7a45c0' : OUT; c.lineWidth = 2 * dprL; c.beginPath(); c.roundRect(lx - tw / 2, ly - ph, tw, ph, ph / 2); c.fill(); c.stroke();
+        c.fillStyle = L.cafe ? '#7a45c0' : OUT; c.fillText(L.txt, lx, ly - ph / 2 + 1); });   // 카페 고양이 이름표는 연보라
     });
   }
 };
@@ -4838,8 +4990,18 @@ function drawHowScene(c, w, h, i, t, cats) {
 }
 /* ---------- 내보내기 / 불러오기 ---------- */
 function exportSave(p) {
+  p.lastBackup = Clock.now(); saveDB();   // 마지막 백업 시각(백업 알림용)
   const data = { format: 'jelly-paws-save', version: 1, exportedAt: Clock.now(), nickname: p.nick, data: JSON.parse(JSON.stringify(p)) };
-  download('jelly-paws_' + p.nick + '_' + localDate(Clock.now()) + '.json', new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  const name = 'jelly-paws_' + p.nick + '_' + localDate(Clock.now()) + '.json', blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  try {   // 휴대폰: 공유 창으로 ‘파일에 저장’·메신저 나에게 보내기 등 원하는 곳에 백업을 남긴다
+    const file = new File([blob], name, { type: 'application/json' });
+    if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: name }).then(() => toast(t('exported'))).catch(e => { if (!e || e.name !== 'AbortError') { download(name, blob); toast(t('exported')); } });
+      return;
+    }
+  } catch (e) { }
+  download(name, blob);
   toast(t('exported'));
 }
 function validateSave(o) {
@@ -4903,7 +5065,7 @@ SCREENS.settings = {
       <div class="card"><div class="row"><b>Language</b><select id="stLang" style="font:inherit;border:2px solid var(--brown);border-radius:10px;padding:4px"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
       <div class="row" style="margin-top:8px"><b>♪ ${t('bgmLabel')}</b><button class="btn sm ${DB.music === false ? '' : 'mint'}" id="stBgm">${DB.music === false ? t('off') : t('on')}</button></div>
       <div class="row" style="margin-top:6px"><b>🔔 ${t('sfxLabel')}</b><button class="btn sm ${DB.sound ? 'mint' : ''}" id="stSnd">${DB.sound ? t('on') : t('off')}</button></div></div>
-      <div class="card mint"><div class="list"><button class="btn" id="stExp" ${p ? '' : 'disabled'}>💾 ${t('exportBtn')}</button><button class="btn" id="stImp">📂 ${t('importBtn')}</button><input type="file" id="stFile" accept=".json,application/json" hidden></div><div class="small" style="margin-top:6px">${t('storageNote')}</div></div>
+      <div class="card mint"><div class="list"><button class="btn" id="stExp" ${p ? '' : 'disabled'}>💾 ${t('exportBtn')}</button><button class="btn" id="stImp">📂 ${t('importBtn')}</button><input type="file" id="stFile" hidden></div><div class="small" style="margin-top:6px">${t('storageNote')}</div></div>
       <div class="card"><div class="list"><button class="btn lav" id="stIntro">${t('introReplay')}</button><button class="btn" id="stNick">${t('switchNick')}</button></div></div>`;
     $('#stLang', el).value = LANG; $('#stLang', el).onchange = e => setLang(e.target.value);
     $('#stSnd', el).onclick = () => { setSfx(!DB.sound); show('settings', args); };
@@ -5040,13 +5202,16 @@ function boot() {
   $('#bgmBtn').onclick = () => { setMusic(DB.music === false); };
   syncSndBtns();
   $('#storeBackupBtn').onclick = () => { if (P()) exportSave(P()); };
+  try { if (!LAB && navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => {}); } catch (e) { }   // 브라우저가 기록을 함부로 지우지 않게 요청
   $('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('pointerdown', () => Snd.ensure('any'), { capture: true });
   window.addEventListener('storage', e => { if (e.key !== SAVE_KEY || CUR.name === 'play') return; refreshFromStorage(); if (['salon', 'cats', 'catDetail', 'workshop', 'capsule', 'room', 'records'].includes(CUR.name)) rerender(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && P()) { if (processDepartures(P())) { saveDB(); if (['salon', 'cats', 'catDetail', 'room'].includes(CUR.name)) rerender(); } } });
   setInterval(() => { const pp = P(); if (!pp || document.visibilityState !== 'visible') return; if (processDepartures(pp)) { saveDB(); if (['salon', 'cats', 'catDetail', 'room'].includes(CUR.name)) rerender(); } }, 15000);   // 화면을 켜 둔 채 친밀도가 0이 돼도 15초 안에 고양이 방·목록에서 사라짐
   requestAnimationFrame(frame);
-  if(LAB){show('lab');return}const introOnce = () => { try { if (sessionStorage.getItem('jellyPaws.v9.moonWideShown')) return false; sessionStorage.setItem('jellyPaws.v9.moonWideShown', '1'); } catch (e) { } return true; };
+  if(LAB){show('lab');return}
+  if (cafeFromHash() || cafeTakePending()) { if (P() && !(P().stage && P().stage.state === 'play' && !P().stage.settled) && !(P().stage && P().stage.settled)) return enterSalon(); if (!P()) return show('nick'); }   // 카페 QR로 들어옴
+  const introOnce = () => { try { if (sessionStorage.getItem('jellyPaws.v9.moonWideShown')) return false; sessionStorage.setItem('jellyPaws.v9.moonWideShown', '1'); } catch (e) { } return true; };
   if (P() && P().stage && P().stage.state === 'play' && !P().stage.settled) show('play');       // 하던 판이 있으면 그대로 이어서
   else if (P() && P().stage && P().stage.settled) show('result');
   else if (!DB.moonWideSeen && introOnce()) show('intro');                                                              // 실행할 때마다 소개(건너뛰기 가능)
