@@ -453,6 +453,7 @@ for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2a
 }
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
+const GAME_VER='9.9.7';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -493,39 +494,39 @@ ko: {
   missing: '보고 싶어 하는 고양이 {n}마리', coins: '코인', level: '레벨', rank: '직급', streak: '연승',
   useClover: '클로버 사용', cloverOn: '🍀 다음 만남 희귀 확률 UP 적용 중', cloverUsed: '클로버를 사용했어요! 다음 만남의 희귀 확률이 올라가요.',
   rustle: '풀숲이 바스락거려요…', appear: '고양이가 나타났어요!',
-  card_species: '종·무늬', card_rarity: '희귀도', card_diff: '난이도', card_pers: '성격', card_hard: '발톱 단단함', card_tool: '장비', card_cuts: '예상 절단 횟수', card_time: '제한 시간', card_reward: '완주 보상', card_level: '레벨', card_calm: '얌전함',
+  card_diff: '난이도', card_pers: '성격', card_hard: '발톱 단단함', card_tool: '장비', card_cuts: '예상 절단 횟수', card_reward: '완주 보상', card_level: '레벨', card_calm: '얌전함',
   perClaw: '발톱당 {n}회', sec: '{n}초', reward: '{c}코인 + 점수', chooseTool: '장비 선택', challenge: '도전하기!', toSalon: '살롱으로',
-  toolBroken: '고장', unlimited: '무제한', dur: '내구도', power: '절삭력', steady: '흔들림 감소', upg: '강화', notOwned: '미보유',
-  hud_score: '예상 점수', hud_time: '남은 시간', hud_tool: '발톱깎이', hud_pat: '인내심', pass: '패스', otherClaw: '다른 발톱',
+  toolBroken: '고장', unlimited: '무제한', dur: '내구도', power: '절삭력', steady: '흔들림 감소', notOwned: '미보유',
+  hud_score: '예상 점수', hud_pat: '인내심', pass: '패스', otherClaw: '다른 발톱',
   pickToe: '발톱을 다듬을 젤리를 1초 동안 꾹 눌러 주세요', holdMore: '조금 더 꾹…', released: '발톱 고정! 확대합니다', cancelHold: '취소됐어요. 다시 꾹 눌러 주세요',
-  cutHint: '발톱깎이를 발톱에 딸깍 맞추고 클릭/터치로 톡!', rapid: '너무 빨라요! 고양이가 불안해해요', miss: '헛손질!', crack: '톡! 금이 갔어요', clawDone: '깔끔하게 다듬었어요! {s}점', perfect: '퍼펙트!',
+  rapid: '너무 빨라요! 고양이가 불안해해요', miss: '헛손질!', crack: '톡! 금이 갔어요', clawDone: '깔끔하게 다듬었어요! {s}점', perfect: '퍼펙트!',
   warnMove: '움찔!', warnPull: '발을 빼려 해요!', calm: '닭가슴살로 진정 중', blocked: '털실로 방해를 막았어요!',
   hurtMsg: '이 고양이는 당신에게 상처를 입었어요.', timeoutMsg: '시간이 다 되어 고양이가 떠났어요…', patienceMsg: '인내심이 바닥나 고양이가 떠났어요…', skipMsg: '이번 고양이는 그냥 보내 줬어요.',
   toolBrokeMsg: '{t}이(가) 고장 나서 일반 복숭아로 바꿨어요!', passConfirm: '패스하면 이번 판의 점수와 보상은 0이에요. 패스할까요?',
   success: '다섯 발톱 완주!', resScore: '획득 점수', resCoins: '획득 코인', resBox: '{b} 상자 +{c}', resPerfect: '퍼펙트 보너스 +{c}', resGift: '{n}의 선물: 간식 1개', resWear: '장비 마모', resNothing: '점수·코인·상자·선물 모두 0', resNothingHurt: '코인·상자·선물은 받지 못했어요', resHurtScore: '점수 {s}점 (상처를 줘서 감점) · 누적 점수에도 반영돼요',
   highfive: '하이파이브!', adoptQ: '집사가 되어 주시겠어요?', adoptYes: '모시겠습니다!', adoptNo: '다음 만남으로',
-  nameTitle: '이름을 지어 주세요', namePh: '고양이 이름 (최대 12자)', nameSave: '이 이름으로 모시기', nameEmpty: '이름을 입력해 주세요.',
+  nameTitle: '이름을 지어 주세요', 
   careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 40 밑으로 내려가면 빨간색으로 경고하고, 0이 되면 바로 집을 나가요.',
   sortAff: '친밀도순', sortRecent: '최근 교류순', noCats: '아직 모시는 고양이가 없어요. 다섯 발톱을 모두 깎고 80점 이상을 받아 보세요!', memories: '추억 카드', noMem: '추억 카드가 없어요.',
   affinity: '친밀도', lastCare: '마지막으로 돌본 날', remain: '남은 시간', daysTog: '함께한 날 {n}일', metOn: '만난 날', leftOn: '집 나간 날', memDel: '삭제', memDelQ: '‘{n}’ 추억 카드를 삭제하시겠습니까?', memDelWarn: '삭제하면 이 추억 카드는 다시 볼 수 없어요.\n되돌릴 수 없어요.', memDeleted: '‘{n}’ 추억 카드를 삭제했어요', firstName: '처음 지어 준 이름',
   greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
   trustMsg: '{name}{ga} 집사님의 신뢰를 잃고 있어요! 친밀도가 0이 되면 집을 나가요.', mood80: '먼저 다가와 꾹꾹이를 해요', mood50: '편안하게 골골송을 불러요', mood31: '조용히 집사님을 기다려요', mood1: '시무룩한 눈으로 바라봐요', mood0: '현관에서 뒤돌아보고 있어요',
-  waitMsg: '{name}{ga} 집사님을 기다리고 있어요. 오늘은 같이 놀아 줄까요?', doorMsg: '{name}{ga} 작은 가방을 메고 현관에 있어요. {h}시간 안에 안아 주세요.',
+  doorMsg: '{name}{ga} 작은 가방을 메고 현관에 있어요. {h}시간 안에 안아 주세요.',
   leftMsg: '{name}{ga} 작은 가방을 메고 뒤돌아본 뒤 집을 나갔어요. 함께한 추억은 카드로 남았어요.',
   actCall: '이름 부르면 다가오기', actPaw: '발 올리기', actSleep: '품에서 잠들기', newAct: '함께한 날 {n}일! 새 동작 “{a}”을 익혔어요.', learned: '익힌 동작',
   perk: '대표 효과', perk_steady: '흔들림 완화 15%', perk_time: '인내심 감소 속도 완화', perk_coin: '코인 +20%', perk_rare: '희귀 확률 ×1.3', perk_power: '절삭력 +3', perk_block: '첫 방해 차단', perk_precise: '정밀 배율 ×1.1',
   slots: { head: '머리', face: '얼굴', neck: '목', top: '상의', bottom: '하의', back: '등', feet: '발', tail: '꼬리', effect: '효과', bg: '배경' },
-  none: '해제', owned: '보유', cloth: '천', frags: '강화 조각', craft: '천 {n}개로 제작', crafted: '{i}을(를) 제작했어요!',
-  furnLocked: '가구를 골라 자유롭게 꾸며 보세요', furnNew: '새 가구! 집사의 방에 놓아 보세요', dupFurn: '이미 있는 용품 → {c}코인',
-  capsuleDesc: '50코인으로 1회 · 의상 70% / 소모품 18% / 레어 장비 8% / 에픽 3% / 레전더리 1% · 99회 연속 레전더리 미획득 시 다음은 확정', draw: '뽑기 (50코인)', pity: '레전더리 확정까지 {n}회', noCoins: '코인이 부족해요.',
-  got: '{i} 획득!', dupOutfit: '중복 의상 → 15코인 + 천 1개', dupTool: '중복 장비! 공방에서 수리 또는 조각 2개로 교환할 수 있어요.',
-  repair: '수리', fullRepair: '완전 수리', kitRepair: '수리 키트 사용 (+30%)', dupRepair: '중복품으로 완전 수리', dupFrag: '중복품 → 조각 2개', before: '수리 전', after: '수리 후', cost: '비용', equip: '장착', equipped: '장착 중', upgradeBtn: '강화 (+1, 조각 {n})', maxUpg: '최대 강화',
-  wsDesc: '발톱깎이 내구도는 다음 스테이지와 재접속 후에도 남아요. 일반 복숭아는 무료·무제한이에요.', dupList: '중복 장비',
+  none: '해제', owned: '보유', cloth: '천', frags: '강화 조각', 
+  
+  draw: '뽑기 (50코인)', pity: '레전더리 확정까지 {n}회', 
+  got: '{i} 획득!', 
+  repair: '수리', fullRepair: '완전 수리', kitRepair: '수리 키트 사용 (+30%)', dupRepair: '중복품으로 완전 수리', dupFrag: '중복품 → 조각 2개', before: '수리 전', after: '수리 후', cost: '비용', equip: '장착', equipped: '장착 중', maxUpg: '최대 강화',
+  dupList: '중복 장비',
   stats: '누적 기록', totalScore: '누적 점수', best: '최고점', s_success: '성공', s_hurt: '상처', s_timeout: '시간 초과', s_patience: '인내심 소진', s_skip: '건너뛰기', daily: '날짜별 기록', plays: '판',
   ranks: ['견습 집사', '초보 집사', '숙련 집사', '베테랑 집사', '명예 집사', '전설의 집사'],
-  roomNames: '이름', slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
+  updAvail: '새 업데이트(V{v})가 나왔어요!', updNow: '지금 업데이트', updDone: 'V{v}로 업데이트됐어요! ✨', roomNames: '이름', slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
   cafeWelcomeT: '☕ 냥이시대 식구가 놀러 왔어요!', cafeReplay: '{name}{ga} 또 놀러 왔어요!\n이미 우리 집 냥이시대 식구라서, 이번 도전은 기록과 보상 없이 함께 즐기는 놀이예요. 🐾', cafeReplayDone: '☕ {name}{ga} 즐겁게 놀고 갔어요!\n이번 도전은 기록과 보상 없이 즐긴 놀이였어요.\n매장의 QR을 찍으면 언제든 다시 놀 수 있어요.', cafeWelcome: '{name}{ga} 발톱을 깎으러 왔어요.\n다섯 발톱을 잘 깎아 주면 집사님네 식구가 돼요!', cafeSee: '만나러 가기', cafeBusy: '지금 만나고 있는 고양이를 먼저 마무리해 주세요.\n그다음 QR을 다시 찍으면 {name}{ga} 와요.', cafeJoined: '☕ 냥이시대 {name}{ga} 식구가 되었어요!', cafeRetry: '☕ {name}{ga} 아쉬워하며 돌아갔어요.\n매장의 QR을 다시 찍으면 몇 번이든 다시 도전할 수 있어요!',
-  cafeBad: 'QR 코드를 확인하지 못했어요. 매장에 붙은 QR을 다시 찍어 주세요.', cafeOld: '이번 주 QR이 아니에요. 냥이시대에 붙은 이번 주 QR을 찍어 주세요.', cafeGot: '이번 주 식구는 이미 받았어요. 다음 주에 또 놀러 오세요!', cafeHave: '{name}{ga} 벌써 집사님네 식구예요!', cafeNoCrypto: '이 브라우저에서는 QR을 확인할 수 없어요. Chrome이나 Safari로 열어 주세요.',
+  cafeBad: 'QR 코드를 확인하지 못했어요. 매장에 붙은 QR을 다시 찍어 주세요.', cafeOld: '이번 주 QR이 아니에요. 냥이시대에 붙은 이번 주 QR을 찍어 주세요.', cafeNoCrypto: '이 브라우저에서는 QR을 확인할 수 없어요. Chrome이나 Safari로 열어 주세요.',
   kakaoT: '카카오톡 안에서 열렸어요', kakaoD: '카카오톡 안에서는 기록이 평소 브라우저와 따로 저장돼요.\n다른 브라우저로 열어서 받으면 평소 하던 게임에 식구가 들어가요.', kakaoOpen: '다른 브라우저로 열기', kakaoHere: '여기서 받기',
   restoreTitle: '기록이 사라졌나요?', restoreDesc: '예전에 저장해 둔 백업 파일(jelly-paws_….json)을 고르면 고양이와 기록이 그대로 돌아와요.', restoreBtn: '📂 백업 파일로 되살리기',
   bkNudgeT: '기록 지키기 💾', bkNudge: '휴대폰의 인터넷 기록을 지우면 게임 기록도 함께 지워질 수 있어요.\n백업 파일을 저장해 두면 언제든 되살릴 수 있어요.', bkNever: '아직 백업한 적이 없어요.', bkLast: '마지막 백업: {d}', bkSave: '백업 파일 저장', bkLater: '나중에',
@@ -534,7 +535,7 @@ ko: {
   importAs: '다른 이름으로 복원', importReplace: '기존 기록 교체', importDone: '불러오기 완료!', newNickFor: '복원할 새 닉네임', switchNick: '집사 바꾸기', sound: '소리', bgmLabel: '배경음', sfxLabel: '효과음', on: '켜짐', off: '꺼짐',
   storeFail: '저장 실패! 임시 플레이 중', backup: '백업', storeFull: '저장 공간이 부족해 저장하지 못했어요.',
   wall: '벽지', furniture: '가구', roomHint: '가구를 끌어서 배치하세요. 꾸민 고양이들이 놀러 와요.',
-  bagTitle: '가방', itemsLeft: '이번 판 사용 가능 {n}회', itemUsed: '{i} 사용!', noItem: '없어요',
+  bagTitle: '가방', itemUsed: '{i} 사용!', noItem: '없어요',
   farewellTitle: '안녕, 고마웠어', depart: '집 나간 고양이',
   howtoBody: [
     '살롱에서는 매번 다른 고양이를 만나요. 발톱 다섯 개를 모두 다듬고 80점 이상을 받으면 고양이를 모시고 이름을 바꿀 수 있어요.',
@@ -552,7 +553,7 @@ ko: {
   itemDesc: { snack: '인내심 +30', chicken: '3초 진정', yarn: '방해 1회 방어', hourglass: '인내심 +18', magnifier: '발톱 한 개 안내', clover: '다음 만남 희귀 확률 UP', kit: '최대 내구도 30% 회복' },
   tools_: { peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_fairy: '캣닙요정',
-  type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', nipUp: '(캣닙 {a} → {b} 갱신!)',
+  type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
     passive_guard: '별빛 수호', passive_bloom: '오로라 꽃', passiveDesc_guard: '레전더리 기술을 한 판에 1번 자동으로 막아요', passiveDesc_bloom: '안쪽 퍼펙트로 자를 때마다 인내심 +1초', passiveGo_guard: '🌟 별빛 수호! 기술을 막았어요', skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
   skillGo_reveal: '⭐ 3초 동안 진짜 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
   box_: { bronze: '브론즈', silver: '실버', gold: '골드' },
@@ -583,39 +584,39 @@ en: {
   missing: '{n} cat(s) miss you', coins: 'Coins', level: 'Level', rank: 'Rank', streak: 'Streak',
   useClover: 'Use Clover', cloverOn: '🍀 Rare chance UP for next cat', cloverUsed: 'Clover used! The next cat is more likely to be rare.',
   rustle: 'The bushes are rustling…', appear: 'A cat appeared!',
-  card_species: 'Breed · Pattern', card_rarity: 'Rarity', card_diff: 'Difficulty', card_pers: 'Personality', card_hard: 'Claw hardness', card_tool: 'Tool', card_cuts: 'Expected cuts', card_time: 'Time limit', card_reward: 'Clear reward', card_level: 'Level', card_calm: 'Calmness',
+  card_diff: 'Difficulty', card_pers: 'Personality', card_hard: 'Claw hardness', card_tool: 'Tool', card_cuts: 'Expected cuts', card_reward: 'Clear reward', card_level: 'Level', card_calm: 'Calmness',
   perClaw: '{n} per claw', sec: '{n}s', reward: '{c} coins + score', chooseTool: 'Choose tool', challenge: 'Challenge!', toSalon: 'To Salon',
-  toolBroken: 'Broken', unlimited: 'Unlimited', dur: 'Durability', power: 'Power', steady: 'Steadiness', upg: 'Upgrade', notOwned: 'Not owned',
-  hud_score: 'Est. score', hud_time: 'Time', hud_tool: 'Clipper', hud_pat: 'Patience', pass: 'Pass', otherClaw: 'Other claw',
+  toolBroken: 'Broken', unlimited: 'Unlimited', dur: 'Durability', power: 'Power', steady: 'Steadiness', notOwned: 'Not owned',
+  hud_score: 'Est. score', hud_pat: 'Patience', pass: 'Pass', otherClaw: 'Other claw',
   pickToe: 'Press and hold a jelly bean for 1 second', holdMore: 'Keep holding…', released: 'Claw locked! Zooming in', cancelHold: 'Cancelled. Press and hold again',
-  cutHint: 'Line the clipper up on the claw, then click/tap to snip!', rapid: 'Too fast! The cat is getting nervous', miss: 'Missed!', crack: 'Snip! It cracked', clawDone: 'Nicely trimmed! {s} pts', perfect: 'Perfect!',
+  rapid: 'Too fast! The cat is getting nervous', miss: 'Missed!', crack: 'Snip! It cracked', clawDone: 'Nicely trimmed! {s} pts', perfect: 'Perfect!',
   warnMove: 'Twitch!', warnPull: 'Trying to pull away!', calm: 'Calmed by chicken', blocked: 'Yarn blocked the disturbance!',
   hurtMsg: 'This cat got hurt by you.', timeoutMsg: 'Time ran out and the cat left…', patienceMsg: 'Out of patience, the cat left…', skipMsg: 'You passed on this cat.',
   toolBrokeMsg: '{t} broke! Switched to the basic Peach.', passConfirm: 'If you pass, this round\'s score and rewards are 0. Pass?',
   success: 'All five claws done!', resScore: 'Score', resCoins: 'Coins', resBox: '{b} box +{c}', resPerfect: 'Perfect bonus +{c}', resGift: 'Gift from {n}: 1 snack', resWear: 'Tool wear', resNothing: 'Score, coins, boxes and gifts are all 0', resNothingHurt: 'No coins, boxes or gifts this time', resHurtScore: 'Score {s} pts (penalty for hurting) · counts toward your total',
   highfive: 'High five!', adoptQ: 'Will you be my butler?', adoptYes: 'I\'d be honored!', adoptNo: 'Next cat',
-  nameTitle: 'Give a name', namePh: 'Cat name (max 12)', nameSave: 'Welcome home with this name', nameEmpty: 'Please enter a name.',
+  nameTitle: 'Give a name', 
   careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; below 40 it turns red as a warning, and at 0 the cat leaves home right away.',
   sortAff: 'By affinity', sortRecent: 'By recent care', noCats: 'No cats yet. Trim all five claws and give a name!', memories: 'Memory Cards', noMem: 'No memory cards.',
   affinity: 'Affinity', lastCare: 'Last cared', remain: 'Time left', daysTog: '{n} days together', metOn: 'Met on', leftOn: 'Left home on', memDel: 'Delete', memDelQ: 'Delete the memory card of “{n}”?', memDelWarn: 'Once deleted, you can never see this memory card again.\nThis cannot be undone.', memDeleted: 'Deleted the memory card of “{n}”', firstName: 'First name given',
   greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
   trustMsg: '{name} is losing trust in you! At 0 affinity, they will leave home.', mood80: 'Comes over to knead you', mood50: 'Purring comfortably', mood31: 'Quietly waiting for you', mood1: 'Looking at you with sad eyes', mood0: 'Looking back from the doorway',
-  waitMsg: '{name} is waiting for you. Shall we play together today?', doorMsg: '{name} is at the door with a little bag. Hug within {h} hours.',
+  doorMsg: '{name} is at the door with a little bag. Hug within {h} hours.',
   leftMsg: '{name} put on a little bag, looked back once, and left home. Your memories remain as a card.',
   actCall: 'Comes when called', actPaw: 'Paw up', actSleep: 'Sleeps in your arms', newAct: '{n} days together! Learned a new move: “{a}”.', learned: 'Learned moves',
   perk: 'Partner perk', perk_steady: 'Shake −15%', perk_time: 'Slower patience loss', perk_coin: 'Coins +20%', perk_rare: 'Rare chance ×1.3', perk_power: 'Power +3', perk_block: 'Blocks first disturbance', perk_precise: 'Precision ×1.1',
   slots: { head: 'Head', face: 'Face', neck: 'Neck', top: 'Top', bottom: 'Bottom', back: 'Back', feet: 'Feet', tail: 'Tail', effect: 'Effect', bg: 'Background' },
-  none: 'Remove', owned: 'Owned', cloth: 'Cloth', frags: 'Upgrade shards', craft: 'Craft with {n} cloth', crafted: 'Crafted {i}!',
-  furnLocked: 'Choose and arrange your furniture', furnNew: 'New furniture! Place it in your room', dupFurn: 'Already owned → {c} coins',
-  capsuleDesc: '50 coins per pull · Outfit 70% / Consumable 18% / Rare tool 8% / Epic 3% / Legendary 1% · Legendary guaranteed after 99 misses', draw: 'Pull (50 coins)', pity: '{n} pulls to guaranteed Legendary', noCoins: 'Not enough coins.',
-  got: 'Got {i}!', dupOutfit: 'Duplicate outfit → 15 coins + 1 cloth', dupTool: 'Duplicate tool! Use it in the Workshop to repair or trade for 2 shards.',
-  repair: 'Repair', fullRepair: 'Full repair', kitRepair: 'Use repair kit (+30%)', dupRepair: 'Full repair with duplicate', dupFrag: 'Duplicate → 2 shards', before: 'Before', after: 'After', cost: 'Cost', equip: 'Equip', equipped: 'Equipped', upgradeBtn: 'Upgrade (+1, {n} shards)', maxUpg: 'Max upgrade',
-  wsDesc: 'Clipper durability carries across stages and sessions. The basic Peach is free and unlimited.', dupList: 'Duplicate tools',
+  none: 'Remove', owned: 'Owned', cloth: 'Cloth', frags: 'Upgrade shards', 
+  
+  draw: 'Pull (50 coins)', pity: '{n} pulls to guaranteed Legendary', 
+  got: 'Got {i}!', 
+  repair: 'Repair', fullRepair: 'Full repair', kitRepair: 'Use repair kit (+30%)', dupRepair: 'Full repair with duplicate', dupFrag: 'Duplicate → 2 shards', before: 'Before', after: 'After', cost: 'Cost', equip: 'Equip', equipped: 'Equipped', maxUpg: 'Max upgrade',
+  dupList: 'Duplicate tools',
   stats: 'Totals', totalScore: 'Total score', best: 'Best', s_success: 'Success', s_hurt: 'Hurt', s_timeout: 'Timeout', s_patience: 'Out of patience', s_skip: 'Skipped', daily: 'Daily log', plays: 'plays',
   ranks: ['Apprentice Butler', 'Novice Butler', 'Skilled Butler', 'Veteran Butler', 'Honored Butler', 'Legendary Butler'],
-  roomNames: 'Names', slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
+  updAvail: 'A new update (V{v}) is here!', updNow: 'Update now', updDone: 'Updated to V{v}! ✨', roomNames: 'Names', slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
   cafeWelcomeT: '☕ A Nyangisidae cat came to visit!', cafeReplay: '{name} came to visit again!\n{name} is already part of your Nyangisidae family, so this round is just for fun — no records or rewards. 🐾', cafeReplayDone: '☕ {name} had a great time!\nThis round was just for fun, with no records or rewards.\nScan the café QR code any time to play again.', cafeWelcome: '{name} came for a claw trim.\nTrim all five claws well and {name} will join your family!', cafeSee: 'Go meet', cafeBusy: 'Please finish with the cat you are meeting now.\nThen scan the QR code again and {name} will come.', cafeJoined: '☕ Nyangisidae {name} joined your family!', cafeRetry: '☕ {name} went home a little sad.\nScan the QR code in the café again to try as many times as you like!',
-  cafeBad: 'Could not read this QR code. Please scan the QR code in the café again.', cafeOld: 'This is not this week\'s QR code. Please scan this week\'s code at Nyangisidae.', cafeGot: 'You already welcomed this week\'s cat. Come again next week!', cafeHave: '{name} is already part of your family!', cafeNoCrypto: 'This browser cannot check the QR code. Please open it in Chrome or Safari.',
+  cafeBad: 'Could not read this QR code. Please scan the QR code in the café again.', cafeOld: 'This is not this week\'s QR code. Please scan this week\'s code at Nyangisidae.', cafeNoCrypto: 'This browser cannot check the QR code. Please open it in Chrome or Safari.',
   kakaoT: 'Opened inside KakaoTalk', kakaoD: 'Inside KakaoTalk, records are saved separately from your usual browser.\nOpen it in another browser so the cat joins your usual game.', kakaoOpen: 'Open in another browser', kakaoHere: 'Get it here',
   restoreTitle: 'Lost your records?', restoreDesc: 'Pick a backup file you saved before (jelly-paws_….json) and your cats and records come back.', restoreBtn: '📂 Restore from backup file',
   bkNudgeT: 'Protect your records 💾', bkNudge: 'Clearing your phone\'s browsing data can also erase your game records.\nSave a backup file so you can restore them anytime.', bkNever: 'You have not made a backup yet.', bkLast: 'Last backup: {d}', bkSave: 'Save backup file', bkLater: 'Later',
@@ -624,7 +625,7 @@ en: {
   importAs: 'Restore under another name', importReplace: 'Replace existing', importDone: 'Loaded!', newNickFor: 'New nickname to restore as', switchNick: 'Switch butler', sound: 'Sound', bgmLabel: 'Music', sfxLabel: 'SFX', on: 'On', off: 'Off',
   storeFail: 'Save failed! Temporary play', backup: 'Backup', storeFull: 'Storage is full; could not save.',
   wall: 'Wallpaper', furniture: 'Furniture', roomHint: 'Drag furniture to place it. Your dressed-up cats come to play.',
-  bagTitle: 'Bag', itemsLeft: '{n} uses left this round', itemUsed: 'Used {i}!', noItem: 'None',
+  bagTitle: 'Bag', itemUsed: 'Used {i}!', noItem: 'None',
   farewellTitle: 'Goodbye, thank you', depart: 'Left home',
   howtoBody: [
     'Meet a different cat each time. Trim all five claws and score at least 80 to adopt and rename the cat.',
@@ -642,7 +643,7 @@ en: {
   itemDesc: { snack: 'Patience +30', chicken: 'Calm for 3s', yarn: 'Blocks 1 disturbance', hourglass: 'Patience +18', magnifier: 'Guide for one claw', clover: 'Rare chance UP next', kit: 'Restore 30% durability' },
   tools_: { peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_fairy: 'Fairy',
-  type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', nipUp: '(Catnip {a} → {b}!)',
+  type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
     passive_guard: 'Starlight Guard', passive_bloom: 'Aurora Bloom', passiveDesc_guard: 'Blocks one legendary trick per round automatically', passiveDesc_bloom: '+1s patience for every deep perfect cut', passiveGo_guard: '🌟 Starlight Guard blocked it!', skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
   skillGo_reveal: '⭐ The real quick shows for 3s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
   box_: { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
@@ -673,39 +674,39 @@ ja: {
   missing: '会いたがっている猫 {n}匹', coins: 'コイン', level: 'レベル', rank: '称号', streak: '連勝',
   useClover: 'クローバーを使う', cloverOn: '🍀 次の出会いのレア確率UP中', cloverUsed: 'クローバーを使ったよ！次の出会いのレア確率がアップ。',
   rustle: '草むらがガサガサ…', appear: '猫が現れた！',
-  card_species: '種類・模様', card_rarity: 'レア度', card_diff: '難易度', card_pers: '性格', card_hard: 'ツメの硬さ', card_tool: '道具', card_cuts: '予想カット数', card_time: '制限時間', card_reward: '完走報酬', card_level: 'レベル', card_calm: 'おとなしさ',
+  card_diff: '難易度', card_pers: '性格', card_hard: 'ツメの硬さ', card_tool: '道具', card_cuts: '予想カット数', card_reward: '完走報酬', card_level: 'レベル', card_calm: 'おとなしさ',
   perClaw: 'ツメ1本{n}回', sec: '{n}秒', reward: '{c}コイン＋スコア', chooseTool: '道具をえらぶ', challenge: 'チャレンジ！', toSalon: 'サロンへ',
-  toolBroken: '故障', unlimited: '無制限', dur: '耐久度', power: '切れ味', steady: 'ブレ軽減', upg: '強化', notOwned: '未所持',
-  hud_score: '予想スコア', hud_time: '残り時間', hud_tool: 'ツメ切り', hud_pat: 'がまん', pass: 'パス', otherClaw: '別のツメ',
+  toolBroken: '故障', unlimited: '無制限', dur: '耐久度', power: '切れ味', steady: 'ブレ軽減', notOwned: '未所持',
+  hud_score: '予想スコア', hud_pat: 'がまん', pass: 'パス', otherClaw: '別のツメ',
   pickToe: 'お手入れする肉球を1秒ぎゅっと押してね', holdMore: 'もうちょっと…', released: 'ツメ固定！拡大します', cancelHold: 'キャンセル。もう一度押してね',
-  cutHint: '爪切りを爪にカチッと合わせて、クリック/タップでちょん！', rapid: '速すぎ！猫が不安がってるよ', miss: '空振り！', crack: 'ちょん！ひびが入った', clawDone: 'きれいに整えた！{s}点', perfect: 'パーフェクト！',
+  rapid: '速すぎ！猫が不安がってるよ', miss: '空振り！', crack: 'ちょん！ひびが入った', clawDone: 'きれいに整えた！{s}点', perfect: 'パーフェクト！',
   warnMove: 'ぴくっ！', warnPull: '足を引っこめそう！', calm: 'ささみで落ち着き中', blocked: '毛糸でじゃまを防いだ！',
   hurtMsg: 'この猫はあなたにケガをさせられました。', timeoutMsg: '時間切れで猫は帰ってしまった…', patienceMsg: 'がまんの限界で猫は帰ってしまった…', skipMsg: '今回の猫はパスしました。',
   toolBrokeMsg: '{t}が壊れたので、ふつうのピーチに切り替えたよ！', passConfirm: 'パスするとこの回のスコアと報酬は0になります。パスしますか？',
   success: '5本ぜんぶ完走！', resScore: '獲得スコア', resCoins: '獲得コイン', resBox: '{b}ボックス +{c}', resPerfect: 'パーフェクトボーナス +{c}', resGift: '{n}からのプレゼント：おやつ1個', resWear: '道具の摩耗', resNothing: 'スコア・コイン・ボックス・プレゼントはすべて0', resNothingHurt: 'コイン・ボックス・プレゼントはもらえませんでした', resHurtScore: 'スコア {s}点（ケガをさせた減点）・累計スコアにも反映されます',
   highfive: 'ハイタッチ！', adoptQ: 'しもべになってくれますか？', adoptYes: 'お仕えします！', adoptNo: '次の出会いへ',
-  nameTitle: '名前をつけてね', namePh: '猫の名前（12文字まで）', nameSave: 'この名前でお迎え', nameEmpty: '名前を入力してね。',
+  nameTitle: '名前をつけてね', 
   careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、40未満で赤く警告され、0になるとすぐ家を出ていきます。',
   sortAff: '親密度順', sortRecent: '最近のお世話順', noCats: 'まだ猫さまがいません。5本ぜんぶ整えて名前をつけてね！', memories: '思い出カード', noMem: '思い出カードはありません。',
   affinity: '親密度', lastCare: '最後にお世話した日', remain: '残り時間', daysTog: 'いっしょに{n}日', metOn: '出会った日', leftOn: '家出した日', memDel: '削除', memDelQ: '「{n}」の思い出カードを削除しますか？', memDelWarn: '削除するとこの思い出カードは二度と見られません。\n元に戻せません。', memDeleted: '「{n}」の思い出カードを削除しました', firstName: 'はじめての名前',
   greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
   trustMsg: '{name}がしもべさんへの信頼をなくしかけています！親密度0で家を出ていきます。', mood80: '自分から来てふみふみ', mood50: 'ごろごろご機嫌', mood31: '静かに待っている', mood1: 'しょんぼりした目', mood0: '玄関でふり返っている',
-  waitMsg: '{name}がしもべさんを待っています。今日はいっしょに遊ぶ？', doorMsg: '{name}が小さなかばんを背負って玄関にいます。{h}時間以内にぎゅっとしてね。',
+  doorMsg: '{name}が小さなかばんを背負って玄関にいます。{h}時間以内にぎゅっとしてね。',
   leftMsg: '{name}は小さなかばんを背負い、ふり返ってから家を出ていきました。思い出はカードに残ります。',
   actCall: '名前を呼ぶと来る', actPaw: 'お手', actSleep: '腕の中でおやすみ', newAct: 'いっしょに{n}日！新しいしぐさ「{a}」を覚えたよ。', learned: '覚えたしぐさ',
   perk: '相棒効果', perk_steady: 'ブレ15%軽減', perk_time: 'がまんが減りにくい', perk_coin: 'コイン+20%', perk_rare: 'レア確率×1.3', perk_power: '切れ味+3', perk_block: '最初のじゃまを防ぐ', perk_precise: '精密倍率×1.1',
   slots: { head: '頭', face: '顔', neck: '首', top: 'トップス', bottom: 'ボトムス', back: '背中', feet: '足', tail: 'しっぽ', effect: 'エフェクト', bg: '背景' },
-  none: 'はずす', owned: '所持', cloth: '布', frags: '強化のかけら', craft: '布{n}枚で作る', crafted: '{i}を作ったよ！',
-  furnLocked: '家具を選んで飾ろう', furnNew: '新しい家具！部屋に置いてみよう', dupFurn: 'もう持っているグッズ → {c}コイン',
-  capsuleDesc: '1回50コイン・衣装70% / 消耗品18% / レア道具8% / エピック3% / レジェンダリー1%・99回連続でレジェンダリーなしなら次は確定', draw: '引く（50コイン）', pity: 'レジェンダリー確定まで{n}回', noCoins: 'コインが足りないよ。',
-  got: '{i} ゲット！', dupOutfit: '衣装ダブり → 15コイン＋布1枚', dupTool: '道具ダブり！工房で修理か、かけら2個に交換できるよ。',
-  repair: '修理', fullRepair: '完全修理', kitRepair: '修理キットを使う(+30%)', dupRepair: 'ダブりで完全修理', dupFrag: 'ダブり → かけら2個', before: '修理前', after: '修理後', cost: '費用', equip: '装備', equipped: '装備中', upgradeBtn: '強化 (+1・かけら{n})', maxUpg: '最大強化',
-  wsDesc: 'ツメ切りの耐久度は次のステージや再起動後も残ります。ふつうのピーチは無料・無制限です。', dupList: 'ダブり道具',
+  none: 'はずす', owned: '所持', cloth: '布', frags: '強化のかけら', 
+  
+  draw: '引く（50コイン）', pity: 'レジェンダリー確定まで{n}回', 
+  got: '{i} ゲット！', 
+  repair: '修理', fullRepair: '完全修理', kitRepair: '修理キットを使う(+30%)', dupRepair: 'ダブりで完全修理', dupFrag: 'ダブり → かけら2個', before: '修理前', after: '修理後', cost: '費用', equip: '装備', equipped: '装備中', maxUpg: '最大強化',
+  dupList: 'ダブり道具',
   stats: '累計記録', totalScore: '累計スコア', best: '最高点', s_success: '成功', s_hurt: 'ケガ', s_timeout: '時間切れ', s_patience: 'がまん切れ', s_skip: 'スキップ', daily: '日別記録', plays: '回',
   ranks: ['見習いしもべ', '新米しもべ', '熟練しもべ', 'ベテランしもべ', '名誉しもべ', '伝説のしもべ'],
-  roomNames: '名前', slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
+  updAvail: '新しいアップデート(V{v})があります！', updNow: '今すぐ更新', updDone: 'V{v}に更新しました！✨', roomNames: '名前', slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
   cafeWelcomeT: '☕ ニャンイシデの家族が遊びに来た！', cafeReplay: '{name}がまた遊びに来ました！\nもうニャンイシデの家族なので、今回は記録もごほうびもない、楽しむためのあそびです。🐾', cafeReplayDone: '☕ {name}は楽しく遊んで帰りました！\n今回は記録もごほうびもない、あそびの挑戦でした。\nお店のQRを読み取れば、いつでもまた遊べます。', cafeWelcome: '{name}が爪切りに来ました。\n5本の爪を上手に切ってあげると、おうちの家族になります！', cafeSee: '会いに行く', cafeBusy: 'いま会っている猫を先に終わらせてね。\nそのあとQRをもう一度読み取ると{name}が来ます。', cafeJoined: '☕ ニャンイシデの{name}が家族になりました！', cafeRetry: '☕ {name}は少しさみしそうに帰りました。\nお店のQRをもう一度読み取れば、何回でも再挑戦できます！',
-  cafeBad: 'QRコードを確認できませんでした。お店のQRをもう一度読み取ってください。', cafeOld: '今週のQRではありません。ニャンイシデの今週のQRを読み取ってください。', cafeGot: '今週の家族はもう迎えました。来週また遊びに来てね！', cafeHave: '{name}はもうおうちの家族です！', cafeNoCrypto: 'このブラウザではQRを確認できません。ChromeかSafariで開いてください。',
+  cafeBad: 'QRコードを確認できませんでした。お店のQRをもう一度読み取ってください。', cafeOld: '今週のQRではありません。ニャンイシデの今週のQRを読み取ってください。', cafeNoCrypto: 'このブラウザではQRを確認できません。ChromeかSafariで開いてください。',
   kakaoT: 'カカオトークの中で開きました', kakaoD: 'カカオトークの中では、記録がいつものブラウザとは別に保存されます。\n別のブラウザで開いて受け取ると、いつものゲームに家族が入ります。', kakaoOpen: '別のブラウザで開く', kakaoHere: 'ここで受け取る',
   restoreTitle: '記録が消えましたか？', restoreDesc: '前に保存したバックアップファイル（jelly-paws_….json）を選ぶと、猫と記録が元に戻ります。', restoreBtn: '📂 バックアップから復元',
   bkNudgeT: '記録を守ろう 💾', bkNudge: 'スマホの閲覧履歴を消すと、ゲームの記録も消えることがあります。\nバックアップファイルを保存しておけば、いつでも復元できます。', bkNever: 'まだバックアップしていません。', bkLast: '最後のバックアップ：{d}', bkSave: 'バックアップを保存', bkLater: 'あとで',
@@ -714,7 +715,7 @@ ja: {
   importAs: '別の名前で復元', importReplace: '既存の記録を置き換え', importDone: '読み込み完了！', newNickFor: '復元する新しいニックネーム', switchNick: 'しもべを切り替え', sound: 'サウンド', bgmLabel: 'BGM', sfxLabel: '効果音', on: 'オン', off: 'オフ',
   storeFail: '保存失敗！一時プレイ中', backup: 'バックアップ', storeFull: '保存容量が足りず保存できませんでした。',
   wall: '壁紙', furniture: '家具', roomHint: '家具をドラッグして配置してね。おめかしした猫たちが遊びに来るよ。',
-  bagTitle: 'かばん', itemsLeft: 'この回あと{n}回使える', itemUsed: '{i}を使った！', noItem: 'なし',
+  bagTitle: 'かばん', itemUsed: '{i}を使った！', noItem: 'なし',
   farewellTitle: 'さよなら、ありがとう', depart: '家出した猫',
   howtoBody: [
     'サロンでは毎回違う猫に出会えます。爪を5本すべて整えて80点以上なら、猫を迎えて名前を変えられます。',
@@ -732,7 +733,7 @@ ja: {
   itemDesc: { snack: 'がまん+30', chicken: '3秒おちつく', yarn: 'じゃまを1回防ぐ', hourglass: 'がまん+18', magnifier: 'ツメ1本を案内', clover: '次の出会いのレア確率UP', kit: '最大耐久度の30%回復' },
   tools_: { peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_fairy: '妖精',
-  type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', nipUp: '（またたび {a} → {b} 更新！）',
+  type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
     passive_guard: '星のまもり', passive_bloom: 'オーロラの花', passiveDesc_guard: 'レジェンドの技を1回だけ自動でふせぐよ', passiveDesc_bloom: '奥でパーフェクトするたびにがまん+1秒', passiveGo_guard: '🌟 星のまもり！技をふせいだ', skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
   skillGo_reveal: '⭐ 3秒間、本当のピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
   box_: { bronze: 'ブロンズ', silver: 'シルバー', gold: 'ゴールド' },
@@ -2497,7 +2498,7 @@ function cafeFromHash() {   // 주소의 #cafe=코드 를 꺼내 기억하고, �
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
   return true;
 }
-async function cafeRedeem(p, code) {   // 결과: { ok, cat } 또는 { err: 'bad' | 'old' | 'got' | 'have' | 'crypto' }
+async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 { err: 'bad' | 'old' | 'busy' | 'crypto' }
   if (!p) return { err: 'bad' };
   if (!(window.crypto && crypto.subtle)) return { err: 'crypto' };
   const h = await cafeHash(String(code || '').toUpperCase());
@@ -2529,7 +2530,7 @@ function cafeCheck() {   // 살롱에 들어왔을 때: QR로 받은 코드가 �
   const code = cafeTakePending(), p = P(); if (!code || !p) return false;
   const run = () => { cafeClearPending(); cafeRedeem(P(), code).then(r => {
     if (r.ok) return cafeWelcome(r.stage);
-    const msg = { bad: 'cafeBad', old: 'cafeOld', got: 'cafeGot', have: 'cafeHave', crypto: 'cafeNoCrypto', busy: 'cafeBusy' }[r.err] || 'cafeBad';
+    const msg = { bad: 'cafeBad', old: 'cafeOld', crypto: 'cafeNoCrypto', busy: 'cafeBusy' }[r.err] || 'cafeBad';
     modal(`<p style="text-align:center;white-space:pre-line">☕ ${t(msg, nameP(r.name || ''))}</p><div class="row c"><button class="btn" id="cfOk">${t('close')}</button></div>`, b => { $('#cfOk', b).onclick = closeModal; });
   }).catch(() => toast(t('cafeBad'))); };
   if (/KAKAOTALK/i.test(navigator.userAgent)) {   // 카카오톡 안 브라우저는 저장 공간이 따로라서 먼저 안내
@@ -2647,7 +2648,6 @@ function equipTool(p, id) { if (!p.tools[id].own || toolBroken(p, id)) return fa
 /* =====================================================================
    장식 그리기 (꽃·별·구름·하트)
    ===================================================================== */
-function decoFlower(c, x, y, r, col) { for (let k = 0; k < 5; k++) { c.beginPath(); c.fillStyle = col; c.arc(x + Math.cos(k * 1.256) * r, y + Math.sin(k * 1.256) * r, r * 0.8, 0, 7); c.fill(); } c.beginPath(); c.fillStyle = '#ffcf5a'; c.arc(x, y, r * 0.6, 0, 7); c.fill(); }
 function decoStar(c, x, y, r, col) { c.fillStyle = col; starPath(c, x, y, r); c.fill(); }
 function decoCloud(c, x, y, s) { c.fillStyle = '#ffffff'; [[0, 0, 1], [0.9, -0.3, 0.8], [1.7, 0, 0.75], [0.8, 0.25, 0.9]].forEach(([a, b, r]) => { c.beginPath(); c.arc(x + a * s, y + b * s, r * s, 0, 7); c.fill(); }); }
 function decoHeart(c, x, y, s, col) { c.fillStyle = col; heartPath(c, x, y, s); c.fill(); }
@@ -2674,25 +2674,6 @@ const DOT = 3;   // 장면 캔버스: CSS 3px = 1도트
 const PXL = { cv: null, g: null, t: null };
 function pxBuf(key, bw, bh) { if (!PXL[key]) { const cv = document.createElement('canvas'); PXL[key] = { cv, g: cv.getContext('2d', { willReadFrequently: true }) }; } const B = PXL[key]; if (B.cv.width !== bw || B.cv.height !== bh) { B.cv.width = bw; B.cv.height = bh; } return B; }
 // draw(g)를 저해상도 버퍼(1도트 = 메인 k픽셀)에 그린 뒤 확대. 글자는 또렷하게 따로 얹는다
-function pixelRender(main, W, H, k, draw) {
-  const bw = Math.max(1, Math.ceil(W / k)), bh = Math.max(1, Math.ceil(H / k)), B = pxBuf('play', bw, bh), g = B.g;
-  const proto = CanvasRenderingContext2D.prototype;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = true; g.clearRect(0, 0, bw, bh);
-  const texts = [];
-  const rec = fn => function (s, x, y, mw) { const m = g.getTransform(); texts.push({ fn, s, x, y, mw, m, font: g.font, fs: g.fillStyle, ss: g.strokeStyle, lw: g.lineWidth, ta: g.textAlign, tb: g.textBaseline, a: g.globalAlpha }); };
-  g.fillText = rec('fillText'); g.strokeText = rec('strokeText');
-  g.setTransform = function (a, b, c, d, e, f) { proto.setTransform.call(g, a / k, b / k, c / k, d / k, e / k, f / k); };
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  try { draw(g); } finally { delete g.fillText; delete g.strokeText; delete g.setTransform; }
-  crisp(g, bw, bh, false);
-  main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.imageSmoothingEnabled = false; main.clearRect(0, 0, W, H); main.drawImage(B.cv, 0, 0, bw * k, bh * k);
-  for (const T of texts) {
-    const m = T.m; main.setTransform(m.a * k, m.b * k, m.c * k, m.d * k, m.e * k, m.f * k);
-    main.font = T.font; main.fillStyle = T.fs; main.strokeStyle = T.ss; main.lineWidth = T.lw; main.textAlign = T.ta; main.textBaseline = T.tb; main.globalAlpha = T.a;
-    if (T.mw === undefined) main[T.fn](T.s, T.x, T.y); else main[T.fn](T.s, T.x, T.y, T.mw);
-  }
-  main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1;
-}
 // 이미 그려진 장면 캔버스를 제자리에서 도트화
 function gridOf(cv) { return cv && cv.classList && cv.classList.contains('dotcv') ? Math.max(2, Math.round(DOT * Math.min(2, window.devicePixelRatio || 1))) : 1; }
 function pixelateCanvas(cv) {
@@ -2911,7 +2892,29 @@ async function installApp(){
  toast(ios?gardenText('사파리 아래쪽 공유 버튼(□↑) → \'홈 화면에 추가\'를 눌러 주세요.','In Safari, tap the Share button (□↑) at the bottom → \'Add to Home Screen\'.','Safari下の共有ボタン(□↑) →「ホーム画面に追加」を押してね。')
   :gardenText('브라우저 메뉴(⋮)에서 \'앱 설치\' 또는 \'홈 화면에 추가\'를 눌러 주세요.','Open the browser menu (⋮) and choose \'Install app\' or \'Add to Home screen\'.','ブラウザのメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を押してね。'),6000)
 }
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))
+/* ---------- 업데이트 알림 ----------
+   켤 때 인터넷이 되면 늘 새 버전으로 열린다(서비스 워커가 먼저 새 파일을 받아 옴).
+   게임을 켜 둔 동안 새 버전이 올라오면 알림을 띄우고, 버튼 하나로 바로 업데이트한다. */
+const Upd={shown:null,last:0}
+function updBanner(v){
+  if(Upd.shown===v)return;Upd.shown=v;const old=$('#updBar');if(old)old.remove()
+  const d=document.createElement('div');d.id='updBar';d.className='card mint';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;width:min(92vw,380px);display:flex;gap:8px;align-items:center;box-shadow:0 4px 0 #68414c'
+  d.innerHTML=`<div style="flex:1;font-weight:700;font-size:14px">✨ ${esc(t('updAvail',{v}))}</div><button class="btn sm pink" id="updGo">${t('updNow')}</button><button class="btn sm" id="updX">✕</button>`
+  document.body.appendChild(d)
+  $('#updGo',d).onclick=()=>{try{saveDB()}catch(e){}const go=()=>location.reload();if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}).finally(go);else go()}
+  $('#updX',d).onclick=()=>d.remove()
+}
+async function updCheck(force){
+  if(LAB||!/^https?:$/.test(location.protocol)||!navigator.onLine)return
+  if(!force&&Date.now()-Upd.last<5*60*1000)return;Upd.last=Date.now()
+  try{const txt=await (await fetch('./index.html?upd='+Date.now(),{cache:'no-store'})).text();const m=txt.match(/const GAME_VER='([0-9.]+)'/);if(m&&m[1]!==GAME_VER)updBanner(m[1])}catch(e){}
+}
+if(!LAB){
+  try{const k='jellyPaws.ver',before=localStorage.getItem(k);if(before&&before!==GAME_VER)setTimeout(()=>toast(t('updDone',{v:GAME_VER})),1200);localStorage.setItem(k,GAME_VER)}catch(e){}
+  setTimeout(()=>updCheck(true),8000);setInterval(()=>updCheck(true),30*60*1000)
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck(false)})
+}
 const gardenPractice=()=>gardenText("젤리 연습장","Practice","練習モード")
 SCREENS.title={render(el){
  el.classList.add('center')
@@ -3764,7 +3767,6 @@ function cut9(power,tier,r,hard,type,mult,master=false){
 }
 function capHits(tier,r,up=0){return Math.max(r>=3?2:1,Math.round(CONFIG.basicDeep.hits[r]*CONFIG.capRatio[tier]*100/forgeScale[up||0]))}   // 어떤 자리든 이 횟수 안에 잘린다(기본 × 등급 배율 capRatio ÷ 강화 배율, +10이면 절반)
 function depthMin(){return Math.min(...CONFIG.scoreMult.map(x=>x[1]))}
-function depthMax(){return Math.max(...CONFIG.scoreMult.map(x=>x[1]))}
 function master9(p,id){return CONFIG.tools[id].tier>=3&&p.tools[id].up===10&&wearMul(p,id)===1}
 function preview9(p,id,r,h){
  const damage=k=>cut9(effPower(p,id,0),CONFIG.tools[id].tier,r,h,toolType(id),k,master9(p,id))
@@ -5197,7 +5199,7 @@ function setLang(l) {
    도트 글자: 화면의 모든 글자를 단어 단위 작은 캔버스에 그린 뒤 번짐(안티앨리어싱)을 지워
    픽셀 글꼴처럼 보이게 한다. 큰 글자(19px 이상)는 2배 굵은 도트. 원래 글자는 화면 낭독기용으로 숨겨 둔다.
    ===================================================================== */
-const PXT = { cache: new Map(), pending: new Set(), raf: 0 };
+const PXT = { cache: new Map() };
 function pxWord(word, cs) {
   const fs = parseFloat(cs.fontSize) || 15, k = fs >= 19 ? 2 : 1, dpr = Math.min(2, window.devicePixelRatio || 1);
   const fam = cs.fontFamily, wt = Math.max(700, parseInt(cs.fontWeight) || 700), col = cs.color;
@@ -5234,15 +5236,6 @@ function pixelizeText(root) {
     }
     wrap.appendChild(vis); tn.replaceWith(wrap);
   }
-}
-function schedulePixelText(node) {
-  PXT.pending.add(node);
-  if (!PXT.raf) PXT.raf = requestAnimationFrame(() => { PXT.raf = 0; const list = Array.from(PXT.pending); PXT.pending.clear(); list.forEach(n => pixelizeText(n.nodeType === 3 ? n.parentElement : n)); });
-}
-function startPixelText() {
-  const app = $('#app'); pixelizeText(app);
-  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') { if (!m.target.parentElement || !m.target.parentElement.closest('.pxt')) schedulePixelText(m.target); continue; } m.addedNodes.forEach(n => { if (n.nodeType === 3 || (n.nodeType === 1 && !n.classList.contains('pxt'))) schedulePixelText(n); }); } })
-    .observe(app, { childList: true, subtree: true, characterData: true });
 }
 /* 메뉴 도트 아이콘: 24×20 작은 캔버스에 그리고 번짐을 지워 2배로 또렷하게 키운다 */
 function paintMenuIcons(root) {
