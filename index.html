@@ -50,6 +50,11 @@ h2{font-size:21px}
 .card.pink{background:#fff0f4}.card.mint{background:#effcf5}.card.lav{background:#f6f1ff}
 .muted{opacity:.75;font-size:13px}
 .card.cafeCard{background:#f7f0ff;border:2px solid #b99ae6}.card.cafeHead{background:#efe4ff;border:2px solid #b99ae6}.cafeNow{color:#7a45c0;font-weight:800;margin-top:4px}.tabs .cafeTabBtn{border-color:#b99ae6;color:#7a45c0}.tabs .cafeTabBtn.on{background:#d9c4f7}
+.cafeTitle{display:inline-block;position:relative;font-weight:900;font-size:12px;padding:1px 10px;margin:1px;border-radius:999px;border:2px solid #b99ae6;color:#7a45c0;background:linear-gradient(110deg,#efe4ff 0%,#efe4ff 35%,#fff4b8 48%,#ffffff 50%,#fff4b8 52%,#efe4ff 65%,#efe4ff 100%);background-size:260% 100%;animation:cafeShine 2.2s linear infinite;box-shadow:0 0 6px #d9c4f7}
+.cafeTitle::before,.cafeTitle::after{content:'✦';position:absolute;color:#f5c542;font-size:11px;animation:cafeTw 1.3s ease-in-out infinite}.cafeTitle::before{left:-5px;top:-8px}.cafeTitle::after{right:-4px;bottom:-7px;animation-delay:.65s}
+.cafeName{animation:cafeGlow 2.2s ease-in-out infinite}
+@keyframes cafeShine{from{background-position:100% 0}to{background-position:-160% 0}}@keyframes cafeTw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}@keyframes cafeGlow{0%,100%{box-shadow:0 0 0 #d9c4f7}50%{box-shadow:0 0 8px #c7a6f2}}
+@media (prefers-reduced-motion:reduce){.cafeTitle,.cafeTitle::before,.cafeTitle::after,.cafeName{animation:none}}
 .cafeName{display:inline-block;color:#7a45c0;background:#efe4ff;border:2px solid #b99ae6;border-radius:999px;padding:0 7px;font-weight:900;font-size:.85em;vertical-align:middle}
 .tag{display:inline-block;border:2px solid var(--brown);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;background:#fff;margin:1px}
 .r-common{background:#f1ece4}.r-rare{background:#cfe8ff}.r-epic{background:#e3d0ff}.r-legendary{background:#ffe08a}.r-mystic{background:#b8f0e8}.r-secret{background:linear-gradient(90deg,#ffd0e0,#d6c8ff,#c8f7ff)}.r-eternal{background:linear-gradient(90deg,#ffe08a,#ffc0e0,#b8f0ff,#d8ffb8)}
@@ -2085,8 +2090,9 @@ function catAff(c, now) {
 }
 function catZeroAt(c) { return c.lastInteract + (CONFIG.aff.graceDays + Math.ceil(c.baseAff / CONFIG.aff.perDay)) * DAY; }
 function catState(c, now) {
-  if (c.left) return { aff: 0, status: 'left' };
+  if (c.left && !isCafeCat(c)) return { aff: 0, status: 'left' };
   const aff = catAff(c, now), z = catZeroAt(c), leave = z + CONFIG.aff.doorHours * HOUR;
+  if (isCafeCat(c)) return { aff: Math.max(0, aff), status: 'ok', remain: Math.max(0, z - now), zeroAt: z, leaveAt: Infinity };   // 냥이시대 식구는 한 번 오면 집을 나가지 않는다(친밀도가 낮으면 시무룩할 뿐)
   if (aff <= 0) return { aff: 0, status: now >= leave ? 'left' : 'door', remain: leave - now, zeroAt: z, leaveAt: leave };
   const status = aff < CONFIG.aff.warn ? 'warn' : 'ok';   // 40 미만: 신뢰를 잃는 중
   return { aff, status, remain: z - now, zeroAt: z, leaveAt: leave };
@@ -2096,7 +2102,8 @@ function moodText(aff, status) { if (status === 'door') return t('mood0'); if (a
 function processDepartures(p) {
   const now = nowEff(p); let changed = false;
   for (const c of p.cats) {
-    if (c.left) continue; const st = catState(c, now);
+    if (isCafeCat(c) && c.left) { c.left = false; c.leftAt = null; changed = true; }   // 혹시 예전에 나간 걸로 저장된 냥이시대 식구는 되돌린다
+    if (c.left || isCafeCat(c)) continue; const st = catState(c, now);
     if (st.status === 'left') { c.left = true; c.leftAt = st.leaveAt; c.farewellShown = false; changed = true; if (p.rep === c.id) { p.rep = null; p.notices.push('repGone'); } }
   }
   return changed;
@@ -2450,7 +2457,11 @@ const CAFE_WEEKS = [
 const CAFE_INFO = {   // 카페 고양이 이름·소개
   mocha: { name: N('모카', 'Mocha', 'モカ'), intro: N('블루 바이 스코티시 폴드 · 접힌 귀, 동그란 호박색 눈, 통통한 몸', 'Blue bicolor Scottish Fold · folded ears, round amber eyes, chubby', 'ブルーバイカラーのスコティッシュフォールド・折れ耳、丸い琥珀色の目、ぽっちゃり') }
 };
-const CAFE_RARITY = 1;   // 냥이시대 식구들은 모두 레어 난이도로 고정
+const CAFE_RARITY = 1;   // 냥이시대 식구들의 실제 난이도: 레어(발톱 강도·흔들림·보상 모두 레어 기준)
+const CAFE_TITLE = N('냥이시대 식구', 'Nyangisidae Family', 'ニャンイシデの家族');   // 냥이시대 특별 칭호
+function cafeTitle() { return CAFE_TITLE[LANG] || CAFE_TITLE.ko; }
+function rarLabel(r, cafe) { return cafe ? '✨ ' + cafeTitle() : tsub('rar', RARITIES[r]); }   // 등급 글자: 냥이시대 식구는 등급 대신 특별 칭호
+function rarTagOf(r, cafe) { return cafe ? `<span class="cafeTitle">✨ ${cafeTitle()}</span>` : rarTag(r); }   // 반짝이는 칭호 배지
 const CAFE_PENDING_KEY = 'jellyPaws.cafePending';   // QR로 들어온 코드(이번 접속 동안만, 받으면 지운다)
 function cafeActive(now) {   // 지금 받을 수 있는 고양이: 시작한 것 중 가장 최근 것(끝 날짜가 있으면 그날까지)
   const d = localDate(now || Clock.now());
@@ -3141,7 +3152,7 @@ SCREENS.encounter = {
     const p = P(), st = p && p.stage; if (!st) return show('salon');
     el.classList.add('center');
     el.innerHTML = `<canvas class="fullcv dotcv" id="encCv"></canvas><div class="typing" id="encTxt" style="text-align:center">${t('rustle')}</div><button class="btn sm pink" id="encSkip">${t('skip')}</button>`;
-    const cv = $('#encCv', el), c = cv.getContext('2d'); const t0 = performance.now(); const r = st.rarity; el.classList.add(r>=3?'lg9':r===2?'ep9':'normal9');const total = r === 0 ? 3.6 : 4.4; let sfx = 0;
+    const cv = $('#encCv', el), c = cv.getContext('2d'); const t0 = performance.now(); const r = st.cafe ? 2 : st.rarity; el.classList.add(r>=3?'lg9':r===2?'ep9':'normal9');const total = r === 0 ? 3.6 : 4.4; let sfx = 0;
     const done = () => { stop(); const p = P(); if (p.stage && p.stage.state === 'reveal') { p.stage.state = 'card'; saveDB(); } show('card'); };
     $('#encSkip', el).onclick = done;
     const stop = onFrame(() => {
@@ -3189,7 +3200,7 @@ SCREENS.card = {
       const durTxt = m === null ? t('unlimited') : `${tl.dur}/${m}`; const dis = !tl.own || broken;
       return `<button class="btn sm ${id === tool ? 'mint' : ''} tlPick" data-id="${id}" ${dis ? 'disabled' : ''}><canvas class="tlIco" width="84" height="84" data-ic="${id}"></canvas>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}<br><span class="small">${toolBadge(id)}${tl.nip ? ' · 🌿' + tl.nip : ''}</span><br><span class="small">${broken ? t('toolBroken') : `${t('power')} ${effPower(p, id, 0)} · ${t('dur')} ${durTxt}`}</span>${T.skill ? `<br><span class="small">✨ ${t('skill_' + T.skill)}</span>` : ''}</button>`; }).join('');
     el.innerHTML = `<div class="card" style="text-align:center">${catCanvas(200, 170)}
-      <div><b style="font-size:17px">${esc(apLabel(st.ap))}</b></div><div>${rarTag(st.rarity)} <span class="tag">${t('idNo')} ${esc(st.catId.slice(-6).toUpperCase())}</span></div>
+      <div><b style="font-size:17px">${esc(apLabel(st.ap))}</b></div><div>${rarTagOf(st.rarity, !!st.cafe)} <span class="tag">${t('idNo')} ${esc(st.catId.slice(-6).toUpperCase())}</span></div>
       ${fxList.length ? `<div class="small" style="margin-top:4px">✨ ${fxList.map(esc).join(' · ')}</div>` : ''}</div>
       <div class="card"><table>
         <tr><th>${t('card_level')}</th><td>${st.level}</td></tr>
@@ -3868,7 +3879,7 @@ function updateHud(p, st) {
   setT($('#vD'), '✂ '+t('toolShort_'+p.equipped)+' ' + (m === null ? '∞' : tl.dur + '/' + m));
   const pct=patiencePct(st);setT($('#vP'),pct+'%');setT($('#patRate'),'🪙×'+patienceRate(pct)); const bar=$('#bP'),tier=String(patienceRate(pct));if(bar.parentNode.dataset.tier!==tier)bar.parentNode.dataset.tier=tier;bar.style.width=pct+'%'; $('#bP').style.background = st.patience <=20 ? '#ff8896' : '#7fd6ad';
   { const dh = st.claws.map((cl, i) => `<span class="${cl.done ? 'done' : ''} ${st.sel === i ? 'sel' : ''}">${cl.done ? '✓' : i + 1}</span>`).join(''); const dEl = $('#dots'); if (dEl.dataset.h !== dh) { dEl.dataset.h = dh; dEl.innerHTML = dh;  } }
-  setT($('#lvl'), 'Lv.' + st.level + ' · ' + tsub('rar', RARITIES[st.rarity]));
+  setT($('#lvl'), 'Lv.' + st.level + ' · ' + rarLabel(st.rarity, !!st.cafe));
 }
 // Each claw gets a single allowance for the required hold and input lock.
 function activeSeconds(st,game,nowS,dt){
@@ -4482,7 +4493,7 @@ SCREENS.cats = {
     el.innerHTML = `<div class="row"><button class="btn sm" id="cBack">${t('back')}</button><h2 style="flex:1">${t('myCats')}</h2></div>
       <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">${t('myCats')} (${alive.length})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
       ${tab === 'cafe' ? cafeListHTML(p) : tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
-      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${rarTag(c.rarity)} ${p.rep === c.id ? `<span class="tag">${t('repHome')}</span>` : ''}
+      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${isCafeCat(c) ? '' : rarTag(c.rarity)} ${p.rep === c.id ? `<span class="tag">${t('repHome')}</span>` : ''}
         <div class="small">${esc(apLabel(c.ap))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
         <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b> · ${t('lastCare')} ${localDate(c.lastInteract)}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
         ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(c.name))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(c.name), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card">${t('noCats')}</div>`}</div>`
@@ -4497,7 +4508,7 @@ SCREENS.cats = {
     } else {
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.mem); mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); });
       $$('.memDel', el).forEach(b => b.onclick = e => {   // 추억 카드 삭제: 확인 창에서 [삭제]를 눌러야만 지운다
-        e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.del); if (!c || !c.left) return;
+        e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.del); if (!c || !c.left || isCafeCat(c)) return;   // 냥이시대 식구는 지울 수 없다
         modal(`<h3 style="text-align:center">${esc(t('memDelQ', { n: c.firstName }))}</h3><p class="small" style="text-align:center;white-space:pre-line;color:#c0392b;font-weight:700">⚠ ${esc(t('memDelWarn'))}</p><div class="row c"><button class="btn pink" id="mdYes">${t('nickDelYes')}</button><button class="btn" id="mdNo">${t('cancel')}</button></div>`, m => {
           $('#mdNo', m).onclick = closeModal;
           $('#mdYes', m).onclick = () => { closeModal(); p.cats = p.cats.filter(x => x !== c); saveDB(); Snd.play('pop'); toast(t('memDeleted', { n: c.firstName })); show('cats', { tab: 'mem' }); };
@@ -4524,7 +4535,7 @@ function drawPhotoCard(c, w, h, cat, first, tt) {
   c.restore(); c.strokeStyle = OUT; c.lineWidth = 1.2 * u; c.strokeRect(10 * u, 8 * u, 80 * u, ph);
   c.fillStyle = OUT; c.textAlign = 'center';
   c.font = `bold ${Math.round(7 * u)}px sans-serif`; c.fillText(first ? cat.firstName : cat.name, 50 * u, 8 * u + ph + 9 * u);
-  c.font = `${Math.round(3.6 * u)}px sans-serif`; c.fillText(apLabel(ap) + ' · ' + tsub('rar', RARITIES[cat.rarity]), 50 * u, 8 * u + ph + 15 * u);
+  c.font = `${Math.round(3.6 * u)}px sans-serif`; c.fillText(apLabel(ap) + ' · ' + rarLabel(cat.rarity, isCafeCat(cat)), 50 * u, 8 * u + ph + 15 * u);
   const line2 = first ? `${t('metOn')} ${localDate(cat.metAt)}${cat.left ? ' · ' + t('leftOn') + ' ' + localDate(cat.leftAt) : ''}` : `${t('daysTog', { n: cat.daysTogether || 0 })} · ${localDate(Clock.now())}`;
   c.fillText(line2, 50 * u, 8 * u + ph + 20 * u);
   c.font = `${Math.round(3 * u)}px sans-serif`; c.fillText(first ? t('card_first') + ' · ' + t('title') : t('title'), 50 * u, h - 4 * u);
@@ -4541,7 +4552,7 @@ SCREENS.catDetail = {
     const mode = args.mode || 'care'; let anim = { kind: null, t0: 0 };
     el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${nameH(c)}</h2>${p.rep === c.id ? `<span class="tag">${t('isRep')}</span>` : ''}</div>
       <div class="card" style="text-align:center"><canvas class="catcv" id="dCv" style="width:100%;height:230px"></canvas>
-      <div class="small">${esc(apLabel(c.ap))} ${rarTag(c.rarity)} · ${esc(persName(c.pers))}</div>
+      <div class="small">${esc(apLabel(c.ap))} ${rarTagOf(c.rarity, isCafeCat(c))} · ${esc(persName(c.pers))}</div>
       <div class="bar" style="margin:6px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
       <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b>/100 · ${t('daysTog', { n: c.daysTogether || 0 })} · ${t('lastCare')} ${localDate(c.lastInteract)}</div>
       <div class="small">${esc(moodText(s.aff, s.status))}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
