@@ -188,6 +188,8 @@ details.card summary{cursor:pointer;font-weight:900}
 #app:has(#sc-title) #topbar{background:#fff9eb;border:2px solid #68414c;border-radius:22px;margin:0 auto;width:max-content;max-width:100%;box-shadow:0 3px #784954}
 #sc-title{justify-content:center;gap:clamp(9px,2vh,23px);padding:15px 0}
 #sc-title>*{flex-shrink:0}
+#sc-title{position:relative}#sc-title>*:not(#tSil){position:relative;z-index:1}
+#tSil{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.26;image-rendering:pixelated}
 .garden-label{background:#623e4e;color:#fffade;border-radius:32px;letter-spacing:2px;padding:6px 18px;font:bold 15px monospace}
 .garden-title{font:1000 clamp(34px,9vw,68px)/1.18 "Malgun Gothic",sans-serif;letter-spacing:-.065em;transform:rotate(-4deg);color:#ff98af;paint-order:stroke fill;-webkit-text-stroke:.09em #60394b;text-shadow:none;filter:drop-shadow(0 5px #60394b) drop-shadow(0 -4px ivory) drop-shadow(4px 0 ivory) drop-shadow(-4px 0 ivory) drop-shadow(0 5px ivory)}
 .garden-title em{font-style:normal;color:#99ead3}
@@ -521,7 +523,7 @@ ko: {
   wsDesc: '발톱깎이 내구도는 다음 스테이지와 재접속 후에도 남아요. 일반 복숭아는 무료·무제한이에요.', dupList: '중복 장비',
   stats: '누적 기록', totalScore: '누적 점수', best: '최고점', s_success: '성공', s_hurt: '상처', s_timeout: '시간 초과', s_patience: '인내심 소진', s_skip: '건너뛰기', daily: '날짜별 기록', plays: '판',
   ranks: ['견습 집사', '초보 집사', '숙련 집사', '베테랑 집사', '명예 집사', '전설의 집사'],
-  slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
+  roomNames: '이름', slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
   cafeWelcomeT: '☕ 냥이시대 식구가 놀러 왔어요!', cafeReplay: '{name}{ga} 또 놀러 왔어요!\n이미 우리 집 냥이시대 식구라서, 이번 도전은 기록과 보상 없이 함께 즐기는 놀이예요. 🐾', cafeReplayDone: '☕ {name}{ga} 즐겁게 놀고 갔어요!\n이번 도전은 기록과 보상 없이 즐긴 놀이였어요.\n매장의 QR을 찍으면 언제든 다시 놀 수 있어요.', cafeWelcome: '{name}{ga} 발톱을 깎으러 왔어요.\n다섯 발톱을 잘 깎아 주면 집사님네 식구가 돼요!', cafeSee: '만나러 가기', cafeBusy: '지금 만나고 있는 고양이를 먼저 마무리해 주세요.\n그다음 QR을 다시 찍으면 {name}{ga} 와요.', cafeJoined: '☕ 냥이시대 {name}{ga} 식구가 되었어요!', cafeRetry: '☕ {name}{ga} 아쉬워하며 돌아갔어요.\n매장의 QR을 다시 찍으면 몇 번이든 다시 도전할 수 있어요!',
   cafeBad: 'QR 코드를 확인하지 못했어요. 매장에 붙은 QR을 다시 찍어 주세요.', cafeOld: '이번 주 QR이 아니에요. 냥이시대에 붙은 이번 주 QR을 찍어 주세요.', cafeGot: '이번 주 식구는 이미 받았어요. 다음 주에 또 놀러 오세요!', cafeHave: '{name}{ga} 벌써 집사님네 식구예요!', cafeNoCrypto: '이 브라우저에서는 QR을 확인할 수 없어요. Chrome이나 Safari로 열어 주세요.',
   kakaoT: '카카오톡 안에서 열렸어요', kakaoD: '카카오톡 안에서는 기록이 평소 브라우저와 따로 저장돼요.\n다른 브라우저로 열어서 받으면 평소 하던 게임에 식구가 들어가요.', kakaoOpen: '다른 브라우저로 열기', kakaoHere: '여기서 받기',
@@ -611,7 +613,7 @@ en: {
   wsDesc: 'Clipper durability carries across stages and sessions. The basic Peach is free and unlimited.', dupList: 'Duplicate tools',
   stats: 'Totals', totalScore: 'Total score', best: 'Best', s_success: 'Success', s_hurt: 'Hurt', s_timeout: 'Timeout', s_patience: 'Out of patience', s_skip: 'Skipped', daily: 'Daily log', plays: 'plays',
   ranks: ['Apprentice Butler', 'Novice Butler', 'Skilled Butler', 'Veteran Butler', 'Honored Butler', 'Legendary Butler'],
-  slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
+  roomNames: 'Names', slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
   cafeWelcomeT: '☕ A Nyangisidae cat came to visit!', cafeReplay: '{name} came to visit again!\n{name} is already part of your Nyangisidae family, so this round is just for fun — no records or rewards. 🐾', cafeReplayDone: '☕ {name} had a great time!\nThis round was just for fun, with no records or rewards.\nScan the café QR code any time to play again.', cafeWelcome: '{name} came for a claw trim.\nTrim all five claws well and {name} will join your family!', cafeSee: 'Go meet', cafeBusy: 'Please finish with the cat you are meeting now.\nThen scan the QR code again and {name} will come.', cafeJoined: '☕ Nyangisidae {name} joined your family!', cafeRetry: '☕ {name} went home a little sad.\nScan the QR code in the café again to try as many times as you like!',
   cafeBad: 'Could not read this QR code. Please scan the QR code in the café again.', cafeOld: 'This is not this week\'s QR code. Please scan this week\'s code at Nyangisidae.', cafeGot: 'You already welcomed this week\'s cat. Come again next week!', cafeHave: '{name} is already part of your family!', cafeNoCrypto: 'This browser cannot check the QR code. Please open it in Chrome or Safari.',
   kakaoT: 'Opened inside KakaoTalk', kakaoD: 'Inside KakaoTalk, records are saved separately from your usual browser.\nOpen it in another browser so the cat joins your usual game.', kakaoOpen: 'Open in another browser', kakaoHere: 'Get it here',
@@ -701,7 +703,7 @@ ja: {
   wsDesc: 'ツメ切りの耐久度は次のステージや再起動後も残ります。ふつうのピーチは無料・無制限です。', dupList: 'ダブり道具',
   stats: '累計記録', totalScore: '累計スコア', best: '最高点', s_success: '成功', s_hurt: 'ケガ', s_timeout: '時間切れ', s_patience: 'がまん切れ', s_skip: 'スキップ', daily: '日別記録', plays: '回',
   ranks: ['見習いしもべ', '新米しもべ', '熟練しもべ', 'ベテランしもべ', '名誉しもべ', '伝説のしもべ'],
-  slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
+  roomNames: '名前', slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
   cafeWelcomeT: '☕ ニャンイシデの家族が遊びに来た！', cafeReplay: '{name}がまた遊びに来ました！\nもうニャンイシデの家族なので、今回は記録もごほうびもない、楽しむためのあそびです。🐾', cafeReplayDone: '☕ {name}は楽しく遊んで帰りました！\n今回は記録もごほうびもない、あそびの挑戦でした。\nお店のQRを読み取れば、いつでもまた遊べます。', cafeWelcome: '{name}が爪切りに来ました。\n5本の爪を上手に切ってあげると、おうちの家族になります！', cafeSee: '会いに行く', cafeBusy: 'いま会っている猫を先に終わらせてね。\nそのあとQRをもう一度読み取ると{name}が来ます。', cafeJoined: '☕ ニャンイシデの{name}が家族になりました！', cafeRetry: '☕ {name}は少しさみしそうに帰りました。\nお店のQRをもう一度読み取れば、何回でも再挑戦できます！',
   cafeBad: 'QRコードを確認できませんでした。お店のQRをもう一度読み取ってください。', cafeOld: '今週のQRではありません。ニャンイシデの今週のQRを読み取ってください。', cafeGot: '今週の家族はもう迎えました。来週また遊びに来てね！', cafeHave: '{name}はもうおうちの家族です！', cafeNoCrypto: 'このブラウザではQRを確認できません。ChromeかSafariで開いてください。',
   kakaoT: 'カカオトークの中で開きました', kakaoD: 'カカオトークの中では、記録がいつものブラウザとは別に保存されます。\n別のブラウザで開いて受け取ると、いつものゲームに家族が入ります。', kakaoOpen: '別のブラウザで開く', kakaoHere: 'ここで受け取る',
@@ -1986,10 +1988,11 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   drawAura(g, ap, G, true);
   if (of.effect) drawOutfitEffect(g, of.effect, G.t);
   if (o.silhouette) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = o.silhouette; g.fillRect(0, 0, OW, OH); g.globalCompositeOperation = 'source-over'; }
-  g.setTransform(1, 0, 0, 1, 0, 0); dotify(g, OFF.width, OFF.height, [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.6)].concat(ap._look && ap._look.choker ? [ap._look.choker, ap._look.pendant, mix(ap._look.choker, '#ffffff', 0.55)] : []));
+  const KEEP = [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.6)].concat(ap._look && ap._look.choker ? [ap._look.choker, ap._look.pendant, mix(ap._look.choker, '#ffffff', 0.55)] : []);
+  g.setTransform(1, 0, 0, 1, 0, 0); dotify(g, OFF.width, OFF.height, KEEP);
   ctx.save();
   {   // 또렷한 도트: 스프라이트 1도트 = 화면 격자(kd픽셀)의 정수배로 맞추고 위치도 격자에 붙인다
-    const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, kd = gridOf(ctx.canvas);
+    const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, kd = ctx.canvas.__defer ? 1 : gridOf(ctx.canvas);
     let f = (s / RES) * sc;
     if (f >= kd * 0.7 && m.b === 0 && m.c === 0) {
       f = Math.max(1, Math.floor(f / kd + 0.2)) * kd; s = f * RES / sc; ctx.imageSmoothingEnabled = false;
@@ -1998,7 +2001,14 @@ function drawCat(ctx, ap, fx, fy, s, o) {
     } else { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; }
   }
   if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
-  const dw = OW * s, dh = OH * s;
+  const dw = OW * s, dh = OH * s, DEF = ctx.canvas.__defer;
+  if (DEF) {   // 고운 캔버스: 지금 모습을 복사해 두었다가 장면 도트화 뒤에 또렷하게 그린다(장면 격자에 뭉개지지 않게)
+    const pool = drawCat.pool || (drawCat.pool = []); const bc = pool[DEF.length] || (pool[DEF.length] = document.createElement('canvas'));
+    if (bc.width !== OFF.width || bc.height !== OFF.height) { bc.width = OFF.width; bc.height = OFF.height; }
+    const bg = bc.getContext('2d'); bg.clearRect(0, 0, bc.width, bc.height); bg.drawImage(OFF, 0, 0);
+    DEF.push({ img: bc, m: ctx.getTransform(), a: ctx.globalAlpha, flip: !!o.flip, fx, y: fy - FOOT_Y * s, dw, dh, smooth: ctx.imageSmoothingEnabled });
+    ctx.restore(); return;
+  }
   if (o.flip) { ctx.translate(fx, 0); ctx.scale(-1, 1); ctx.drawImage(OFF, -dw / 2, fy - FOOT_Y * s, dw, dh); }
   else ctx.drawImage(OFF, fx - dw / 2, fy - FOOT_Y * s, dw, dh);
   ctx.restore();
@@ -2691,6 +2701,12 @@ function pixelateCanvas(cv) {
   B.g.setTransform(1, 0, 0, 1, 0, 0); B.g.clearRect(0, 0, bw, bh); B.g.imageSmoothingEnabled = false; B.g.drawImage(cv, 0, 0, bw * k, bh * k, 0, 0, bw, bh);
   crisp(B.g, bw, bh, false);
   const c = cv.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'copy'; c.imageSmoothingEnabled = false; c.drawImage(B.cv, 0, 0, bw * k, bh * k); c.restore();
+  for (const D of (cv.__defer || [])) {   // 미뤄 둔 고양이: 정수 배율로 또렷하게
+    c.save(); c.setTransform(D.m); c.globalAlpha = D.a; c.imageSmoothingEnabled = D.smooth;
+    if (D.flip) { c.translate(D.fx, 0); c.scale(-1, 1); c.drawImage(D.img, -D.dw / 2, D.y, D.dw, D.dh); } else c.drawImage(D.img, D.fx - D.dw / 2, D.y, D.dw, D.dh);
+    c.restore();
+  }
+  if (cv.__defer) cv.__defer = [];
   // 글자는 도트화 뒤에 또렷하게 다시 찍는다(도트화로 획이 깨지지 않게)
   const P2 = CanvasRenderingContext2D.prototype, list = cv.__tx || [];
   for (const T of list) { c.save(); c.setTransform(T.m); c.font = T.font; c.fillStyle = T.fs; c.strokeStyle = T.ss; c.lineWidth = T.lw; c.lineJoin = 'round'; c.textAlign = T.ta; c.textBaseline = T.tb; c.globalAlpha = T.a; P2[T.fn].call(c, T.s, T.x, T.y); c.restore(); }
@@ -2704,7 +2720,7 @@ function hookDotText(cv) {   // 도트 캔버스의 fillText/strokeText를 기�
 /* ---------- 공용 애니메이션 루프 ---------- */
 const Loop = { fns: new Set(), t0: performance.now() };
 function onFrame(fn) { Loop.fns.add(fn); return () => Loop.fns.delete(fn); }
-function frame(now) { const t = (now - Loop.t0) / 1000; document.querySelectorAll('canvas.dotcv').forEach(hookDotText); renderMounts(t); for (const f of Array.from(Loop.fns)) { try { f(t); } catch (e) { console.error(e); } } document.querySelectorAll('canvas.dotcv').forEach(pixelateCanvas); requestAnimationFrame(frame); }
+function frame(now) { const t = (now - Loop.t0) / 1000; document.querySelectorAll('canvas.dotcv').forEach(hookDotText); document.querySelectorAll('canvas.finecv').forEach(cv => { cv.__defer = []; }); renderMounts(t); for (const f of Array.from(Loop.fns)) { try { f(t); } catch (e) { console.error(e); } } document.querySelectorAll('canvas.dotcv').forEach(pixelateCanvas); requestAnimationFrame(frame); }
 function fitMain(cv) { const r = cv.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(10, Math.round(r.width * dpr)), h = Math.max(10, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return { w, h, dpr }; }
 
 /* =====================================================================
@@ -2899,7 +2915,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addE
 const gardenPractice=()=>gardenText("젤리 연습장","Practice","練習モード")
 SCREENS.title={render(el){
  el.classList.add('center')
- el.innerHTML=`<strong class="garden-label">✦ JELLY PAWS ✦</strong><h1 class="garden-title">${gardenText("젤리 꾹! <em>발톱 톡!</em>","Paw & <em>Snip!</em>","ぷにっ！<em>パチッ！</em>")}</h1>
+ el.innerHTML=`<canvas id="tSil" aria-hidden="true"></canvas><strong class="garden-label">✦ JELLY PAWS ✦</strong><h1 class="garden-title">${gardenText("젤리 꾹! <em>발톱 톡!</em>","Paw & <em>Snip!</em>","ぷにっ！<em>パチッ！</em>")}</h1>
  <button type="button" class="hero-install" id="tInstall"${isStandalone()?' hidden':''}>📲 ${gardenText('홈 화면에 바로가기','Add to Home Screen','ホーム画面に追加')}</button>
  <canvas id="trio" width="320" height="124"></canvas>
  <div class="garden-list"><button class="btn pink big" id="tStart">▶　${t('start')}</button><div class="grid2"><button class="btn mint" id="lesson">${gardenPractice()}</button><button class="btn cream" id="tHow">${t('howto')}</button></div>
@@ -2911,7 +2927,12 @@ SCREENS.title={render(el){
  $('#tIntro').onclick=()=>show('intro')
  $('#tSet').onclick=()=>show('settings',{back:'title'})
  $('#lesson').onclick=()=>show('practice')
- const cv=$('#trio'),g=cv.getContext('2d'),[a,b,c]=DEMO.get()
+ {   // 배경: 레전더리 태워의 커다란 실루엣(천천히 숨 쉬듯 움직임)
+    const sv=$('#tSil'),sg=sv.getContext('2d'),tw=SCREENS.title.taewo||(SCREENS.title.taewo=genAppearance(3,777,null,{arch:'taewo'}))
+    const stopS=onFrame(z=>{ if(!sv.isConnected)return stopS(); const {w,h}=fitMain(sv); sg.setTransform(1,0,0,1,0,0); sg.clearRect(0,0,w,h)
+      const k=Math.min(h*0.5/96,w*0.98/OW); drawCat(sg,tw,w/2,h*0.3+(FOOT_Y-64)*k,k,{t:z*0.6,front:true,noShadow:true,mood:'normal',silhouette:'#6b3f55'}) })
+  }
+  const cv=$('#trio'),g=cv.getContext('2d'),[a,b,c]=DEMO.get()
  const stop=onFrame(z=>{
  if(!cv.isConnected)return stop()
  g.clearRect(0,0,320,124)
@@ -3105,8 +3126,8 @@ SCREENS.salon = {
     const meetLbl = st ? (st.state === 'play' ? t('resumePlay') : t('resumeMeet')) : t('meet');
     el.innerHTML = `<div class="card pink"><div class="row"><b style="font-size:18px">${esc(p.nick)}</b><span class="tag">${esc(rankOf(p))}</span><span class="sp" style="flex:1"></span><span>🪙 <b>${p.coins}</b></span></div>
       <div class="row small" style="margin-top:4px"><span>${t('level')} ${levelOf(p)}</span><span>· ${t('streak')} ${p.streak}</span><span>· ${t('totalScore')} ${p.score}</span><span>· ${t('best')} ${p.best}</span></div></div>
-      ${rep ? `<div class="card row" style="flex-wrap:nowrap">${catCanvas(84, 78)}<div><b>${esc(rep.name)}</b> <span class="tag">${t('repHome')}</span><div class="small">${t('perk')}: ${perkText(rep)}</div></div></div>` : ''}
-      <canvas class="fullcv dotcv" id="salonCv" style="min-height:150px;max-height:190px;flex:0 0 170px;cursor:pointer"></canvas>
+      ${rep ? `<div class="card row" style="flex-wrap:nowrap">${catCanvas(84, 78)}<div><b>${nameH(rep)}</b> <span class="tag">${t('repHome')}</span><div class="small">${t('perk')}: ${perkText(rep)}</div></div></div>` : ''}
+      <canvas class="fullcv dotcv finecv" id="salonCv" style="min-height:150px;max-height:190px;flex:0 0 170px;cursor:pointer"></canvas>
       <button class="btn big pink" id="sMeet">${meetLbl}</button>
       <button id="store8" class="btn sm gold">🛒 ${tr('소모품 상점','Supply shop','ショップ')}</button>
       ${p.clover ? `<div class="card mint small">${t('cloverOn')}</div>` : (p.items.clover > 0 && !st ? `<button class="btn sm mint" id="sClover">🍀 ${t('useClover')} (${p.items.clover})</button>` : '')}
@@ -4732,8 +4753,8 @@ SCREENS.room = {
     const cats=focus?[focus,...all.filter(c=>c!==focus)].slice(0,8):[]
     if(focus)room.active=focus.id
     all.forEach(q=>care9(q,nowEff(p)));saveDB()
-    el.innerHTML = `<div class="row"><button class="btn sm" id="rBack">${t('back')}</button><h2 style="flex:1">${t('room')}</h2></div>
-      <canvas class="fullcv dotcv" id="rmCv" style="min-height:300px;box-shadow:0 -3px 0 var(--brown),0 3px 0 var(--brown),-3px 0 0 var(--brown),3px 0 0 var(--brown);margin:3px"></canvas><div class="small">${t('roomHint')}</div>
+    el.innerHTML = `<div class="row"><button class="btn sm" id="rBack">${t('back')}</button><h2 style="flex:1">${t('room')}</h2><button class="btn sm ${p.roomNames === false ? '' : 'mint'}" id="rNames">🏷️ ${t('roomNames')} ${p.roomNames === false ? 'OFF' : 'ON'}</button></div>
+      <canvas class="fullcv dotcv finecv" id="rmCv" style="min-height:300px;box-shadow:0 -3px 0 var(--brown),0 3px 0 var(--brown),-3px 0 0 var(--brown),3px 0 0 var(--brown);margin:3px"></canvas><div class="small">${t('roomHint')}</div>
       <div class="grid2"><button id="lifeTab" class="btn sm">♥ ${tr('돌봄','Care','お世話')}</button><button id="styleTab" class="btn sm">✦ ${tr('방 꾸미기','Decorate','模様替え')}</button></div>
       <div id="life9"></div><div class="card" id="style9">
       <div class="row"><button id="pull9" class="btn sm gold">🎁 ${t('capsule')}</button><b>${tr('캡슐에서 획득','Capsule only','ガチャ限定')} · ${p.furnOwn.length+p.walls9.length+p.floors9.length}/25</b></div>
@@ -4742,6 +4763,7 @@ SCREENS.room = {
       <b>${t('furniture')}</b><div class="row">${FURNITURE.map(f=>'<button class="btn sm '+(room.furn.some(x=>x.id===f.id)?'mint':'')+'" data-f="'+f.id+'" '+(hasFurn(p,f.id)?'>':'disabled>🔒 ')+tn(f.n)+'</button>').join('')}</div></div>`;
     $$('[data-fl]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.fl;if(i&&!p.floors9.includes(i))return;room.floor=i;saveDB();show('room',{decor:true})})
     $('#rBack', el).onclick = () => show('salon');
+    $('#rNames', el).onclick = () => { const q = P(); q.roomNames = q.roomNames === false; saveDB(); Snd.play('pop'); const b = $('#rNames', el); b.classList.toggle('mint', q.roomNames); b.textContent = '🏷️ ' + t('roomNames') + (q.roomNames ? ' ON' : ' OFF'); };   // 고양이 이름표 켜기/끄기
     $$('[data-w]', el).forEach(b => b.onclick = () => { if(+b.dataset.w!==5&&!p.walls9.includes(+b.dataset.w))return;p.room.wall = +b.dataset.w; saveDB(); show('room',{decor:true}); });
     $$('[data-f]', el).forEach(b => b.onclick = () => { if (!hasFurn(p, b.dataset.f)) return; const i = p.room.furn.findIndex(x => x.id === b.dataset.f); if (i >= 0) p.room.furn.splice(i, 1); else p.room.furn.push({ id: b.dataset.f, x: 0.2 + Math.random() * 0.6, y: 0.75 + Math.random() * 0.2 }); saveDB(); show('room',{decor:true}); });
     const cv = $('#rmCv', el), c = cv.getContext('2d'); let drag = null, lastT = null;
@@ -4817,6 +4839,7 @@ SCREENS.room = {
       // 이름표: 머리 위에, 글자는 도트화 뒤 또렷하게
       const dprL = Math.min(2, window.devicePixelRatio || 1), fpx = Math.round(15 * dprL), ph = fpx + 8 * dprL;
       c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (P() && P().roomNames === false) labels.length = 0;   // 이름표 끔
       labels.forEach(L => { const tw = c.measureText(L.txt).width + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4), ly = Math.max(ph + 4, L.y);
         c.fillStyle = L.cafe ? '#efe4ff' : '#fffcf4'; c.strokeStyle = L.cafe ? '#7a45c0' : OUT; c.lineWidth = 2 * dprL; c.beginPath(); c.roundRect(lx - tw / 2, ly - ph, tw, ph, ph / 2); c.fill(); c.stroke();
         c.fillStyle = L.cafe ? '#7a45c0' : OUT; c.fillText(L.txt, lx, ly - ph / 2 + 1); });   // 카페 고양이 이름표는 연보라
