@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.19';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.20';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -848,7 +848,7 @@ const BREEDS = {
   laperm: N('라팜', 'LaPerm', 'ラパーマ'), somali: N('소말리', 'Somali', 'ソマリ'), ocicat: N('오시캣', 'Ocicat', 'オシキャット'),
   tiger: N('호랑이', 'Tiger', 'トラ'), lion: N('사자', 'Lion', 'ライオン'), leopard: N('표범', 'Leopard', 'ヒョウ'), snowleo: N('눈표범', 'Snow Leopard', 'ユキヒョウ'),
   cheetah: N('치타', 'Cheetah', 'チーター'), lynx: N('스라소니', 'Lynx', 'オオヤマネコ'), clouded: N('구름표범', 'Clouded Leopard', 'ウンピョウ'), puma: N('퓨마', 'Puma', 'ピューマ'),
-  whitetiger: N('백호', 'White Tiger', 'ホワイトタイガー'), goldlion: N('황금사자', 'Golden Lion', '黄金ライオン'), blackjaguar: N('검은 재규어', 'Black Jaguar', '黒ジャガー'),
+  whitetiger: N('백호', 'White Tiger', 'ホワイトタイガー'), goldlion: N('황금사자', 'Golden Lion', '黄金ライオン'), whitelion: N('백사자', 'White Lion', 'ホワイトライオン'), blackjaguar: N('검은 재규어', 'Black Jaguar', '黒ジャガー'),
   kingcheetah: N('킹치타', 'King Cheetah', 'キングチーター'), snowlynx: N('설원 스라소니', 'Snowfield Lynx', '雪原オオヤマネコ'),
   lioncub: N('아기 사자', 'Lion Cub', '子ライオン'), tigercub: N('아기 호랑이', 'Tiger Cub', '子トラ'), cheetahcub: N('아기 치타', 'Cheetah Cub', '子チーター'), leopardcub: N('아기 표범', 'Leopard Cub', '子ヒョウ'), pumacub: N('아기 퓨마', 'Puma Cub', '子ピューマ'),
   pharaoh: N('고대 스핑크스냥', 'Ancient Sphinx Cat', '古代スフィンクスねこ'), blackmane: N('흑갈기 사자왕', 'Black-Maned Lion King', '黒たてがみの獅子王'),
@@ -857,6 +857,23 @@ const BREEDS = {
   venomchimera: N('독꼬리 키메라', 'Venomtail Chimera', '毒尾キメラ'), abyssmer: N('심해 인어냥', 'Abyss Mer-cat', '深海マーメイドねこ'),
   flamelion: N('화염사자', 'Flame Lion', '炎のライオン'), wingtiger: N('설원 날개백호', 'Winged Snow Tiger', '雪原の翼白虎'), thunderleo: N('뇌전표범', 'Thunder Leopard', '雷光ヒョウ'),
   mooncat: N('월광묘', 'Moonlight Cat', '月光猫'), forestlion: N('숲의 정령사자', 'Forest Spirit Lion', '森の精霊ライオン'), galaxycat: N('은하수묘', 'Milky Way Cat', '天の川猫'),
+  manx: N('맹크스', 'Manx', 'マンクス'), european: N('유러피안 쇼트헤어', 'European Shorthair', 'ヨーロピアンショートヘア'), longmix: N('장모 믹스', 'Long-haired Mix', '長毛ミックス'), snowshoe: N('스노우슈', 'Snowshoe', 'スノーシュー'),
+  havana: N('하바나 브라운', 'Havana Brown', 'ハバナブラウン'), egyptianmau: N('이집션 마우', 'Egyptian Mau', 'エジプシャンマウ'), nebelung: N('네벨룽', 'Nebelung', 'ネベロング'), oriental: N('오리엔탈', 'Oriental', 'オリエンタル'),
+  balinese: N('발리니즈', 'Balinese', 'バリニーズ'), himalayan: N('히말라얀', 'Himalayan', 'ヒマラヤン'), singapura: N('싱가푸라', 'Singapura', 'シンガプーラ'), korat: N('코랏', 'Korat', 'コラット'),
+  ragamuffin: N('라가머핀', 'Ragamuffin', 'ラガマフィン'), cornishrex: N('코니시 렉스', 'Cornish Rex', 'コーニッシュレックス'),
+  serval: N('서벌', 'Serval', 'サーバル'), caracal: N('카라칼', 'Caracal', 'カラカル'), ocelot: N('오셀롯', 'Ocelot', 'オセロット'), jaguar: N('재규어', 'Jaguar', 'ジャガー'), 
+  sandcat: N('모래고양이', 'Sand Cat', 'スナネコ'), manul: N('마눌들고양이', 'Pallas\'s Cat', 'マヌルネコ'), fishingcat: N('고기잡이살쾡이', 'Fishing Cat', 'スナドリネコ'), margay: N('마게이', 'Margay', 'マーゲイ'),
+  goldencat: N('황금고양이', 'Asian Golden Cat', 'アジアゴールデンキャット'), jaguarundi: N('재규어런디', 'Jaguarundi', 'ジャガランディ'),
+  aegean: N('에게안', 'Aegean', 'エーゲ'), arabianmau: N('아라비안 마우', 'Arabian Mau', 'アラビアンマウ'),
+  toyger: N('토이거', 'Toyger', 'トイガー'), pixiebob: N('픽시밥', 'Pixie-bob', 'ピクシーボブ'), burmilla: N('버밀라', 'Burmilla', 'バーミラ'), cymric: N('킴릭', 'Cymric', 'キムリック'),
+  kurilian: N('쿠릴리안 밥테일', 'Kurilian Bobtail', 'クリリアンボブテイル'), lykoi: N('라이코이', 'Lykoi', 'ライコイ'), khaomanee: N('카오마니', 'Khao Manee', 'カオマニー'),
+  australianmist: N('오스트레일리안 미스트', 'Australian Mist', 'オーストラリアンミスト'), thai: N('타이', 'Thai', 'タイ'), sokoke: N('소코케', 'Sokoke', 'ソコケ'), chantilly: N('샨티이', 'Chantilly-Tiffany', 'シャンティリー'),
+  savannah: N('사바나', 'Savannah', 'サバンナ'), chausie: N('차우지', 'Chausie', 'チャウシー'), minuet: N('미뉴에트', 'Minuet', 'ミヌエット'),
+  leopardcat: N('삵', 'Leopard Cat', 'ベンガルヤマネコ'), bobcat: N('보브캣', 'Bobcat', 'ボブキャット'), blackfooted: N('검은발고양이', 'Black-footed Cat', 'クロアシネコ'),
+  rustyspotted: N('녹슨점박이고양이', 'Rusty-spotted Cat', 'サビイロネコ'), junglecat: N('정글고양이', 'Jungle Cat', 'ジャングルキャット'), wildcat: N('유럽들고양이', 'European Wildcat', 'ヨーロッパヤマネコ'),
+  geoffroy: N('조프루아고양이', 'Geoffroy\'s Cat', 'ジョフロイネコ'), oncilla: N('온실라', 'Oncilla', 'ジャガーネコ'), marbledcat: N('마블고양이', 'Marbled Cat', 'マーブルキャット'),
+  pampascat: N('팜파스고양이', 'Pampas Cat', 'パンパスネコ'), andeancat: N('안데스고양이', 'Andean Cat', 'アンデスネコ'), flatheaded: N('납작머리고양이', 'Flat-headed Cat', 'マレーヤマネコ'),
+  chinesemountain: N('중국사막고양이', 'Chinese Mountain Cat', 'ハイイロネコ'), kodkod: N('코드코드', 'Kodkod', 'コドコド'),
   eternal: N('영원의 별고양이', 'Eternal Star Cat', '永遠の星猫'), eternal2: N('꿈결의 고양이', 'Dreamweave Cat', '夢紡ぎの猫')
 };
 /* 원형(archetype) 정의: 종 ID, 등급, 허용 무늬·바탕색·눈·털·귀·꼬리·체형, 필수 식별 부위 */
@@ -875,6 +892,12 @@ const ARCH = [
   A('bombay', 0, 'house', { pats: ['solid'], fam: ['black'], eyes: ['amber', 'yellow'], ears: ['normal', 'tilt'] }),
   A('bobtail', 0, 'house', { pats: ['calico', 'calico', 'bicolor', 'van', 'solid'], fam: ['black', 'red', 'honey', 'white'], tails: ['bob'], ears: ['tall', 'normal'] }),
   A('mix', 0, 'house', { pats: ['mask', 'cape', 'socks', 'bicolor', 'harlequin', 'locket'], fam: ['gray', 'brown', 'cream', 'black', 'honey', 'fawn', 'charcoal'], fur: ['short', 'medium'], tex: ['straight', 'fluffy'] }),
+  A('manx', 0, 'house', { pats: ['solid', 'bicolor', 'classic', 'calico', 'tortie'], fam: ['black', 'gray', 'red', 'cream', 'white', 'brown'], tails: ['bob'], bodies: ['chubby', 'normal'] }),
+  A('european', 0, 'house', { pats: ['mackerel', 'classic', 'solid', 'bicolor', 'spotted'], fam: ['gray', 'brown', 'silver', 'black', 'red', 'cream'], eyes: ['green', 'yellow', 'amber'] }),
+  A('longmix', 0, 'house', { breed: 'longmix', pats: ['solid', 'bicolor', 'tuxedo', 'calico', 'classic', 'cheese', 'smoke'], fam: ['white', 'black', 'gray', 'cream', 'red', 'brown', 'honey'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy', 'long'] }),
+  A('snowshoe', 0, 'house', { pats: ['mitted', 'point'], fam: ['cream', 'white', 'sand'], ptDark: ['seal', 'bluegray'], eyes: ['blue'], fur: ['short'] }),
+  A('aegean', 0, 'house', { pats: ['bicolor', 'van', 'calico', 'cow'], fam: ['white', 'black', 'red', 'cream', 'gray'], eyes: ['green', 'amber', 'yellow'], fur: ['short', 'medium'] }),
+  A('arabianmau', 0, 'house', { pats: ['solid', 'mackerel', 'bicolor', 'spotted'], fam: ['brown', 'gray', 'black', 'white', 'red'], eyes: ['green', 'yellow', 'amber'], ears: ['tall'], bodies: ['slim', 'normal'] }),
   A('turkishvan', 0, 'house', { pats: ['van'], fam: ['red', 'honey', 'cream', 'black', 'bluegray'], eyes: ['amber', 'blue', 'green'], fur: ['medium'], tex: ['fluffy'] }),
   // ----- 레어 (12)
   A('ragdoll', 1, 'house', { pats: ['mitted', 'bipoint', 'point', 'lynxpoint'], fam: ['white', 'white', 'cream'], ptDark: ['seal', 'seal', 'gray', 'bluegray', 'chocolate', 'lilac', 'red'], eyes: ['blue'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['normal', 'chubby', 'stout'] }),
@@ -889,10 +912,31 @@ const ARCH = [
   // ── 냥이시대 카페 고양이: 매장 QR로만 받는다(무작위 뽑기에서 제외) ──
   A('juju', 1, 'cafe', { breed: 'ragdoll', cafe: true, pats: ['bipoint'], fam: ['jujucream'], ptDark: ['jujuseal'], eyes: ['blue'], fur: ['medium'], tex: ['fluffy'], ears: ['normal'], tails: ['fluffy'], bodies: ['normal'] }),
   A('mocha', 1, 'cafe', { breed: 'scottish', cafe: true, pats: ['tabbywhite'], fam: ['mochablue'], eyes: ['amber'], fur: ['short'], tex: ['straight'], ears: ['normal'], tails: ['long'], bodies: ['chubby'] }),
+  A('havana', 1, 'house', { pats: ['solid'], fam: ['chocolate'], eyes: ['green'], ears: ['tall'], bodies: ['slim', 'normal'] }),
+  A('egyptianmau', 1, 'house', { pats: ['spotted'], fam: ['silver', 'honey', 'charcoal'], eyes: ['green'], ears: ['tall', 'normal'], bodies: ['slim', 'normal'] }),
+  A('nebelung', 1, 'house', { pats: ['solid'], fam: ['bluegray'], eyes: ['green', 'yellow'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['slim', 'normal'] }),
+  A('oriental', 1, 'house', { pats: ['solid', 'bicolor', 'spotted', 'mackerel', 'smoke'], fam: ['black', 'white', 'cinnamon', 'lilac', 'red', 'chocolate', 'bluegray', 'cream'], eyes: ['green', 'blue'], ears: ['tall'], bigEar: true, tails: ['long'], bodies: ['slim'] }),
+  A('balinese', 1, 'house', { pats: ['point'], fam: ['cream', 'white'], ptDark: ['seal', 'bluegray', 'chocolate', 'lilac'], eyes: ['blue'], fur: ['medium', 'long'], tex: ['fluffy'], ears: ['tall'], tails: ['fluffy'], bodies: ['slim'] }),
+  A('himalayan', 1, 'house', { pats: ['point'], fam: ['cream', 'white'], ptDark: ['seal', 'bluegray', 'chocolate', 'lilac', 'red'], eyes: ['blue'], fur: ['long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['chubby', 'normal'] }),
+  A('singapura', 1, 'house', { pats: ['ticked'], fam: ['sand', 'fawn'], eyes: ['hazel', 'green', 'yellow'], ears: ['tall'], bigEar: true, bodies: ['slim'] }),
+  A('korat', 1, 'house', { pats: ['solid'], fam: ['bluegray', 'silver'], eyes: ['green'], bodies: ['normal'] }),
+  A('ragamuffin', 1, 'house', { pats: ['solid', 'bicolor', 'mitted', 'calico', 'classic'], fam: ['white', 'cream', 'gray', 'bluegray', 'red', 'black', 'brown'], eyes: ['blue', 'green', 'amber'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['chubby', 'normal'] }),
+  A('cornishrex', 1, 'house', { pats: ['solid', 'bicolor', 'calico', 'point', 'smoke'], fam: ['white', 'black', 'red', 'cream', 'bluegray', 'lilac', 'chocolate'], eyes: ['amber', 'blue', 'green'], tex: ['curly'], ears: ['tall'], bigEar: true, tails: ['long'], bodies: ['slim'] }),
+  A('toyger', 1, 'house', { pats: ['tiger', 'mackerel'], fam: ['red', 'honey', 'gold'], eyes: ['green', 'amber', 'yellow'], ears: ['short', 'normal'], tails: ['long'], bodies: ['normal'] }),
+  A('pixiebob', 1, 'house', { pats: ['spotted', 'mackerel'], fam: ['brown', 'tawny', 'sand'], eyes: ['green', 'amber', 'hazel'], tuft: true, tails: ['bob'], bodies: ['stout', 'normal'] }),
+  A('burmilla', 1, 'house', { pats: ['shaded', 'chinchilla'], fam: ['silver', 'pale', 'cream'], eyes: ['green'], fur: ['short', 'medium'], bodies: ['normal'] }),
+  A('cymric', 1, 'house', { pats: ['solid', 'bicolor', 'calico', 'classic'], fam: ['white', 'black', 'red', 'cream', 'gray', 'brown'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['bob'], bodies: ['chubby', 'normal'] }),
+  A('kurilian', 1, 'house', { pats: ['mackerel', 'solid', 'bicolor', 'calico'], fam: ['gray', 'brown', 'red', 'black', 'white', 'cream'], fur: ['short', 'medium'], tex: ['fluffy', 'straight'], tails: ['bob'], bodies: ['stout'] }),
+  A('lykoi', 1, 'house', { pats: ['smoke'], fam: ['charcoal', 'black', 'gray'], eyes: ['amber', 'yellow'], tex: ['shaggy'], ears: ['tall'], bodies: ['slim'] }),
+  A('khaomanee', 1, 'house', { pats: ['solid'], fam: ['white'], eyes: ['blue', 'amber', 'green'], ears: ['tall'], bodies: ['slim', 'normal'] }),
+  A('australianmist', 1, 'house', { pats: ['spotted', 'marbled'], fam: ['brown', 'gold', 'lilac', 'bluegray', 'cinnamon'], eyes: ['green'], bodies: ['normal'] }),
+  A('thai', 1, 'house', { pats: ['point'], fam: ['cream', 'white'], ptDark: ['seal', 'bluegray', 'chocolate'], eyes: ['blue'], ears: ['tall'], bodies: ['slim', 'normal'] }),
+  A('sokoke', 1, 'house', { pats: ['marbled'], fam: ['brown', 'tawny'], eyes: ['amber', 'green'], ears: ['tall'], tails: ['long'], bodies: ['slim'] }),
+  A('chantilly', 1, 'house', { pats: ['solid'], fam: ['chocolate', 'cinnamon', 'lilac', 'bluegray'], eyes: ['yellow', 'amber'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['normal'] }),
   A('scottish', 1, 'house', { pats: ['solid', 'bicolor', 'classic', 'mackerel', 'calico', 'cheese', 'shaded'], fam: ['bluegray', 'gray', 'cream', 'white', 'silver', 'brown', 'red', 'black'], eyes: ['amber', 'yellow', 'green', 'blue'], fur: ['short'], tex: ['straight'], ears: ['normal'], bodies: ['chubby', 'stout'] }),
   A('exotic', 1, 'house', { pats: ['solid', 'bicolor', 'cheese', 'calico', 'shaded', 'classic', 'point', 'smoke'], fam: ['cream', 'white', 'gray', 'red', 'honey', 'bluegray', 'black', 'silver', 'lilac'], eyes: ['amber', 'blue'], fur: ['short'], tex: ['fluffy'], ears: ['normal'], bodies: ['chubby'] }),
   A('chartreux', 1, 'house', { pats: ['solid'], fam: ['bluegray'], eyes: ['amber'], bodies: ['stout'] }),
-  A('tonkinese', 1, 'house', { pats: ['point'], fam: ['fawn', 'sand', 'cream'], eyes: ['aqua'], bodies: ['normal', 'slim'] }),
+  A('tonkinese', 1, 'house', { pats: ['point'], fam: ['fawn', 'sand', 'cream'], eyes: ['aqua', 'blue'], bodies: ['normal', 'slim'] }),
   // ----- 에픽 (10)
   A('selkirk', 2, 'house', { pats: ['solid', 'bicolor', 'point', 'calico', 'classic'], fam: ['white', 'cream', 'gray', 'black', 'red', 'bluegray', 'honey', 'silver', 'chocolate'], eyes: ['amber', 'blue', 'green'], fur: ['medium', 'long'], tex: ['curly'], bodies: ['chubby', 'normal'] }),
   A('mainecoon', 2, 'house', { pats: ['classic', 'classic', 'mackerel', 'solid', 'smoke', 'bicolor', 'calico', 'shaded', 'tortie'], fam: ['brown', 'brown', 'red', 'black', 'silver', 'gray', 'white', 'cream', 'bluegray'], eyes: ['green', 'yellow', 'amber'], fur: ['long'], tex: ['shaggy'], ears: ['tall'], tuft: true, tails: ['fluffy'], bodies: ['stout'] }),
@@ -906,11 +950,16 @@ const ARCH = [
   A('ocicat', 2, 'house', { pats: ['spotted'], fam: ['tawny', 'cinnamon', 'silver', 'sand', 'chocolate', 'lilac', 'bluegray', 'fawn'], eyes: ['green', 'yellow', 'amber'], bodies: ['slim', 'normal'] }),
   // ----- 레전더리 (8)
   // 에픽 야생 대형 고양이(다 자란 성체) — 레전더리에는 더 귀한 변종이 있다
-  A('lioncub', 2, 'wild', { breed: 'lion', pats: ['lion'], fam: ['tawny', 'gold', 'sand'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
-  A('tigercub', 2, 'wild', { breed: 'tiger', pats: ['tiger'], fam: ['red', 'honey', 'gold'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
-  A('cheetahcub', 2, 'wild', { breed: 'cheetah', pats: ['cheetah'], fam: ['gold', 'sand', 'tawny'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
-  A('leopardcub', 2, 'wild', { breed: 'leopard', pats: ['leopard'], fam: ['gold', 'tawny'], eyes: ['green', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['normal', 'stout'], wild: true }),
-  A('pumacub', 2, 'wild', { breed: 'puma', pats: ['solid'], fam: ['tawny', 'cinnamon'], eyes: ['amber', 'hazel', 'green'], ears: ['short'], tails: ['long'], bodies: ['slim', 'normal'], wild: true }),
+  A('savannah', 2, 'house', { pats: ['cheetah', 'spotted'], fam: ['gold', 'sand', 'silver', 'black'], eyes: ['amber', 'green', 'yellow'], ears: ['tall'], bigEar: true, tails: ['normal'], bodies: ['slim'] }),
+  A('chausie', 2, 'house', { pats: ['ticked', 'solid'], fam: ['tawny', 'black', 'silver'], eyes: ['amber', 'yellow', 'green'], ears: ['tall'], tuft: true, tails: ['normal'], bodies: ['slim'] }),
+  A('minuet', 2, 'house', { pats: ['solid', 'bicolor', 'point', 'calico', 'shaded'], fam: ['white', 'cream', 'gray', 'red', 'black', 'silver', 'bluegray'], eyes: ['amber', 'blue', 'green'], fur: ['medium', 'long'], tex: ['fluffy'], shortLeg: true, tails: ['fluffy'], bodies: ['normal', 'chubby'] }),
+  A('lioncub', 2, 'wild', { retired: true, breed: 'lion', pats: ['lion'], fam: ['tawny', 'gold', 'sand'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
+  A('tigercub', 2, 'wild', { retired: true, breed: 'tiger', pats: ['tiger'], fam: ['red', 'honey', 'gold'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
+  A('cheetahcub', 2, 'wild', { retired: true, breed: 'cheetah', pats: ['cheetah'], fam: ['gold', 'sand', 'tawny'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
+  A('leopardcub', 2, 'wild', { retired: true, breed: 'leopard', pats: ['leopard'], fam: ['gold', 'tawny'], eyes: ['green', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['normal', 'stout'], wild: true }),
+  A('pumacub', 2, 'wild', { retired: true, breed: 'puma', pats: ['solid'], fam: ['tawny', 'cinnamon'], eyes: ['amber', 'hazel', 'green'], ears: ['short'], tails: ['long'], bodies: ['slim', 'normal'], wild: true }),
+  A('whitetigerE', 2, 'wild', { breed: 'whitetiger', pats: ['whitetiger'], fam: ['white', 'pale'], eyes: ['blue', 'aqua'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
+  A('whitelion', 2, 'wild', { pats: ['lion'], fam: ['white'], eyes: ['blue', 'amber', 'aqua'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
   A('tiger', 2, 'wild', { pats: ['tiger'], fam: ['red', 'honey', 'gold'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
   A('lion', 2, 'wild', { pats: ['lion'], fam: ['tawny', 'gold', 'sand'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
   A('leopard', 2, 'wild', { pats: ['leopard'], fam: ['gold', 'tawny'], eyes: ['green', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['slim', 'normal'], wild: true }),
@@ -918,6 +967,30 @@ const ARCH = [
   A('cheetah', 2, 'wild', { pats: ['cheetah'], fam: ['gold', 'sand', 'tawny'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
   A('lynx', 2, 'wild', { pats: ['lynx'], fam: ['tawny', 'sand', 'gray'], eyes: ['yellow', 'amber', 'green'], ears: ['tall'], tuft: true, tails: ['bob'], fur: ['medium'], tex: ['fluffy'], wild: true }),
   A('clouded', 2, 'wild', { pats: ['clouded'], fam: ['tawny', 'sand', 'gray'], eyes: ['yellow', 'hazel'], ears: ['short'], tails: ['long'], wild: true }),
+  A('serval', 2, 'wild', { pats: ['cheetah'], fam: ['gold', 'sand', 'tawny'], eyes: ['amber', 'yellow'], ears: ['tall'], bigEar: true, tails: ['normal'], bodies: ['slim'], wild: true }),
+  A('caracal', 2, 'wild', { pats: ['solid'], fam: ['tawny', 'cinnamon', 'sand'], eyes: ['amber', 'yellow', 'green'], ears: ['tall'], tuft: true, tails: ['normal'], bodies: ['slim', 'normal'], wild: true }),
+  A('ocelot', 2, 'wild', { pats: ['rosette', 'marbled'], fam: ['gold', 'tawny', 'sand'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['long'], bodies: ['normal'], wild: true }),
+  A('jaguar', 2, 'wild', { pats: ['leopard'], fam: ['gold', 'tawny'], eyes: ['amber', 'yellow', 'green'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
+  A('sandcat', 2, 'wild', { pats: ['solid', 'mackerel'], fam: ['sand', 'pale', 'fawn'], eyes: ['green', 'amber', 'yellow'], ears: ['normal'], bigEar: true, fur: ['medium'], tex: ['fluffy'], tails: ['normal'], bodies: ['chubby', 'normal'], wild: true }),
+  A('manul', 2, 'wild', { pats: ['solid', 'mackerel'], fam: ['silver', 'gray', 'sand'], eyes: ['yellow', 'amber'], ears: ['short'], fur: ['long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['stout'], wild: true }),
+  A('fishingcat', 2, 'wild', { pats: ['spotted', 'mackerel'], fam: ['gray', 'silver'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['normal'], bodies: ['stout'], wild: true }),
+  A('margay', 2, 'wild', { pats: ['rosette'], fam: ['gold', 'tawny'], eyes: ['amber', 'hazel'], ears: ['normal'], tails: ['long'], bodies: ['slim'], wild: true }),
+  A('goldencat', 2, 'wild', { pats: ['solid'], fam: ['gold', 'red', 'cinnamon'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['long'], bodies: ['normal'], wild: true }),
+  A('jaguarundi', 2, 'wild', { pats: ['solid'], fam: ['charcoal', 'cinnamon', 'gray'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
+  A('leopardcat', 2, 'wild', { pats: ['spotted'], fam: ['tawny', 'gold', 'sand', 'gray'], eyes: ['amber', 'hazel', 'green'], ears: ['normal'], tails: ['long'], bodies: ['slim', 'normal'], wild: true }),
+  A('bobcat', 2, 'wild', { pats: ['spotted', 'lynx'], fam: ['tawny', 'sand', 'gray'], eyes: ['yellow', 'amber'], ears: ['tall'], tuft: true, tails: ['bob'], fur: ['medium'], wild: true }),
+  A('blackfooted', 2, 'wild', { pats: ['spotted'], fam: ['sand', 'pale', 'fawn'], eyes: ['green', 'amber'], ears: ['normal'], tails: ['normal'], bodies: ['chubby'], wild: true }),
+  A('rustyspotted', 2, 'wild', { pats: ['spotted'], fam: ['gray', 'cinnamon', 'sand'], eyes: ['amber', 'hazel'], ears: ['normal'], tails: ['normal'], bodies: ['slim'], wild: true }),
+  A('junglecat', 2, 'wild', { pats: ['solid', 'ticked'], fam: ['sand', 'tawny', 'gray'], eyes: ['yellow', 'green'], ears: ['tall'], tuft: true, tails: ['normal'], bodies: ['slim'], wild: true }),
+  A('wildcat', 2, 'wild', { pats: ['mackerel', 'classic'], fam: ['gray', 'brown', 'sand'], eyes: ['green', 'yellow', 'amber'], ears: ['normal'], fur: ['medium'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['stout'], wild: true }),
+  A('geoffroy', 2, 'wild', { pats: ['spotted'], fam: ['silver', 'gray', 'gold'], eyes: ['amber', 'green'], ears: ['short'], tails: ['long'], bodies: ['normal'], wild: true }),
+  A('oncilla', 2, 'wild', { pats: ['rosette'], fam: ['gold', 'tawny'], eyes: ['amber', 'hazel'], ears: ['normal'], tails: ['long'], bodies: ['slim'], wild: true }),
+  A('marbledcat', 2, 'wild', { pats: ['clouded', 'marbled'], fam: ['gray', 'tawny', 'cinnamon'], eyes: ['amber', 'hazel'], ears: ['short'], fur: ['medium'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['normal'], wild: true }),
+  A('pampascat', 2, 'wild', { pats: ['mackerel', 'solid'], fam: ['gray', 'sand', 'tawny'], eyes: ['amber', 'yellow'], ears: ['short'], fur: ['medium'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['stout'], wild: true }),
+  A('andeancat', 2, 'wild', { pats: ['spotted', 'mackerel'], fam: ['silver', 'pale', 'gray'], eyes: ['amber', 'hazel'], ears: ['normal'], fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['normal'], wild: true }),
+  A('flatheaded', 2, 'wild', { pats: ['solid'], fam: ['cinnamon', 'brown'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['bob'], bodies: ['slim'], wild: true }),
+  A('chinesemountain', 2, 'wild', { pats: ['solid', 'mackerel'], fam: ['sand', 'pale', 'gray'], eyes: ['blue', 'aqua', 'green'], ears: ['tall'], tuft: true, fur: ['medium', 'long'], tex: ['fluffy'], tails: ['fluffy'], bodies: ['stout'], wild: true }),
+  A('kodkod', 2, 'wild', { pats: ['spotted'], fam: ['gold', 'tawny', 'charcoal'], eyes: ['amber', 'hazel'], ears: ['short'], tails: ['normal'], bodies: ['chubby', 'normal'], wild: true }),
   A('puma', 2, 'wild', { pats: ['solid'], fam: ['tawny', 'cinnamon'], eyes: ['amber', 'hazel', 'green'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
   // ----- 레전더리 키메라 (희귀): 여러 동물이 섞인 특별한 아이들 — 숨결(브레스)·뿔·특수 꼬리
   A('taewo', 3, 'chimera', { chimera: true, pats: ['lion'], fam: ['ember'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true, cfx: { fur: ['flame'], wings: ['dragon'], aura: ['spark', 'float'], breath: 'fire', horn2: 'curve' } }),
@@ -930,7 +1003,7 @@ const ARCH = [
   A('blackmane', 3, 'chimera', { chimera: true, pats: ['lion'], fam: ['tawny', 'gold'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true, cfx: { aura: ['spark'], horn2: 'windmane' } }),
   A('abyssmer', 3, 'chimera', { chimera: true, pats: ['solid', 'smoke'], fam: ['bluegray', 'silver', 'lilac'], eyes: ['aqua', 'blue'], ears: ['normal'], tails: ['long'], fur: ['medium'], cfx: { fur: ['aurora'], aura: ['float'], breath: 'bubble', horn2: 'fin', tailfx: 'fishtail' } }),
   // ----- 미스틱 (5)
-  A('whitetiger', 4, 'wild', { pats: ['whitetiger'], fam: ['white', 'pale'], eyes: ['blue'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
+  A('whitetiger', 4, 'wild', { retired: true, pats: ['whitetiger'], fam: ['white', 'pale'], eyes: ['blue'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
   A('goldlion', 4, 'wild', { pats: ['lion'], fam: ['gold', 'honey'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
   A('blackjaguar', 4, 'wild', { pats: ['jaguar'], fam: ['black', 'charcoal'], eyes: ['yellow', 'amber', 'green'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
   A('kingcheetah', 4, 'wild', { pats: ['kingcheetah'], fam: ['gold', 'sand'], eyes: ['amber'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
@@ -1091,7 +1164,7 @@ function rollRarity(rng, mods) {
 }
 function genAppearanceOnce(rarity, seed, opt) {
   const r = makeRng(seed);
-  let pool = ARCH.filter(a => a.r === rarity && !a.chimera && a.kind !== 'cafe');   // 카페 고양이는 무작위로 나오지 않는다
+  let pool = ARCH.filter(a => a.r === rarity && !a.chimera && a.kind !== 'cafe' && !a.retired);   // retired: 이미 모신 고양이는 그대로, 새로 나오지만 않음   // 카페 고양이는 무작위로 나오지 않는다
   const chims = ARCH.filter(a => a.r === rarity && a.chimera);
   let arch = (chims.length && (!pool.length || r.chance(CONFIG.chimeraChance))) ? r.pick(chims) : r.pick(pool), houseSpecial = false;
   if (rarity >= 5 && r.chance(CONFIG.secretHouseChance)) { arch = r.pick(ARCH.filter(a => a.kind === 'house')); houseSpecial = true; }
@@ -1229,12 +1302,42 @@ const BREED_LOOK = {
   angora:    { ear: 1.15, head: 0.94, ruff: 0.9, tail: 1.8 },
   turkishvan:{ ruff: 0.6, tail: 1.6 },
   bobtail:   { ear: 1.08, head: 0.96 },
-  american:  { face: 'round', head: 1.05, cheek: 0.8 }
+  american:  { face: 'round', head: 1.05, cheek: 0.8 },
+  manx:      { face: 'round', head: 1.06, cheek: 0.9, big: 1.04 },
+  european:  { head: 1.0, cheek: 0.6 },
+  longmix:   { ruff: 0.9, tail: 1.5 },
+  snowshoe:  { ear: 1.1, head: 0.96, cheek: 0.4 },
+  havana:    { ear: 1.25, head: 0.9, cheek: 0.2, face: 'wedge' },
+  egyptianmau: { ear: 1.18, head: 0.94, cheek: 0.3 },
+  nebelung:  { ear: 1.15, head: 0.94, ruff: 0.9, tail: 1.7 },
+  oriental:  { face: 'wedge', ear: 1.5, spread: 1.0, head: 0.84, cheek: 0 },
+  balinese:  { face: 'wedge', ear: 1.35, head: 0.88, cheek: 0.1, ruff: 0.6, tail: 1.6 },
+  himalayan: { face: 'flat', ear: 0.6, spread: 1.22, head: 1.1, cheek: 1, ruff: 1.05, tail: 1.6, jewel: true },
+  singapura: { ear: 1.35, head: 0.88, cheek: 0.2, jewel: true },
+  korat:     { ear: 1.1, head: 0.98, cheek: 0.5, jewel: true },
+  ragamuffin:{ face: 'round', ruff: 1.1, tail: 1.7, big: 1.1, cheek: 0.9 },
+  cornishrex:{ face: 'wedge', ear: 1.45, spread: 1.1, head: 0.86, cheek: 0.1 },
+  aegean:    { head: 0.98, cheek: 0.5 },
+  arabianmau:{ ear: 1.2, head: 0.92, cheek: 0.3 },
+  toyger:    { ear: 0.9, head: 1.02, cheek: 0.6, big: 1.04 },
+  pixiebob:  { ear: 1.0, head: 1.06, cheek: 0.8, big: 1.08, tuft: 6 },
+  burmilla:  { face: 'round', head: 1.04, cheek: 0.8, jewel: true },
+  cymric:    { face: 'round', head: 1.06, cheek: 0.9, ruff: 1.0, big: 1.04 },
+  kurilian:  { head: 1.04, cheek: 0.8, big: 1.06 },
+  lykoi:     { ear: 1.25, head: 0.9, cheek: 0.2 },
+  khaomanee: { ear: 1.15, head: 0.94, cheek: 0.4, jewel: true },
+  australianmist: { face: 'round', head: 1.02, cheek: 0.7 },
+  thai:      { ear: 1.2, head: 0.92, cheek: 0.3 },
+  sokoke:    { ear: 1.2, head: 0.88, cheek: 0.1, face: 'wedge' },
+  chantilly: { ruff: 0.9, tail: 1.6, cheek: 0.6 },
+  savannah:  { ear: 1.6, spread: 1.0, head: 0.86, cheek: 0, face: 'wedge', big: 1.08 },
+  chausie:   { ear: 1.35, head: 0.9, cheek: 0.2, big: 1.08, tuft: 5 },
+  minuet:    { face: 'round', ear: 0.8, head: 1.04, cheek: 0.9, ruff: 0.6, tail: 1.4, legs: 'short' }
 };
-const LONG_BREEDS = ['persian', 'ragdoll', 'birman', 'angora', 'mainecoon', 'norwegian', 'siberian', 'somali', 'turkishvan'];
+const LONG_BREEDS = ['persian', 'ragdoll', 'birman', 'angora', 'mainecoon', 'norwegian', 'siberian', 'somali', 'turkishvan', 'himalayan', 'ragamuffin'];
 /* 맹수 생김새: round 둥글고 작은 귀 · big 몸집 · head 머리 폭 · tailMul 꼬리 굵기 · spots 반점 종류 */
 const WILD_LOOK = {
-  lion:       { round: true, big: 1.15 }, goldlion: { round: true, big: 1.15 }, lioncub: { round: true },
+  lion:       { round: true, big: 1.15 }, whitelion: { round: true, big: 1.15 }, whitetigerE: { round: true, big: 1.12, stripeCol: '#2f2a30' }, goldlion: { round: true, big: 1.15 }, lioncub: { round: true },
   flamelion:  { round: true, big: 1.15 }, forestlion: { round: true, big: 1.15 },
   tiger:      { round: true, big: 1.12 }, whitetiger: { round: true, big: 1.12, stripeCol: '#2f2a30' }, tigercub: { round: true }, wingtiger: { round: true, big: 1.12, stripeCol: '#2f2a30' },
   leopard:    { round: true, big: 1.05, spots: 'rosette' }, leopardcub: { round: true, spots: 'rosette' }, thunderleo: { round: true, big: 1.05, spots: 'rosette' },
@@ -1243,7 +1346,31 @@ const WILD_LOOK = {
   clouded:    { round: true, big: 1.03, tailMul: 1.3 },
   cheetah:    { round: true, head: 0.9, spots: 'cheetah' }, cheetahcub: { round: true, head: 0.92, spots: 'cheetah' }, kingcheetah: { round: true, head: 0.9, spots: 'king' },
   puma:       { round: true, head: 0.92, puma: true }, pumacub: { round: true, head: 0.94, puma: true },
-  lynx:       { ruff: 0.85, tuft: 9 }, snowlynx: { ruff: 0.9, tuft: 9 }
+  lynx:       { ruff: 0.85, tuft: 9 }, snowlynx: { ruff: 0.9, tuft: 9 },
+  serval:     { head: 0.86, ear: 1.6, spots: 'cheetah' },
+  caracal:    { head: 0.92, ear: 1.5, tuft: 11, puma: true },
+  ocelot:     { round: true, head: 0.96, spots: 'rosette' },
+  jaguar:     { round: true, big: 1.14, spots: 'jaguar' },
+  sandcat:    { round: true, head: 1.06, ear: 1.15, ruff: 0.6, cheek: 0.9 },
+  manul:      { round: true, head: 1.12, ear: 0.6, ruff: 1.2, tailMul: 1.6, cheek: 1 },
+  fishingcat: { round: true, big: 1.04, head: 1.02 },
+  margay:     { round: true, head: 0.92, tailMul: 1.2, spots: 'rosette' },
+  goldencat:  { round: true, head: 0.96, puma: true },
+  jaguarundi: { round: true, head: 0.86, tailMul: 1.2 },
+  leopardcat: { round: true, head: 0.94 },
+  bobcat:     { ruff: 0.85, tuft: 7 },
+  blackfooted:{ round: true, head: 1.04, ear: 0.95 },
+  rustyspotted: { round: true, head: 0.92 },
+  junglecat:  { head: 0.9, ear: 1.3, tuft: 5, puma: true },
+  wildcat:    { round: true, head: 1.04, ruff: 0.8, tailMul: 1.6 },
+  geoffroy:   { round: true, head: 0.98 },
+  oncilla:    { round: true, head: 0.9, spots: 'rosette' },
+  marbledcat: { round: true, head: 0.94, tailMul: 1.7, ruff: 0.6 },
+  pampascat:  { round: true, head: 1.06, ruff: 0.9, tailMul: 1.4 },
+  andeancat:  { round: true, head: 1.0, ruff: 0.9, tailMul: 1.8 },
+  flatheaded: { round: true, head: 0.84, ear: 0.7 },
+  chinesemountain: { head: 1.06, ear: 1.15, tuft: 5, ruff: 1.0, tailMul: 1.4 },
+  kodkod:     { round: true, head: 1.0 }
 };
 const CAFE_LOOK = {   // 카페 고양이 고유 특징
   mocha: { noseDot: true, big: 1.08, tailLenMul: 0.67, choker: '#b98cf2', pendant: '#fff3c4' },
@@ -5417,7 +5544,7 @@ function paintMenuIcons(root) {
   });
 }
 let species='taewo',labTool='star'
-const beasts=ARCH.filter(a=>a.r===3||a.r===2&&a.kind==='wild')
+const beasts=ARCH.filter(a=>!a.retired&&(a.r===3||a.r===2&&a.kind==='wild'))
 SCREENS.lab={
  render(el){
  const p=DB.players['연습집사']||newPlayer('연습집사');DB.current=p.nick;DB.players[p.nick]=p
@@ -5426,7 +5553,7 @@ SCREENS.lab={
  const a=ARCH_BY_ID[species],stage=createStage(p,{rarity:a.r,arch:a.id});stage.level=Math.max(stage.level,CONFIG.levelEase.length);stage.claws.forEach(c=>{c.rem=c.hard=CONFIG.hardness[a.r]})   /* 연습장은 등급 강도 그대로(Lv.6) */
  const options=r=>beasts.filter(x=>x.r===r).map(x=>'<option value="'+x.id+'" '+(x.id===species?'selected':'')+'>'+tn(BREEDS[x.breed])+'</option>').join('')
  el.innerHTML=`<h2>발톱 깎기 테스트</h2>
- <div class="row c"><button id="legend" class="btn ${a.r===3?'gold':''}">레전더리 9종</button><button id="wild" class="btn ${a.r===2?'mint':''}">에픽 8종</button></div>
+ <div class="row c"><button id="legend" class="btn ${a.r===3?'gold':''}">레전더리 ${beasts.filter(x=>x.r===3).length}종</button><button id="wild" class="btn ${a.r===2?'mint':''}">에픽 ${beasts.filter(x=>x.r===2).length}종</button></div>
  <select aria-label="동물 선택" id="beast">${options(a.r)}</select>
  <div class="card" style="text-align:center;background:linear-gradient(#fff0d8,#fffdf9)">${catCanvas(206,172)}
  <div>${rarTag(a.r)} <b>${tn(BREEDS[stage.ap.breed])}</b></div>
