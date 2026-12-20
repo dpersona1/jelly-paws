@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.18';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.19';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -4668,6 +4668,7 @@ SCREENS.cats = {
         <div class="small">${esc(apLabel(c.ap))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
         <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b> · ${t('lastCare')} ${localDate(c.lastInteract)}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
         <div class="small">⭐ ${t('perk')}: ${perkText(c)}</div>
+        ${s.status === 'ok' || s.status === 'warn' ? listCareHTML(c) : ''}
         ${alive.length > 1 ? `<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm ${roomPicks(p).includes(c.id) ? 'mint' : ''}" data-pick="${esc(c.id)}">🏠 ${roomPicks(p).includes(c.id) ? t('roomPicked') : t('roomPick')}</button><button class="btn sm" data-rep="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>👑 ${p.rep === c.id ? t('isRep') : t('setRep')}</button></div>` : ''}
         ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card">${t('noCats')}</div>`}</div>`
       : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
@@ -4678,6 +4679,7 @@ SCREENS.cats = {
     } else if (tab === 'list') {
       $('#soA', el).onclick = () => { catSort = 'aff'; show('cats', { from: fr }); }; $('#soR', el).onclick = () => { catSort = 'recent'; show('cats', { from: fr }); };
       $$('[data-pick]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const r = toggleRoomPick(p, b.dataset.pick); if (r === 'full') { toast(t('roomFull', { n: ROOM_PICK })); return; } saveDB(); Snd.play('pop'); show('cats', { tab: 'list', from: fr }); });
+      $$('[data-care]', el).forEach(b => b.onclick = e => { e.stopPropagation(); listCare(p, b.dataset.care); });   // 목록에서 바로 돌보기
       $$('[data-rep]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.rep); if (!c || c.left || p.rep === c.id) return; p.rep = c.id; saveDB(); Snd.play('pop'); toast(t('repSet')); show('cats', { tab: 'list', from: fr }); });
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); r.onclick = () => show('catDetail', { id: c.id }); });
     } else {
@@ -4833,6 +4835,22 @@ function tend9(p,cat,i,now){
  a.marks[i]=localDate(now);a.xp+=10;cat.baseAff=Math.min(100,state.aff+4);cat.lastInteract=now;markDay(cat,now)
  }
  return true
+}
+const CARE_EMO = ['🍚', '🧶', '💤', '🪮'];
+const careName = i => [tr('밥 주기','Feed','ごはん'), tr('놀기','Play','遊ぶ'), tr('낮잠','Nap','昼寝'), tr('빗질','Brush','ブラシ')][i];
+function listCareHTML(c) {   // 내가 모시는 고양이 목록의 돌봄 버튼 4개(고양이 방 돌봄과 같은 수치)
+  const a = care9(c, nowEff(P())), ttl = [tr('포만감','Fullness','満腹'), tr('기분','Mood','気分'), tr('기력','Energy','元気'), tr('청결','Clean','清潔')];
+  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px">${[0, 1, 2, 3].map(i => `<button class="btn sm" style="padding:5px 1px;font-size:11.5px;line-height:1.2;white-space:nowrap;letter-spacing:-.3px${a.v[i] < 35 ? ';border-color:#e0334f' : ''}" data-care="${esc(c.id)}:${i}" title="${esc(ttl[i])}">${CARE_EMO[i]} ${esc(careName(i))}<br><span class="small" style="font-weight:400">${esc(ttl[i])} ${Math.round(a.v[i])}</span></button>`).join('')}</div>`;
+}
+function listCare(p, key) {   // 목록에서 돌봄 버튼을 눌렀을 때: 고양이 방 돌봄(tend9)과 똑같이 처리
+  const [id, si] = String(key).split(':'), i = +si, c = p.cats.find(x => x.id === id); if (!c || !(i >= 0 && i < 4)) return;
+  const now = nowEff(p), a = care9(c, now), st = catState(c, now);
+  if (st.status === 'left' || st.status === 'door') return toast(tr('지금은 돌볼 수 없어요', 'Can\'t care right now', '今はお世話できません'));
+  if (a.v[i] >= 99) return toast(tr('지금은 충분해요', 'That\'s plenty for now', 'もう十分です'));
+  if (i === 1 && a.v[2] < 12) return toast(tr('기력이 없어요. 먼저 낮잠을 재워 주세요', 'Too tired. Let them nap first', '元気がないよ。先にお昼寝させてね'));
+  if (!tend9(p, c, i, now)) return;
+  saveDB(); Snd.play(i === 1 ? 'meow' : 'pop'); toast(CARE_EMO[i] + ' ' + careName(i) + ' · ' + nameL(c));
+  const y = window.scrollY; show('cats', CUR.args); window.scrollTo(0, y);
 }
 function roomControls(el,p,RC){
  const r=p.room,roster=aliveCats(p)
