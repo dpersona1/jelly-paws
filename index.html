@@ -451,9 +451,13 @@ for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2a
  CONFIG.tools[id]={...CONFIG.tools.star,tier,power,col:color,colD:tier===4?'#21988d':'#9151d0',max:70,repair:tier===4?3000:6000,passive:tier===4?'guard':'bloom'}
  CONFIG.toolOrder.push(id)
 }
+// 냥이시대 집사 클리퍼: 캡슐에서는 안 나오고 냥이시대 선물 QR·코드로만 받는다.
+// 고정 클리퍼: 레전더리 +0(황금별)과 같은 절삭력·흔들림 감소, 강화·수리 없음(닳지 않음), 스킬 없음
+CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power, steady: CONFIG.tools.star.steady, max: null, repair: 0, blade: CONFIG.tools.star.blade, view: CONFIG.tools.star.view, nip: [35, 80], col: '#e6d4ff', colD: '#9a6ad8', gift: true, fixed: true };
+CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.14';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.15';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -509,7 +513,7 @@ ko: {
   careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 40 밑으로 내려가면 빨간색으로 경고하고, 0이 되면 바로 집을 나가요.',
   sortAff: '친밀도순', sortRecent: '최근 교류순', noCats: '아직 모시는 고양이가 없어요. 다섯 발톱을 모두 깎고 80점 이상을 받아 보세요!', memories: '추억 카드', noMem: '추억 카드가 없어요.',
   affinity: '친밀도', lastCare: '마지막으로 돌본 날', remain: '남은 시간', daysTog: '함께한 날 {n}일', metOn: '만난 날', leftOn: '집 나간 날', memDel: '삭제', memDelQ: '‘{n}’ 추억 카드를 삭제하시겠습니까?', memDelWarn: '삭제하면 이 추억 카드는 다시 볼 수 없어요.\n되돌릴 수 없어요.', memDeleted: '‘{n}’ 추억 카드를 삭제했어요', firstName: '처음 지어 준 이름',
-  greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', cafeNameFixed: '이름은 고정이에요', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
+  greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', cafeNameFixed: '이름은 고정이에요', giftT: '🎁 냥이시대 선물이 도착했어요!', giftD: '진짜 냥이시대 집사님께 드리는 클리퍼예요.\n집사의 공방에서 볼 수 있어요.', giftHaveT: '🎁 냥이시대 선물', giftHaveD: '이 클리퍼는 벌써 집사님 공방에 있어요.\n늘 와 주셔서 고마워요 💜', giftEquip: '바로 장착하기', giftEquipped: '장착했어요', giftHow: '냥이시대 선물 QR로 받을 수 있어요', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
   trustMsg: '{name}{ga} 집사님의 신뢰를 잃고 있어요! 친밀도가 0이 되면 집을 나가요.', mood80: '먼저 다가와 꾹꾹이를 해요', mood50: '편안하게 골골송을 불러요', mood31: '조용히 집사님을 기다려요', mood1: '시무룩한 눈으로 바라봐요', mood0: '현관에서 뒤돌아보고 있어요',
   doorMsg: '{name}{ga} 작은 가방을 메고 현관에 있어요. {h}시간 안에 안아 주세요.',
   leftMsg: '{name}{ga} 작은 가방을 메고 뒤돌아본 뒤 집을 나갔어요. 함께한 추억은 카드로 남았어요.',
@@ -551,8 +555,8 @@ ko: {
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
   itemDesc: { snack: '인내심 +30', chicken: '3초 진정', yarn: '방해 1회 방어', hourglass: '인내심 +18', magnifier: '발톱 한 개 안내', clover: '다음 만남 희귀 확률 UP', kit: '최대 내구도 30% 회복' },
-  tools_: { peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
-  toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_fairy: '캣닙요정',
+  tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
+  toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
     passive_guard: '별빛 수호', passive_bloom: '오로라 꽃', passiveDesc_guard: '레전더리 기술을 한 판에 1번 자동으로 막아요', passiveDesc_bloom: '안쪽 퍼펙트로 자를 때마다 인내심 +1초', passiveGo_guard: '🌟 별빛 수호! 기술을 막았어요', skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
   skillGo_reveal: '⭐ 3초 동안 진짜 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
@@ -599,7 +603,7 @@ en: {
   careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; below 40 it turns red as a warning, and at 0 the cat leaves home right away.',
   sortAff: 'By affinity', sortRecent: 'By recent care', noCats: 'No cats yet. Trim all five claws and give a name!', memories: 'Memory Cards', noMem: 'No memory cards.',
   affinity: 'Affinity', lastCare: 'Last cared', remain: 'Time left', daysTog: '{n} days together', metOn: 'Met on', leftOn: 'Left home on', memDel: 'Delete', memDelQ: 'Delete the memory card of “{n}”?', memDelWarn: 'Once deleted, you can never see this memory card again.\nThis cannot be undone.', memDeleted: 'Deleted the memory card of “{n}”', firstName: 'First name given',
-  greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', cafeNameFixed: 'Name is fixed', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
+  greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', cafeNameFixed: 'Name is fixed', giftT: '🎁 A gift from Nyangisidae!', giftD: 'A clipper for true Nyangisidae butlers.\nFind it in the Butler Workshop.', giftHaveT: '🎁 Nyangisidae gift', giftHaveD: 'This clipper is already in your workshop.\nThanks for always visiting 💜', giftEquip: 'Equip now', giftEquipped: 'Equipped', giftHow: 'Get it from a Nyangisidae gift QR', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
   trustMsg: '{name} is losing trust in you! At 0 affinity, they will leave home.', mood80: 'Comes over to knead you', mood50: 'Purring comfortably', mood31: 'Quietly waiting for you', mood1: 'Looking at you with sad eyes', mood0: 'Looking back from the doorway',
   doorMsg: '{name} is at the door with a little bag. Hug within {h} hours.',
   leftMsg: '{name} put on a little bag, looked back once, and left home. Your memories remain as a card.',
@@ -641,8 +645,8 @@ en: {
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
   itemDesc: { snack: 'Patience +30', chicken: 'Calm for 3s', yarn: 'Blocks 1 disturbance', hourglass: 'Patience +18', magnifier: 'Guide for one claw', clover: 'Rare chance UP next', kit: 'Restore 30% durability' },
-  tools_: { peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
-  toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_fairy: 'Fairy',
+  tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
+  toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
     passive_guard: 'Starlight Guard', passive_bloom: 'Aurora Bloom', passiveDesc_guard: 'Blocks one legendary trick per round automatically', passiveDesc_bloom: '+1s patience for every deep perfect cut', passiveGo_guard: '🌟 Starlight Guard blocked it!', skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
   skillGo_reveal: '⭐ The real quick shows for 3s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
@@ -689,7 +693,7 @@ ja: {
   careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、40未満で赤く警告され、0になるとすぐ家を出ていきます。',
   sortAff: '親密度順', sortRecent: '最近のお世話順', noCats: 'まだ猫さまがいません。5本ぜんぶ整えて名前をつけてね！', memories: '思い出カード', noMem: '思い出カードはありません。',
   affinity: '親密度', lastCare: '最後にお世話した日', remain: '残り時間', daysTog: 'いっしょに{n}日', metOn: '出会った日', leftOn: '家出した日', memDel: '削除', memDelQ: '「{n}」の思い出カードを削除しますか？', memDelWarn: '削除するとこの思い出カードは二度と見られません。\n元に戻せません。', memDeleted: '「{n}」の思い出カードを削除しました', firstName: 'はじめての名前',
-  greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', cafeNameFixed: '名前は固定です', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
+  greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', cafeNameFixed: '名前は固定です', giftT: '🎁 ニャンイシデからのプレゼント！', giftD: '本当のニャンイシデ執事さんへの爪切りです。\n執事の工房で見られます。', giftHaveT: '🎁 ニャンイシデのプレゼント', giftHaveD: 'この爪切りはもう工房にあります。\nいつも来てくれてありがとう 💜', giftEquip: 'すぐ装備する', giftEquipped: '装備しました', giftHow: 'ニャンイシデのプレゼントQRでもらえます', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
   trustMsg: '{name}がしもべさんへの信頼をなくしかけています！親密度0で家を出ていきます。', mood80: '自分から来てふみふみ', mood50: 'ごろごろご機嫌', mood31: '静かに待っている', mood1: 'しょんぼりした目', mood0: '玄関でふり返っている',
   doorMsg: '{name}が小さなかばんを背負って玄関にいます。{h}時間以内にぎゅっとしてね。',
   leftMsg: '{name}は小さなかばんを背負い、ふり返ってから家を出ていきました。思い出はカードに残ります。',
@@ -731,8 +735,8 @@ ja: {
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
   itemDesc: { snack: 'がまん+30', chicken: '3秒おちつく', yarn: 'じゃまを1回防ぐ', hourglass: 'がまん+18', magnifier: 'ツメ1本を案内', clover: '次の出会いのレア確率UP', kit: '最大耐久度の30%回復' },
-  tools_: { peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
-  toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_fairy: '妖精',
+  tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
+  toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
     passive_guard: '星のまもり', passive_bloom: 'オーロラの花', passiveDesc_guard: 'レジェンドの技を1回だけ自動でふせぐよ', passiveDesc_bloom: '奥でパーフェクトするたびにがまん+1秒', passiveGo_guard: '🌟 星のまもり！技をふせいだ', skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
   skillGo_reveal: '⭐ 3秒間、本当のピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
@@ -2520,10 +2524,22 @@ function cafeFromHash() {   // 주소의 #cafe=코드 를 꺼내 기억하고, �
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
   return true;
 }
+const CAFE_GIFTS = [   // 냥이시대 선물 QR: 지문(h)만 둔다. 실제 코드는 비공개 폴더 codes.json
+  { tool: 'nyang', h: '3a9d4f1438eebb1bbb1edbb994334c2d3c106ca9bf19e56e246c988b34b30fd0' },
+];
+function giftRedeem(g) {   // 선물 도구 받기: 한 기기에 한 번(이미 있으면 그대로)
+  refreshFromStorage(); const p = P(); if (!p) return { err: 'bad' };
+  const tl = p.tools[g.tool]; if (!tl) return { err: 'bad' };
+  if (tl.own) return { gift: g.tool, have: true };
+  tl.own = true; tl.dur = toolMax(g.tool); tl.nip = rollNip(g.tool); p.giftGot = p.giftGot || {}; p.giftGot[g.tool] = Clock.now();
+  if (!saveDB()) { tl.own = false; return { err: 'bad' }; }
+  return { ok: true, gift: g.tool };
+}
 async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 { err: 'bad' | 'old' | 'busy' | 'crypto' }
   if (!p) return { err: 'bad' };
   if (!(window.crypto && crypto.subtle)) return { err: 'crypto' };
   const h = await cafeHash(String(code || '').toUpperCase());
+  const gf = CAFE_GIFTS.find(x => x.h === h); if (gf) return giftRedeem(gf);   // 선물 코드
   const w = CAFE_WEEKS.find(x => x.h === h); if (!w) return { err: 'bad' };
   if (!cafeOn(w)) return { err: 'old' };
   refreshFromStorage(); p = P(); p.cafeGot = p.cafeGot || {};
@@ -2556,10 +2572,21 @@ function cafeCodeOf(txt) {   // 붙여 넣은 글(코드, 띄어쓰기·- 섞인
 }
 function cafeRun(code) {   // 코드로 식구 만나기(QR 주소·게임 안 QR·코드 입력이 모두 여기로)
   cafeClearPending(); cafeRedeem(P(), code).then(r => {
+    if (r.gift) return giftWelcome(r.gift, r.have);
     if (r.ok) return cafeWelcome(r.stage);
     const msg = { bad: 'cafeBad', old: 'cafeOld', crypto: 'cafeNoCrypto', busy: 'cafeBusy' }[r.err] || 'cafeBad';
     modal(`<p style="text-align:center;white-space:pre-line">☕ ${t(msg, nameP(r.name || ''))}</p><div class="row c"><button class="btn" id="cfOk">${t('close')}</button></div>`, b => { $('#cfOk', b).onclick = closeModal; });
   }).catch(() => toast(t('cafeBad')));
+}
+function giftWelcome(id, have) {   // 선물 받은 화면
+  Snd.play(have ? 'meow' : 'success');
+  modal(`<h3 style="text-align:center">${t(have ? 'giftHaveT' : 'giftT')}</h3><canvas id="gfCv" width="84" height="84" style="display:block;margin:0 auto;width:120px;height:120px;image-rendering:pixelated"></canvas>
+    <p style="text-align:center"><b style="color:#7a45c0">${esc(tsub('tools_', id))}</b></p><p class="small" style="text-align:center;white-space:pre-line">${t(have ? 'giftHaveD' : 'giftD')}</p>
+    <div class="row c">${have ? '' : `<button class="btn pink" id="gfEq">✂️ ${t('giftEquip')}</button>`}<button class="btn" id="gfOk">${t('close')}</button></div>`, b => {
+    try { drawToolIcon($('#gfCv', b).getContext('2d'), id); } catch (e) {}
+    $('#gfOk', b).onclick = closeModal;
+    if ($('#gfEq', b)) $('#gfEq', b).onclick = () => { const p = P(); if (p.tools[id] && p.tools[id].own) { p.equipped = id; saveDB(); toast(t('giftEquipped')); } closeModal(); };
+  });
 }
 function cafeCodeMenu() {   // 메뉴의 '☕ 냥이시대 QR · 코드': 게임 안에서 QR 찍기 또는 코드 넣기
   modal(`<h3 style="text-align:center">${t('cafeCodeT')}</h3><p class="small" style="text-align:center;white-space:pre-line">${t('cafeCodeD')}</p>
@@ -2651,7 +2678,7 @@ function risk9(id,up){
 }
 function wsUpgrade(p,id,rng=Math.random){
  const item=p.tools[id]
- if(!item?.own||item.up>=10||item.up<0||p.frags<item.up+1||toolBroken(p,id))return null
+ if(!item?.own||CONFIG.tools[id].fixed||item.up>=10||item.up<0||p.frags<item.up+1||toolBroken(p,id))return null
  const from=item.up,cost=from+1,roll=rng()*100,ok=roll<forgeOdds[from],lost=roll>=100-risk9(id,from)
  p.frags-=cost
  if(ok)item.up++
@@ -2699,6 +2726,7 @@ function drawToolEmblem(g, id, x, y, r) {
     case 'star': starPath(g, 0, 0, r); fillS('#ffd35a'); break;
     case 'meteor': g.fillStyle = '#9ad7fb'; g.beginPath(); g.moveTo(-r, r * 0.6); g.lineTo(r * 0.1, -r * 0.1); g.lineTo(-r * 0.2, -r * 0.3); g.closePath(); g.fill(); starPath(g, r * 0.25, -r * 0.2, r * 0.6); fillS('#fff3a0'); break;
     case 'crown': g.beginPath(); g.moveTo(-r * 0.9, r * 0.6); g.lineTo(-r * 0.9, -r * 0.4); g.lineTo(-r * 0.45, r * 0.05); g.lineTo(0, -r * 0.75); g.lineTo(r * 0.45, r * 0.05); g.lineTo(r * 0.9, -r * 0.4); g.lineTo(r * 0.9, r * 0.6); g.closePath(); fillS('#ffd35a'); g.beginPath(); g.arc(0, r * 0.25, r * 0.16, 0, 7); fillS('#ff6f93'); break;
+    case 'nyang': g.beginPath(); g.ellipse(0, r * 0.3, r * 0.55, r * 0.45, 0, 0, 7); fillS('#b98cf2'); for (const [ax, ay] of [[-0.62, -0.25], [-0.22, -0.62], [0.22, -0.62], [0.62, -0.25]]) { g.beginPath(); g.arc(ax * r, ay * r, r * 0.22, 0, 7); fillS('#ff9ccf'); } break;
     case 'fairy': g.beginPath(); g.ellipse(-r * 0.4, -r * 0.1, r * 0.4, r * 0.75, -0.6, 0, 7); fillS('#c8f5b8'); g.beginPath(); g.ellipse(r * 0.4, -r * 0.1, r * 0.4, r * 0.75, 0.6, 0, 7); fillS('#c8f5b8'); g.beginPath(); g.ellipse(0, r * 0.3, r * 0.22, r * 0.55, 0, 0, 7); fillS('#6cc05a'); break;
   }
   g.restore();
@@ -3598,6 +3626,7 @@ function drawClipperTool(c, x, y, toolId, t) {
   else if (toolId === 'gummy') { c.fillStyle = '#ff6f6f'; c.beginPath(); c.arc(dx, dy, 2.4, 0, 7); c.arc(dx - 2.2, dy - 2, 1.2, 0, 7); c.arc(dx + 2.2, dy - 2, 1.2, 0, 7); c.fill(); }
   else if (toolId === 'meteor') { c.fillStyle = '#ffffff'; starPath(c, dx + 1.5, dy, 3); c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(dx - 6, dy - 0.5, 5, 1.2); }
   else if (toolId === 'crown') { c.fillStyle = '#fff6b0'; c.beginPath(); c.moveTo(dx - 4, dy + 2); c.lineTo(dx - 4, dy - 2); c.lineTo(dx - 2, dy); c.lineTo(dx, dy - 3); c.lineTo(dx + 2, dy); c.lineTo(dx + 4, dy - 2); c.lineTo(dx + 4, dy + 2); c.closePath(); c.fill(); c.strokeStyle = colD; c.lineWidth = 0.8; c.stroke(); }
+  else if (toolId === 'nyang') { c.fillStyle = '#ff9ccf'; c.beginPath(); c.arc(dx, dy + 0.8, 2.2, 0, 7); c.arc(dx - 2.2, dy - 1.8, 1, 0, 7); c.arc(dx, dy - 2.8, 1, 0, 7); c.arc(dx + 2.2, dy - 1.8, 1, 0, 7); c.fill(); }
   else if (toolId === 'fairy') { c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(dx - 1.5, dy, 1.6, 3, -0.6, 0, 7); c.ellipse(dx + 1.5, dy, 1.6, 3, 0.6, 0, 7); c.fill(); }
   else { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(dx, dy, 1.8, 0, 7); c.fill(); }
   if (T.tier >= 3) glamCrown(c, T.tier, 0, top - 4, 24 + (T.tier - 3) * 4, t); else if (T.tier >= 1) glamGem(c, T.tier, 0, top - 5, 3.5 + T.tier);
@@ -3858,12 +3887,12 @@ function preview9(p,id,r,h){
  return lo===hi?String(lo):lo+'–'+hi
 }
 function forge9(el,p){
- const box=$('#forge9',el),id=p.tools[CUR.args?.tool]?.own?CUR.args.tool:p.equipped,tl=p.tools[id]
+ const box=$('#forge9',el),fx9=k=>CONFIG.tools[k].fixed,id0=p.tools[CUR.args?.tool]?.own&&!fx9(CUR.args.tool)?CUR.args.tool:p.equipped,id=fx9(id0)?'peach':id0,tl=p.tools[id]   /* 고정 클리퍼는 강화 목록에서 뺀다 */
  const can=tl.up<10,need=tl.up+1
  const next={...p,tools:{...p.tools,[id]:{...tl,up:Math.min(10,need)}}}
  const value=player=>effPower(player,id,0)
  box.innerHTML=`<b>⚒ ${tr('발톱깎이 강화','Upgrade clippers','爪切り強化')}</b>
- <select id="forgeSelect" aria-label="${t('chooseTool')}">${CONFIG.toolOrder.filter(k=>p.tools[k].own).map(k=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+tsub('tools_',k)+' +'+p.tools[k].up+'</option>').join('')}</select>
+ <select id="forgeSelect" aria-label="${t('chooseTool')}">${CONFIG.toolOrder.filter(k=>p.tools[k].own&&!CONFIG.tools[k].fixed).map(k=>'<option value="'+k+'" '+(k===id?'selected':'')+'>'+tsub('tools_',k)+' +'+p.tools[k].up+'</option>').join('')}</select>
  <div class="row"><canvas width="84" height="84"></canvas><div><b>${t('power')}　${value(p)} → ${value(next)}</b><br>${t("steady")} ${+(steady9(p,id)*100).toFixed(1)}% → ${+(steady9(next,id)*100).toFixed(1)}%<br><progress max="10" value="${tl.up}"></progress> +${tl.up}/10<br>🔩 ${p.frags} / ${can?need:'MAX'}</div></div>
  <div class="small">${tr('발톱 1개 예상 횟수 · 정확도에 따라 달라요','Cuts per claw by accuracy','精度別の回数')}</div>
  ${[2,3].map(r=>'<div>'+gradeName(r)+' ('+CONFIG.hardness[r]+')　'+preview9(p,id,r,CONFIG.hardness[r])+' → '+preview9(next,id,r,CONFIG.hardness[r])+'</div>').join('')}
@@ -4970,7 +4999,7 @@ function roll9(p,rng=Math.random){
  if(kind==='coins'){p.coins+=300;return out}
  if(kind==='item'){out.id=x<9700?'kit':'treat';p.items[out.id]=(p.items[out.id]||0)+1;return out}
  if(kind==='tool'){
- const id=sample(CONFIG.toolOrder.filter(q=>CONFIG.tools[q].tier===rank)),tl=p.tools[id],nip=rollNip(id)
+ const id=sample(CONFIG.toolOrder.filter(q=>CONFIG.tools[q].tier===rank&&!CONFIG.tools[q].gift)),tl=p.tools[id],nip=rollNip(id)
  out.id=id;out.nip=nip
  if(tl.own){out.dup=true;p.dups.push({uid:uid('dup'),id});tl.nip=Math.max(tl.nip||0,nip)}
  else{tl.own=true;tl.dur=toolMax(id);tl.nip=nip}
@@ -5036,7 +5065,7 @@ SCREENS.capsule={
 SCREENS.workshop = {
   render(el) {
     const p = P(); if (!p) return show('nick');
-    const toolRow = id => { const tl = p.tools[id], m = toolMax(id); if (!tl.own) return `<div class="card"><b>${esc(tsub('tools_', id))}</b> <span class="tag">${t('notOwned')}</span></div>`;
+    const toolRow = id => { const tl = p.tools[id], m = toolMax(id); if (!tl.own) return `<div class="card"><b>${esc(tsub('tools_', id))}</b> <span class="tag">${t('notOwned')}</span>${CONFIG.tools[id].gift ? `<div class="small" style="color:#7a45c0;margin-top:4px">☕ ${t('giftHow')}</div>` : ''}</div>`;
       const pct = m === null ? 100 : Math.round(tl.dur / m * 100); const cost = repairCost(p, id); const kitTo = m === null ? 0 : Math.min(m, tl.dur + Math.ceil(m * CONFIG.kitRatio));
       return `<div class="card"><div class="row"><b>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}</b>${p.equipped === id ? `<span class="tag">${t('equipped')}</span>` : ''}${toolBroken(p, id) ? `<span class="tag" style="background:#ffd0d4">${t('toolBroken')}</span>` : ''}</div>
         <div class="small">${toolBadge(id)} · 🌿 ${t('nipLbl')} ${tl.nip || 0}${CONFIG.tools[id].skill ? ' · ✨ ' + t('skill_' + CONFIG.tools[id].skill) : ''}${CONFIG.tools[id].passive ? ' · 💠 ' + t('passive_' + CONFIG.tools[id].passive) + ' — ' + t('passiveDesc_' + CONFIG.tools[id].passive) : ''}</div>
@@ -5045,7 +5074,7 @@ SCREENS.workshop = {
         ${m !== null ? `<div class="small">${t('before')} ${tl.dur}/${m} → ${t('after')} ${m}/${m} · ${t('cost')} ${cost}🪙</div>` : ''}
         <div class="row" style="margin-top:6px"><button class="btn sm mint" data-eq="${id}" ${p.equipped === id || toolBroken(p, id) ? 'disabled' : ''}>${t('equip')}</button>
         ${m !== null ? `<button class="btn sm pink" data-rp="${id}" ${cost <= 0 || p.coins < cost ? 'disabled' : ''}>${t('fullRepair')} (${cost}🪙)</button><button class="btn sm" data-kit="${id}" ${!(p.items.kit > 0) || tl.dur >= m ? 'disabled' : ''}>${t('kitRepair')} ×${p.items.kit || 0}${tl.dur < m ? ` → ${kitTo}` : ''}</button>` : ''}
-        <button class="btn sm lav" data-up="${id}">⚒ ${tr("강화 보기","Forge","強化")}</button></div></div>`; };
+        ${CONFIG.tools[id].fixed ? `<span class="small" style="color:#7a45c0;font-weight:800">🔒 ${tr("강화·수리 없는 냥이시대 고정 클리퍼","Fixed Nyangisidae clipper · no forge or repair","強化・修理なしの固定爪切り")}</span>` : `<button class="btn sm lav" data-up="${id}">⚒ ${tr("강화 보기","Forge","強化")}</button>`}</div></div>`; };
     el.innerHTML = `<div class="row"><button class="btn sm" id="wBack">${t('back')}</button><h2 style="flex:1">${t('workshop')}</h2><span>🪙 <b>${p.coins}</b> · 🔩 ${p.frags}</span></div>
       <div id="forge9" class="card"></div>${CONFIG.toolOrder.map(toolRow).join('')}
       <div class="card lav"><b>${t('dupList')}</b>${p.dups.length ? p.dups.map(d => `<div class="row" style="margin-top:4px"><span>${esc(tsub('tools_', d.id))}</span><button class="btn sm pink" data-dr="${d.uid}" ${p.tools[d.id].dur >= toolMax(d.id) ? 'disabled' : ''}>${t('dupRepair')}</button><button class="btn sm" data-df="${d.uid}">${t('dupFrag')}</button></div>`).join('') : `<div class="small">${t('noItem')}</div>`}</div>`;
@@ -5212,7 +5241,7 @@ function validateSave(o) {
   const p = o.data; if (!p || typeof p !== 'object') return false;
   if (!isInt(p.coins, 0, 1e9) || !isNum(p.score) || !isInt(p.best, -100, 100)) return false;
   if (!p.stats || ['success', 'hurt', 'timeout', 'patience', 'skip'].some(k => !isInt(p.stats[k], 0, 1e7))) return false;
-  if (!p.tools || CONFIG.toolOrder.some(id => { const tl = p.tools[id]; if (!tl || typeof tl.own !== 'boolean' || !isInt(tl.up, 0, CONFIG.upgradeMax)) return true; const m = toolMax(id); return m === null ? tl.dur !== null : !isInt(tl.dur, 0, m); })) return false;
+  if (!p.tools || CONFIG.toolOrder.some(id => { const tl = p.tools[id]; if (!tl && CONFIG.tools[id].gift) return false; if (!tl || typeof tl.own !== 'boolean' || !isInt(tl.up, 0, CONFIG.upgradeMax)) return true; const m = toolMax(id); return m === null ? tl.dur !== null : !isInt(tl.dur, 0, m); })) return false;
   if (!CONFIG.toolOrder.includes(p.equipped) || !p.tools[p.equipped].own) return false;
   if (!Array.isArray(p.dups) || p.dups.some(d => !d || !isStr(d.uid) || !CONFIG.toolOrder.includes(d.id))) return false;
   if (new Set(p.dups.map(d => d.uid)).size !== p.dups.length) return false;
