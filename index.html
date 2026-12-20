@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.22';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.23';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -4831,13 +4831,20 @@ function renderNaming(el, p, st, editing) {
 /* =====================================================================
    내가 모시는 고양이 / 개별 화면 / 추억 카드
    ===================================================================== */
-let catSort = 'aff';
+let catSort = 'aff', catKeepOrder = false, lastCatOrder = [];
+function catsScroller() { return document.querySelector('#view>.screen') || document.querySelector('.screen'); }
+function rerenderCatsKeep(args, keepOrder) {   // 목록을 다시 그려도 스크롤 위치(와 원하면 순서)를 그대로
+  const sc = catsScroller(), y = sc ? sc.scrollTop : 0; if (keepOrder) catKeepOrder = true; show('cats', args);
+  const back = () => { const n = catsScroller(); if (n) n.scrollTop = y; }; back(); requestAnimationFrame(back);
+}
 SCREENS.cats = {
   render(el, args) {
     const p = P(); if (!p) return show('nick'); processDepartures(p); saveDB();
     const now = nowEff(p); const tab = (args && args.tab) || 'list';
     const alive = aliveCats(p).map(c => ({ c, s: catState(c, now) }));
-    alive.sort((a, b) => { if ((a.c.id === p.rep) !== (b.c.id === p.rep)) return a.c.id === p.rep ? -1 : 1;   /* 대표 고양이는 맨 위 */ const wa = a.s.status !== 'ok' ? 0 : 1, wb = b.s.status !== 'ok' ? 0 : 1; if (wa !== wb) return wa - wb; return catSort === 'aff' ? a.s.aff - b.s.aff : b.c.lastInteract - a.c.lastInteract; });
+    const inRm = new Set(roomPicks(p)), keep = catKeepOrder ? lastCatOrder : null; catKeepOrder = false;
+    alive.sort((a, b) => { if ((a.c.id === p.rep) !== (b.c.id === p.rep)) return a.c.id === p.rep ? -1 : 1;   /* 대표 고양이는 맨 위 */ if (inRm.has(a.c.id) !== inRm.has(b.c.id)) return inRm.has(a.c.id) ? -1 : 1;   /* 그다음 방에 있는 고양이 */ if (keep) { const ia = keep.indexOf(a.c.id), ib = keep.indexOf(b.c.id); return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib); }   /* 목록에서 돌본 직후엔 순서 그대로 */ const wa = a.s.status !== 'ok' ? 0 : 1, wb = b.s.status !== 'ok' ? 0 : 1; if (wa !== wb) return wa - wb; return catSort === 'aff' ? a.s.aff - b.s.aff : b.c.lastInteract - a.c.lastInteract; });
+    lastCatOrder = alive.map(x => x.c.id);
     const gone = p.cats.filter(c => c.left);
     el.innerHTML = `<div class="row"><button class="btn sm" id="cBack">${t('back')}</button><h2 style="flex:1">${t('myCats')}</h2></div>
       <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">${t('myCats')} (${alive.length})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
@@ -4857,7 +4864,7 @@ SCREENS.cats = {
       $$('.cafeCard', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.cafe); if (!c) return; if (c.left) { mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); } else { const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status) }); r.onclick = () => show('catDetail', { id: c.id }); } });
     } else if (tab === 'list') {
       $('#soA', el).onclick = () => { catSort = 'aff'; show('cats', { from: fr }); }; $('#soR', el).onclick = () => { catSort = 'recent'; show('cats', { from: fr }); };
-      $$('[data-pick]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const r = toggleRoomPick(p, b.dataset.pick); if (r === 'full') { toast(t('roomFull', { n: ROOM_PICK })); return; } saveDB(); Snd.play('pop'); show('cats', { tab: 'list', from: fr }); });
+      $$('[data-pick]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const r = toggleRoomPick(p, b.dataset.pick); if (r === 'full') { toast(t('roomFull', { n: ROOM_PICK })); return; } saveDB(); Snd.play('pop'); rerenderCatsKeep({ tab: 'list', from: fr }, true); });
       $$('[data-care]', el).forEach(b => b.onclick = e => { e.stopPropagation(); listCare(p, b.dataset.care); });   // 목록에서 바로 돌보기
       $$('[data-rep]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.rep); if (!c || c.left || p.rep === c.id) return; p.rep = c.id; saveDB(); Snd.play('pop'); toast(t('repSet')); show('cats', { tab: 'list', from: fr }); });
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); r.onclick = () => show('catDetail', { id: c.id }); });
@@ -5029,7 +5036,7 @@ function listCare(p, key) {   // 목록에서 돌봄 버튼을 눌렀을 때: �
   if (i === 1 && a.v[2] < 12) return toast(tr('기력이 없어요. 먼저 낮잠을 재워 주세요', 'Too tired. Let them nap first', '元気がないよ。先にお昼寝させてね'));
   if (!tend9(p, c, i, now)) return;
   saveDB(); Snd.play(i === 1 ? 'meow' : 'pop'); toast(CARE_EMO[i] + ' ' + careName(i) + ' · ' + nameL(c));
-  const y = window.scrollY; show('cats', CUR.args); window.scrollTo(0, y);
+  rerenderCatsKeep(CUR.args, true);
 }
 function roomControls(el,p,RC){
  const r=p.room,roster=aliveCats(p)
