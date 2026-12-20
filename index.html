@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.24';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.25';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2543,7 +2543,7 @@ const SCREENS = {};
 function show(name, args) {if(LAB&&['salon','title','card','intro'].includes(name))name='lab';
   if (CUR.name && SCREENS[CUR.name] && SCREENS[CUR.name].leave && CUR.name !== name) SCREENS[CUR.name].leave();
   const prevScreen = CUR.name; CUR = { name, args: args || {} }; bgmFor(name); requestAnimationFrame(() => paintMenuIcons(document));
-  const v = $('#view'); v.innerHTML = '';
+  const v = $('#view'); v.querySelectorAll('canvas').forEach(c => { c.width = 0; c.height = 0; }); v.innerHTML = '';   // 아이폰: 지운 화면의 캔버스 메모리를 바로 돌려줘야 새 그림이 그려진다
   const el = document.createElement('div'); el.className = 'screen'; el.id = 'sc-' + name; if (prevScreen !== name) el.classList.add('wipe'); v.appendChild(el);
   SCREENS[name].render(el, CUR.args);
 }
@@ -5603,9 +5603,20 @@ function pixelizeText(root) {
 }
 /* 메뉴 도트 아이콘: 24×20 작은 캔버스에 그리고 번짐을 지워 2배로 또렷하게 키운다 */
 function paintMenuIcons(root) {
-  $$('canvas.micon', root).forEach(cv => {
-    if (cv.dataset.done) return; cv.dataset.done = '1';
-    const g = cv.getContext('2d'), O = '#47302c', ic = cv.dataset.ic; g.clearRect(0, 0, 24, 20); g.lineWidth = 1.6; g.strokeStyle = O; g.lineJoin = 'round';
+  $$('canvas.micon', root).forEach(cv => { if (cv.dataset.done) return; try { paintMenuIcon(cv); cv.dataset.done = '1'; } catch (e) { menuIconFallback(cv); } });
+}
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {   // 옛 아이폰(iOS 15 이하)용 둥근 사각형
+  r = Math.max(0, Math.min(+(Array.isArray(r) ? r[0] : r) || 0, w / 2, h / 2)); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this;
+};
+const MENU_EMOJI = { cats: '🐱', room: '🏠', capsule: '🎁', tools: '🔧', bag: '🎒', book: '📖', help: '❓', gear: '⚙️' };
+function menuIconFallback(cv) {   // 캔버스를 못 쓰는 상황에서도 아이콘이 비지 않게
+  const sp = document.createElement('span'); sp.className = 'micon'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = MENU_EMOJI[cv.dataset.ic] || '🐾';
+  sp.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;font-size:28px;line-height:1'; cv.replaceWith(sp);
+}
+function paintMenuIcon(cv) {
+  {
+    const g = cv.getContext('2d'); if (!g) throw new Error('no 2d context');
+    const O = '#47302c', ic = cv.dataset.ic; g.clearRect(0, 0, 24, 20); g.lineWidth = 1.6; g.strokeStyle = O; g.lineJoin = 'round';
     const fs = (col) => { g.fillStyle = col; g.fill(); g.stroke(); };
     const px = (x, y, col, w, h) => { g.fillStyle = col; g.fillRect(x, y, w || 1, h || 1); };
     if (ic === 'cats') { g.beginPath(); g.moveTo(4, 9); g.lineTo(5, 2); g.lineTo(9, 6); g.lineTo(15, 6); g.lineTo(19, 2); g.lineTo(20, 9); g.quadraticCurveTo(21, 18, 12, 18); g.quadraticCurveTo(3, 18, 4, 9); fs('#ffd08a'); px(6, 4, '#ffafbc', 2, 2); px(17, 4, '#ffafbc', 2, 2); px(8, 10, O, 2, 2); px(14, 10, O, 2, 2); px(6, 13, '#ff9fb8', 2, 1); px(16, 13, '#ff9fb8', 2, 1); px(11, 13, '#ff7f9d', 2, 1); }
@@ -5617,7 +5628,7 @@ function paintMenuIcons(root) {
     if (ic === 'help') { g.beginPath(); g.roundRect(3, 2, 18, 13, 5); fs('#fffaf2'); g.beginPath(); g.moveTo(8, 14); g.lineTo(7, 19); g.lineTo(12, 14.5); fs('#fffaf2'); px(10, 5, '#ff7f9d', 4, 1); px(13, 6, '#ff7f9d', 2, 2); px(11, 8, '#ff7f9d', 3, 1); px(11, 9, '#ff7f9d', 2, 1); px(11, 11, '#ff7f9d', 2, 2); }
     if (ic === 'gear') { g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 2 ? 6.5 : 9; g.lineTo(12 + Math.cos(a) * r, 10 + Math.sin(a) * r); } g.closePath(); fs('#b9d8f5'); g.beginPath(); g.arc(12, 10, 3.6, 0, 7); fs('#fffaf2'); px(11, 9, '#ff9fb8', 2, 2); }
     const im = g.getImageData(0, 0, 24, 20), d = im.data; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] >= 110) { const a = d[i + 3] / 255; d[i] = Math.min(255, d[i] / a); d[i + 1] = Math.min(255, d[i + 1] / a); d[i + 2] = Math.min(255, d[i + 2] / a); d[i + 3] = 255; } else d[i + 3] = 0; } g.putImageData(im, 0, 0);
-  });
+  }
 }
 let species='taewo',labTool='star'
 const beasts=ARCH.filter(a=>!a.retired&&(a.r===3||a.r===2&&a.kind==='wild'))
