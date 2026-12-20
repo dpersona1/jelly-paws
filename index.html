@@ -453,7 +453,7 @@ for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2a
 }
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.12';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.13';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -509,7 +509,7 @@ ko: {
   careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 40 밑으로 내려가면 빨간색으로 경고하고, 0이 되면 바로 집을 나가요.',
   sortAff: '친밀도순', sortRecent: '최근 교류순', noCats: '아직 모시는 고양이가 없어요. 다섯 발톱을 모두 깎고 80점 이상을 받아 보세요!', memories: '추억 카드', noMem: '추억 카드가 없어요.',
   affinity: '친밀도', lastCare: '마지막으로 돌본 날', remain: '남은 시간', daysTog: '함께한 날 {n}일', metOn: '만난 날', leftOn: '집 나간 날', memDel: '삭제', memDelQ: '‘{n}’ 추억 카드를 삭제하시겠습니까?', memDelWarn: '삭제하면 이 추억 카드는 다시 볼 수 없어요.\n되돌릴 수 없어요.', memDeleted: '‘{n}’ 추억 카드를 삭제했어요', firstName: '처음 지어 준 이름',
-  greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
+  greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', cafeNameFixed: '이름은 고정이에요', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
   trustMsg: '{name}{ga} 집사님의 신뢰를 잃고 있어요! 친밀도가 0이 되면 집을 나가요.', mood80: '먼저 다가와 꾹꾹이를 해요', mood50: '편안하게 골골송을 불러요', mood31: '조용히 집사님을 기다려요', mood1: '시무룩한 눈으로 바라봐요', mood0: '현관에서 뒤돌아보고 있어요',
   doorMsg: '{name}{ga} 작은 가방을 메고 현관에 있어요. {h}시간 안에 안아 주세요.',
   leftMsg: '{name}{ga} 작은 가방을 메고 뒤돌아본 뒤 집을 나갔어요. 함께한 추억은 카드로 남았어요.',
@@ -599,7 +599,7 @@ en: {
   careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; below 40 it turns red as a warning, and at 0 the cat leaves home right away.',
   sortAff: 'By affinity', sortRecent: 'By recent care', noCats: 'No cats yet. Trim all five claws and give a name!', memories: 'Memory Cards', noMem: 'No memory cards.',
   affinity: 'Affinity', lastCare: 'Last cared', remain: 'Time left', daysTog: '{n} days together', metOn: 'Met on', leftOn: 'Left home on', memDel: 'Delete', memDelQ: 'Delete the memory card of “{n}”?', memDelWarn: 'Once deleted, you can never see this memory card again.\nThis cannot be undone.', memDeleted: 'Deleted the memory card of “{n}”', firstName: 'First name given',
-  greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
+  greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', cafeNameFixed: 'Name is fixed', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
   trustMsg: '{name} is losing trust in you! At 0 affinity, they will leave home.', mood80: 'Comes over to knead you', mood50: 'Purring comfortably', mood31: 'Quietly waiting for you', mood1: 'Looking at you with sad eyes', mood0: 'Looking back from the doorway',
   doorMsg: '{name} is at the door with a little bag. Hug within {h} hours.',
   leftMsg: '{name} put on a little bag, looked back once, and left home. Your memories remain as a card.',
@@ -689,7 +689,7 @@ ja: {
   careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、40未満で赤く警告され、0になるとすぐ家を出ていきます。',
   sortAff: '親密度順', sortRecent: '最近のお世話順', noCats: 'まだ猫さまがいません。5本ぜんぶ整えて名前をつけてね！', memories: '思い出カード', noMem: '思い出カードはありません。',
   affinity: '親密度', lastCare: '最後にお世話した日', remain: '残り時間', daysTog: 'いっしょに{n}日', metOn: '出会った日', leftOn: '家出した日', memDel: '削除', memDelQ: '「{n}」の思い出カードを削除しますか？', memDelWarn: '削除するとこの思い出カードは二度と見られません。\n元に戻せません。', memDeleted: '「{n}」の思い出カードを削除しました', firstName: 'はじめての名前',
-  greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
+  greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', cafeNameFixed: '名前は固定です', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
   trustMsg: '{name}がしもべさんへの信頼をなくしかけています！親密度0で家を出ていきます。', mood80: '自分から来てふみふみ', mood50: 'ごろごろご機嫌', mood31: '静かに待っている', mood1: 'しょんぼりした目', mood0: '玄関でふり返っている',
   doorMsg: '{name}が小さなかばんを背負って玄関にいます。{h}時間以内にぎゅっとしてね。',
   leftMsg: '{name}は小さなかばんを背負い、ふり返ってから家を出ていきました。思い出はカードに残ります。',
@@ -2118,7 +2118,8 @@ function moodText(aff, status) { if (status === 'door') return t('mood0'); if (a
 function processDepartures(p) {
   const now = nowEff(p); let changed = false;
   for (const c of p.cats) {
-    if (isCafeCat(c) && c.left) { c.left = false; c.leftAt = null; changed = true; }   // 혹시 예전에 나간 걸로 저장된 냥이시대 식구는 되돌린다
+    if (isCafeCat(c) && c.left) { c.left = false; c.leftAt = null; changed = true; }
+    if (isCafeCat(c) && c.firstName && c.name !== c.firstName) { c.name = c.firstName; changed = true; }   // 냥이시대 식구 이름은 고정: 예전에 바꿨어도 원래 이름으로   // 혹시 예전에 나간 걸로 저장된 냥이시대 식구는 되돌린다
     if (c.left || isCafeCat(c)) continue; const st = catState(c, now);
     if (st.status === 'left') { c.left = true; c.leftAt = st.leaveAt; c.farewellShown = false; changed = true; if (p.rep === c.id) { p.rep = null; p.notices.push('repGone'); } }
   }
@@ -4695,14 +4696,14 @@ SCREENS.catDetail = {
     if (mode === 'care') {
       body.innerHTML = `<div class="card">${s.status === 'door' ? `<button class="btn big pink" id="aHug" style="width:100%">🤗 ${t('hug')}</button>` : `<div class="grid3">${['greet', 'pet', 'play'].map(k => `<button class="btn ${c.acts[k] === today ? '' : 'pink'}" data-act="${k}" ${c.acts[k] === today ? 'disabled' : ''}>${t(k)}<br><span class="small">${c.acts[k] === today ? t('doneToday') : '+' + CONFIG.aff[k]}</span></button>`).join('')}</div>`}
         ${c.unlocked.length ? `<div style="margin-top:8px"><b class="small">${t('learned')}</b><div class="row">${c.unlocked.map(u => `<button class="btn sm lav" data-mv="${u}">${t({ call: 'actCall', paw: 'actPaw', sleep: 'actSleep' }[u])}</button>`).join('')}</div></div>` : ''}</div>
-        <div class="card"><div class="grid2"><button class="btn" id="aRen">✏ ${t('rename')}</button><button class="btn" id="aRep" ${p.rep === c.id ? 'disabled' : ''}>⭐ ${t('setRep')}</button><button class="btn mint" id="aPh">📷 ${t('savePhoto')}</button><button class="btn lav" id="aFirst">💌 ${t('saveFirst')}</button></div><div id="renBox"></div></div>`;
+        <div class="card"><div class="grid2">${isCafeCat(c) ? `<button class="btn" disabled title="${esc(t('cafeNameFixed'))}">🔒 ${t('cafeNameFixed')}</button>` : `<button class="btn" id="aRen">✏ ${t('rename')}</button>`}<button class="btn" id="aRep" ${p.rep === c.id ? 'disabled' : ''}>⭐ ${t('setRep')}</button><button class="btn mint" id="aPh">📷 ${t('savePhoto')}</button><button class="btn lav" id="aFirst">💌 ${t('saveFirst')}</button></div><div id="renBox"></div></div>`;
       $$('[data-act]', body).forEach(b => b.onclick = () => doAct(b.dataset.act));
       if ($('#aHug', body)) $('#aHug', body).onclick = () => doAct('hug');
       $$('[data-mv]', body).forEach(b => b.onclick = () => { anim = { kind: b.dataset.mv, t0: performance.now() / 1000 }; Snd.play('meow'); });   // 익힌 동작 재생은 교류로 치지 않음
       $('#aRep', body).onclick = () => { const p = P(); if (c.left) return; p.rep = c.id; saveDB(); toast(t('repSet')); show('catDetail', { id: c.id }); };
       $('#aPh', body).onclick = () => savePhoto(c, false);
       $('#aFirst', body).onclick = () => openMemoryCard(c);
-      $('#aRen', body).onclick = () => {   // 이름 변경은 교류로 치지 않는다
+      if ($('#aRen', body)) $('#aRen', body).onclick = () => {   // 이름 변경은 교류로 치지 않는다(냥이시대 식구는 버튼 없음: 이름 고정)
         const rb = $('#renBox', body); rb.innerHTML = `<div style="margin-top:8px"><div class="small">${t('curName')}: ${esc(c.name)} · ${t('nameChanged')}</div><input type="text" id="rnIn" maxlength="12" value="${esc(c.name)}"><div class="row c" style="margin-top:6px"><button class="btn pink" id="rnS">${t('save')}</button><button class="btn" id="rnC">${t('cancel')}</button></div></div>`;
         const inp = $('#rnIn', rb); inp.focus(); inp.select();
         const save = () => { const v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 12); if (!v) return toast(t('nameBlank')); c.name = v; saveDB(); toast(t('renamed')); show('catDetail', { id: c.id }); };
