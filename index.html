@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.25';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.26';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -4531,10 +4531,40 @@ function juice(kind, x, y, nowS, score) {
   if (kind !== 'miss' && kind !== 'hurt') J.slash = { x, y, t0: nowS, big: kind === 'perfect' };
   if (kind === 'miss') J.wob = nowS;
   if (score !== undefined) J.pops.push({ x, y: y - 20, t0: nowS, txt: score === 10 ? 'PERFECT!' : '+' + (score*2), gold: score === 10 });
+  if (kind === 'cut' || kind === 'perfect') toolCutFx(J, x, y, nowS, kind === 'perfect');   // 장비 등급별 자르기 이펙트
   const tfx = P() && CONFIG.tools[P().equipped] && CONFIG.tools[P().equipped].fx;   // 레전더리 장비 고유 이펙트
   if (tfx && kind !== 'miss' && kind !== 'hurt') elemBurst(J, x, y, nowS, kind === 'perfect' ? 16 : 8, tfx);
   if (J.elem && kind !== 'miss' && kind !== 'hurt') { elemBurst(J, x, y, nowS, kind === 'perfect' ? 30 : kind === 'cut' ? 18 : 9); J.flashCol = ELEM_STYLE[J.elem][3]; if (!J.flash) { J.flash = 0.25; J.flashT = nowS; } }
   if (navigator.vibrate) try { navigator.vibrate(kind === 'hurt' ? [40, 30, 60] : kind === 'perfect' ? 35 : kind === 'cut' ? 18 : 8); } catch (e) {}
+}
+/* 장비 등급별 자르기 이펙트: 등급이 높을수록 화려하지만, 발톱이 가려지지 않게
+   - 자른 곳 중심 반지름 14px 안쪽은 비워 두고, 가장 멀어도 약 60px까지만 · 반투명 · 0.6초 안에 사라짐 · 화면 번쩍임 없음 */
+function toolCutFx(J, x, y, nowS, perfect) {
+  const p = P(), tl = p && CONFIG.tools[p.equipped]; if (!tl) return; const tier = tl.tier || 0; if (tier < 1) return;
+  J.tfx = (J.tfx || []).filter(q => nowS - q.t0 < q.life);
+  const k = perfect ? 1.25 : 1, cols = [tl.col, tl.colD, '#ffffff'], add = q => { if (J.tfx.length < 70) J.tfx.push(Object.assign({ x, y, t0: nowS }, q)); };
+  const nSp = [0, 5, 7, 9, 10, 12][Math.min(5, tier)] * (perfect ? 1.5 : 1);
+  for (let i = 0; i < nSp; i++) { const a = Math.random() * Math.PI * 2;
+    add({ kind: tier >= 3 && i % 2 ? 'star' : 'spark', a, r0: 14 + Math.random() * 6, r1: (32 + Math.random() * 16 + tier * 3) * k, sz: (2.5 + tier * 0.5 + Math.random()) * k, life: 0.32 + tier * 0.05 + Math.random() * 0.1,
+      col: tier >= 5 ? 'hsl(' + Math.floor(Math.random() * 360) + ',90%,75%)' : tier === 3 && i % 3 === 0 ? '#ffe69a' : cols[i % 3], spin: (Math.random() - 0.5) * 8 }); }
+  if (tier >= 2) add({ kind: 'ring', r0: 14, r1: (34 + tier * 3) * k, life: 0.36 + tier * 0.03, col: tl.col, w: 2.5, rainbow: tier >= 5 });
+  if (tier >= 3) { add({ kind: 'ring', r0: 10, r1: (24 + tier * 2) * k, life: 0.3, col: tier === 3 ? '#ffe69a' : '#ffffff', w: 1.6, delay: 0.06 });
+    const off = Math.random() * Math.PI; for (let i = 0; i < 4; i++) add({ kind: 'ray', a: off + i * Math.PI / 2, r0: 18, r1: (44 + tier * 3) * k, life: 0.28, col: tier === 3 ? '#fff3c0' : tl.col }); }
+  if (tier >= 4) for (let i = 0; i < 6; i++) add({ kind: 'orbit', a: i * Math.PI / 3, r0: 26 * k, life: 0.55 + (tier - 4) * 0.08, col: tier >= 5 ? 'hsl(' + i * 60 + ',90%,72%)' : (i % 2 ? '#7efbe5' : '#ffffff'), sz: 2.6 * k });
+}
+function sparkPath(c, x, y, r, pts) {   // 반짝이(4각) · 별(5각)
+  c.beginPath(); for (let i = 0; i < pts * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / pts, rr = i % 2 ? r * 0.38 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath();
+}
+function drawToolFx(c, J, nowS) {
+  if (!J.tfx || !J.tfx.length) return; J.tfx = J.tfx.filter(q => nowS - q.t0 < q.life + (q.delay || 0));
+  for (const q of J.tfx) { const tt = nowS - q.t0 - (q.delay || 0); if (tt < 0) continue; const u = Math.min(1, tt / q.life), ease = 1 - (1 - u) * (1 - u), fade = 1 - u;
+    c.save(); c.globalAlpha = Math.min(0.75, fade * 0.95);
+    if (q.kind === 'spark' || q.kind === 'star') { const r = q.r0 + (q.r1 - q.r0) * ease, px = q.x + Math.cos(q.a) * r, py = q.y + Math.sin(q.a) * r - u * 8;
+      c.translate(px, py); c.rotate(q.spin * tt); sparkPath(c, 0, 0, q.sz * (1 - u * 0.4) * (q.kind === 'star' ? 1.3 : 1), q.kind === 'star' ? 5 : 4); c.fillStyle = q.col; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(71,48,44,.55)'; c.stroke(); }
+    else if (q.kind === 'ring') { const r = q.r0 + (q.r1 - q.r0) * ease; c.globalAlpha = 0.55 * fade; c.lineWidth = q.w * (1 - u * 0.5); c.strokeStyle = q.rainbow ? 'hsl(' + Math.floor((nowS * 360) % 360) + ',90%,72%)' : q.col; c.beginPath(); c.arc(q.x, q.y, r, 0, Math.PI * 2); c.stroke(); }
+    else if (q.kind === 'ray') { const a = q.r0 + (q.r1 - q.r0) * ease, b = a - 12 * (1 - u * 0.5); c.globalAlpha = 0.6 * fade; c.lineWidth = 2; c.lineCap = 'round'; c.strokeStyle = q.col; c.beginPath(); c.moveTo(q.x + Math.cos(q.a) * b, q.y + Math.sin(q.a) * b); c.lineTo(q.x + Math.cos(q.a) * a, q.y + Math.sin(q.a) * a); c.stroke(); }
+    else if (q.kind === 'orbit') { const a = q.a + tt * 7, r = q.r0 * (0.8 + ease * 0.4); for (let j = 0; j < 3; j++) { const aa = a - j * 0.18; c.globalAlpha = fade * (0.7 - j * 0.2); c.fillStyle = q.col; c.beginPath(); c.arc(q.x + Math.cos(aa) * r, q.y + Math.sin(aa) * r, q.sz * (1 - j * 0.25), 0, Math.PI * 2); c.fill(); } }
+    c.restore(); }
 }
 function shakeOff(nowS) {   // 흔들림 오프셋(지수적으로 잦아듦)
   const J = Game.J; if (!J || !J.shake) return [0, 0];
@@ -4546,6 +4576,7 @@ function shakeOff(nowS) {   // 흔들림 오프셋(지수적으로 잦아듦)
 function drawJuice(c, nowS) {
   const J = Game.J; if (!J) return;
   if (J.ep && J.ep.length) drawElem(c, J, nowS);
+  drawToolFx(c, J, nowS);
   if (J.slash) { const k = (nowS - J.slash.t0) / 0.18; if (k > 1) J.slash = null; else {   // 하얀 베기 선 한 줄
     const L = J.slash.big ? 90 : 64, x = J.slash.x, y = J.slash.y; c.save(); c.globalAlpha = 1 - k; c.strokeStyle = J.slash.big ? '#fff3a0' : '#ffffff'; c.lineWidth = (J.slash.big ? 7 : 5) * (1 - k * 0.6); c.lineCap = 'round';
     c.beginPath(); c.moveTo(x - 6, y - L * (0.5 + k * 0.3)); c.lineTo(x + 6, y + L * (0.5 + k * 0.3)); c.stroke(); c.strokeStyle = OUT; c.lineWidth = 1.5; c.globalAlpha = (1 - k) * 0.5; c.stroke(); c.restore(); } }
