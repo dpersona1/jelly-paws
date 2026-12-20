@@ -480,7 +480,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.30';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.31';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -5059,9 +5059,17 @@ SCREENS.catDetail = {
     } else {
       const slot = args.slot || 'head';
       body.innerHTML = `<div class="card"><div class="tabs">${SLOTS.map(sl => `<button class="btn ${sl === slot ? 'on' : ''}" data-sl="${sl}">${esc(L[LANG].slots[sl])}</button>`).join('')}</div>
-        <div class="slotgrid" style="margin-top:8px"><button class="btn ${!c.outfit[slot] ? 'on' : ''}" data-of="">${t('none')}</button>${OUTFITS.filter(o => o.slot === slot).map(o => { const own = p.outfits.includes(o.id), n = outfitCount(p, o.id), used = outfitWornBy(p, o.id, c.id), mine = c.outfit[slot] === o.id, full = own && !mine && used >= n; return `<button class="btn ${mine ? 'on' : ''}" data-of="${o.id}" ${own && !full ? '' : 'disabled'}>${esc(tn(o.n))}<br><span class="small">${!own ? t('notOwned') : full ? tr('다른 고양이가 입고 있어요', 'Worn by another cat', 'ほかの子が着ています') : t('owned') + (n > 1 ? ' ×' + n : '')}</span></button>`; }).join('')}</div></div>`;
+        <div class="slotgrid" style="margin-top:8px"><button class="btn ${!c.outfit[slot] ? 'on' : ''}" data-of="">${t('none')}</button>${OUTFITS.filter(o => o.slot === slot).map(o => { const own = p.outfits.includes(o.id), n = outfitCount(p, o.id), used = outfitWornBy(p, o.id, c.id), mine = c.outfit[slot] === o.id, full = own && !mine && used >= n; return `<button class="btn ${mine ? 'on' : ''}" data-of="${o.id}" ${own ? '' : 'disabled'}>${esc(tn(o.n))}<br><span class="small">${!own ? t('notOwned') : full ? tr('다른 고양이가 입는 중', 'Worn by another cat', 'ほかの子が着用中') : t('owned') + (n > 1 ? ' ×' + n : '')}</span></button>`; }).join('')}</div></div>`;
       $$('[data-sl]', body).forEach(b => b.onclick = () => show('catDetail', { id: c.id, mode: 'dress', slot: b.dataset.sl }));
-      $$('[data-of]', body).forEach(b => b.onclick = () => { const id = b.dataset.of; const p = P(); if (id && !p.outfits.includes(id)) return; if (id && c.outfit[slot] !== id && outfitWornBy(p, id, c.id) >= outfitCount(p, id)) return toast(tr('가진 수만큼 다른 고양이가 입고 있어요', 'All copies are worn by other cats', 'ほかの子が全部着ています')); if (id) c.outfit[slot] = id; else delete c.outfit[slot]; saveDB(); show('catDetail', { id: c.id, mode: 'dress', slot }); });
+      $$('[data-of]', body).forEach(b => b.onclick = () => { const id = b.dataset.of; const p = P(); if (id && !p.outfits.includes(id)) return; if (id && c.outfit[slot] !== id && outfitWornBy(p, id, c.id) >= outfitCount(p, id)) {   // V9.9.31 다른 고양이 옷을 이 고양이에게 옮겨 입히기
+        const other = p.cats.find(x => !x.left && x.id !== c.id && x.outfit && Object.values(x.outfit).includes(id)); if (!other) return;
+        const nm = nameL(other), it = tn(OUTFIT_BY_ID[id].n);
+        return confirmBox(tr(`👗 ‘${it}’\n지금 ‘${nm}’ 고양이가 입고 있어요.\n벗겨서 이 고양이에게 입혀 줄까요?`, `${nm} is wearing “${it}” now.\nTake it off and dress this cat instead?`, `「${it}」はいま「${nm}」が着ています。\n脱がせてこの子に着せますか？`), () => {
+          const q = P(), o2 = q.cats.find(x => x.id === other.id), me = q.cats.find(x => x.id === c.id); if (!o2 || !me) return;
+          for (const [sl, v] of Object.entries(o2.outfit)) if (v === id) delete o2.outfit[sl];
+          me.outfit[slot] = id; saveDB(); toast(tr(`‘${nm}’에게서 옮겨 입혔어요`, `Moved from ${nm}`, `「${nm}」から着せかえました`)); show('catDetail', { id: c.id, mode: 'dress', slot });
+        }, tr('입혀 줄게요', 'Dress this cat', '着せる'), tr('그대로 둘게요', 'Keep as is', 'そのまま'));
+      } if (id) c.outfit[slot] = id; else delete c.outfit[slot]; saveDB(); show('catDetail', { id: c.id, mode: 'dress', slot }); });
     }
     $('#mC', el).onclick = () => show('catDetail', { id: c.id }); $('#mD', el).onclick = () => show('catDetail', { id: c.id, mode: 'dress' });
     $('#dBack', el).onclick = () => show('cats');
