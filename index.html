@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.23';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.24';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -3226,15 +3226,31 @@ if(!LAB){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updCheck(false)})
 }
 const gardenPractice=()=>gardenText("젤리 연습장","Practice","練習モード")
+/* 냥이시대 네이버 플레이스 · 친구에게 게임 공유 (시작 화면·메뉴 화면) */
+const CAFE_PLACE_URL = 'https://m.place.naver.com/place/19998184/home', GAME_SHARE_URL = 'https://dpersona1.github.io/jelly-paws/';
+function shareLinksHTML() {
+  return '<div class="grid2 share2"><button type="button" class="btn" id="xPlace" style="border-color:#03c75a;background:#eafbf0;font-size:14px;padding:8px 4px">🐾 ' + tr('냥이시대 식구 만나기', 'Meet our café cats', 'カフェの猫に会う') + '<div class="small" style="font-weight:400;opacity:.8">' + tr('네이버 플레이스', 'Naver Place', 'NAVERプレイス') + '</div></button>'
+    + '<button type="button" class="btn sky" id="xShare" style="font-size:14px;padding:8px 4px">💌 ' + tr('친구에게 공유', 'Share with friends', '友だちにシェア') + '<div class="small" style="font-weight:400;opacity:.8">' + tr('함께 발톱 깎아요', 'Trim claws together', 'いっしょに爪切り') + '</div></button></div>';
+}
+function wireShareLinks(el) {
+  const pl = $('#xPlace', el), sh = $('#xShare', el);
+  if (pl) pl.onclick = () => { Snd.play('pop'); window.open(CAFE_PLACE_URL, '_blank', 'noopener'); };
+  if (sh) sh.onclick = async () => {
+    Snd.play('pop'); const title = tr('젤리 꾹! 발톱 톡!', 'Paw & Snip!', 'ぷにっ！パチッ！'), text = tr('고양이 발톱 깎기 게임 같이 해요! 🐾', 'Come trim cat claws with me! 🐾', '猫の爪切りゲーム、いっしょにやろう！🐾');
+    if (navigator.share) { try { await navigator.share({ title, text, url: GAME_SHARE_URL }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(GAME_SHARE_URL); toast(tr('게임 링크를 복사했어요! 친구에게 붙여 넣어 주세요', 'Game link copied! Paste it to a friend', 'リンクをコピーしたよ！友だちに貼り付けてね')); }
+    catch (e) { window.prompt(tr('이 링크를 친구에게 보내 주세요', 'Send this link to a friend', 'このリンクを友だちに送ってね'), GAME_SHARE_URL); }
+  };
+}
 SCREENS.title={render(el){
  el.classList.add('center')
  el.innerHTML=`<canvas id="tSil" aria-hidden="true"></canvas><strong class="garden-label">✦ JELLY PAWS ✦</strong><h1 class="garden-title">${gardenText("젤리 꾹! <em>발톱 톡!</em>","Paw & <em>Snip!</em>","ぷにっ！<em>パチッ！</em>")}</h1>
  <button type="button" class="hero-install" id="tInstall"${isStandalone()?' hidden':''}>📲 ${gardenText('홈 화면에 바로가기','Add to Home Screen','ホーム画面に追加')}</button>
  <canvas id="trio" width="320" height="124"></canvas>
  <div class="garden-list"><button class="btn pink big" id="tStart">▶　${t('start')}</button><div class="grid2"><button class="btn mint" id="lesson">${gardenPractice()}</button><button class="btn cream" id="tHow">${t('howto')}</button></div>
- <div class="row c"><button class="link" id="tIntro">${t('introReplay')}</button><button class="link" id="tSet">${t('settings')}</button></div></div>
+ <div class="row c"><button class="link" id="tIntro">${t('introReplay')}</button><button class="link" id="tSet">${t('settings')}</button></div>${shareLinksHTML()}</div>
  <div class="maker">♥　${esc(t('maker'))}　♥</div>`
- $('#tInstall').onclick=installApp
+ $('#tInstall').onclick=installApp;wireShareLinks(el)
  $('#tStart').onclick=()=>{Snd.play('pop');show('nick')}
  $('#tHow').onclick=()=>show('howto',{back:'title'})
  $('#tIntro').onclick=()=>show('intro')
@@ -3457,6 +3473,7 @@ SCREENS.salon = {
       ${missing ? `<div class="card pink small" id="sMiss" style="cursor:pointer">💗 ${t('missing', { n: missing })}</div>` : ''}
       <button class="btn" id="sCafe" style="border-color:#b98cf2;background:#f4ecff">☕ ${t('cafeCodeBtn')}<div class="small" style="font-weight:400;opacity:.8">${t('cafeCodeSub')}</div></button>
       <button class="btn mint" id="sBk">💾 ${t('slT')}<div class="small" style="font-weight:400;opacity:.8">${(() => { const a = slotsOf(p.nick).filter(Boolean).sort((x, y) => y.at - x.at)[0]; return a ? t('slLast', { d: fmtTime(a.at) }) : t('slEmpty'); })()}</div></button>
+      ${shareLinksHTML()}
       <button class="btn sm" id="sHome" style="align-self:center">${t('mainMenu')}</button>`;
     if (rep) mountCat($('canvas', el), rep.ap, { outfit: rep.outfit, mood: 'happy' });
     startSalonScene($('#salonCv', el), p, rep, now);
@@ -3467,7 +3484,7 @@ SCREENS.salon = {
     if ($('#sMiss', el)) $('#sMiss', el).onclick = () => show('cats');
     if ($('#sBk', el)) $('#sBk', el).onclick = () => { Snd.play('pop'); slotMenu(); };
     if ($('#sCafe', el)) $('#sCafe', el).onclick = () => { Snd.play('pop'); cafeCodeMenu(); };   // 게임 안에서 냥이시대 QR·코드   // 메뉴 화면에서 저장하기 / 불러오기
-    $('#sHome', el).onclick = () => show('title');
+    $('#sHome', el).onclick = () => show('title'); wireShareLinks(el);
     while (p.notices && p.notices.length) { const n = p.notices.shift(); if (n === 'repGone') toast(t('repGone')); saveDB(); }
     setTimeout(runFarewells, 50);
   }
