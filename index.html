@@ -453,7 +453,7 @@ for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2a
 }
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.11';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.12';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -1228,7 +1228,7 @@ const WILD_LOOK = {
 };
 const CAFE_LOOK = {   // 카페 고양이 고유 특징
   mocha: { noseDot: true, big: 1.08, tailLenMul: 0.67, choker: '#b98cf2', pendant: '#fff3c4' },
-  juju: { head: 0.9, choker: '#b98cf2', pendant: '#fff3c4' }   // 쥬쥬: 씰 바이 랙돌, 작은 얼굴, 중장모 복슬 꼬리, 냥이시대 연보라 초커   // 모카: 왼쪽 콧구멍 옆 작은 점, 통통, 냥이시대 연보라 초커 + '모카' 이름표 펜던트
+  juju: { head: 0.9, choker: '#ff3d9a', pendant: '#fff3c4' }   // 쥬쥬: 씰 바이 랙돌, 작은 얼굴, 중장모 복슬 꼬리, 핫핑크 목걸이   // 모카: 왼쪽 콧구멍 옆 작은 점, 통통, 냥이시대 연보라 초커 + '모카' 이름표 펜던트
 };
 const LOOK_CACHE = new WeakMap();
 function lookOf(ap) {   // 품종 생김새를 반영한 사본 (집고양이만, 레전더리·야생은 그대로)
@@ -1777,16 +1777,16 @@ function crisp(g, w, h, alphaCut, minCount, keep) {
     if (a < 255) { const k = 255 / a; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); d[i + 3] = 255; }
     const key = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3); cnt[key]++; total++;
   }
-  const minN = minCount || 4, majors = [];
+  const minN = minCount || 4, majors = [], kept = new Set();
   for (let k = 0; k < 32768; k++) if (cnt[k] >= minN) majors.push(k);
-  if (keep) for (const hx of keep) { if (!hx || hx[0] !== '#') continue; const v = parseInt(hx.slice(1, 7), 16), k = ((v >> 19) & 31) << 10 | ((v >> 11) & 31) << 5 | ((v >> 3) & 31); if (cnt[k] && cnt[k] < minN) { cnt[k] = minN; majors.push(k); } }   // 눈동자처럼 작아도 꼭 남길 색
+  if (keep) for (const hx of keep) { if (!hx || hx[0] !== '#') continue; const v = parseInt(hx.slice(1, 7), 16), k = ((v >> 19) & 31) << 10 | ((v >> 11) & 31) << 5 | ((v >> 3) & 31); if (cnt[k] && cnt[k] < minN) { cnt[k] = minN; majors.push(k); kept.add(k); } }   // 눈동자처럼 작아도 꼭 남길 색
   if (!majors.length) { g.putImageData(im, 0, 0); return; }
   const mr = majors.map(k => (k >> 10) & 31), mg = majors.map(k => (k >> 5) & 31), mb = majors.map(k => k & 31);
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] === 0) continue;
     let key = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3);
     if (cnt[key] < minN) {
-      if (C.stamp[key] !== C.gen) { const r = key >> 10 & 31, gg = key >> 5 & 31, b = key & 31; let best = 0, bd = 1e9; for (let j = 0; j < majors.length; j++) { const dr = r - mr[j], dg = gg - mg[j], db = b - mb[j], dd = dr * dr * 3 + dg * dg * 4 + db * db * 2; if (dd < bd) { bd = dd; best = j; } } C.map[key] = majors[best]; C.stamp[key] = C.gen; }
+      if (C.stamp[key] !== C.gen) { const r = key >> 10 & 31, gg = key >> 5 & 31, b = key & 31; let best = 0, bd = 1e9; for (let j = 0; j < majors.length; j++) { const dr = r - mr[j], dg = gg - mg[j], db = b - mb[j], dd = dr * dr * 3 + dg * dg * 4 + db * db * 2; if (kept.size && kept.has(majors[j]) && dd > 60) continue; if (dd < bd) { bd = dd; best = j; } }   /* 꼭 남길 색(눈·초커)은 정말 비슷한 픽셀만 가져감 — 테두리가 그 색으로 번지지 않게 */ C.map[key] = majors[best]; C.stamp[key] = C.gen; }
       key = C.map[key];
     }
     d[i] = (key >> 10 & 31) * 8 + 4; d[i + 1] = (key >> 5 & 31) * 8 + 4; d[i + 2] = (key & 31) * 8 + 4;
