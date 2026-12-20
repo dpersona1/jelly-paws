@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.26';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.27';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -571,7 +571,7 @@ ko: {
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
   itemDesc: { snack: '인내심 +30', chicken: '3초 진정', yarn: '방해 1회 방어', hourglass: '인내심 +18', magnifier: '발톱 한 개 안내', clover: '다음 만남 희귀 확률 UP', kit: '최대 내구도 30% 회복' },
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
-  toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_fairy: '캣닙요정',
+  toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
     passive_guard: '별빛 수호', passive_bloom: '오로라 꽃', passiveDesc_guard: '레전더리 기술을 한 판에 1번 자동으로 막아요', passiveDesc_bloom: '안쪽 퍼펙트로 자를 때마다 인내심 +1초', passiveGo_guard: '🌟 별빛 수호! 기술을 막았어요', skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
   skillGo_reveal: '⭐ 3초 동안 진짜 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
@@ -661,7 +661,7 @@ en: {
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
   itemDesc: { snack: 'Patience +30', chicken: 'Calm for 3s', yarn: 'Blocks 1 disturbance', hourglass: 'Patience +18', magnifier: 'Guide for one claw', clover: 'Rare chance UP next', kit: 'Restore 30% durability' },
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
-  toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_fairy: 'Fairy',
+  toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
     passive_guard: 'Starlight Guard', passive_bloom: 'Aurora Bloom', passiveDesc_guard: 'Blocks one legendary trick per round automatically', passiveDesc_bloom: '+1s patience for every deep perfect cut', passiveGo_guard: '🌟 Starlight Guard blocked it!', skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
   skillGo_reveal: '⭐ The real quick shows for 3s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
@@ -751,7 +751,7 @@ ja: {
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
   itemDesc: { snack: 'がまん+30', chicken: '3秒おちつく', yarn: 'じゃまを1回防ぐ', hourglass: 'がまん+18', magnifier: 'ツメ1本を案内', clover: '次の出会いのレア確率UP', kit: '最大耐久度の30%回復' },
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
-  toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_fairy: '妖精',
+  toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
     passive_guard: '星のまもり', passive_bloom: 'オーロラの花', passiveDesc_guard: 'レジェンドの技を1回だけ自動でふせぐよ', passiveDesc_bloom: '奥でパーフェクトするたびにがまん+1秒', passiveGo_guard: '🌟 星のまもり！技をふせいだ', skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
   skillGo_reveal: '⭐ 3秒間、本当のピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
@@ -4530,37 +4530,72 @@ function juice(kind, x, y, nowS, score) {
     J.chips.push({ x, y, vx: Math.cos(a) * v + 60, vy: Math.sin(a) * v, t0: nowS, r: 2 + Math.random() * 3, col: Math.random() < 0.7 ? '#fffaf0' : '#e9dcc9', rot: Math.random() * 6 }); }
   if (kind !== 'miss' && kind !== 'hurt') J.slash = { x, y, t0: nowS, big: kind === 'perfect' };
   if (kind === 'miss') J.wob = nowS;
-  if (score !== undefined) J.pops.push({ x, y: y - 20, t0: nowS, txt: score === 10 ? 'PERFECT!' : '+' + (score*2), gold: score === 10 });
+  const again = (kind === 'cut' || kind === 'perfect') && J.hitT !== undefined && nowS - J.hitT < 0.06; if (kind === 'cut' || kind === 'perfect') J.hitT = nowS;   // 같은 순간 두 번 불려도(오로라 보너스 등) 글자·별이 겹치지 않게
+  if (score !== undefined && !again) J.pops.push({ x, y: y - 20, t0: nowS, txt: score === 10 ? 'PERFECT!' : '+' + (score*2), gold: score === 10 });
   if (kind === 'cut' || kind === 'perfect') toolCutFx(J, x, y, nowS, kind === 'perfect');   // 장비 등급별 자르기 이펙트
   const tfx = P() && CONFIG.tools[P().equipped] && CONFIG.tools[P().equipped].fx;   // 레전더리 장비 고유 이펙트
-  if (tfx && kind !== 'miss' && kind !== 'hurt') elemBurst(J, x, y, nowS, kind === 'perfect' ? 16 : 8, tfx);
+  if (tfx && !again && kind !== 'miss' && kind !== 'hurt') elemBurst(J, x, y, nowS, kind === 'perfect' ? 16 : 8, tfx);
   if (J.elem && kind !== 'miss' && kind !== 'hurt') { elemBurst(J, x, y, nowS, kind === 'perfect' ? 30 : kind === 'cut' ? 18 : 9); J.flashCol = ELEM_STYLE[J.elem][3]; if (!J.flash) { J.flash = 0.25; J.flashT = nowS; } }
   if (navigator.vibrate) try { navigator.vibrate(kind === 'hurt' ? [40, 30, 60] : kind === 'perfect' ? 35 : kind === 'cut' ? 18 : 8); } catch (e) {}
 }
 /* 장비 등급별 자르기 이펙트: 등급이 높을수록 화려하지만, 발톱이 가려지지 않게
-   - 자른 곳 중심 반지름 14px 안쪽은 비워 두고, 가장 멀어도 약 60px까지만 · 반투명 · 0.6초 안에 사라짐 · 화면 번쩍임 없음 */
+   - 확대된 발톱 두께보다 바깥(반지름 30px)에서 시작해 바깥으로만 퍼지고, 가장 멀어도 약 95px까지만 · 반투명 · 0.6초 안에 사라짐 · 화면 번쩍임 없음 */
+const TOOL_FX = {   // 클리퍼 이름에 맞춘 이펙트 모양·색
+  peach: { shape: 'petal', cols: ['#ffb7a8', '#ffd9cc', '#ff9f8f'], n: 3 },          // 복숭아 꽃잎
+  mint: { shape: 'leaf', cols: ['#7fdcb8', '#b4efd8', '#4fbf98'] },                  // 민트 잎
+  acorn: { shape: 'acorn', cols: ['#c48a52', '#e9c79a', '#8a5a33'] },                // 도토리
+  puff: { shape: 'puff', cols: ['#ffffff', '#f4f0ff', '#e6defa'] },                  // 솜방망이
+  moon: { shape: 'moon', cols: ['#fff3b0', '#dccfff', '#c9b6ff'] },                  // 초승달
+  rainbow: { shape: 'arc', cols: ['#ff8fa8', '#ffd36b', '#8fe3b0', '#8fc4ff', '#c9a0ff'] },   // 무지개 조각
+  gummy: { shape: 'bear', cols: ['#ff8f7a', '#ffd35a', '#8fe08a', '#ffa0c8'] },     // 젤리곰
+  nyang: { shape: 'paw', cols: ['#c9a6ff', '#e6d4ff', '#9a6ad8'] },                  // 냥이시대 발바닥
+  star: { shape: 'star', cols: ['#ffe066', '#fff3b0', '#ffc233'] },                  // 황금별
+  meteor: { shape: 'meteor', cols: ['#c8d8ff', '#ffffff', '#8fb0ff'] },              // 별똥별
+  crown: { shape: 'crown', cols: ['#ffd35a', '#fff0a8', '#f0b020'] },                // 왕관
+  fairy: { shape: 'leaf', cols: ['#9fe68a', '#c8f5b8', '#ffd6f2'], sparkle: true }, // 캣닙 잎 + 요정 가루
+  nova: { shape: 'twinkle', cols: ['#7efbe5', '#ffffff', '#c8fff5'] },               // 별빛 반짝임
+  aurora: { shape: 'ribbon', cols: ['#9ff5d8', '#a8c8ff', '#f2aeff', '#fff3b0'] }    // 오로라 리본
+};
 function toolCutFx(J, x, y, nowS, perfect) {
-  const p = P(), tl = p && CONFIG.tools[p.equipped]; if (!tl) return; const tier = tl.tier || 0; if (tier < 1) return;
+  const p = P(), tl = p && CONFIG.tools[p.equipped]; if (!tl) return; const tier = tl.tier || 0, TF = TOOL_FX[p.equipped] || { shape: 'spark', cols: [tl.col, tl.colD, '#ffffff'] }; if (tier < 1 && !TF.n) return;
+  if (J.tfxT && nowS - J.tfxT < 0.06) return; J.tfxT = nowS;   // 같은 순간 두 번(퍼펙트 보너스 등) 겹쳐 쌓이지 않게
   J.tfx = (J.tfx || []).filter(q => nowS - q.t0 < q.life);
-  const k = perfect ? 1.25 : 1, cols = [tl.col, tl.colD, '#ffffff'], add = q => { if (J.tfx.length < 70) J.tfx.push(Object.assign({ x, y, t0: nowS }, q)); };
-  const nSp = [0, 5, 7, 9, 10, 12][Math.min(5, tier)] * (perfect ? 1.5 : 1);
+  const k = perfect ? 1.25 : 1, cols = TF.cols, add = q => { if (J.tfx.length < 70) J.tfx.push(Object.assign({ x, y, t0: nowS }, q)); };
+  const nSp = Math.round((TF.n || [0, 5, 7, 9, 10, 11][Math.min(5, tier)]) * (perfect ? 1.4 : 1));
   for (let i = 0; i < nSp; i++) { const a = Math.random() * Math.PI * 2;
-    add({ kind: tier >= 3 && i % 2 ? 'star' : 'spark', a, r0: 14 + Math.random() * 6, r1: (32 + Math.random() * 16 + tier * 3) * k, sz: (2.5 + tier * 0.5 + Math.random()) * k, life: 0.32 + tier * 0.05 + Math.random() * 0.1,
-      col: tier >= 5 ? 'hsl(' + Math.floor(Math.random() * 360) + ',90%,75%)' : tier === 3 && i % 3 === 0 ? '#ffe69a' : cols[i % 3], spin: (Math.random() - 0.5) * 8 }); }
-  if (tier >= 2) add({ kind: 'ring', r0: 14, r1: (34 + tier * 3) * k, life: 0.36 + tier * 0.03, col: tl.col, w: 2.5, rainbow: tier >= 5 });
-  if (tier >= 3) { add({ kind: 'ring', r0: 10, r1: (24 + tier * 2) * k, life: 0.3, col: tier === 3 ? '#ffe69a' : '#ffffff', w: 1.6, delay: 0.06 });
-    const off = Math.random() * Math.PI; for (let i = 0; i < 4; i++) add({ kind: 'ray', a: off + i * Math.PI / 2, r0: 18, r1: (44 + tier * 3) * k, life: 0.28, col: tier === 3 ? '#fff3c0' : tl.col }); }
-  if (tier >= 4) for (let i = 0; i < 6; i++) add({ kind: 'orbit', a: i * Math.PI / 3, r0: 26 * k, life: 0.55 + (tier - 4) * 0.08, col: tier >= 5 ? 'hsl(' + i * 60 + ',90%,72%)' : (i % 2 ? '#7efbe5' : '#ffffff'), sz: 2.6 * k });
+    add({ kind: 'shape', shape: TF.sparkle && i % 3 === 2 ? 'spark' : TF.shape, a, r0: 30 + Math.random() * 8, r1: (58 + Math.random() * 18 + tier * 4) * k, sz: (2.5 + tier * 0.5 + Math.random()) * k, life: 0.32 + tier * 0.05 + Math.random() * 0.1,
+      col: cols[i % cols.length], spin: (Math.random() - 0.5) * (TF.shape === 'meteor' || TF.shape === 'ribbon' ? 0 : 6) }); }
+  if (tier >= 2) add({ kind: 'ring', r0: 30, r1: (62 + tier * 4) * k, life: 0.36 + tier * 0.03, col: tl.col, w: 2.5, rainbow: tier >= 5 });
+  if (tier >= 3) { add({ kind: 'ring', r0: 26, r1: (46 + tier * 3) * k, life: 0.3, col: cols[1] || '#ffffff', w: 1.6, delay: 0.06 });
+    const off = Math.random() * Math.PI; for (let i = 0; i < 4; i++) add({ kind: 'ray', a: off + i * Math.PI / 2 + Math.PI / 4, r0: 34, r1: (74 + tier * 4) * k, life: 0.28, col: cols[0] }); }
+  if (tier >= 4) for (let i = 0; i < 6; i++) add({ kind: 'orbit', a: i * Math.PI / 3, r0: 46 * k, life: 0.55 + (tier - 4) * 0.08, col: cols[i % cols.length], sz: 2.6 * k });
 }
 function sparkPath(c, x, y, r, pts) {   // 반짝이(4각) · 별(5각)
   c.beginPath(); for (let i = 0; i < pts * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / pts, rr = i % 2 ? r * 0.38 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath();
 }
+function drawFxShape(c, sh, r, col) {   // (0,0) 기준, r=크기
+  c.fillStyle = col; c.strokeStyle = 'rgba(71,48,44,.55)'; c.lineWidth = 1; c.beginPath();
+  if (sh === 'petal') { c.moveTo(0, -r); c.quadraticCurveTo(r * 0.9, -r * 0.2, 0, r); c.quadraticCurveTo(-r * 0.9, -r * 0.2, 0, -r); c.fill(); c.stroke(); }
+  else if (sh === 'leaf') { c.moveTo(-r, 0); c.quadraticCurveTo(0, -r * 0.8, r, 0); c.quadraticCurveTo(0, r * 0.8, -r, 0); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-r * 0.7, 0); c.lineTo(r * 0.7, 0); c.stroke(); }
+  else if (sh === 'acorn') { c.ellipse(0, r * 0.2, r * 0.6, r * 0.75, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.beginPath(); c.fillStyle = '#8a5a33'; c.ellipse(0, -r * 0.45, r * 0.75, r * 0.35, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  else if (sh === 'puff') { for (const [dx, dy, rr] of [[-0.45, 0.1, 0.5], [0.45, 0.1, 0.5], [0, -0.3, 0.6]]) { c.moveTo(dx * r + rr * r, dy * r); c.arc(dx * r, dy * r, rr * r, 0, Math.PI * 2); } c.fill(); }
+  else if (sh === 'moon') { c.arc(0, 0, r, 0.6, Math.PI * 2 - 0.6); c.arc(r * 0.45, 0, r * 0.75, Math.PI * 2 - 0.9, 0.9, true); c.closePath(); c.fill(); c.stroke(); }
+  else if (sh === 'arc') { c.lineWidth = r * 0.45; c.strokeStyle = col; c.lineCap = 'round'; c.arc(0, r * 0.5, r, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+  else if (sh === 'bear') { c.arc(0, 0, r * 0.7, 0, Math.PI * 2); c.moveTo(-r * 0.4 + r * 0.32, -r * 0.6); c.arc(-r * 0.4, -r * 0.6, r * 0.32, 0, Math.PI * 2); c.moveTo(r * 0.4 + r * 0.32, -r * 0.6); c.arc(r * 0.4, -r * 0.6, r * 0.32, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(-r * 0.35, -r * 0.3, r * 0.25, r * 0.25); }
+  else if (sh === 'paw') { c.ellipse(0, r * 0.25, r * 0.5, r * 0.4, 0, 0, Math.PI * 2); for (const [dx, dy] of [[-0.55, -0.3], [-0.2, -0.65], [0.2, -0.65], [0.55, -0.3]]) { c.moveTo(dx * r + r * 0.2, dy * r); c.arc(dx * r, dy * r, r * 0.2, 0, Math.PI * 2); } c.fill(); c.stroke(); }
+  else if (sh === 'star') { sparkPath(c, 0, 0, r * 1.2, 5); c.fill(); c.stroke(); }
+  else if (sh === 'meteor') { const gr = c.createLinearGradient(-r * 3, 0, 0, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, col); c.fillStyle = gr; c.moveTo(-r * 3, -r * 0.25); c.lineTo(0, -r * 0.5); c.lineTo(0, r * 0.5); c.lineTo(-r * 3, r * 0.25); c.fill(); c.beginPath(); c.fillStyle = col; sparkPath(c, 0, 0, r, 5); c.fill(); c.stroke(); }
+  else if (sh === 'crown') { c.moveTo(-r, r * 0.5); c.lineTo(-r, -r * 0.4); c.lineTo(-r * 0.5, 0); c.lineTo(0, -r * 0.7); c.lineTo(r * 0.5, 0); c.lineTo(r, -r * 0.4); c.lineTo(r, r * 0.5); c.closePath(); c.fill(); c.stroke(); }
+  else if (sh === 'twinkle') { sparkPath(c, 0, 0, r * 1.3, 4); c.fill(); c.beginPath(); c.fillStyle = '#ffffff'; c.arc(0, 0, r * 0.3, 0, Math.PI * 2); c.fill(); }
+  else if (sh === 'ribbon') { c.lineWidth = r * 0.5; c.strokeStyle = col; c.lineCap = 'round'; c.moveTo(-r * 1.4, 0); c.bezierCurveTo(-r * 0.5, -r, r * 0.5, r, r * 1.4, 0); c.stroke(); }
+  else { sparkPath(c, 0, 0, r, 4); c.fill(); c.stroke(); }
+}
 function drawToolFx(c, J, nowS) {
   if (!J.tfx || !J.tfx.length) return; J.tfx = J.tfx.filter(q => nowS - q.t0 < q.life + (q.delay || 0));
   for (const q of J.tfx) { const tt = nowS - q.t0 - (q.delay || 0); if (tt < 0) continue; const u = Math.min(1, tt / q.life), ease = 1 - (1 - u) * (1 - u), fade = 1 - u;
-    c.save(); c.globalAlpha = Math.min(0.75, fade * 0.95);
-    if (q.kind === 'spark' || q.kind === 'star') { const r = q.r0 + (q.r1 - q.r0) * ease, px = q.x + Math.cos(q.a) * r, py = q.y + Math.sin(q.a) * r - u * 8;
-      c.translate(px, py); c.rotate(q.spin * tt); sparkPath(c, 0, 0, q.sz * (1 - u * 0.4) * (q.kind === 'star' ? 1.3 : 1), q.kind === 'star' ? 5 : 4); c.fillStyle = q.col; c.fill(); c.lineWidth = 1; c.strokeStyle = 'rgba(71,48,44,.55)'; c.stroke(); }
+    c.save(); c.globalAlpha = Math.min(0.7, fade * 0.9);
+    if (q.kind === 'shape') { const r = q.r0 + (q.r1 - q.r0) * ease, px = q.x + Math.cos(q.a) * r, py = q.y + Math.sin(q.a) * r - u * 8;
+      c.translate(px, py); c.rotate(q.shape === 'meteor' || q.shape === 'ribbon' ? q.a : q.spin * tt); drawFxShape(c, q.shape, q.sz * (1 - u * 0.3) * (q.shape === 'spark' ? 1 : 1.8), q.col); }
     else if (q.kind === 'ring') { const r = q.r0 + (q.r1 - q.r0) * ease; c.globalAlpha = 0.55 * fade; c.lineWidth = q.w * (1 - u * 0.5); c.strokeStyle = q.rainbow ? 'hsl(' + Math.floor((nowS * 360) % 360) + ',90%,72%)' : q.col; c.beginPath(); c.arc(q.x, q.y, r, 0, Math.PI * 2); c.stroke(); }
     else if (q.kind === 'ray') { const a = q.r0 + (q.r1 - q.r0) * ease, b = a - 12 * (1 - u * 0.5); c.globalAlpha = 0.6 * fade; c.lineWidth = 2; c.lineCap = 'round'; c.strokeStyle = q.col; c.beginPath(); c.moveTo(q.x + Math.cos(q.a) * b, q.y + Math.sin(q.a) * b); c.lineTo(q.x + Math.cos(q.a) * a, q.y + Math.sin(q.a) * a); c.stroke(); }
     else if (q.kind === 'orbit') { const a = q.a + tt * 7, r = q.r0 * (0.8 + ease * 0.4); for (let j = 0; j < 3; j++) { const aa = a - j * 0.18; c.globalAlpha = fade * (0.7 - j * 0.2); c.fillStyle = q.col; c.beginPath(); c.arc(q.x + Math.cos(aa) * r, q.y + Math.sin(aa) * r, q.sz * (1 - j * 0.25), 0, Math.PI * 2); c.fill(); } }
