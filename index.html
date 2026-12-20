@@ -453,7 +453,7 @@ for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2a
 }
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.13';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.14';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2497,7 +2497,7 @@ const CAFE_INFO = {   // 카페 고양이 이름·소개 (sex: 'f'|'m', born: 'Y
   juju: { name: N('쥬쥬', 'Juju', 'ジュジュ'), sex: 'f', born: '2025-08-24', intro: N('씰 바이 랙돌 · 파란 눈, 얼굴 가운데 하얀 역V, 작은 얼굴, 복슬복슬 중장모', 'Seal bicolor Ragdoll · blue eyes, white inverted V, small face, fluffy semi-long fur', 'シールバイカラーのラグドール・青い目、白い逆V、小さな顔、ふわふわのセミロング') },
   mocha: { name: N('모카', 'Mocha', 'モカ'), intro: N('블루 바이 스코티시 폴드 · 접힌 귀, 동그란 호박색 눈, 통통한 몸', 'Blue bicolor Scottish Fold · folded ears, round amber eyes, chubby', 'ブルーバイカラーのスコティッシュフォールド・折れ耳、丸い琥珀色の目、ぽっちゃり') }
 };
-const CAFE_RARITY = 1;   // 냥이시대 식구들의 기준 등급: 레어(보상 등은 레어 기준)
+const CAFE_RARITY = 1, CAFE_PERS_SEED = 2024;   // CAFE_PERS_SEED: 냥이시대 식구 모두 모카와 같은 성격(=같은 난이도)   // 냥이시대 식구들의 기준 등급: 레어(보상 등은 레어 기준)
 const CAFE_EASE = { hard: [10, 15], sway: 0.85 };   // 난이도는 레어보다 조금 쉽게: 발톱 강도 10~15(레어 14~22), 흔들림 85% — 매장에서 잠깐 즐기고 받을 수 있게
 const CAFE_TITLE = N('냥이시대 식구', 'Nyangisidae Family', 'ニャンイシデの家族');   // 냥이시대 특별 칭호
 function cafeTitle() { return CAFE_TITLE[LANG] || CAFE_TITLE.ko; }
@@ -2536,7 +2536,7 @@ async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 {
   const st = createStage(p, { rarity: CAFE_RARITY, arch: w.arch });   // 바로 등록하지 않고, 발톱 깎기 판을 연다
   p.lastSig = lastSig; p.clover = clover;   // 카페 고양이는 평소 뽑기 흐름(클로버·직전 모습)에 영향 주지 않음
   { const lv = levelOf(p), f = CONFIG.levelEase[lv] ?? 1, h = Math.max(1, Math.floor(Math.floor(CAFE_EASE.hard[0] + Math.random() * (CAFE_EASE.hard[1] - CAFE_EASE.hard[0] + 1)) * f)); st.claws.forEach(c => { c.hard = c.rem = h; }); }   // 레어보다 조금 무른 발톱
-  st.ap = genAppearanceOnce(CAFE_RARITY, w.seed, { arch: w.arch }); st.pers = genPersonality(makeRng(w.seed), CAFE_RARITY); st.rarity = CAFE_RARITY; st.cafe = w.from; st.cafeName = nm; if (replay) st.cafeReplay = true;
+  st.ap = genAppearanceOnce(CAFE_RARITY, w.seed, { arch: w.arch }); st.pers = genPersonality(makeRng(CAFE_PERS_SEED), CAFE_RARITY);   /* 식구마다 모습은 달라도 난이도(성격·침착함)는 모카와 똑같이 */ st.rarity = CAFE_RARITY; st.cafe = w.from; st.cafeName = nm; if (replay) st.cafeReplay = true;
   if (!saveDB()) { DB = JSON.parse(backup); return { err: 'bad' }; }   // 저장 실패 시 원래대로
   return { ok: true, stage: st, name: nm, replay };
 }
