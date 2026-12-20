@@ -218,6 +218,7 @@ details.card summary{cursor:pointer;font-weight:900}
 .hero-install{font:inherit;font-size:13px;font-weight:800;color:#65414a;background:#fffdf7;border:2px solid #805d68;border-radius:999px;padding:5px 13px;box-shadow:0 2px #805d68;cursor:pointer;touch-action:manipulation}
 .hero-install:hover{background:#ffe2e4}.hero-install:active{transform:translateY(2px);box-shadow:none}
 .hero-install[hidden]{display:none}
+.hero-install.inapp{background:#ffe2e4;font-size:14px}.inapp-hint{margin:4px 8px 0;font-size:12px;color:#7a5544;text-align:center;word-break:keep-all}
 #learn{background:linear-gradient(#cdf2f1,#fff0dd);border-radius:22px;touch-action:none;cursor:crosshair;width:min(100%,50vh);flex-shrink:0}
 #practiceDots{color:#bc4562;font-weight:bold}
 #sc-practice{justify-content:safe center;gap:14px}
@@ -480,7 +481,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.32';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.33';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -3229,8 +3230,30 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 const hideInstall=()=>{const b=document.getElementById('tInstall');if(b)b.hidden=true}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
 window.addEventListener('appinstalled',()=>{installPrompt=null;hideInstall();toast(gardenText('설치했어요! 홈 화면의 발바닥 아이콘으로 열어 보세요.','Installed! Open it from the paw icon on your home screen.','インストールしました！ホーム画面の肉球アイコンから開いてね。'),5000)})
+/* V9.9.33 카카오톡 같은 앱 안 브라우저는 홈 화면 추가가 안 되거나 숨어 있어서, 크롬·사파리로 넘겨 주고 주소 복사도 함께 안내 */
+const IN_KAKAO=/KAKAOTALK/i.test(navigator.userAgent)
+const IN_APP=IN_KAKAO||/NAVER\(inapp|Instagram|FBAN|FBAV|\bLine\/|DaumApps|everytimeApp|BAND\//i.test(navigator.userAgent)
+const IS_IOS_UA=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const extBrowser=()=>IS_IOS_UA?gardenText('사파리','Safari','Safari'):gardenText('크롬','Chrome','Chrome')
+const extRo=()=>IS_IOS_UA?'사파리로':'크롬으로', extRul=()=>IS_IOS_UA?'사파리를':'크롬을'   // 한국어 조사
+function openOutside(){ const u=location.origin+location.pathname; if(IN_KAKAO){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}
+ if(!IS_IOS_UA){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';return} copyGameUrl() }
+async function copyGameUrl(){ const u=location.origin+location.pathname; let ok=false; try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+ if(ok)toast(gardenText(extRul()+' 열고 주소창에 붙여 넣어 주세요!','Open '+extBrowser()+' and paste it in the address bar!',extBrowser()+'を開いてアドレスバーに貼り付けてね！'),5000)
+ else window.prompt(gardenText('이 주소를 복사해서 '+extBrowser()+' 주소창에 붙여 넣어 주세요','Copy this address and paste it into '+extBrowser(),'このアドレスをコピーして'+extBrowser()+'に貼り付けてね'),u) }
+function inAppGuide(){
+ const b=extBrowser(),app=IN_KAKAO?gardenText('카카오톡','KakaoTalk','カカオトーク'):gardenText('이 앱','this app','このアプリ')
+ modal(`<h3 style="text-align:center">📲 ${gardenText('홈 화면에 추가하려면','To add to your Home Screen','ホーム画面に追加するには')}</h3>
+ <p class="small" style="text-align:center;white-space:pre-line">${gardenText(app+' 안에서는 홈 화면 추가가 잘 안 돼요.\n'+b+'에서 열면 쉽게 추가할 수 있어요.','Adding to the Home Screen doesn\'t work well inside '+app+'.\nOpen it in '+b+' to add it easily.',app+'の中ではホーム画面に追加しにくいです。\n'+b+'で開くとかんたんに追加できます。')}</p>
+ <div class="row c">${IN_KAKAO||!IS_IOS_UA?`<button class="btn pink" id="iaOpen">${gardenText(extRo()+' 열기','Open in '+b,b+'で開く')}</button>`:''}<button class="btn" id="iaCopy">🔗 ${gardenText('주소 복사하기','Copy address','アドレスをコピー')}</button></div>
+ <p class="small" style="text-align:center;white-space:pre-line;opacity:.85">${gardenText('버튼이 안 되면 주소를 복사해서 '+b+' 주소창에 붙여 넣어 주세요.\n'+app+' 안에서 하던 기록은 따로 저장돼 있어요. 설정 → 파일로 백업 후 '+b+'에서 되살릴 수 있어요.','If the button doesn\'t work, copy the address and paste it into '+b+'.\nRecords made inside '+app+' are saved separately. Back them up to a file in Settings and restore them in '+b+'.','ボタンが効かないときは、アドレスをコピーして'+b+'に貼り付けてね。\n'+app+'の中の記録は別に保存されています。設定→ファイルにバックアップして'+b+'で復元できます。')}</p>
+ <div class="row c"><button class="btn" id="iaClose">${gardenText('닫기','Close','閉じる')}</button></div>`,m=>{
+  const o=$('#iaOpen',m); if(o)o.onclick=()=>{Snd.play('pop');openOutside()}
+  $('#iaCopy',m).onclick=()=>{Snd.play('pop');copyGameUrl()}; $('#iaClose',m).onclick=()=>closeModal() })
+}
 async function installApp(){
  Snd.play('pop')
+ if(IN_APP){inAppGuide();return}
  if(installPrompt){const p=installPrompt;installPrompt=null;p.prompt();const r=await p.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')hideInstall();return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
  toast(ios?gardenText('사파리 아래쪽 공유 버튼(□↑) → \'홈 화면에 추가\'를 눌러 주세요.','In Safari, tap the Share button (□↑) at the bottom → \'Add to Home Screen\'.','Safari下の共有ボタン(□↑) →「ホーム画面に追加」を押してね。')
@@ -3279,7 +3302,7 @@ function wireShareLinks(el) {
 SCREENS.title={render(el){
  el.classList.add('center')
  el.innerHTML=`<canvas id="tSil" aria-hidden="true"></canvas><strong class="garden-label">✦ JELLY PAWS ✦</strong><h1 class="garden-title">${gardenText("젤리 꾹! <em>발톱 톡!</em>","Paw & <em>Snip!</em>","ぷにっ！<em>パチッ！</em>")}</h1>
- <button type="button" class="hero-install" id="tInstall"${isStandalone()?' hidden':''}>📲 ${gardenText('홈 화면에 바로가기','Add to Home Screen','ホーム画面に追加')}</button>
+ <button type="button" class="hero-install${IN_APP?' inapp':''}" id="tInstall"${isStandalone()?' hidden':''}>📲 ${IN_APP?gardenText(extRo()+' 열고 홈 화면에 추가','Open in '+extBrowser()+' & add to Home',extBrowser()+'で開いてホームに追加'):gardenText('홈 화면에 바로가기','Add to Home Screen','ホーム画面に追加')}</button>${IN_APP&&!isStandalone()?`<p class="inapp-hint">💬 ${gardenText((IN_KAKAO?'카카오톡':'앱')+' 안에서 열렸어요 · '+extBrowser()+'에서 하면 홈 화면 추가가 쉬워요','Opened inside an app · adding to Home is easier in '+extBrowser(),'アプリの中で開いています · '+extBrowser()+'ならホーム追加がかんたん')}</p>`:''}
  <canvas id="trio" width="320" height="124"></canvas>
  <div class="garden-list"><button class="btn pink big" id="tStart">▶　${t('start')}</button><div class="grid2"><button class="btn mint" id="lesson">${gardenPractice()}</button><button class="btn cream" id="tHow">${t('howto')}</button></div>
  <div class="row c"><button class="link" id="tIntro">${t('introReplay')}</button><button class="link" id="tSet">${t('settings')}</button></div>${shareLinksHTML()}</div>
