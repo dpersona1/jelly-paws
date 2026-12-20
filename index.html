@@ -397,7 +397,7 @@ const CONFIG = {
   // 10,000칸 정수 추첨 (일반, 레어, 에픽, 레전더리, 미스틱, 시크릿, 이터널)
   rarityWeights: [5500, 2800, 1200, 400, 90, 9, 1],
   hardness:      [11,18,65,145,175,205,235],
-  baseTime: 30,
+  baseTime: 30, legendTime: 28,
   rarityBonus:   [0,50,200,450,700,1000,2000],
   // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=못 피했을 때 깎이는 인내심(초)
   // 계산(별빛 +0, 퍼펙트 6번 기준): 한 판 약 15초 + 기술 약 3번. 다 피하면 ×1.5, 70% 피하면 대체로 통과, 하나도 못 피하면 실패
@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.17';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.18';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2409,7 +2409,7 @@ function createStage(p, force) {
   p.stage = { id: uid('st'), catId: uid('cat'), seed, createdAt: now, met: localDate(now), ap, pers, rarity, level: levelOf(p), state: 'reveal', endAt: null, claws, sel: null, patience: CONFIG.startPatience, itemsUsed: 0, bonusSec: 0, calmUntil: 0, yarn: 0, wear: 0, outcome: null, settled: false, result: null, adopt: null, registered: false, disruptUsed: false, repSnap: null, toolAtStart: null };
   return p.stage;
 }
-function stageTime(st) { return CONFIG.baseTime; }
+function stageTime(st) { return st && st.rarity >= 3 && !st.cafe ? CONFIG.legendTime : CONFIG.baseTime; }   // V9.9.18: 레전더리 이상은 조금 짧게
 function expectedCuts(p,st,toolId){if(st.level<=1)return 1;const hard=st.claws[0].hard;return Math.ceil(hard/cut9(effPower(p,toolId,0),CONFIG.tools[toolId].tier,st.rarity,hard,toolType(toolId),1,master9(p,toolId)))}
 function difficultyStars(p, st, toolId) {
   const pb = PERS_BASE[st.pers.base], tp = PERS_TEMP[st.pers.temp];
@@ -3685,6 +3685,7 @@ function thumbPad(cv,read,write,cut,min,max,height){
 
 function evading(){return !!(Game.boss&&Game.boss.away&&Game.boss.state!=='idle'&&Game.phase==='zoom'&&!Game.ending)}
 for(const k of ['fire','ice','thunder','poison'])CONFIG.boss[k].warn=2
+for(const k in CONFIG.boss)if(CONFIG.boss[k]&&CONFIG.boss[k].every)CONFIG.boss[k].every=Math.round(CONFIG.boss[k].every*0.82*10)/10   // V9.9.18: 레전더리 보스 기술 조금 더 자주(간격 ×0.82, 6초 → 약 4.9초)
 function touchControls(cv,fit){
  const dodge=document.createElement('button')
  dodge.className='dodgeNow';dodge.hidden=true;cv.parentElement.append(dodge)
@@ -3751,7 +3752,7 @@ function updateBehavior(p, st, nowS, dt) {
       if (B.mode === 'slide') { B.tx = clamp((Math.random() * 2 - 1) * 70 * I, -90, 90); B.ty = (Math.random() * 2 - 1) * 14 * I; B.until = nowS + 0.9; }
       if (B.mode === 'shake') B.until = nowS + 0.8;
       if (B.mode === 'pull') { B.until = nowS + 0.4 + Math.min(.9,.55*I); Snd.play('miss'); } }
-    else { B.mode = 'idle'; B.until = nowS + (1.4 + Math.random() * 2.4) * tp.rest / pb.move / Math.max(0.5, I); if (B.wasPull) { B.ox = 30 * Math.min(1, I); } B.wasPull = false; B.tx = B.mode === 'idle' ? B.tx * 0.5 : B.tx; }
+    else { B.mode = 'idle'; B.until = nowS + (1.4 + Math.random() * 2.4) * tp.rest / pb.move / Math.max(0.5, I) * (st.rarity >= 3 && !st.cafe ? 0.75 : 1);   /* V9.9.18: 레전더리 이상은 쉬는 틈이 짧아 더 자주 움직임 */ if (B.wasPull) { B.ox = 30 * Math.min(1, I); } B.wasPull = false; B.tx = B.mode === 'idle' ? B.tx * 0.5 : B.tx; }
   }
   if (B.mode === 'slide' || B.mode === 'idle' || B.mode === 'warn') { B.ox = ease(B.ox, B.tx, 4 * Math.max(0.6, I)); B.oy = ease(B.oy, B.ty, 4); if (B.mode === 'warn') B.ox += Math.sin(nowS * 50) * 1.2; }
   if(['lift','arc','bob'].includes(B.mode)){
