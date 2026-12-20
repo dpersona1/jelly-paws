@@ -472,7 +472,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.20';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.9.21';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -1081,6 +1081,7 @@ const PERK_IDS = ['steady', 'time', 'coin', 'rare', 'power', 'block', 'precise']
 function pickCol(rng, fams) { const f = rng.pick(fams), i = rng.i(0, FAM[f].length - 1); return { f, h: FAM[f][i] }; }
 function darkOf(base, amt) { return { f: base.f + '*', h: shade(base.h, -amt) }; }
 function blob(rng, part, x0, x1, y0, y1, r0, r1, col) { return { p: part, x: rng.range(x0, x1), y: rng.range(y0, y1), rx: rng.range(r0, r1), ry: rng.range(r0 * 0.8, r1 * 0.9), rot: rng.range(-0.8, 0.8), c: col || 'dark' }; }
+const WHITE_MANE = ['#ffffff', '#fbf7f0', '#f6efe3', '#f1e7d6', '#ede3d2', '#efebe5', '#e9e4dc', '#f4e8da', '#f2ebe1'];   // 백사자 갈기: 새하얀색 ~ 연한 아이보리·크림·은빛 (진한 톤 없음)
 const PAT = {
   solid:   { col: (r, a) => ({ base: pickCol(r, a.fam) }) },
   cow:     { col: r => ({ base: pickCol(r, ['white']), dark: pickCol(r, DARKS) }), fixed: { base: ['white'], dark: DARKS },
@@ -1140,7 +1141,7 @@ const PAT = {
              marks(r, ap) { ap.stripes = r.i(7, 10); ap.stripeW = r.range(0.07, 0.11); ap.stripeTilt = r.range(-0.35, 0.35); ap.tailRings = r.i(4, 6); ap.chinWhite = true; return []; } },
   whitetiger:{ col: r => ({ base: pickCol(r, ['white', 'pale']), dark: pickCol(r, ['black', 'chocolate', 'seal']), white: pickCol(r, ['white']) }), fixed: { base: ['white', 'pale'] },
              marks(r, ap) { ap.stripes = r.i(7, 10); ap.stripeW = r.range(0.07, 0.11); ap.stripeTilt = r.range(-0.35, 0.35); ap.tailRings = r.i(4, 6); ap.chinWhite = true; return []; } },
-  lion:    { col: (r, a) => { const b = pickCol(r, a.fam); return { base: b, dark: darkOf(b, 0.45), white: pickCol(r, ['cream', 'sand']) }; }, marks(r, ap) { ap.maneLayers = r.i(2, 3); ap.chinWhite = true; return []; } },
+  lion:    { col: (r, a) => { const b = pickCol(r, a.fam); if (a.id === 'whitelion') return { base: b, dark: { f: 'white*', h: r.pick(WHITE_MANE) }, white: pickCol(r, ['white']) }; return { base: b, dark: darkOf(b, 0.45), white: pickCol(r, ['cream', 'sand']) }; }, marks(r, ap) { ap.maneLayers = r.i(2, 3); ap.chinWhite = true; return []; } },
   lynx:    { col: (r, a) => { const b = pickCol(r, a.fam); return { base: b, dark: darkOf(b, 0.5), white: pickCol(r, ['white', 'cream']) }; },
              marks(r) { const m = []; for (let i = 0; i < 8; i++) m.push(blob(r, 'b', -0.8, 0.8, -0.6, 0.7, 0.04, 0.07)); return m; } },
   mask:    { col: (r, a) => { const b = pickCol(r, a.fam.filter(f => !['black', 'charcoal'].includes(f)).length ? a.fam.filter(f => !['black', 'charcoal'].includes(f)) : ['cream']); return { base: b, dark: darkOf(b, 0.45) }; }, marks(r, ap) { ap.mask = r.range(0.4, 0.65); return []; } },
