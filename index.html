@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.6';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.7';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -3636,7 +3636,8 @@ function furnHit(p, q, w, h) {   // 가구 잡기: 그림 크기만큼 넉넉한
   return best;
 }
 function startSalonScene(cv, p, rep, now) {
-  const list = aliveCats(p).slice().sort((a, b) => (b === rep) - (a === rep)).slice(0, 4);
+  const all9 = aliveCats(p), focus9 = all9.find(q => q.id === (p.room && p.room.active)) || all9[0];
+  const list = focus9 ? roomCats(p, focus9) : [];   // 고양이 방과 같은 고양이(최대 ROOM_MAX마리, 같은 순서)
   const hearts = []; let lay = [], lastT = null; const wd = makeWanderers(list.length, 23);
   cv.onpointerdown = e => {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
