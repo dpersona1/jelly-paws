@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.4';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.5';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2938,6 +2938,7 @@ function cafeListHTML(p) {   // ‘냥이시대 식구들’ 탭: 받은 식구�
   return `<div class="card cafeHead"><b>☕ ${t('cafeHeadT')}</b><div class="small">${t('cafeHeadD')}</div>${cafeActive() ? `<div class="small cafeNow">✨ ${t('cafeNow')}</div>` : ''}</div>
     <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${brdH(c)}${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div>${cafeProfile(c) ? `<div class="small" style="color:#7a45c0">${esc(cafeProfile(c))}</div>` : ''}<div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
 }
+function dropEnded(p) { if (p && p.stage && p.stage.settled && !canKeep(p.stage)) { p.stage = null; saveDB(); } }   // 실패·패스로 이미 끝난 판은 메인에 남기지 않는다(모실 수 있는 고양이만 남긴다)
 function clearStage(p) { refreshFromStorage(); p = P(); if (p.stage && (p.stage.settled || p.stage.state !== 'play')) { p.stage = null; saveDB(); } }
 
 /* ---------- 캡슐 / 제작 / 공방 ---------- */
@@ -3669,7 +3670,7 @@ function startSalonScene(cv, p, rep, now) {
 SCREENS.salon = {
   render(el) {
     const p = P(); if (!p) return show('nick');
-    processDepartures(p);
+    dropEnded(p); processDepartures(p);
     const now = nowEff(p); const alive = aliveCats(p);
     const missing = alive.filter(c => { const s = catState(c, now); return s.status === 'warn' || s.status === 'door'; }).length;
     const rep = repCat(p); const st = p.stage;
@@ -3698,7 +3699,7 @@ SCREENS.salon = {
       <button class="btn sm" id="sHome" style="align-self:center">${t('mainMenu')}</button>`;
     if (rep) mountCat($('canvas', el), rep.ap, { outfit: rep.outfit, mood: 'happy' });
     startSalonScene($('#salonCv', el), p, rep, now);
-    $('#store8',el).onclick=()=>shop(()=>show('salon'));$('#sMeet', el).onclick = () => { Snd.play('pop'); const p = P(); if (!p.stage) { createStage(p); saveDB(); } if (p.stage.state === 'play') return show('play'); show(p.stage.state === 'reveal' ? 'encounter' : 'card'); };
+    $('#store8',el).onclick=()=>shop(()=>show('salon'));$('#sMeet', el).onclick = meetToday;
     if ($('#sClover', el)) $('#sClover', el).onclick = () => { const p = P(); if (p.items.clover > 0 && !p.clover && !p.stage) { p.items.clover--; p.clover = true; saveDB(); toast(t('cloverUsed')); show('salon'); } };
     $('#sCats', el).onclick = () => show('cats'); $('#sRoom', el).onclick = () => show('room'); $('#sCap', el).onclick = () => show('capsule'); $('#sWs', el).onclick = () => show('workshop');
     $('#sBag', el).onclick = showBag; $('#sGd', el).onclick = () => show('cats', { tab: 'garden', from: 'salon' }); $('#sHow', el).onclick = () => show('howto', { back: 'salon' }); $('#sSet', el).onclick = () => show('settings', { back: 'salon' });
@@ -4988,7 +4989,8 @@ function endStage(outcome) {
   const res = settle(p, st, outcome);           // 즉시 확정 저장 → 새로고침해도 중복 정산 없음
   if (outcome === 'success') { Snd.play('success'); Snd.catMeow(1, 0.34, 0.45); Snd.catMeow(1.12, 0.42, 0.85); } else if (outcome !== 'hurt') Snd.play('fail');
   if (outcome === 'hurt') Game.ending.style = (st.pers && ['grumpy', 'wild', 'proud'].includes(st.pers.base)) || Math.random() < 0.5 ? 'angry' : 'cry';
-  setTimeout(() => { if (CUR.name === 'play') show('result'); }, outcome === 'success' ? 1300 : outcome === 'hurt' ? 3400 : 1700);
+  setTimeout(() => { if (CUR.name === 'play' && P() && P().stage && P().stage.id === st.id) show('result'); },   // 그사이 나가서 새 판을 시작했으면 끼어들지 않는다
+    outcome === 'success' ? 1300 : outcome === 'hurt' ? 3400 : 1700);
 }
 function drawZoomToe(c, ap, fur, ox, oy, sel) {   // 확대된 발가락: 몽실한 털 + 젤리 + 발톱 뿌리 털
   const gold = ap.fx && ap.fx.tailfx === 'goldjelly', jelly = gold ? '#ffd98a' : '#ffb8cb', jellyL = gold ? '#fff0c4' : '#ffd6e1', jellyD = gold ? '#e3ad4c' : '#ef93ad';
@@ -5994,7 +5996,7 @@ function rankTableHTML(rank, me) {
 }
 function meetToday() {   // 빈 화면의 ‘오늘의 고양이 만나기’: 살롱의 만나기 버튼과 같은 흐름
   const p = P(); if (!p) return show('nick'); Snd.play('pop');
-  if (!p.stage) { createStage(p); saveDB(); }
+  dropEnded(p); if (!p.stage) { createStage(p); saveDB(); }
   if (p.stage.settled) return show('result');
   if (p.stage.state === 'play') return show('play');
   show(p.stage.state === 'reveal' ? 'encounter' : 'card');
