@@ -1,8 +1,8 @@
 # 🐾 젤리 꾹! 발톱 톡!
 
-## ▶ [지금 바로 플레이하기](https://dpersona1.github.io/jelly-paws/)
+## ▶ [지금 바로 플레이하기](https://jellypaws.kr/)
 
-**플레이 주소:** https://dpersona1.github.io/jelly-paws/
+**플레이 주소:** https://jellypaws.kr/
 
 설치나 로그인 없이 휴대폰·PC 브라우저에서 바로 열립니다.
 
