@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.7';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.8';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -3514,7 +3514,8 @@ SCREENS.nick = {
     const go = n => { n = String(n || '').trim().slice(0, 12); if (!n) return toast(t('nickEmpty')); if (!DB.players[n]) DB.players[n] = newPlayer(n); DB.current = n; saveDB(); Snd.play('pop'); enterSalon(); };
     $('#nkGo', el).onclick = () => go($('#nkIn', el).value);
     $('#nkIn', el).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(e.target.value); };
-    el.insertAdjacentHTML('beforeend', `<div class="card mint"><b>${t('restoreTitle')}</b><div class="small" style="margin:4px 0 8px">${t('restoreDesc')}</div><button class="btn" id="nkRestore">${t('restoreBtn')}</button><input type="file" id="nkFile" hidden></div>`);
+    el.insertAdjacentHTML('beforeend', `<div class="card mint"><b>${t('restoreTitle')}</b><div class="small" style="margin:4px 0 8px">${t('restoreDesc')}</div><button class="btn" id="nkRestore">${t('restoreBtn')}</button><input type="file" id="nkFile" hidden>${MIG_HOME ? `<button class="btn sky" id="nkMig" style="margin-top:6px">📦 ${tr('예전 주소(github.io) 기록 가져오기', 'Bring records from the old address', '前のアドレスの記録を引っ越す')}</button>` : ''}</div>`);
+    if ($('#nkMig', el)) $('#nkMig', el).onclick = migGo;
     $('#nkRestore', el).onclick = () => $('#nkFile', el).click();   // 인터넷 기록을 지워 저장이 사라졌어도 백업 파일로 되살린다
     $('#nkFile', el).onchange = e => { const f = e.target.files[0]; if (f) importSaveFile(f); e.target.value = ''; };
     $('#nkBack', el).onclick = () => show('title');
@@ -6342,6 +6343,67 @@ SCREENS.lab={
  },relabel(){show('lab')}
 }
 
+/* V9.11.8 옛 주소(dpersona1.github.io/jelly-paws)에 남은 기록을 새 주소로 가져오기
+   브라우저는 주소마다 기록을 따로 둔다. 옛 주소의 이사 도우미(jp-bridge)가 기록을 꺼내 이 주소의 # 뒤에 담아 돌려보낸다. */
+const OLD_BRIDGE = 'https://dpersona1.github.io/jp-bridge/';
+const MIG_HOME = /(^|\.)jellypaws\.kr$/.test(location.hostname) || location.hostname === 'localhost';
+function migGo() { try { Snd.play('pop'); } catch (e) { } location.href = OLD_BRIDGE + '?back=' + encodeURIComponent(location.origin); }
+async function migDecode(s) {
+  if (!s || s === 'none') return null;
+  const kind = s.slice(0, 2), b = s.slice(2).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b + '==='.slice((b.length + 3) % 4)), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  let text;
+  if (kind === 'g.') text = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  else if (kind === 'u.') text = new TextDecoder().decode(u8);
+  else return null;
+  const o = JSON.parse(text); return o && o.v === 1 && typeof o.game === 'string' ? o : null;
+}
+function migMerge(pl) {   // 덮어쓰지 않는다: 같은 집사면 더 최근 것, 이름만 같은 다른 집사면 '(옛)'을 붙여 따로 둔다
+  const old = cleanPlayers(JSON.parse(pl.game)), res = { added: [], newer: [], same: 0 };
+  if (!old || !old.players) return res;
+  const wasEmpty = !Object.keys(DB.players).length, backup = JSON.stringify(DB);
+  Object.keys(old.players).forEach(n => {
+    const q = old.players[n]; if (!q || typeof q !== 'object' || !Array.isArray(q.cats)) return;
+    ensureTools(q); q.stage = (q.stage && q.stage.ap && ARCH_BY_ID[q.stage.ap.arch]) ? q.stage : null; if (!Array.isArray(q.notices)) q.notices = [];
+    if (!validateSave({ format: 'jelly-paws-save', version: 1, nickname: String(n).slice(0, 12), data: q })) return;
+    const ex = DB.players[n], twin = q.created ? Object.keys(DB.players).find(k => DB.players[k].created === q.created) : null;
+    if (twin) {   // 같은 집사(만든 시각이 같음): 이미 옮겨 온 적이 있으면 더 최근 것만 남긴다
+      if ((q.savedAt || 0) > (DB.players[twin].savedAt || 0)) { q.nick = twin; DB.players[twin] = q; res.newer.push(twin); } else res.same++;
+      return;
+    }
+    let name = n;
+    if (ex) { const base = String(n).slice(0, 9); name = base + '(옛)'; for (let k = 2; DB.players[name]; k++) name = base.slice(0, 8) + '(옛' + k + ')'; }
+    q.nick = name; DB.players[name] = q; res.added.push(name);
+  });
+  if (wasEmpty) {
+    DB.current = old.current && DB.players[old.current] ? old.current : (res.added[0] || null);
+    ['lang', 'introSeen', 'moonWideSeen', 'sound', 'music'].forEach(k => { if (old[k] !== undefined) DB[k] = old[k]; });
+  } else if (!P() && res.added.length) DB.current = res.added[0];
+  DB.migAsked = true;
+  if (!saveDB()) { DB = JSON.parse(backup); cleanPlayers(DB); res.fail = true; return res; }
+  try { if (pl.slots && !localStorage.getItem(SLOT_KEY)) localStorage.setItem(SLOT_KEY, pl.slots); } catch (e) { }
+  return res;
+}
+async function migReceive(s) {
+  let pl = null, bad = false;
+  try { pl = await migDecode(s); } catch (e) { bad = true; }
+  const after = () => { closeModal(); if (P()) enterSalon(); else show('nick'); };
+  if (!pl) {
+    DB.migAsked = true; saveDB(); show('title');
+    return modal(`<h3>📦 ${tr('예전 기록 가져오기', 'Bring old records', '前の記録を引っ越し')}</h3><p>${bad ? tr('기록을 읽지 못했어요. 지금 기록은 그대로예요.', 'Could not read the records. Nothing was changed.', '記録を読み取れませんでした。今の記録はそのままです。') : tr('이 휴대폰의 예전 주소에는 저장된 기록이 없었어요.', 'No records were found at the old address on this device.', 'この端末の前のアドレスには記録がありませんでした。')}</p><p class="small">${tr('예전에 저장해 둔 백업 파일이 있으면 「백업 파일로 되살리기」로 되찾을 수 있어요.', 'If you saved a backup file, use “Restore from backup file”.', 'バックアップファイルがあれば「バックアップから復元」で戻せます。')}</p><div class="row c"><button class="btn pink" id="mgOk">${t('close')}</button></div>`, b => { $('#mgOk', b).onclick = () => { closeModal(); show(P() ? 'title' : 'nick'); }; });
+  }
+  const r = migMerge(pl);
+  show(P() ? 'title' : 'nick');
+  if (r.fail) return toast(t('storeFull'));
+  const names = r.added.concat(r.newer);
+  modal(`<h3>📦 ${tr('예전 기록을 가져왔어요!', 'Old records moved!', '前の記録を引っ越しました！')}</h3><p>${names.length ? tr('집사 ', 'Butlers: ', 'しもべ ') + names.map(esc).join(', ') : tr('이미 모두 옮겨져 있어요.', 'Everything was already here.', 'すでにすべて引っ越し済みです。')}</p>${r.added.some(n => /\(옛\d*\)$/.test(n)) ? `<p class="small">${tr('이름이 같은 집사가 이미 있어서 예전 기록에는 (옛)을 붙였어요.', 'A butler with the same name exists, so the old one got “(옛)”.', '同じ名前のしもべがいるので、前の記録に（옛）を付けました。')}</p>` : ''}<div class="row c"><button class="btn pink" id="mgOk">${tr('계속하기', 'Continue', 'つづける')}</button></div>`, b => { $('#mgOk', b).onclick = after; });
+}
+function migAsk() {   // 새 주소에 처음 온 사람에게 한 번만 묻는다
+  modal(`<h3>📦 ${tr('주소가 jellypaws.kr로 바뀌었어요', 'We moved to jellypaws.kr', 'アドレスが jellypaws.kr に変わりました')}</h3><p>${tr('예전 주소에서 게임을 하셨나요? 그때의 고양이와 기록을 그대로 가져올 수 있어요.', 'Played at the old address? You can bring your cats and records here.', '前のアドレスで遊んでいましたか？猫と記録をそのまま引っ越せます。')}</p><div class="row c"><button class="btn pink" id="mgGo">📦 ${tr('기록 가져오기', 'Bring records', '記録を引っ越す')}</button><button class="btn" id="mgNo">${tr('처음이에요', 'I\'m new', 'はじめてです')}</button></div>`, b => {
+    $('#mgGo', b).onclick = () => { DB.migAsked = true; saveDB(); closeModal(); migGo(); };
+    $('#mgNo', b).onclick = () => { DB.migAsked = true; saveDB(); closeModal(); };
+  });
+}
 function boot() {
   document.documentElement.style.setProperty('--slots',PACK.size);loadDB();
   LANG = DB.lang || ((navigator.language || 'ko').startsWith('ja') ? 'ja' : (navigator.language || 'ko').startsWith('en') ? 'en' : 'ko');
@@ -6360,12 +6422,14 @@ function boot() {
   setInterval(() => { const pp = P(); if (!pp || document.visibilityState !== 'visible') return; if (processDepartures(pp)) { saveDB(); if (['salon', 'cats', 'catDetail', 'room'].includes(CUR.name)) rerender(); } }, 15000);   // 화면을 켜 둔 채 친밀도가 0이 돼도 15초 안에 고양이 방·목록에서 사라짐
   requestAnimationFrame(frame);
   if(LAB){show('lab');return}
+  if (location.hash.startsWith('#jpimport=')) { const s = location.hash.slice(10); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } migReceive(s); return; }   // 옛 주소에서 기록을 들고 돌아옴
   if (cafeFromHash() || cafeTakePending()) { if (P() && !(P().stage && P().stage.state === 'play' && !P().stage.settled) && !(P().stage && P().stage.settled)) return enterSalon(); if (!P()) return show('nick'); }   // 카페 QR로 들어옴
   const introOnce = () => { try { if (sessionStorage.getItem('jellyPaws.v9.moonWideShown')) return false; sessionStorage.setItem('jellyPaws.v9.moonWideShown', '1'); } catch (e) { } return true; };
   if (P() && P().stage && P().stage.state === 'play' && !P().stage.settled) show('play');       // 하던 판이 있으면 그대로 이어서
   else if (P() && P().stage && P().stage.settled) show('result');
   else if (!DB.moonWideSeen && introOnce()) show('intro');                                                              // 실행할 때마다 소개(건너뛰기 가능)
   else show('title');
+  if (MIG_HOME && !DB.migAsked && !Object.keys(DB.players).length) setTimeout(() => { if (!document.querySelector('#modal:not([hidden])') && !Object.keys(DB.players).length) migAsk(); }, 900);
 }
 boot();
 
