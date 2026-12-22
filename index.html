@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.3';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.4';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -529,7 +529,7 @@ ko: {
   riddleTitle: '스핑크스의 수수께끼: 순서대로 깎아라', riddleMemo: '순서를 기억하세요! {n}', riddleOk: '수수께끼를 풀었다! 코인 ×1.5', riddleWrong: '순서가 틀렸다… 인내심 −{n}초', riddleFail: '수수께끼 실패… 그래도 다섯 발톱을 마저!', resRiddle: '스핑크스의 수수께끼 해결! 코인 ×{m}',
   offClaw: '발톱에 안 맞았어요! 위아래를 맞춰요', 
   feeRow: '도전비', feeVal: '{c}코인 (도전할 때 내요)', rlRow: '성공 보상 룰렛', rlVal: '코인 ×1 ~ ×10', payQ: '✨ {r} 등장! ✨<br>코인 {c}개로 도전하시겠습니까?', payYes: '예', payNo: '아니오', payHint: '다섯 발톱을 모두 다듬으면 보상 룰렛을 돌려 코인이 최대 10배! 실패하면 도전비는 돌아오지 않아요.', payGo: '{c}코인 내고 도전!', noCoinFee: '코인이 부족해요. {c}코인이 필요해요.', giveUp: '포기하기', giveUpQ: '정말 포기할까요?', giveUpHint: '고양이가 떠나고 이번 만남의 보상은 없어요. 도전비는 들지 않아요.', giveUpYes: '포기할래요', keepGo: '조금 더 고민할래요', rlTitle: '보상 룰렛!', rlWin: '×{m}! 코인 {c}개 획득!', rlSpin: '두근두근…',
-  howtoPics: [['고양이 만나기', '살롱에서 오늘의 고양이를 만나요'], ['젤리 꾹', '0.6초 누르고 떼면 발톱이 커져요'], ['흰 끝만 톡', '분홍 오른쪽 흰 발톱을 눌러요'], ['분홍은 안 돼요', '조금만 닿아도 바로 실패예요'], ['다섯 발톱 완성', '모두 깎아야 보상을 받아요'], ['인내심 지키기', '빨리 끝낼수록 보상이 커져요']], tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
+  howtoPics: [['고양이 만나기', '살롱에서 오늘의 고양이를 만나요'], ['젤리 꾹', '0.6초 누르고 떼면 발톱이 커져요'], ['흰 끝만 톡', '밀어서 맞추고, 떼었다가 톡 쳐요'], ['분홍은 안 돼요', '조금만 닿아도 바로 실패예요'], ['다섯 발톱 완성', '모두 깎아야 보상을 받아요'], ['인내심 지키기', '빨리 끝낼수록 보상이 커져요']], tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
   skip: '건너뛰기 ▶▶', next: '다음', back: '뒤로', home: '홈', ok: '확인', cancel: '취소', close: '닫기', yes: '네', no: '아니요',
   intro: ['오늘, 처음으로 고양이 발톱을 깎아 보기로 했어요.', '그런데… 도대체 어디까지 깎아야 하죠?', '말랑한 젤리를 꾹 누르면 발톱이 쏙!', '투명한 발톱 속 분홍 조직은 절대 건드리면 안 돼요.', '초보 집사의 첫 손질, 지금 시작합니다!'],
   nickTitle: '집사 이름을 알려 주세요', nickPh: '닉네임 (최대 12자)', nickGo: '이 이름으로 시작', nickSaved: '저장된 집사', nickLast: '마지막 저장 {d}', nickDel: '지우기', nickDelQ: '‘{n}’ 집사를 지울까요?', nickDelWarn: '해당 데이터가 삭제됩니다.\n코인·고양이·장비·기록이 모두 사라지고 되돌릴 수 없어요.', nickDelYes: '삭제', nickDeleted: '‘{n}’ 집사를 지웠어요', nickEmpty: '닉네임을 입력해 주세요.', localRank: '로컬 순위 (이 브라우저)',
@@ -583,7 +583,7 @@ ko: {
   farewellTitle: '안녕, 고마웠어', depart: '집 나간 고양이',
   rewardNote: '발톱 5개를 모두 다듬어야 보상을 받아요. 분홍색에 닿거나 인내심이 바닥나면 위로 코인 20개만, 패스·포기하면 0이에요.', realCatT: '진짜 고양이는요', realCat: '실제 고양이는 분홍 혈관에서 넉넉히 떨어져 뾰족한 끝만 살짝 다듬어 주세요. 가까울수록 점수가 높은 건 게임 규칙이에요.',
   howtoSec: [
-    ['✂️ 발톱 깎기', ['누른 자리가 바로 잘려요. 분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
+    ['✂️ 발톱 깎기', ['화면을 밀어 칼날을 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭해요.', '분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
     ['🪙 보상', ['기본 보상은 난이도에 따라 100~350코인이에요.', '인내심이 50% 이상이면 2배, 30% 이상이면 1.5배예요.', '실패하면 위로 코인 20개, 패스·포기는 0개예요.']],
     ['🐾 고양이 모시기', ['80점 이상이면 고양이를 모시고 이름을 지어 줄 수 있어요.', '하루 한 번 인사·쓰다듬기·놀기로 돌봐 주세요.', '7일 동안 못 돌보면 친밀도가 하루 5씩 줄어요.']],
     ['🌻 방과 햇살정원', ['방에는 다섯 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '오래 못 돌보면 떠나지 않고 정원에서 쉬어요. 대표 고양이만 늘 방에 있어요.']],
@@ -617,7 +617,7 @@ en: {
   riddleTitle: "Sphinx's riddle: trim in order", riddleMemo: 'Remember the order! {n}', riddleOk: 'Riddle solved! Coins ×1.5', riddleWrong: 'Wrong order… Patience −{n}s', riddleFail: 'Riddle failed… finish all five anyway!', resRiddle: "Solved the Sphinx's riddle! Coins ×{m}",
   offClaw: 'Missed the claw! Line it up', 
   feeRow: 'Entry fee', feeVal: '{c} coins (paid when you start)', rlRow: 'Reward roulette', rlVal: 'Coins ×1 – ×10', payQ: '✨ A {r} cat appeared! ✨<br>Challenge for {c} coins?', payYes: 'Yes', payNo: 'No', payHint: 'Trim all five claws and spin the reward roulette for up to 10× coins! The fee is not returned if you fail.', payGo: 'Pay {c} & start!', noCoinFee: 'Not enough coins. You need {c}.', giveUp: 'Give up', giveUpQ: 'Give up on this cat?', giveUpHint: 'The cat will leave and there is no reward. No fee is charged.', giveUpYes: 'Give up', keepGo: 'Let me think', rlTitle: 'Reward Roulette!', rlWin: '×{m}! {c} coins!', rlSpin: 'Spinning…',
-  howtoPics: [['Meet a cat', 'Find today\'s cat in the salon'], ['Hold the jelly', 'Hold 0.6s, release to zoom in'], ['Snip the white tip', 'Tap the white claw right of the pink'], ['Avoid the pink', 'Even a slight touch fails'], ['Finish all five', 'Trim every claw for the reward'], ['Keep them calm', 'The faster you finish, the more you earn']], tapSkip: 'Tap for next · Skip at top right',
+  howtoPics: [['Meet a cat', 'Find today\'s cat in the salon'], ['Hold the jelly', 'Hold 0.6s, release to zoom in'], ['Snip the white tip', 'Drag to aim, let go, then tap'], ['Avoid the pink', 'Even a slight touch fails'], ['Finish all five', 'Trim every claw for the reward'], ['Keep them calm', 'The faster you finish, the more you earn']], tapSkip: 'Tap for next · Skip at top right',
   skip: 'Skip ▶▶', next: 'Next', back: 'Back', home: 'Home', ok: 'OK', cancel: 'Cancel', close: 'Close', yes: 'Yes', no: 'No',
   intro: ['Today I decided to trim a cat\'s claws for the very first time.', 'But… how far am I supposed to cut?', 'Squish the soft jelly bean and the claw pops out!', 'Never touch the pink quick inside the clear claw.', 'A beginner butler\'s first trim starts now!'],
   nickTitle: 'What should we call you?', nickPh: 'Nickname (max 12)', nickGo: 'Start with this name', nickSaved: 'Saved butlers', nickLast: 'Last saved {d}', nickDel: 'Delete', nickDelQ: 'Delete butler “{n}”?', nickDelWarn: 'This data will be deleted.\nCoins, cats, tools and records will all be gone and cannot be restored.', nickDelYes: 'Delete', nickDeleted: 'Deleted “{n}”', nickEmpty: 'Please enter a nickname.', localRank: 'Local ranking (this browser)',
@@ -671,7 +671,7 @@ en: {
   farewellTitle: 'Goodbye, thank you', depart: 'Left home',
   rewardNote: 'Trim all 5 claws to get the reward. Touching the pink or running out of patience gives only 20 consolation coins; passing or giving up gives 0.', realCatT: 'For real cats', realCat: 'With real cats, stay well away from the pink quick and trim only the sharp tip. Scoring more near the pink is just a game rule.',
   howtoSec: [
-    ['✂️ Trimming', ['It snips right where you press. Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
+    ['✂️ Trimming', ['Drag anywhere to line up the blade, let go, then tap to snip at the blade. With a mouse, move and click.', 'Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
     ['🪙 Rewards', ['Base rewards are 100–350 coins by difficulty.', 'Patience at 50% or more doubles it; 30% or more gives ×1.5.', 'Failing gives 20 consolation coins; passing or giving up gives 0.']],
     ['🐾 Taking cats in', ['Score 80 or more to take the cat in and name them.', 'Greet, pet and play once a day.', 'After 7 days without care, affinity drops 5 a day.']],
     ['🌻 Room & Sunny Garden', ['Up to five cats live in your room.', 'The others play in the Sunny Garden. Bring them back anytime.', 'Cats you miss for a long time never leave; they rest in the garden. Only your partner cat always stays in the room.']],
@@ -705,7 +705,7 @@ ja: {
   riddleTitle: 'スフィンクスの謎：順番どおりに切れ', riddleMemo: '順番を覚えて！ {n}', riddleOk: '謎が解けた！コイン×1.5', riddleWrong: '順番ちがい… がまん−{n}秒', riddleFail: '謎は失敗… でも5本ぜんぶ整えよう！', resRiddle: 'スフィンクスの謎を解いた！コイン×{m}',
   offClaw: '爪に当たってない！上下を合わせて', 
   feeRow: '挑戦料', feeVal: '{c}コイン（挑戦するときに支払い）', rlRow: '成功ごほうびルーレット', rlVal: 'コイン ×1〜×10', payQ: '✨ {r}が登場！ ✨<br>コイン{c}枚で挑戦しますか？', payYes: 'はい', payNo: 'いいえ', payHint: '爪5本をぜんぶ整えたらルーレットでコインが最大10倍！失敗すると挑戦料は戻りません。', payGo: '{c}コイン払って挑戦！', noCoinFee: 'コインが足りません。{c}コイン必要です。', giveUp: 'あきらめる', giveUpQ: '本当にあきらめる？', giveUpHint: 'ねこは帰ってしまい、今回のごほうびはありません。挑戦料はかかりません。', giveUpYes: 'あきらめる', keepGo: 'もう少し考える', rlTitle: 'ごほうびルーレット！', rlWin: '×{m}！コイン{c}枚！', rlSpin: 'ドキドキ…',
-  howtoPics: [['猫に会う', 'サロンで今日の猫に会おう'], ['肉球をぎゅっ', '0.6秒押して離すと拡大'], ['白い先だけパチン', 'ピンクの右の白いツメをタップ'], ['ピンクはダメ', '少しでもふれると失敗'], ['5本ぜんぶ完成', '全部整えるとごほうび'], ['がまんを守る', '早く終わるほどごほうびアップ']], tapSkip: 'タップでつぎへ · スキップは右上',
+  howtoPics: [['猫に会う', 'サロンで今日の猫に会おう'], ['肉球をぎゅっ', '0.6秒押して離すと拡大'], ['白い先だけパチン', 'なぞって合わせ、離してタップ'], ['ピンクはダメ', '少しでもふれると失敗'], ['5本ぜんぶ完成', '全部整えるとごほうび'], ['がまんを守る', '早く終わるほどごほうびアップ']], tapSkip: 'タップでつぎへ · スキップは右上',
   skip: 'スキップ ▶▶', next: 'つぎへ', back: 'もどる', home: 'ホーム', ok: 'OK', cancel: 'キャンセル', close: 'とじる', yes: 'はい', no: 'いいえ',
   intro: ['今日、はじめて猫のツメを切ってみることにしました。', 'でも…どこまで切ればいいの？', 'ぷにぷに肉球をぎゅっと押すと、ツメがにゅっ！', '透明なツメの中のピンク色の部分には、絶対にふれちゃダメ。', '新米しもべの初めてのお手入れ、スタート！'],
   nickTitle: 'しもべの名前をおしえてね', nickPh: 'ニックネーム（12文字まで）', nickGo: 'この名前ではじめる', nickSaved: '保存済みのしもべ', nickLast: '最終保存 {d}', nickDel: '削除', nickDelQ: '「{n}」を削除しますか？', nickDelWarn: 'このデータは削除されます。\nコイン・ねこ・道具・記録がすべて消え、元に戻せません。', nickDelYes: '削除', nickDeleted: '「{n}」を削除しました', nickEmpty: 'ニックネームを入力してね。', localRank: 'ローカルランキング（このブラウザ）',
@@ -759,7 +759,7 @@ ja: {
   farewellTitle: 'さよなら、ありがとう', depart: '家出した猫',
   rewardNote: 'ツメ5本すべてを整えると報酬がもらえます。ピンクにふれる・がまん切れはなぐさめコイン20だけ、パス・あきらめは0です。', realCatT: '本物の猫は', realCat: '本物の猫は、ピンクの血管から十分に離して、とがった先だけを整えてください。近いほど高得点なのはゲームのルールです。',
   howtoSec: [
-    ['✂️ ツメ切り', ['押したところですぐ切れます。ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
+    ['✂️ ツメ切り', ['画面をなぞって刃を合わせ、指を離してからタップすると刃の位置で切れます。マウスは動かしてクリック。', 'ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
     ['🪙 ごほうび', ['基本報酬は難易度に応じて100~350コイン。', 'がまん50%以上で2倍、30%以上で1.5倍。', '失敗はなぐさめコイン20、パス・あきらめは0。']],
     ['🐾 猫をお迎え', ['80点以上で猫をお迎えして名前をつけられます。', '1日1回、あいさつ・なでる・あそぶでお世話してね。', '7日お世話がないと親密度が1日5ずつ下がります。']],
     ['🌻 お部屋とひだまりガーデン', ['お部屋には5匹まで。', 'ほかの子はひだまりガーデンで遊びます。いつでも連れてこられます。', '長くお世話できなくても出ていかず、お庭で休みます。相棒の猫だけはいつもお部屋にいます。']],
@@ -3451,11 +3451,11 @@ SCREENS.practice={render(el){
  let held=null,sel=-1,zoom=false,x=310,y=165,feedback='',q=.42,cut=1,until=0,ok=false,history=[]
  const point=e=>{const a=cv.getBoundingClientRect();return [(e.clientX-a.left)*400/a.width,(e.clientY-a.top)*360/a.height]}
  const hit=(a,b)=>toes.findIndex((p,i)=>!done[i]&&Math.hypot(a-p.x,b-p.y)<Math.max(29,p.r+9))
- const practicePad=()=>{}   // 실제 플레이와 같은 조작: 흰 발톱을 직접 클릭·터치
+ const practicePad=thumbPad(cv,()=>({x,y}),(a,b)=>{if(!until){x=a;y=b}},()=>{if(zoom&&!until)practiceCut(x,y)},0,400,()=>360)   // 실제 플레이와 같은 조작
  function refresh(){
  practicePad(zoom&&!done.every(Boolean))
  $('#practiceDots').textContent=done.map((d,i)=>d?'♥':i+1).join('　')
- $('#goal').textContent=done.every(Boolean)?tr("다섯 개 성공!","All five done!","全部できた！")+' '+history.reduce((a,b)=>a+b,0)+'/50':zoom?tr("분홍 오른쪽 흰 발톱을 클릭·터치해 톡!","Click or tap the white claw right of the pink","ピンクの右の白いツメをタップでパチン"):tr("작은 젤리를 0.6초 꾹 누른 뒤 떼세요","Hold a toe pad 0.6s, then release","肉球を0.6秒押して離してね")
+ $('#goal').textContent=done.every(Boolean)?tr("다섯 개 성공!","All five done!","全部できた！")+' '+history.reduce((a,b)=>a+b,0)+'/50':zoom?tr("밀어서 칼날을 맞추고, 떼었다가 톡!","Drag to line up the blade, let go, then tap to snip","なぞって刃を合わせ、離してからタップでパチン"):tr("작은 젤리를 0.6초 꾹 누른 뒤 떼세요","Hold a toe pad 0.6s, then release","肉球を0.6秒押して離してね")
  $('#advice').textContent=feedback||tr("연습은 인내심이 줄지 않고 보상이 없어요.","No timer or rewards here.","時間制限・報酬なし。")
  }
  refresh()
@@ -3463,7 +3463,7 @@ SCREENS.practice={render(el){
  if(until||held||done.every(Boolean))return
  let [a,b]=point(e);cv.setPointerCapture(e.pointerId)
  if(!zoom){sel=hit(a,b);if(sel>=0)held={id:e.pointerId,at:performance.now()};return}
- if(e.pointerType!=='mouse'){const cy=146+clawCenterY(clamp((a-120)/240,0,1),1);if(Math.abs(b-cy)<=CONFIG.aim.tol*2.5)b=cy}   // 손가락은 위아래를 넉넉히 맞춰 준다
+ if(e.pointerType!=='mouse')return
  practiceCut(a,b)}
  function practiceAligned(){return x>=120&&x<=360&&Math.abs(y-146-clawCenterY((x-120)/240,1))<=CONFIG.aim.tol}
  function practiceCut(a,b){
@@ -4152,7 +4152,7 @@ function touchControls(cv,fit){
  if(dodge.textContent!==label)dodge.textContent=label
  dodge.classList.toggle('safe',evading())
  }
- pad(false);if(prev!==on){prev=on;fit()}}   // V9.10: 엄지 패드 대신 흰 발톱을 직접 터치
+ pad(on&&!evading());if(prev!==on){prev=on;fit()}}   // V9.11.4: 끌어서 조준하고, 떼었다가 톡 치면 지금 칼날 자리에서 잘린다(끄는 동안·뗄 때는 안 잘린다)
 }
 
 const Game = {
@@ -4268,7 +4268,7 @@ function coach(st,n){
  const L3=(ko,en,ja)=>thumbText(ko,en,ja)
  const step=[
  [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 0.6초 꾹 누른 뒤 손을 떼면 발톱이 확대돼요.','Hold one small pink toe bean for 0.6s, then let go to zoom in on the claw.','前足の小さなピンクの肉球を0.6秒長押しして指を離すと、ツメが拡大するよ。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Items below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに合計2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
- [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('분홍색 혈관 오른쪽의 흰 발톱을 직접 클릭하거나 터치하면 그 자리가 잘려요. 따로 깎기 버튼은 없어요. 0.25초 안에 연달아 누르면 잘리지 않고 인내심만 줄어요. 발이 움직이면 잠시 기다려도 돼요.','Click or tap the white claw right of the pink to snip right there. There is no separate cut button. Pressing again within 0.25s does not cut and only lowers patience. If the paw moves, it is fine to wait.','ピンクの血管の右にある白いツメを直接クリック・タップすると、そこで切れるよ。切るボタンはないよ。0.25秒以内に連打すると切れずに、がまんだけ減るよ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
+ [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('화면을 손가락으로 밀면 클리퍼가 움직여요. 분홍색 오른쪽 흰 발톱에 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭하면 돼요. 0.25초 안에 연달아 누르면 잘리지 않고 인내심만 줄어요. 발이 움직이면 잠시 기다려도 돼요.','Drag anywhere to move the clipper. Line it up on the white claw right of the pink, let go, then tap to snip at the blade. With a mouse, move and click. Pressing again within 0.25s does not cut and only lowers patience. If the paw moves, it is fine to wait.','画面を指でなぞると爪切りが動くよ。ピンクの右の白いツメに合わせて、指を離してからタップすると刃の位置で切れるよ。マウスは動かしてクリックしてね。0.25秒以内に連打すると切れずに、がまんだけ減るよ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
  [L3('첫 발톱 성공!','First claw done!','最初の爪、成功！'),L3('지금 '+stageScoreSum(st)+'점이에요. 발톱당 최고 20점, 다섯 개 합계 80점이 목표예요.','You have '+stageScoreSum(st)+' pts. Each claw is worth up to 20; aim for 80 across all five.','いま'+stageScoreSum(st)+'点。爪1本で最高20点、5本合計80点が目標だよ。'),L3('완주하면 코인을 받아요. 남은 인내심이 50% 이상이면 2배, 30~49%면 1.5배예요. 빨리빨리 깎을수록 이득이에요. 젤리를 처음 꾹 누르는 동안은 인내심이 줄지 않아요.','Finish to earn coins: ×2 with 50%+ patience left, ×1.5 with 30–49%. The faster, the better. Patience does not drop while you first hold a toe bean.','完走するとコインがもらえるよ。残りの忍耐が50%以上なら2倍、30〜49%なら1.5倍。テキパキ切るほどお得だよ。最初に肉球を長押ししている間は忍耐が減らないよ。'),L3('계속하기','Continue','続ける')]
  ][n]
  const popup=document.createElement('dialog')
@@ -4314,7 +4314,7 @@ SCREENS.play = {
     this._persist=persist;window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',persist)
     fit(); const syncPad=touchControls(cv,fit);syncPad(); window.addEventListener('resize', fit); this._fit = fit;
     const toLocal = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * LW / r.width, y: (e.clientY - r.top) * LH / r.height }; };   // 마우스·터치 동일 판정
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); if(!e.isPrimary)return;const touch=e.pointerType!=='mouse';if(touch)Game.touchAim=true; try { cv.setPointerCapture(e.pointerId); } catch (_) { } Snd.ensure(); onDown(toLocal(e),touch); });
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); if(!e.isPrimary)return;if(e.pointerType!=='mouse'){Game.touchAim=true;if(Game.phase==='zoom')return} try { cv.setPointerCapture(e.pointerId); } catch (_) { } Snd.ensure(); onDown(toLocal(e)); });
     cv.addEventListener('pointermove', e => { if(!e.isPrimary||Game.phase==='zoom'&&(e.pointerType!=='mouse'||(!e.movementX&&!e.movementY)))return;onMove(toLocal(e)); });
     cv.addEventListener('pointerup', e => { if(e.isPrimary)onUp(toLocal(e)); });
     cv.addEventListener('pointercancel', () => { if (Game.hold) { Game.hold = null; toast(t('cancelHold')); } });
@@ -4563,7 +4563,7 @@ function tick(p, st, nowS, dt) {
   if (Game.boss && !zz) bossTick(p, st, nowS);
   if (Game.hold) { const k = (nowS - Game.hold.t0) / (CONFIG.holdMs / 1000); Game.hold.k = Math.min(1, k); if (k >= 1 && !Game.hold.ready) { Game.hold.ready = true; Snd.play('pop'); } }
 }
-function onDown(pt, touch) { if(evading())return;
+function onDown(pt) { if(evading())return;
   const p = P(), st = p && p.stage; if (!st || st.state !== 'play' || Game.ending) return;
   const nowS = performance.now() / 1000;
   if (Game.phase === 'paw') {
@@ -4573,7 +4573,6 @@ function onDown(pt, touch) { if(evading())return;
     return;
   }
   if (Game.phase === 'zoom') { if (nowS < Game.ignoreUntil || Game.zoomT < 1 || st.sel == null) return; Game.touchAim=false;const bx = bossMirror(pt.x); Game.bladeX = bx; Game.bladeY = clamp(pt.y, 30, LH - 30);
-    if (touch) { const cl = st.claws[st.sel]; if (cl) { const yC = CLAW.y + Game.lastOy + clawCenterY(clamp((bx - Game.lastOx - CLAW.x0) / CLAW.L, 0, 1), cl.bend); if (Math.abs(Game.bladeY - yC) <= CONFIG.aim.tol * 2.5) Game.bladeY = yC; } }   // 손가락은 위아래를 넉넉히 맞춰 준다
     doCut(p, st, bx, nowS); }
 }
 function onMove(pt) { if(evading())return;
@@ -5086,7 +5085,7 @@ function drawPlay(c, p, st, nowS) {
       c.fillStyle = al ? lineCol : 'rgba(91,58,41,.25)'; c.fillRect(bx - bt / 2, yB - 19, bt, 38);
       if (guide) { c.fillStyle = danger ? '#e8505b' : OUT; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.fillText(!al?'—':danger ? t('danger') : t('expScore', { s: scoreAt(cl, localL) }), clamp(bx,52,LW-52), yB - 66); if (cl.mag && st.level > 1) { c.font = '11px sans-serif'; c.fillText('🔍 ' + t('magnifierOn'), LW / 2, 18); } }
       c.fillStyle = OUT; c.font = 'bold 14px sans-serif'; c.textAlign = 'left'; c.fillText(`${t('leftCount')} ${Math.max(0, Math.ceil(cl.rem))}/${cl.hard}`, 10, LH - 10);
-      c.font='bold 16px sans-serif';c.textAlign = 'center'; c.fillText(thumbText('분홍 오른쪽 흰 발톱을 클릭·터치해 톡!','Click or tap the white claw right of the pink','ピンクの右の白いツメをタップでパチン'), LW / 2, LH - 32, LW-20);
+      c.font='bold 16px sans-serif';c.textAlign = 'center'; c.fillText(thumbText('밀어서 칼날을 맞추고, 떼었다가 톡!','Drag to line up the blade, let go, then tap to snip','なぞって刃を合わせ、離してからタップでパチン'), LW / 2, LH - 32, LW-20);
     }
     // 반응하는 고양이 얼굴
     const mood = Game.beh.mode === 'pull' || Game.beh.mode === 'warn' ? 'sad' : st.calmUntil > Clock.now() ? 'purr' : 'normal';
