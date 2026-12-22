@@ -250,7 +250,11 @@ button.dodgeNow[hidden]{display:none!important}
 #play .hud button{height:35px;width:36px;background:#fffaf5;border:1px solid #cda5a7;border-radius:12px;font-size:20px;color:inherit;cursor:pointer}
 #play .subline{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:3px;padding:0 3px}
 #play #vD{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:37%;background:transparent;border:none;font:inherit;color:inherit;padding:3px}
-#play #lvl{font-size:12px;white-space:nowrap}#play .clawdots span{width:20px;height:20px;font-size:12px}
+#play #lvl{font-size:12px;white-space:nowrap}
+#play #vFix{flex:none;width:32px;height:32px;padding:0;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:15px;line-height:1;cursor:pointer}
+#play #vFix[hidden]{display:none}#play #vFix.low{background:#ffd0d4;border-color:#e0334f}
+.rpRow{display:flex;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #0002}.rpRow>canvas{width:52px;height:52px;flex:none}.rpRow>div{flex:1;min-width:0}
+#ttEquip[hidden],#ttFix[hidden]{display:none}#play .clawdots span{width:20px;height:20px;font-size:12px}
 #play #gcWrap{min-height:208px;flex:1 1 0;margin:0 -4px}
 #play #gc{border:0;outline:2px solid #a77577;outline-offset:-2px;border-radius:18px;image-rendering:auto}
 #play .toolbar{display:none}#play.tools-open .toolbar{display:flex;max-height:86px;flex-shrink:0;padding:6px;overflow:auto;justify-content:safe center;flex-wrap:nowrap}#play .toolbar .tb{flex:none}
@@ -482,7 +486,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.10.0';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.10.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2940,6 +2944,21 @@ function repairBox(id, after) {
   };
   draw();
 }
+/* V9.10.1 장비가 보이는 곳에 붙이는 수리 버튼(누르면 repairBox) */
+function repairBtn(p, id) {
+  const m = toolMax(id); if (m === null || !p.tools[id].own) return '';
+  const d = p.tools[id].dur; return `<button class="btn sm rpNow" data-now="${id}">🔧 ${t('repair')} ${d}/${m}${d < m ? ' · ' + repairCost(p, id) + '🪙' : ''}</button>`;
+}
+function bindRepair(el, after) { $$('.rpNow', el).forEach(b => b.onclick = () => repairBox(b.dataset.now, after)); }
+/* 시작 전 클리퍼 고르기의 수리 탭: 가진 장비의 내구도와 완전 수리·키트 버튼 */
+function repairTabHTML(p) {
+  const list = CONFIG.toolOrder.filter(id => p.tools[id].own && toolMax(id) !== null);
+  if (!list.length) return `<div class="small" style="margin-top:8px">${tr('수리할 클리퍼가 없어요', 'No clippers to repair', '修理できる爪切りがありません')}</div>`;
+  return `<div class="small" style="margin-top:6px">🪙 <b>${p.coins}</b> · ${tsub('items_', 'kit')} ×${p.items.kit || 0}</div>` + list.map(id => { const tl = p.tools[id], m = toolMax(id), full = tl.dur >= m, cost = repairCost(p, id), pct = Math.round(tl.dur / m * 100);
+    return `<div class="rpRow"><canvas class="tlIco" width="84" height="84" data-ic="${id}"></canvas><div><b>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}</b>${p.equipped === id ? ` <span class="tag">${t('equipped')}</span>` : ''}${toolBroken(p, id) ? ` <span class="tag" style="background:#ffd0d4">${t('toolBroken')}</span>` : ''}
+      <div class="bar" style="margin:4px 0"><i style="width:${pct}%;background:${pct > 50 ? '#7fd6ad' : pct > 20 ? '#ffcf5a' : '#ff6f93'}"></i></div><div class="small">${t('dur')} ${tl.dur}/${m}</div>
+      <div class="row" style="margin-top:4px"><button class="btn sm pink" data-rp="${id}" ${full || p.coins < cost ? 'disabled' : ''}>${full ? '✓ ' + tr('수리할 필요 없어요', 'No repair needed', '修理不要') : t('fullRepair') + ' (' + cost + '🪙)'}</button>${full ? '' : `<button class="btn sm" data-kit="${id}" ${p.items.kit > 0 ? '' : 'disabled'}>${t('kitRepair')}</button>`}</div></div></div>`; }).join('');
+}
 function repairPick(after) {   // 플레이 중: 수리할 클리퍼 고르기
   const p = P(), list = CONFIG.toolOrder.filter(id => p.tools[id].own && toolMax(id) !== null);
   if (!list.length) return toast(tr('수리할 클리퍼가 없어요', 'No clippers to repair', '修理できる爪切りがありません'));
@@ -2963,7 +2982,9 @@ function wsUpgrade(p,id,rng=Math.random){
  if(ok)item.up++
  else if(lost){item.own=false;item.up=0;item.dur=0;item.nip=0;if(p.equipped===id)p.equipped="peach"}
  else item.up=Math.max(0,from-1)
- p.lastForge={id,from,cost,ok,lost,to:lost?null:item.up}
+ const max=CONFIG.tools[id].max,fixed=!lost&&max!==null&&item.dur<max   // V9.10.1 강화하면(성공·실패 모두) 무료로 완전 수리
+ if(fixed)item.dur=max
+ p.lastForge={id,from,cost,ok,lost,fixed,to:lost?null:item.up}
  saveDB();return p.lastForge
 }
 function hammer9(p,id){
@@ -2981,7 +3002,7 @@ function hammer9(p,id){
  if(complete||!dlg.open)return
  complete=true;if(result.lost)dlg.classList.add('lost');dlg.classList.add(result.ok?'made':'missed')
  dlg.querySelector('h2').textContent=result.lost?tr('장비 파괴','Destroyed','装備破壊'):'+'+result.to+' · '+(result.ok?tr('강화 성공!','Success!','強化成功！'):tr('강화 실패','Failed','強化失敗'))
- dlg.querySelector('p').textContent=(result.ok?t('power')+' '+effPower(p,id,0):result.lost?tr('발톱깎이를 잃었어요','Clipper lost','爪切りを失いました'):tr('강화 단계 −1','Level −1','強化値 −1'))+' · 🔩 −'+result.cost
+ dlg.querySelector('p').textContent=(result.ok?t('power')+' '+effPower(p,id,0):result.lost?tr('발톱깎이를 잃었어요','Clipper lost','爪切りを失いました'):tr('강화 단계 −1','Level −1','強化値 −1'))+' · 🔩 −'+result.cost+(result.fixed?' · 🔧 '+tr('자동 수리 완료!','Auto-repaired!','自動修理完了！'):'')
  dlg.querySelector('button').textContent=tr('확인','OK','確認')
  Snd.play(result.ok?'perfect':'miss')
  }
@@ -3712,14 +3733,14 @@ SCREENS.card = {
         <tr><th>${t('card_pers')}</th><td>${esc(persName(st.pers))}</td></tr>
         <tr><th>${t('card_calm')}</th><td>${Math.round(st.pers.calm * 100)}%</td></tr>
         <tr><th>${t('card_hard')}</th><td>${st.claws[0].hard}</td></tr>
-        <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)})</td></tr>
+        <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)}) ${repairBtn(p, tool)}</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
         <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins })}</span></td></tr>
         ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('howtoBody')[3])}</div></div>
-      <div id="pack"></div><div class="card mint"><b>${t('chooseTool')}</b><div class="grid2" style="margin-top:6px">${toolsHtml}</div></div>
+      <div id="pack"></div><div class="card mint" id="toolCard"><b>${t('chooseTool')}</b><div class="tabs" style="margin-top:6px"><button class="btn" data-tt="equip">✂ ${t('equip')}</button><button class="btn" data-tt="fix">🔧 ${t('repair')}</button></div><div id="ttEquip"><div class="grid2" style="margin-top:6px">${toolsHtml}</div></div><div id="ttFix">${repairTabHTML(p)}</div></div>
       <div class="row c"><button class="btn big pink" id="cGo">${fee ? '🪙 ' : ''}${t('challenge')}</button><button class="btn" id="cBack">${t('toSalon')}</button></div>
       <button class="btn sm" id="cGiveUp" style="opacity:.85">🏳 ${t('giveUp')}</button>`;
     mountCat($('canvas', el), st.ap, { mood: 'normal' });
@@ -3732,7 +3753,16 @@ SCREENS.card = {
       el.firstElementChild.after(goFast)
     }$$('.tlIco', el).forEach(cv => drawToolIcon(cv.getContext('2d'), cv.dataset.ic));
     $$('.tlPick', el).forEach(b => b.onclick = () => { if (equipTool(P(), b.dataset.id)) show('card'); });
-    $$('.tlFix', el).forEach(b => b.onclick = () => repairBox(b.dataset.fix, () => show('card')));
+    const reCard = () => { const box = document.querySelector('#toolCard'), top = box && box.getBoundingClientRect().top; show('card'); const n = document.querySelector('#toolCard'); if (!n || top == null) return;
+      const d = n.getBoundingClientRect().top - top; let q = n.parentElement; while (q && q.scrollHeight <= q.clientHeight + 1) q = q.parentElement; if (q) q.scrollTop += d; };   // 수리 뒤에도 보던 자리 그대로
+    $$('.tlFix', el).forEach(b => b.onclick = () => repairBox(b.dataset.fix, reCard));
+    bindRepair(el, reCard);
+    const setTab = k => { this.toolTab = k; $('#ttEquip', el).hidden = k === 'fix'; $('#ttFix', el).hidden = k !== 'fix'; $$('[data-tt]', el).forEach(b => b.classList.toggle('on', b.dataset.tt === k)); };
+    if (this.tabStage !== st.id) { this.tabStage = st.id; this.toolTab = 'equip'; }   // 새 고양이를 만나면 장착 탭부터
+    setTab(this.toolTab);
+    $$('[data-tt]', el).forEach(b => b.onclick = () => setTab(b.dataset.tt));
+    $$('[data-rp]', el).forEach(b => b.onclick = () => { if (wsRepairCoins(P(), b.dataset.rp)) { Snd.play('coin'); reCard(); } });
+    $$('[data-kit]', el).forEach(b => b.onclick = () => { if (wsKit(P(), b.dataset.kit)) { Snd.play('pop'); reCard(); } });
     const go = () => { const p = P(); if (!p.stage || p.stage.state === 'play') return show('play'); startStage(p, p.stage); Snd.play('pop'); show('play'); };
     const giveUpNow = () => { const p2 = P(), s2 = p2.stage; closeModal(); if (!s2 || s2.state === 'play' || s2.settled) return; settle(p2, s2, 'skip'); show('result'); };
     const askFee = () => {   // 레전더리 이상: "○○ 등장! 코인 N개로 도전하시겠습니까?" 예 → 내고 바로 시작 / 아니오 → 떠나보냄
@@ -4198,7 +4228,7 @@ SCREENS.play = {
     if (Game.stageId !== st.id) Game.reset(st);
     resumeFix(st);
     el.innerHTML = `<div class="hud"><span id="hS">${t('hud_score')}</span><b id="vS">0</b><span id="hP">${t('hud_pat')}</span><b id="vP">100%</b><b id="patRate">🪙×2</b><div class="meter" data-tier="2"><i id="bP"></i><span class="bands"><b>×1</b><b>×1.5</b><b>×2</b></span></div><button id="prefs" aria-label="${t('settings')}">⚙</button></div>
-      <div class="subline"><div class="clawdots" id="dots"></div><span id="lvl"></span><button id="vD"></button></div>
+      <div class="subline"><div class="clawdots" id="dots"></div><span id="lvl"></span><button id="vD"></button><button id="vFix" aria-label="${t('repair')}" title="${t('repair')}">🔧</button></div>
       <div id="gcWrap"><canvas id="gc" width="${LW * 2}" height="${LH * 2}"></canvas></div>
       <div class="toolbar" id="pTools"></div>
       <div class="itembar" id="items"></div>
@@ -4228,8 +4258,11 @@ SCREENS.play = {
     syncSkill(); skB.onclick = () => { if (useSkill(skNow())) syncSkill(); };
     // 플레이 중 바로 바꾸는 장비 줄: 가진 장비를 작은 그림으로 보여 주고, 누르거나 숫자키 1~9로 교체
     const tbar = $('#pTools', el);
+    const fixB = $('#vFix', el);
+    fixB.onclick = () => { if (Game.ending) return; const id = P().equipped, after = () => { drawTools(); syncSkill(); }; el.classList.remove('tools-open'); toolMax(id) === null ? repairPick(after) : repairBox(id, after); };   // 장착 중인 장비를 바로, 닳지 않는 장비면 목록에서
     const drawTools = () => {
-      const p = P(), own = CONFIG.toolOrder.filter(id => p.tools[id].own);
+      const p = P(), own = CONFIG.toolOrder.filter(id => p.tools[id].own), eqMax = toolMax(p.equipped);
+      fixB.hidden = !own.some(id => toolMax(id) !== null); fixB.classList.toggle('low', eqMax !== null && p.tools[p.equipped].dur / eqMax <= .2);
       tbar.innerHTML = own.map((id, k) => { const T = CONFIG.tools[id], br = toolBroken(p, id), m = toolMax(id), tl = p.tools[id];
         return `<button class="tb t${T.tier} ${id === p.equipped ? 'on' : ''}" data-tb="${id}" title="${esc(tsub('tools_', id))}" ${br ? 'disabled' : ''}><canvas width="84" height="84"></canvas><i class="nopx">${esc(t('toolShort_' + id))}</i><u style="width:${m === null ? 100 : Math.round(tl.dur / m * 100)}%"></u>${k < 9 ? `<b class="nopx">${k + 1}</b>` : ''}</button>`; }).join('');
       $$('.tb', tbar).forEach(b => { const cv = $('canvas', b), g = cv.getContext('2d'); drawToolIcon(g, b.dataset.tb);
@@ -4303,9 +4336,10 @@ function forge9(el,p){
  ${[2,3].map(r=>'<div>'+gradeName(r)+' ('+CONFIG.hardness[r]+')　'+preview9(p,id,r,CONFIG.hardness[r])+' → '+preview9(next,id,r,CONFIG.hardness[r])+'</div>').join('')}
  <div style="font-weight:800;color:#aa3654">${can?tr('실패 시 −1강','Fail: −1 level','失敗で−1')+' '+(100-forgeOdds[tl.up])+'% · '+tr('파괴 없음','Never destroyed','破壊なし'):''}</div>
  <b>×${forgeScale[tl.up]/100} ${can?' → ×'+forgeScale[need]/100+' · '+tr('성공률 ','Success ','成功率 ')+forgeOdds[tl.up]+'%':'MAX'}</b><small>${tr('전설 이상 +10 · 내구도 50% 초과 시 레전더리 발톱을 완벽 1회 / 기본 2회에 절단','Legendary+ at +10 above 50% durability vs Legendary · Perfect 1 / Base 2','伝説以上+10・耐久50%超で伝説の爪を完璧1回 / 通常2回')}</small><button id="plus9" class="btn pink" ${!can||p.frags<need||toolBroken(p,id)?'disabled':''}>${can?tr('강화 시도','Forge','強化する')+' · 🔩 '+need:t('maxUpg')}</button>
- <button id="trade9" class="btn sm" ${p.coins<200?'disabled':''}>🪙 200 → 🔩 1</button><div class="small">${tr('실패하면 강화 단계만 −1 · 장비는 절대 파괴되지 않아요','Failure only lowers the level by 1 · tools are never destroyed','失敗すると強化値が−1になるだけ · 装備は壊れません')}</div>`
+ <button id="trade9" class="btn sm" ${p.coins<200?'disabled':''}>🪙 200 → 🔩 1</button><div class="small">${tr('실패하면 강화 단계만 −1 · 장비는 절대 파괴되지 않아요','Failure only lowers the level by 1 · tools are never destroyed','失敗すると強化値が−1になるだけ · 装備は壊れません')}<br>🔧 ${tr('강화하면 성공·실패와 상관없이 내구도가 자동으로 가득 수리돼요','Every upgrade attempt fully repairs the tool for free','強化すると成功・失敗に関係なく耐久が全回復します')}</div>${repairBtn(p,id)}`
  drawToolIcon(box.querySelector('canvas').getContext('2d'),id)
  const re=()=>show('workshop',{tool:id})
+ bindRepair(box,re)
  $('#forgeSelect',box).onchange=e=>show('workshop',{tool:e.target.value})
  $('#trade9',box).onclick=()=>{if(p.coins>=200){p.coins-=200;p.frags++;saveDB();re()}}
  $('#plus9',box).onclick=()=>{hammer9(p,id)}
