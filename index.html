@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.8';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.9';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -3292,6 +3292,12 @@ function stepWanderers(list, t, dt, calmIdx) {
     if (W.x < 0.1) { W.x = 0.1; W.dir = 1; } if (W.x > 0.9) { W.x = 0.9; W.dir = -1; }
     W.at += dt * (W.state === 'run' || W.state === 'chase' ? 2.2 : 1);
   });
+  // V9.11.9 너무 겹치면 살짝 밀어 띄운다(좁은 메뉴 화면에서 다섯 마리가 겹쳐 네 마리로 보이던 문제)
+  const gap = Math.min(0.13, 0.7 / Math.max(1, list.length)), k = Math.min(1, dt * 14) * 0.5;
+  for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+    const A = list[a], B = list[b], d = B.x - A.x, ad = Math.abs(d);
+    if (ad < gap) { const s = (d > 0 || (d === 0 && b > a)) ? 1 : -1, push = Math.max((gap - ad) * k, (gap * 0.65 - ad) / 2); A.x = Math.max(0.1, A.x - s * push); B.x = Math.min(0.9, B.x + s * push); }
+  }
 }
 function wanderPose(W, t) {
   const moving = W.state !== 'sit';
