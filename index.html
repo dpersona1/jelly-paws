@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.3';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -5407,9 +5407,10 @@ SCREENS.catDetail = {
       };
     } else {
       const slot = args.slot || 'head';
-      body.innerHTML = `<div class="card"><div class="tabs">${SLOTS.map(sl => `<button class="btn ${sl === slot ? 'on' : ''}" data-sl="${sl}">${esc(L[LANG].slots[sl])}</button>`).join('')}</div>
+      body.innerHTML = `<div class="card"><div class="tabs">${SLOTS.map(sl => `<button class="btn ${sl === slot ? 'on' : ''}" data-sl="${sl}">${esc(L[LANG].slots[sl])}</button>`).join('')}<button class="btn pink" id="ofAll" ${Object.values(c.outfit).some(Boolean) ? '' : 'disabled'}>🧺 ${tr('전체 해제', 'Take all off', '全部はずす')}</button></div>
         <div class="slotgrid" style="margin-top:8px"><button class="btn ${!c.outfit[slot] ? 'on' : ''}" data-of="">${t('none')}</button>${OUTFITS.filter(o => o.slot === slot).map(o => { const own = p.outfits.includes(o.id), n = outfitCount(p, o.id), used = outfitWornBy(p, o.id, c.id), mine = c.outfit[slot] === o.id, full = own && !mine && used >= n; return `<button class="btn ${mine ? 'on' : ''}" data-of="${o.id}" ${own ? '' : 'disabled'}>${esc(tn(o.n))}<br><span class="small">${!own ? t('notOwned') : full ? tr('다른 고양이가 입는 중', 'Worn by another cat', 'ほかの子が着用中') : t('owned') + (n > 1 ? ' ×' + n : '')}</span></button>`; }).join('')}</div></div>`;
       $$('[data-sl]', body).forEach(b => b.onclick = () => show('catDetail', { id: c.id, mode: 'dress', slot: b.dataset.sl }));
+      $('#ofAll', body).onclick = () => { c.outfit = {}; saveDB(); Snd.play('pop'); toast(tr('모두 벗었어요. 용품은 그대로 있어요', 'All off. Your items are kept', '全部はずしました。アイテムはそのままです')); show('catDetail', { id: c.id, mode: 'dress', slot }); };   // 이 고양이만 전체 해제(용품은 그대로 남는다)
       $$('[data-of]', body).forEach(b => b.onclick = () => { const id = b.dataset.of; const p = P(); if (id && !p.outfits.includes(id)) return; if (id && c.outfit[slot] !== id && outfitWornBy(p, id, c.id) >= outfitCount(p, id)) {   // V9.9.31 다른 고양이 옷을 이 고양이에게 옮겨 입히기
         const other = p.cats.find(x => !x.left && x.id !== c.id && x.outfit && Object.values(x.outfit).includes(id)); if (!other) return;
         const nm = nameL(other), it = tn(OUTFIT_BY_ID[id].n);
