@@ -297,7 +297,7 @@ button.dodgeNow[hidden]{display:none!important}
 #play .bands b+b{border-left:2px solid #694251}#play .bands b:nth-child(2){min-width:0;font-size:clamp(9px,2.8vw,12px);letter-spacing:-.45px;white-space:nowrap}
 #play .meter[data-tier="1"] b:first-child,#play .meter[data-tier="1.5"] b:nth-child(2),#play .meter[data-tier="2"] b:last-child{color:#202c37;background:#ffda534d;font-weight:950}
 @media(max-width:365px){#play .hud{font-size:12px;column-gap:4px;padding-inline:5px}#play .bands{font-size:11px}#play #prefs{width:32px}#play #vP{font-size:12px}}
-</style><style>#sc-lab select{font:700 16px system-ui;color:#583747;background:#fffaf1;border:2px solid #784954;border-radius:14px;padding:10px;width:100%}#sc-lab>*{flex-shrink:0}#sc-lab h2{text-align:center;margin:0}#sc-lab canvas{display:block;margin:auto}#sc-lab{gap:9px}</style><style>dialog.coach{margin:auto;max-width:min(92vw,400px);border:2px solid #704452;border-radius:22px;padding:20px;background:#fffaf0;color:#593944;text-align:center;box-shadow:0 5px #754756}dialog.coach::backdrop{background:#36243c88}.coach b{color:#996044;font-size:13px}.coach h2{margin:8px 0}.coach p{line-height:1.55;word-break:keep-all;margin:12px 0}.coach button{margin:6px 3px}</style><style>#pack{background:#fff8ec;border:2px solid #765260;box-shadow:0 3px #eab8a8;border-radius:18px;padding:10px;flex-shrink:0;text-align:center}
+</style><style>#sc-lab select{font:700 16px system-ui;color:#583747;background:#fffaf1;border:2px solid #784954;border-radius:14px;padding:10px;width:100%}#sc-lab>*{flex-shrink:0}#sc-lab h2{text-align:center;margin:0}#sc-lab canvas{display:block;margin:auto}#sc-lab{gap:9px}</style><style>dialog.catZoom{margin:auto;width:min(94vw,440px);max-height:94vh;overflow:auto;border:2px solid #704452;border-radius:22px;padding:12px 14px;background:#fffaf0;color:#593944;box-shadow:0 5px #754756}dialog.catZoom::backdrop{background:#36243c88}.czHead{display:flex;gap:6px;align-items:center}.czHead .czName{flex:1;font-size:18px}.czCv{display:block;width:100%;height:min(46vh,270px);border:2px solid #704452;border-radius:14px;touch-action:none;cursor:pointer;margin-top:6px}.czMsg{min-height:22px;text-align:center;font-weight:800;color:#b0507a;margin:5px 0;font-size:13px}.czLv{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}.czActs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.czActs .btn{padding:6px 2px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:2px}.czActs .btn span{font-size:20px}.czHint{text-align:center;margin-bottom:6px}.catPick9{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px}.catPick9 button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #c9a7b2;border-radius:12px;background:#fffaf2;padding:4px 6px;cursor:pointer;font:800 12px system-ui;color:#5b3a44;max-width:86px}.catPick9 button.on{border-color:#e9759a;background:#ffe9f0;box-shadow:0 2px 0 #b0507a}.catPick9 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78px}.rankT{width:100%}.rankT th{font-size:12px;color:#7a5560;text-align:left}.rankT tr.me td{font-weight:900;color:#b0507a}.emptyNote,.emptyCard p{text-align:center}.tlCell{display:flex;flex-direction:column;gap:4px}.tlCell .tlPick{width:100%}.tlCell .tlFix{width:100%;font-size:12px}.tbFix{flex:0 0 auto;align-self:center;border:2px solid #784954;border-radius:12px;background:#fff6e8;color:#5b3a44;font:800 12px system-ui;padding:6px 8px;cursor:pointer}dialog.coach{margin:auto;max-width:min(92vw,400px);border:2px solid #704452;border-radius:22px;padding:20px;background:#fffaf0;color:#593944;text-align:center;box-shadow:0 5px #754756}dialog.coach::backdrop{background:#36243c88}.coach b{color:#996044;font-size:13px}.coach h2{margin:8px 0}.coach p{line-height:1.55;word-break:keep-all;margin:12px 0}.coach button{margin:6px 3px}</style><style>#pack{background:#fff8ec;border:2px solid #765260;box-shadow:0 3px #eab8a8;border-radius:18px;padding:10px;flex-shrink:0;text-align:center}
 .packHead,.pick{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .packHead{padding:0 3px 8px;font-size:16px}
 .packHead strong{border-radius:14px;background:#a5eed8;padding:4px 11px;font-size:14px}
@@ -426,6 +426,7 @@ const CONFIG = {
   roulette: [[1, 45], [2, 33], [3, 15], [5, 6], [10, 1]],   // 도전비를 낸 판의 성공 보상 룰렛 [배수, 확률%] — ×10은 1%(100번에 1번), 평균 약 2배
   warnSec: 5,
   baseCoins: 50, perfectBonus: 80, royalBonusMult: 2,
+  diffCoins: [100, 140, 190, 260, 350], failCoins: 20,   // V9.10 난이도별 기본 보상(아주 쉬움→아주 어려움) · 실패 위로 코인(패스·포기 0)
   streakBoxes: { 3: ['bronze', 20], 5: ['silver', 50], 10: ['gold', 100] },
   hurtScore: -20,
   rapidMs: 250, rapidPatience: 6, cutPatience: 0, missPatience: 4, startPatience: 100,
@@ -461,7 +462,7 @@ const CONFIG = {
   bloomSec: 1,   // 이터널 오로라: 안쪽 퍼펙트로 발톱을 마칠 때마다 인내심 +1초
   kitRatio: 0.3, dupToFrags: 2,
   items: { snack: 30, chickenSec: 3, hourglassSec: 5, perStage: 2 },
-  capsule: {cost:100,pity:99},
+  capsule: {cost:80,cost10:720,pity:99},
   cloverMult: 2.0,
   perks: { steady: 0.15, time: 3, coin: 0.2, rare: 1.3, power: 3, block: 1, precise: 1.1 },
   start: { coins: 100, items: { snack: 2, chicken: 1, yarn: 1, hourglass: 1, magnifier: 1, clover: 0, kit: 0 } },
@@ -481,7 +482,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.9.33';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.10.0';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -513,7 +514,7 @@ ko: {
   riddleTitle: '스핑크스의 수수께끼: 순서대로 깎아라', riddleMemo: '순서를 기억하세요! {n}', riddleOk: '수수께끼를 풀었다! 코인 ×1.5', riddleWrong: '순서가 틀렸다… 인내심 −{n}초', riddleFail: '수수께끼 실패… 그래도 다섯 발톱을 마저!', resRiddle: '스핑크스의 수수께끼 해결! 코인 ×{m}',
   offClaw: '발톱에 안 맞았어요! 위아래를 맞춰요', 
   feeRow: '도전비', feeVal: '{c}코인 (도전할 때 내요)', rlRow: '성공 보상 룰렛', rlVal: '코인 ×1 ~ ×10', payQ: '✨ {r} 등장! ✨<br>코인 {c}개로 도전하시겠습니까?', payYes: '예', payNo: '아니오', payHint: '다섯 발톱을 모두 다듬으면 보상 룰렛을 돌려 코인이 최대 10배! 실패하면 도전비는 돌아오지 않아요.', payGo: '{c}코인 내고 도전!', noCoinFee: '코인이 부족해요. {c}코인이 필요해요.', giveUp: '포기하기', giveUpQ: '정말 포기할까요?', giveUpHint: '고양이가 떠나고 이번 만남의 보상은 없어요. 도전비는 들지 않아요.', giveUpYes: '포기할래요', keepGo: '조금 더 고민할래요', rlTitle: '보상 룰렛!', rlWin: '×{m}! 코인 {c}개 획득!', rlSpin: '두근두근…',
-  howtoPics: ['① 살롱에서 고양이를 만나요', '② 젤리를 꾹 누르면 발톱이 쑥!', '③ 높이와 위치를 맞추고 톡! 하얀 끝만 잘라요', '④ 분홍색에 닿으면 즉시 실패예요', '⑤ 발톱 5개를 모두 다듬어야 보상!', '⑥ 천천히 줄어드는 인내심을 지켜요!'], howtoMore: '자세한 규칙 보기', tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
+  howtoPics: ['① 살롱에서 고양이를 만나요', '② 젤리를 0.6초 꾹 눌렀다 떼면 확대!', '③ 분홍 오른쪽 흰 발톱을 클릭·터치해 톡!', '④ 분홍색에 닿으면 즉시 실패예요', '⑤ 발톱 5개를 모두 다듬어야 보상!', '⑥ 천천히 줄어드는 인내심을 지켜요!'], howtoMore: '자세한 규칙 보기', tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
   skip: '건너뛰기 ▶▶', next: '다음', back: '뒤로', home: '홈', ok: '확인', cancel: '취소', close: '닫기', yes: '네', no: '아니요',
   intro: ['오늘, 처음으로 고양이 발톱을 깎아 보기로 했어요.', '그런데… 도대체 어디까지 깎아야 하죠?', '말랑한 젤리를 꾹 누르면 발톱이 쏙!', '투명한 발톱 속 분홍 조직은 절대 건드리면 안 돼요.', '초보 집사의 첫 손질, 지금 시작합니다!'],
   nickTitle: '집사 이름을 알려 주세요', nickPh: '닉네임 (최대 12자)', nickGo: '이 이름으로 시작', nickSaved: '저장된 집사', nickLast: '마지막 저장 {d}', nickDel: '지우기', nickDelQ: '‘{n}’ 집사를 지울까요?', nickDelWarn: '해당 데이터가 삭제됩니다.\n코인·고양이·장비·기록이 모두 사라지고 되돌릴 수 없어요.', nickDelYes: '삭제', nickDeleted: '‘{n}’ 집사를 지웠어요', nickEmpty: '닉네임을 입력해 주세요.', localRank: '로컬 순위 (이 브라우저)',
@@ -562,14 +563,14 @@ ko: {
   exportBtn: '내 기록 내보내기', importBtn: '저장 파일 불러오기', exported: '기록 파일을 저장했어요.', importBad: '파일이 손상되었거나 형식이 맞지 않아요. 기존 기록은 그대로예요.', importDup: '같은 이름의 기록이 있어요.\n기존: 고양이 {a}마리 · 저장일 {d1}\n파일: 고양이 {b}마리 · 저장일 {d2}',
   importAs: '다른 이름으로 복원', importReplace: '기존 기록 교체', importDone: '불러오기 완료!', newNickFor: '복원할 새 닉네임', switchNick: '집사 바꾸기', sound: '소리', bgmLabel: '배경음', sfxLabel: '효과음', on: '켜짐', off: '꺼짐',
   storeFail: '저장 실패! 임시 플레이 중', backup: '백업', storeFull: '저장 공간이 부족해 저장하지 못했어요.',
-  wall: '벽지', furniture: '가구', roomHint: '가구를 끌어서 배치하세요. 꾸민 고양이들이 놀러 와요.',
+  wall: '벽지', furniture: '가구', roomHint: '‘방 꾸미기’에서 가구를 마우스나 손가락으로 끌어 옮겨요(점선 안). 배치된 가구 버튼을 다시 누르면 회수돼요. ‘돌봄’에서 고양이를 누르면 크게 보며 돌볼 수 있어요.',
   bagTitle: '가방', itemUsed: '{i} 사용!', noItem: '없어요',
   farewellTitle: '안녕, 고마웠어', depart: '집 나간 고양이',
   howtoBody: [
     '살롱에서는 매번 다른 고양이를 만나요. 발톱 다섯 개를 모두 다듬고 80점 이상을 받으면 고양이를 모시고 이름을 바꿀 수 있어요.',
-    '발바닥 화면에서 원하는 젤리를 꾹 누르면 발톱이 쑥 나와요. 손을 떼면 확대돼요.',
-    '확대 화면 어디서든 원하는 방향으로 밀어 조준한 뒤 손을 떼세요. 다시 아무 곳이나 톡 누르면 칼날 위치에서 잘려요. 마우스는 발톱을 직접 클릭해도 돼요. 분홍 조직에 가까울수록 높은 점수(최대 20점)지만, 단 한 픽셀이라도 닿으면 즉시 실패해요.',
-    '발톱 5개를 모두 완전히 다듬어야 보상을 받아요. 하나라도 패스하거나, 인내심이 바닥나면 점수·코인·상자·선물 모두 0이에요.',
+    '발바닥 화면에서 원하는 젤리를 0.6초 꾹 누른 뒤 손을 떼면 발톱이 확대돼요.',
+    '확대되면 분홍색 혈관 오른쪽의 흰 발톱을 직접 클릭하거나 터치하세요. 누른 자리가 바로 잘려요(따로 깎기 버튼은 없어요). 분홍색에 가까울수록 높은 점수(최대 20점)지만, 분홍색에 조금이라도 닿으면 바로 실패해요.',
+    '발톱 5개를 모두 완전히 다듬어야 보상을 받아요. 패스·포기하면 보상이 0이고, 분홍색에 닿거나 인내심이 바닥나 실패하면 위로 코인 20개만 받아요. 기본 보상은 난이도에 따라 100·140·190·260·350코인이에요.',
     '0.25초 이내 연타는 잘리지 않고 인내심만 줄어요. 높은 등급일수록 발톱이 단단해요. 좋은 발톱깎이는 내구도가 닳으니 희귀한 고양이에게 아껴 쓰세요.',
     '1레벨에서는 점선·예상 점수·위험색 안내가 보여요. 2레벨부터는 확대경을 쓴 발톱에만 안내가 나와요.',
     '※ 실제 고양이는 분홍 조직(혈관·신경)과 충분한 간격을 두고 뾰족한 끝만 살짝 다듬어 주세요. 경계에 가까울수록 점수가 높은 것은 게임 규칙일 뿐이에요.',
@@ -578,7 +579,7 @@ ko: {
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
-  itemDesc: { snack: '인내심 +30', chicken: '3초 진정', yarn: '방해 1회 방어', hourglass: '인내심 +18', magnifier: '발톱 한 개 안내', clover: '다음 만남 희귀 확률 UP', kit: '최대 내구도 30% 회복' },
+  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 18 회복', magnifier: '사용하면 발톱 한 개에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 오늘의 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '오늘의 고양이 만나기 🐾', failPay: '실패해도 위로 코인 {c} · 패스·포기는 0', resConsole: '위로 코인 (실패 보상)', legendPerk: '(레전더리 대표 ×1.5)',
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
@@ -603,7 +604,7 @@ en: {
   riddleTitle: "Sphinx's riddle: trim in order", riddleMemo: 'Remember the order! {n}', riddleOk: 'Riddle solved! Coins ×1.5', riddleWrong: 'Wrong order… Patience −{n}s', riddleFail: 'Riddle failed… finish all five anyway!', resRiddle: "Solved the Sphinx's riddle! Coins ×{m}",
   offClaw: 'Missed the claw! Line it up', 
   feeRow: 'Entry fee', feeVal: '{c} coins (paid when you start)', rlRow: 'Reward roulette', rlVal: 'Coins ×1 – ×10', payQ: '✨ A {r} cat appeared! ✨<br>Challenge for {c} coins?', payYes: 'Yes', payNo: 'No', payHint: 'Trim all five claws and spin the reward roulette for up to 10× coins! The fee is not returned if you fail.', payGo: 'Pay {c} & start!', noCoinFee: 'Not enough coins. You need {c}.', giveUp: 'Give up', giveUpQ: 'Give up on this cat?', giveUpHint: 'The cat will leave and there is no reward. No fee is charged.', giveUpYes: 'Give up', keepGo: 'Let me think', rlTitle: 'Reward Roulette!', rlWin: '×{m}! {c} coins!', rlSpin: 'Spinning…',
-  howtoPics: ['① Meet a cat in the salon', '② Hold a jelly bean to pop a claw!', '③ Slide, then snip only the white tip', '④ Touch the pink and it fails at once', '⑤ Trim all 5 claws to get rewards!', '⑥ Keep the cat patient!'], howtoMore: 'Full rules', tapSkip: 'Tap for next · Skip at top right',
+  howtoPics: ['① Meet a cat in the salon', '② Hold a jelly bean 0.6s, release to zoom', '③ Click or tap the white claw right of the pink', '④ Touch the pink and it fails at once', '⑤ Trim all 5 claws to get rewards!', '⑥ Keep the cat patient!'], howtoMore: 'Full rules', tapSkip: 'Tap for next · Skip at top right',
   skip: 'Skip ▶▶', next: 'Next', back: 'Back', home: 'Home', ok: 'OK', cancel: 'Cancel', close: 'Close', yes: 'Yes', no: 'No',
   intro: ['Today I decided to trim a cat\'s claws for the very first time.', 'But… how far am I supposed to cut?', 'Squish the soft jelly bean and the claw pops out!', 'Never touch the pink quick inside the clear claw.', 'A beginner butler\'s first trim starts now!'],
   nickTitle: 'What should we call you?', nickPh: 'Nickname (max 12)', nickGo: 'Start with this name', nickSaved: 'Saved butlers', nickLast: 'Last saved {d}', nickDel: 'Delete', nickDelQ: 'Delete butler “{n}”?', nickDelWarn: 'This data will be deleted.\nCoins, cats, tools and records will all be gone and cannot be restored.', nickDelYes: 'Delete', nickDeleted: 'Deleted “{n}”', nickEmpty: 'Please enter a nickname.', localRank: 'Local ranking (this browser)',
@@ -652,14 +653,14 @@ en: {
   exportBtn: 'Export my records', importBtn: 'Load save file', exported: 'Save file downloaded.', importBad: 'The file is damaged or invalid. Your existing records are unchanged.', importDup: 'A record with this name exists.\nCurrent: {a} cats · saved {d1}\nFile: {b} cats · saved {d2}',
   importAs: 'Restore under another name', importReplace: 'Replace existing', importDone: 'Loaded!', newNickFor: 'New nickname to restore as', switchNick: 'Switch butler', sound: 'Sound', bgmLabel: 'Music', sfxLabel: 'SFX', on: 'On', off: 'Off',
   storeFail: 'Save failed! Temporary play', backup: 'Backup', storeFull: 'Storage is full; could not save.',
-  wall: 'Wallpaper', furniture: 'Furniture', roomHint: 'Drag furniture to place it. Your dressed-up cats come to play.',
+  wall: 'Wallpaper', furniture: 'Furniture', roomHint: 'In Decorate, drag furniture with a mouse or finger (inside the dotted area). Tap a placed item\'s button again to put it away. In Care, tap a cat to see it up close.',
   bagTitle: 'Bag', itemUsed: 'Used {i}!', noItem: 'None',
   farewellTitle: 'Goodbye, thank you', depart: 'Left home',
   howtoBody: [
     'Meet a different cat each time. Trim all five claws and score at least 80 to adopt and rename the cat.',
-    'On the paw screen, press and hold a jelly bean to extend the claw. Release to zoom in.',
-    'Drag in any direction to aim, release, then tap anywhere in the play area to snip at the blade. A mouse can also click directly. Closer to the pink quick scores more (up to 10), but touching it by even one pixel fails instantly.',
-    'You must fully trim all 5 claws to get rewards. Passing, or running out of patience makes score, coins, boxes and gifts all 0.',
+    'On the paw screen, hold a jelly bean for 0.6s, then release to zoom in on the claw.',
+    'Once zoomed, click or tap the white claw to the right of the pink quick. It snips right where you press (there is no separate cut button). Closer to the pink scores more (up to 20), but touching the pink even slightly fails instantly.',
+    'You must fully trim all 5 claws to get rewards. Passing or giving up gives 0; failing (touching the pink or running out of patience) gives only 20 consolation coins. Base rewards rise with difficulty: 100 · 140 · 190 · 260 · 350 coins.',
     'Taps within 0.25s don\'t cut and only lower patience. Higher rarities have harder claws. Good clippers wear down, so save them for rare cats.',
     'At level 1 you see a dotted line, expected score and danger colors. From level 2, guides appear only on claws you used a magnifier on.',
     '※ With real cats, keep a generous distance from the pink quick (blood vessels and nerves) and trim only the sharp tip. Scoring near the boundary is just game rules.',
@@ -668,7 +669,7 @@ en: {
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
-  itemDesc: { snack: 'Patience +30', chicken: 'Calm for 3s', yarn: 'Blocks 1 disturbance', hourglass: 'Patience +18', magnifier: 'Guide for one claw', clover: 'Rare chance UP next', kit: 'Restore 30% durability' },
+  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 18 patience', magnifier: 'Use to show a guide line on one claw', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet today\'s cat to make your first one!', meetToday: 'Meet today\'s cat 🐾', failPay: 'Failing still gives {c} coins · pass/give up gives 0', resConsole: 'consolation coins', legendPerk: '(Legendary partner ×1.5)',
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
@@ -693,7 +694,7 @@ ja: {
   riddleTitle: 'スフィンクスの謎：順番どおりに切れ', riddleMemo: '順番を覚えて！ {n}', riddleOk: '謎が解けた！コイン×1.5', riddleWrong: '順番ちがい… がまん−{n}秒', riddleFail: '謎は失敗… でも5本ぜんぶ整えよう！', resRiddle: 'スフィンクスの謎を解いた！コイン×{m}',
   offClaw: '爪に当たってない！上下を合わせて', 
   feeRow: '挑戦料', feeVal: '{c}コイン（挑戦するときに支払い）', rlRow: '成功ごほうびルーレット', rlVal: 'コイン ×1〜×10', payQ: '✨ {r}が登場！ ✨<br>コイン{c}枚で挑戦しますか？', payYes: 'はい', payNo: 'いいえ', payHint: '爪5本をぜんぶ整えたらルーレットでコインが最大10倍！失敗すると挑戦料は戻りません。', payGo: '{c}コイン払って挑戦！', noCoinFee: 'コインが足りません。{c}コイン必要です。', giveUp: 'あきらめる', giveUpQ: '本当にあきらめる？', giveUpHint: 'ねこは帰ってしまい、今回のごほうびはありません。挑戦料はかかりません。', giveUpYes: 'あきらめる', keepGo: 'もう少し考える', rlTitle: 'ごほうびルーレット！', rlWin: '×{m}！コイン{c}枚！', rlSpin: 'ドキドキ…',
-  howtoPics: ['① サロンで猫に会おう', '② 肉球をぎゅっと押すと爪がにゅっ！', '③ 上下左右に合わせてパチン！白い先だけ', '④ ピンクに触れたら即失敗', '⑤ 爪5本ぜんぶ整えたらごほうび！', '⑥ がまんが切れる前に！'], howtoMore: 'くわしいルール', tapSkip: 'タップでつぎへ · スキップは右上',
+  howtoPics: ['① サロンで猫に会おう', '② 肉球を0.6秒押して離すと拡大！', '③ ピンクの右の白いツメをタップでパチン！', '④ ピンクに触れたら即失敗', '⑤ 爪5本ぜんぶ整えたらごほうび！', '⑥ がまんが切れる前に！'], howtoMore: 'くわしいルール', tapSkip: 'タップでつぎへ · スキップは右上',
   skip: 'スキップ ▶▶', next: 'つぎへ', back: 'もどる', home: 'ホーム', ok: 'OK', cancel: 'キャンセル', close: 'とじる', yes: 'はい', no: 'いいえ',
   intro: ['今日、はじめて猫のツメを切ってみることにしました。', 'でも…どこまで切ればいいの？', 'ぷにぷに肉球をぎゅっと押すと、ツメがにゅっ！', '透明なツメの中のピンク色の部分には、絶対にふれちゃダメ。', '新米しもべの初めてのお手入れ、スタート！'],
   nickTitle: 'しもべの名前をおしえてね', nickPh: 'ニックネーム（12文字まで）', nickGo: 'この名前ではじめる', nickSaved: '保存済みのしもべ', nickLast: '最終保存 {d}', nickDel: '削除', nickDelQ: '「{n}」を削除しますか？', nickDelWarn: 'このデータは削除されます。\nコイン・ねこ・道具・記録がすべて消え、元に戻せません。', nickDelYes: '削除', nickDeleted: '「{n}」を削除しました', nickEmpty: 'ニックネームを入力してね。', localRank: 'ローカルランキング（このブラウザ）',
@@ -742,14 +743,14 @@ ja: {
   exportBtn: '記録をエクスポート', importBtn: 'セーブファイルを読み込む', exported: '記録ファイルを保存しました。', importBad: 'ファイルが壊れているか形式が違います。既存の記録はそのままです。', importDup: '同じ名前の記録があります。\n既存：猫{a}匹・保存日 {d1}\nファイル：猫{b}匹・保存日 {d2}',
   importAs: '別の名前で復元', importReplace: '既存の記録を置き換え', importDone: '読み込み完了！', newNickFor: '復元する新しいニックネーム', switchNick: 'しもべを切り替え', sound: 'サウンド', bgmLabel: 'BGM', sfxLabel: '効果音', on: 'オン', off: 'オフ',
   storeFail: '保存失敗！一時プレイ中', backup: 'バックアップ', storeFull: '保存容量が足りず保存できませんでした。',
-  wall: '壁紙', furniture: '家具', roomHint: '家具をドラッグして配置してね。おめかしした猫たちが遊びに来るよ。',
+  wall: '壁紙', furniture: '家具', roomHint: '「模様替え」で家具をマウスや指でドラッグして動かせます（点線の中）。置いた家具のボタンをもう一度押すとしまえます。「お世話」で猫をタップすると大きく見られます。',
   bagTitle: 'かばん', itemUsed: '{i}を使った！', noItem: 'なし',
   farewellTitle: 'さよなら、ありがとう', depart: '家出した猫',
   howtoBody: [
     'サロンでは毎回違う猫に出会えます。爪を5本すべて整えて80点以上なら、猫を迎えて名前を変えられます。',
-    '肉球画面で好きな肉球をぎゅっと押すとツメがにゅっと出ます。指をはなすと拡大します。',
-    '上下左右にスライドして離し、画面をタップすると刃の位置で切れます。マウスは直接クリックもできます。ピンクの部分に近いほど高得点（最大10点）ですが、1ピクセルでもふれると即失敗です。',
-    'ツメ5本すべてを整えないと報酬はもらえません。1本でもパス・がまん切れになると、スコア・コイン・ボックス・プレゼントはすべて0です。',
+    '肉球画面で好きな肉球を0.6秒ぎゅっと押してから指をはなすと、ツメが拡大します。',
+    '拡大したら、ピンクの血管より右側の白いツメを直接クリック・タップしてください。押したところですぐ切れます（切るボタンはありません）。ピンクに近いほど高得点（最大20点）ですが、ピンクに少しでもふれると即失敗です。',
+    'ツメ5本すべてを整えないと報酬はもらえません。パス・あきらめは報酬0、ピンクにふれる・がまん切れで失敗するとなぐさめコイン20だけです。基本報酬は難易度に応じて100・140・190・260・350コインです。',
     '0.25秒以内の連打は切れず、がまんだけが減ります。レア度が高いほどツメが硬いです。良いツメ切りは耐久度が減るので、レアな猫のために取っておこう。',
     'レベル1では点線・予想スコア・危険色が表示されます。レベル2からは虫めがねを使ったツメだけに表示されます。',
     '※ 本物の猫は、ピンクの部分（血管・神経）から十分に距離をとり、とがった先だけを整えてください。境界に近いほど高得点になるのはゲームのルールです。',
@@ -758,7 +759,7 @@ ja: {
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
-  itemDesc: { snack: 'がまん+30', chicken: '3秒おちつく', yarn: 'じゃまを1回防ぐ', hourglass: 'がまん+18', magnifier: 'ツメ1本を案内', clover: '次の出会いのレア確率UP', kit: '最大耐久度の30%回復' },
+  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん18回復', magnifier: '使うとツメ1本に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。今日の猫に会って最初の記録を残そう！', meetToday: '今日の猫に会いに行く 🐾', failPay: '失敗でもなぐさめコイン{c} · パス・あきらめは0', resConsole: 'なぐさめコイン（失敗）', legendPerk: '（レジェンダリー相棒×1.5）',
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
@@ -1195,6 +1196,7 @@ function rollRarity(rng, mods) {
   let mul = 1; if (mods && mods.clover) mul *= CONFIG.cloverMult; if (mods && mods.rarePerk) mul *= (mods.rareMul || CONFIG.perks.rare);
   if (mul !== 1) { const base = w.slice(1).reduce((a, b) => a + b, 0); mul = Math.min(mul, 9000 / base);   // 커먼 확률이 음수가 되지 않게(최소 10%)
     for (let i = 1; i < w.length; i++) w[i] = Math.round(w[i] * mul); const rest = w.slice(1).reduce((a, b) => a + b, 0); w[0] = 10000 - rest; }
+  if (mods && mods.maxR != null) for (let i = mods.maxR + 1; i < w.length; i++) w[i] = 0;   // V9.10 집사 레벨이 낮으면 높은 등급은 나오지 않는다
   // 합계 10,000 보장
   const total = w.reduce((a, b) => a + b, 0); if (total !== 10000) w[0] += 10000 - total;
   const roll = Math.floor(rng.f() * 10000); let acc = 0;
@@ -1471,7 +1473,7 @@ function catGeom(ap, o) {
   if (pose === 'walk') { const b = Math.abs(Math.sin(t * 8)) * 2; hy -= b; by -= b; }
   const big = (ap._look && ap._look.big) || 1, sl = ap.shortLeg && pose !== 'sleep';
   if (sl) { by += 8; hy += 13; }   // 먼치킨: 다리가 짧아 몸이 바닥에 낮게 붙는다
-  return { t, hx: HX + (o.headTurn || 0), hy: hy + breath * 0.3, rx: 28 * ap.headW, ry: 19 * (ap._look && ap._look.face === 'round' ? 1.04 : 1) * (sl ? 0.88 : 1), bx: BX, by: by + breath * 0.15, brx: 16 * bm[0] * big * (sl ? 1.1 : 1), bry: (13 + breath * 0.3) * bm[1] * (pose === 'sleep' ? 0.85 : 1) * (sl ? 0.58 : 1), lift, pose };
+  return { t, hx: HX + (o.headTurn || 0), hy: hy + breath * 0.3 + (o.headDip || 0), rx: 28 * ap.headW, ry: 19 * (ap._look && ap._look.face === 'round' ? 1.04 : 1) * (sl ? 0.88 : 1), bx: BX, by: by + breath * 0.15, brx: 16 * bm[0] * big * (sl ? 1.1 : 1), bry: (13 + breath * 0.3) * bm[1] * (pose === 'sleep' ? 0.85 : 1) * (sl ? 0.58 : 1), lift, pose };
 }
 function headPath(g, ap, G, grow) {
   grow = grow || 0; const amp = furAmp(ap), curly = ap.tex === 'curly', face = ap._look && ap._look.face;
@@ -2398,8 +2400,10 @@ function roomCats(p, focus) {
 }
 function toggleRoomPick(p, id) { const cur = roomPicks(p); if (cur.includes(id)) { p.roomPick = cur.filter(x => x !== id); return 'off'; } if (cur.length >= ROOM_PICK) return 'full'; p.roomPick = [...cur, id]; ROOM_VIS = null; return 'on'; }
 const CAFE_PERK_MUL = 2;   // 냥이시대 식구가 대표일 때 대표 효과 2배(레전더리급)
-function perkV(id, cafe) { const b = CONFIG.perks[id]; if (!cafe) return b; return (id === 'rare' || id === 'precise') ? 1 + (b - 1) * CAFE_PERK_MUL : b * CAFE_PERK_MUL; }
-function perkText(c) { return isCafeCat(c) ? t('perkC_' + c.perk) + ' ' + t('cafePerk') : t('perk_' + c.perk); }   // 냥이시대 식구는 2배 수치로 표시
+const LEGEND_PERK_MUL = 1.5;   // V9.10 레전더리 이상 고양이가 대표면 대표 효과 ×1.5
+function perkMulOf(c) { return !c ? 1 : isCafeCat(c) ? CAFE_PERK_MUL : c.rarity >= 3 ? LEGEND_PERK_MUL : 1; }
+function perkV(id, cafe) { const b = CONFIG.perks[id], m = cafe === true ? CAFE_PERK_MUL : typeof cafe === 'number' ? cafe : 1; if (m === 1) return b; return (id === 'rare' || id === 'precise') ? 1 + (b - 1) * m : b * m; }
+function perkText(c) { return isCafeCat(c) ? t('perkC_' + c.perk) + ' ' + t('cafePerk') : t('perk_' + c.perk) + (perkMulOf(c) > 1 ? ' ' + t('legendPerk') : ''); }   // 냥이시대 식구는 2배 수치로 표시
 function repCat(p) { const c = p.cats.find(x => x.id === p.rep); return c && !c.left ? c : null; }
 function fmtRemain(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / 60000); if (LANG === 'en') return (d ? d + 'd ' : '') + h + 'h ' + m + 'm'; if (LANG === 'ja') return (d ? d + '日 ' : '') + h + '時間 ' + m + '分'; return (d ? d + '일 ' : '') + h + '시간 ' + m + '분'; }
 function rankOf(p) { const s = p.stats.success; const th = [0, 3, 10, 25, 50, 100]; let i = 0; th.forEach((v, k) => { if (s >= v) i = k; }); return t('ranks')[i]; }
@@ -2607,10 +2611,18 @@ const NAME_POOL = {
   ja: ['もち', 'ボタン', 'むぎ', 'くも', 'だいふく', 'とうふ', 'まめ', 'くるみ', 'ミルク', 'ラテ', 'クッキー', 'こむぎ', 'ちくわ', 'ほし', 'わたあめ', 'ゼリー', 'きなこ', 'おいも', 'マンゴー', 'プリン', 'もも', 'ルナ', 'あずき', 'そら', 'こはく', 'すもも']
 };
 function levelOf(p) { return p.stats.success + 1; }
+/* V9.10 집사 레벨별 [등장 가능 최고 등급, 최고 난이도(1 아주 쉬움 ~ 5 아주 어려움)] — 냥이시대 QR 식구는 따로(기존 규칙) */
+function lvRule(lv) { return lv >= 30 ? [6, 5] : lv >= 23 ? [5, 5] : lv >= 16 ? [4, 5] : lv >= 10 ? [3, 4] : lv >= 6 ? [2, 3] : lv >= 3 ? [1, 2] : [0, 1]; }
+function tameStage(p, st) {   // 최고 난이도를 넘으면 얌전함을 올리고 발톱을 조금씩 무르게 해서 맞춘다
+  const cap = lvRule(st.level)[1];
+  for (let i = 0; i < 40 && difficultyStars(p, st, p.equipped) > cap; i++) { st.pers.calm = Math.min(0.95, st.pers.calm + 0.06); if (i % 2) st.claws.forEach(c => { c.hard = c.rem = Math.max(1, Math.floor(c.hard * 0.9)); }); }
+  st.diff = Math.min(cap, difficultyStars(p, st, p.equipped));
+}
+function stageDiff(p, st) { return st.diff || Math.min(st.cafe ? 5 : lvRule(st.level)[1], difficultyStars(p, st, p.equipped)); }   // 보상·카드에 쓰는 난이도(만날 때 정해짐)
 function createStage(p, force) {
   const seed = randSeed(), r = makeRng(seed);
   const rep = repCat(p);
-  let rarity = rollRarity(r, { clover: p.clover, rarePerk: rep && rep.perk === 'rare', rareMul: rep && rep.perk === 'rare' ? perkV('rare', isCafeCat(rep)) : 1 });
+  let rarity = rollRarity(r, { clover: p.clover, rarePerk: rep && rep.perk === 'rare', rareMul: rep && rep.perk === 'rare' ? perkV('rare', perkMulOf(rep)) : 1, maxR: lvRule(levelOf(p))[0] });
   if (force && force.rarity !== undefined) rarity = force.rarity;   // 테스트 전용 인자(UI에서 호출하지 않음)
   p.clover = false;
   const ap = genAppearance(rarity, randSeed(), p.lastSig, force);
@@ -2620,7 +2632,8 @@ function createStage(p, force) {
   const claws = [];
   for (let i = 0; i < 5; i++) claws.push({ hard, rem:hard, done: false, score: null, cuts: 0, quick: Math.round(r.range(0.36, 0.5) * 100) / 100, bend: Math.round(r.range(0.7, 1.2) * 100) / 100, mag: false, cutAt: null });
   const now = Clock.now();
-  p.stage = { id: uid('st'), catId: uid('cat'), seed, createdAt: now, met: localDate(now), ap, pers, rarity, level: levelOf(p), state: 'reveal', endAt: null, claws, sel: null, patience: CONFIG.startPatience, itemsUsed: 0, bonusSec: 0, calmUntil: 0, yarn: 0, wear: 0, outcome: null, settled: false, result: null, adopt: null, registered: false, disruptUsed: false, repSnap: null, toolAtStart: null };
+  p.stage = { id: uid('st'), catId: uid('cat'), seed, createdAt: now, met: localDate(now), ap, pers: Object.assign({}, pers), rarity, level: levelOf(p), state: 'reveal', endAt: null, claws, sel: null, patience: CONFIG.startPatience, itemsUsed: 0, bonusSec: 0, calmUntil: 0, yarn: 0, wear: 0, outcome: null, settled: false, result: null, adopt: null, registered: false, disruptUsed: false, repSnap: null, toolAtStart: null };
+  if (!(force && force.rarity !== undefined)) tameStage(p, p.stage);
   return p.stage;
 }
 function stageTime(st) { return st && st.rarity >= 3 && !st.cafe ? CONFIG.legendTime : CONFIG.baseTime; }   // V9.9.18: 레전더리 이상은 조금 짧게
@@ -2636,9 +2649,9 @@ function startStage(p, st) {
   st.slots=st.slots||kit(p).slice();st.paused=false
   if(st.guide===undefined){st.guide=!p.learned;st.taught=-1}
   const rep = repCat(p);
-  st.repSnap = rep ? { id: rep.id, name: nameL(rep), perk: rep.perk, cafe: isCafeCat(rep) } : null;
+  st.repSnap = rep ? { id: rep.id, name: nameL(rep), perk: rep.perk, cafe: isCafeCat(rep), mul: perkMulOf(rep) } : null;
   st.toolAtStart = p.equipped;
-  const extra = (st.repSnap && st.repSnap.perk === 'time' ? perkV('time', st.repSnap.cafe) : 0) + nipTimeBonus(p, st, p.equipped);
+  const extra = (st.repSnap && st.repSnap.perk === 'time' ? perkV('time', st.repSnap.mul ?? st.repSnap.cafe) : 0) + nipTimeBonus(p, st, p.equipped);
   if (st.ap && st.ap.arch === 'pharaoh' && !st.riddle) {   // 스핑크스의 수수께끼: 발가락마다 상형문자, 정해진 순서대로 깎기
     const g = GLYPH_IDS.slice().sort(() => Math.random() - 0.5), ord = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5);
     st.riddle = { glyph: g, order: ord, idx: 0, fail: false, done: [], showUntil: Clock.now() + CONFIG.riddle.showMs };
@@ -2666,13 +2679,13 @@ function settle(p, st, outcome) {
   if (outcome === 'success') {
     res.score = stageScoreSum(st);
     const royal = PERS_BASE[st.pers.base].royal;
-    res.bonus = CONFIG.rarityBonus[st.rarity] * (royal ? CONFIG.royalBonusMult : 1);
-    let coins = CONFIG.baseCoins + res.bonus;
+    res.diff = stageDiff(p, st); res.bonus = 0; void royal;
+    let coins = CONFIG.diffCoins[res.diff - 1];   // V9.10 난이도가 높을수록 기본 보상이 크다
     if (res.score === 100) { res.perfect = true; coins += CONFIG.perfectBonus; }
     p.streak++;
     let box = CONFIG.streakBoxes[p.streak]; if (!box && p.streak > 10 && p.streak % 10 === 0) box = CONFIG.streakBoxes[10];
     if (box) { res.box = box[0]; res.boxCoins = box[1]; coins += box[1]; }
-    if (st.repSnap && st.repSnap.perk === 'coin') coins = Math.round(coins * (1 + perkV('coin', st.repSnap.cafe)));
+    if (st.repSnap && st.repSnap.perk === 'coin') coins = Math.round(coins * (1 + perkV('coin', st.repSnap.mul ?? st.repSnap.cafe)));
     if (st.riddle && !st.riddle.fail && st.riddle.idx >= 5) { res.riddle = true; coins = Math.round(coins * CONFIG.riddle.bonus); }
     res.pct=patiencePct(st)
     res.patRate=patienceRate(res.pct)
@@ -2688,6 +2701,7 @@ function settle(p, st, outcome) {
     p.stats.success++; dl.score += res.score; dl.success++;
   } else {
     p.streak = 0;
+    if (outcome !== 'skip' && !st.retried) { res.coins = CONFIG.failCoins; p.coins += res.coins; }   // 실패 위로 코인(한 번만: settled로 중복 정산 막음 · 츄르 재도전은 없음)
     if (outcome === 'hurt') { res.score = CONFIG.hurtScore; p.score += res.score; dl.score += res.score; p.stats.hurt++; }
     else if (outcome === 'timeout') p.stats.timeout++;
     else if (outcome === 'patience') p.stats.patience++;
@@ -2787,7 +2801,7 @@ async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 {
   const st = createStage(p, { rarity: CAFE_RARITY, arch: w.arch });   // 바로 등록하지 않고, 발톱 깎기 판을 연다
   p.lastSig = lastSig; p.clover = clover;   // 카페 고양이는 평소 뽑기 흐름(클로버·직전 모습)에 영향 주지 않음
   { const lv = levelOf(p), f = CONFIG.levelEase[lv] ?? 1, h = Math.max(1, Math.floor(Math.floor(CAFE_EASE.hard[0] + Math.random() * (CAFE_EASE.hard[1] - CAFE_EASE.hard[0] + 1)) * f)); st.claws.forEach(c => { c.hard = c.rem = h; }); }   // 레어보다 조금 무른 발톱
-  st.ap = genAppearanceOnce(CAFE_RARITY, w.seed, { arch: w.arch }); st.pers = genPersonality(makeRng(CAFE_PERS_SEED), CAFE_RARITY);   /* 식구마다 모습은 달라도 난이도(성격·침착함)는 모카와 똑같이 */ st.rarity = CAFE_RARITY; st.cafe = w.from; st.cafeName = nm; if (replay) st.cafeReplay = true;
+  st.ap = genAppearanceOnce(CAFE_RARITY, w.seed, { arch: w.arch }); st.pers = genPersonality(makeRng(CAFE_PERS_SEED), CAFE_RARITY);   /* 식구마다 모습은 달라도 난이도(성격·침착함)는 모카와 똑같이 */ st.rarity = CAFE_RARITY; st.cafe = w.from; st.cafeName = nm; if (replay) st.cafeReplay = true; st.diff = Math.min(5, difficultyStars(p, st, p.equipped));
   if (!saveDB()) { DB = JSON.parse(backup); return { err: 'bad' }; }   // 저장 실패 시 원래대로
   return { ok: true, stage: st, name: nm, replay };
 }
@@ -2902,15 +2916,45 @@ function clearStage(p) { refreshFromStorage(); p = P(); if (p.stage && (p.stage.
 
 function wsRepairCoins(p, id) { const c = repairCost(p, id); if (!p.tools[id].own || c <= 0 || p.coins < c) return false; p.coins -= c; p.tools[id].dur = toolMax(id); saveDB(); return true; }
 function wsKit(p, id) { const m = toolMax(id); if (!p.tools[id].own || m === null || !(p.items.kit > 0) || p.tools[id].dur >= m) return false; p.items.kit--; p.tools[id].dur = Math.min(m, p.tools[id].dur + Math.ceil(m * CONFIG.kitRatio)); saveDB(); return true; }
+/* V9.10 어디서든 바로 수리: 클리퍼 선택 화면·플레이 중 장비 줄. 공방과 같은 비용·계산. 플레이 중이면 열린 동안 일시정지 */
+function repairBox(id, after) {
+  const p = P(), m = toolMax(id), tl = p && p.tools[id]; if (!tl || !tl.own || m === null) return;
+  const st = stg(), inPlay = CUR.name === 'play' && st && st.state === 'play' && !st.settled;
+  const paused = inPlay && pauseRun();
+  const close = () => { closeModal(); if (paused) resumeRun(); if (after) after(); };
+  const draw = () => {
+    const cost = repairCost(p, id), br = toolBroken(p, id), pct = Math.round(tl.dur / m * 100), kitTo = Math.min(m, tl.dur + Math.ceil(m * CONFIG.kitRatio));
+    modal(`<h3 style="text-align:center">🔧 ${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}</h3>
+      <div class="row c"><canvas id="rpIco" width="84" height="84" style="width:64px;height:64px"></canvas></div>
+      <div class="bar" style="margin:6px 0"><i style="width:${pct}%;background:${pct > 50 ? '#7fd6ad' : pct > 20 ? '#ffcf5a' : '#ff6f93'}"></i></div>
+      <p style="text-align:center">${t('dur')} <b>${tl.dur} / ${m}</b>${br ? ` · <b style="color:#e8505b">${t('toolBroken')}</b>` : ''}</p>
+      <p class="small" style="text-align:center">${t('fullRepair')} ${t('cost')} <b>${cost}🪙</b> · ${t('coins')} 🪙 ${p.coins}${inPlay ? '<br>⏸ ' + tr('수리하는 동안 게임이 멈춰 있어요', 'The game is paused while repairing', '修理中はゲームが止まっています') : ''}</p>
+      <div class="row c"><button class="btn pink" id="rpFull" ${cost <= 0 || p.coins < cost ? 'disabled' : ''}>${t('fullRepair')} (${cost}🪙)</button><button class="btn" id="rpKit" ${!(p.items.kit > 0) || tl.dur >= m ? 'disabled' : ''}>${t('kitRepair')} ×${p.items.kit || 0}${tl.dur < m ? ' → ' + kitTo : ''}</button></div>
+      <div class="row c" style="margin-top:6px"><button class="btn mint" id="rpEq" ${p.equipped === id || br ? 'disabled' : ''}>${p.equipped === id ? t('equipped') : t('equip')}</button><button class="btn" id="rpX">${t('close')}</button></div>`, b => {
+      drawToolIcon($('#rpIco', b).getContext('2d'), id);
+      $('#rpFull', b).onclick = () => { if (wsRepairCoins(p, id)) { Snd.play('coin'); toast(tr('완전히 수리했어요!', 'Fully repaired!', '完全に修理しました！')); draw(); } };
+      $('#rpKit', b).onclick = () => { if (wsKit(p, id)) { Snd.play('pop'); draw(); } };
+      $('#rpEq', b).onclick = () => { if (equipTool(p, id)) { Snd.play('pop'); if (inPlay) Game.msg = { txt: '🔄 ' + tsub('tools_', id), until: performance.now() / 1000 + 1 }; close(); } };
+      $('#rpX', b).onclick = close;
+    });
+  };
+  draw();
+}
+function repairPick(after) {   // 플레이 중: 수리할 클리퍼 고르기
+  const p = P(), list = CONFIG.toolOrder.filter(id => p.tools[id].own && toolMax(id) !== null);
+  if (!list.length) return toast(tr('수리할 클리퍼가 없어요', 'No clippers to repair', '修理できる爪切りがありません'));
+  const st = stg(), paused = CUR.name === 'play' && st && st.state === 'play' && pauseRun();
+  modal(`<h3 style="text-align:center">🔧 ${t('repair')}</h3><div class="choices">${list.map(id => { const m = toolMax(id), d = p.tools[id].dur; return `<button class="pick" data-fx="${id}"><canvas width="84" height="84" style="width:40px;height:40px"></canvas><span>${esc(tsub('tools_', id))}<br><b>${t('dur')} ${d}/${m}</b>${toolBroken(p, id) ? ' · ' + t('toolBroken') : ''}</span><strong>${repairCost(p, id)}🪙</strong></button>`; }).join('')}</div><button class="btn" id="rpBack">${t('close')}</button>`, b => {
+    $$('[data-fx]', b).forEach(btn => { drawToolIcon($('canvas', btn).getContext('2d'), btn.dataset.fx); btn.onclick = () => { if (paused) resumeRun(); repairBox(btn.dataset.fx, after); }; });
+    $('#rpBack', b).onclick = () => { closeModal(); if (paused) resumeRun(); };
+  });
+}
 function wsDupRepair(p, dupUid) { const i = p.dups.findIndex(d => d.uid === dupUid); if (i < 0) return false; const d = p.dups[i]; if (p.tools[d.id].dur >= toolMax(d.id)) return false; p.dups.splice(i, 1); p.tools[d.id].dur = toolMax(d.id); saveDB(); return true; }
 function wsDupFrag(p, dupUid) { const i = p.dups.findIndex(d => d.uid === dupUid); if (i < 0) return false; p.dups.splice(i, 1); p.frags += CONFIG.dupToFrags; saveDB(); return true; }
 const forgeOdds=[100,95,90,80,70,60,50,40,30,20]
 const forgeScale=[100,110,120,130,140,150,160,170,180,190,200]
 function steady9(p,id){return 1-(1-CONFIG.tools[id].steady)*100/forgeScale[p.tools[id].up]}
-function risk9(id,up){
- const tier=CONFIG.tools[id].tier
- return tier===2||tier===3?[0,0,0,0,0,1,2,3,5,8][up]||0:0
-}
+function risk9(id,up){return 0}   // V9.10 강화 파괴 없음: 실패하면 강화 단계만 한 칸 내려간다(예전 파괴 몫도 하락으로)
 function wsUpgrade(p,id,rng=Math.random){
  const item=p.tools[id]
  if(!item?.own||CONFIG.tools[id].fixed||item.up>=10||item.up<0||p.frags<item.up+1||toolBroken(p,id))return null
@@ -3345,11 +3389,11 @@ SCREENS.practice={render(el){
  let held=null,sel=-1,zoom=false,x=310,y=165,feedback='',q=.42,cut=1,until=0,ok=false,history=[]
  const point=e=>{const a=cv.getBoundingClientRect();return [(e.clientX-a.left)*400/a.width,(e.clientY-a.top)*360/a.height]}
  const hit=(a,b)=>toes.findIndex((p,i)=>!done[i]&&Math.hypot(a-p.x,b-p.y)<Math.max(29,p.r+9))
- const practicePad=thumbPad(cv,()=>({x,y}),(a,b)=>{if(!until){x=a;y=b}},()=>{if(zoom&&!until)practiceCut(x,y)},0,400,()=>360)
+ const practicePad=()=>{}   // 실제 플레이와 같은 조작: 흰 발톱을 직접 클릭·터치
  function refresh(){
  practicePad(zoom&&!done.every(Boolean))
  $('#practiceDots').textContent=done.map((d,i)=>d?'♥':i+1).join('　')
- $('#goal').textContent=done.every(Boolean)?tr("다섯 개 성공!","All five done!","全部できた！")+' '+history.reduce((a,b)=>a+b,0)+'/50':zoom?tr("상하좌우로 조준 · 떼고 다시 톡!","Drag in any direction to aim · Tap anywhere to snip","上下左右に動かし、タップで切る"):tr("작은 젤리를 꾹 누른 뒤 떼세요","Hold a toe pad and release","肉球を長押しして離してね")
+ $('#goal').textContent=done.every(Boolean)?tr("다섯 개 성공!","All five done!","全部できた！")+' '+history.reduce((a,b)=>a+b,0)+'/50':zoom?tr("분홍 오른쪽 흰 발톱을 클릭·터치해 톡!","Click or tap the white claw right of the pink","ピンクの右の白いツメをタップでパチン"):tr("작은 젤리를 0.6초 꾹 누른 뒤 떼세요","Hold a toe pad 0.6s, then release","肉球を0.6秒押して離してね")
  $('#advice').textContent=feedback||tr("연습은 인내심이 줄지 않고 보상이 없어요.","No timer or rewards here.","時間制限・報酬なし。")
  }
  refresh()
@@ -3357,6 +3401,7 @@ SCREENS.practice={render(el){
  if(until||held||done.every(Boolean))return
  let [a,b]=point(e);cv.setPointerCapture(e.pointerId)
  if(!zoom){sel=hit(a,b);if(sel>=0)held={id:e.pointerId,at:performance.now()};return}
+ if(e.pointerType!=='mouse'){const cy=146+clawCenterY(clamp((a-120)/240,0,1),1);if(Math.abs(b-cy)<=CONFIG.aim.tol*2.5)b=cy}   // 손가락은 위아래를 넉넉히 맞춰 준다
  practiceCut(a,b)}
  function practiceAligned(){return x>=120&&x<=360&&Math.abs(y-146-clawCenterY((x-120)/240,1))<=CONFIG.aim.tol}
  function practiceCut(a,b){
@@ -3369,7 +3414,7 @@ SCREENS.practice={render(el){
  cv.onpointermove=e=>{let [a,b]=point(e);if(held&&hit(a,b)!==sel)held=null;if(zoom&&!until){x=clamp(a,0,400);y=clamp(b,30,330)}}
  cv.onpointercancel=()=>{held=null}
  cv.onpointerup=e=>{if(!held||held.id!==e.pointerId)return
- if(performance.now()-held.at>=1000&&hit(...point(e))===sel){zoom=true;x=308;y=165;practicePad(true);feedback='';q=.36+.03*sel;Snd.play('pop')}
+ if(performance.now()-held.at>=CONFIG.holdMs&&hit(...point(e))===sel){zoom=true;x=308;y=165;practicePad(true);feedback='';q=.36+.03*sel;Snd.play('pop')}
  else feedback=tr("조금 더 길게 꾹!","Hold a little longer!","もう少し長く！")
  held=null;refresh()}
  const stop=onFrame(z=>{
@@ -3378,7 +3423,7 @@ SCREENS.practice={render(el){
  if(until&&now>=until){zoom=!ok;until=0;cut=1;x=310;refresh()}
  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,400,360)
  if(!zoom){
- let pct=held?clamp((now-held.at)/1000,0,1):0
+ let pct=held?clamp((now-held.at)/CONFIG.holdMs,0,1):0
  drawPawPad(g,200,182,134,cat,{sel,pressAmt:pct,done,claws:toes.map((_,i)=>i===sel?pct:0)})
  toes.forEach((v,i)=>{g.fillStyle='#703f50';g.textAlign='center';g.font='bold 16px sans-serif';g.fillText(done[i]?'✓':i+1,v.x,v.y+5)})
  if(held){let a=toes[sel];g.beginPath();g.arc(a.x,a.y,a.r+6,-Math.PI/2,Math.PI*2*pct-Math.PI/2);g.strokeStyle='#259d86';g.lineWidth=5;g.stroke()}
@@ -3402,7 +3447,7 @@ SCREENS.nick = {
     const rank = names.map(n => DB.players[n]).sort((a, b) => b.best - a.best || b.score - a.score).slice(0, 10);
     el.innerHTML = `<h2>${t('nickTitle')}</h2><div class="card"><input type="text" id="nkIn" maxlength="12" placeholder="${esc(t('nickPh'))}"><div class="row c" style="margin-top:8px"><button class="btn pink" id="nkGo">${t('nickGo')}</button><button class="btn sm" id="nkBack">${t('back')}</button></div></div>
       ${names.length ? `<div class="card"><b>${t('nickSaved')}</b><div class="row" style="margin-top:6px">${names.map(n => `<div class="nkRow"><button class="btn sm mint nkPick" data-n="${esc(n)}">${esc(n)}</button><span class="muted small nkDate">${esc(t('nickLast', { d: fmtTime(DB.players[n].savedAt || DB.players[n].created) }))}</span><button class="btn sm nkDel" data-n="${esc(n)}" aria-label="${esc(t('nickDel') + ' ' + n)}">🗑 ${t('nickDel')}</button></div>`).join('')}</div></div>` : ''}
-      <div class="card lav"><b>${t('localRank')}</b><table><tr><th>#</th><th>${t('nickPh').split(' ')[0]}</th><th>${t('best')}</th><th>${t('totalScore')}</th></tr>${rank.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.nick)}</td><td>${p.best}</td><td>${p.score}</td></tr>`).join('')}</table><div class="muted small">${t('storageNote')}</div></div>`;
+      <div class="card lav"><b>${t('localRank')}</b>${rankTableHTML(rank)}<div class="muted small">${t('storageNote')}</div></div>`;
     const go = n => { n = String(n || '').trim().slice(0, 12); if (!n) return toast(t('nickEmpty')); if (!DB.players[n]) DB.players[n] = newPlayer(n); DB.current = n; saveDB(); Snd.play('pop'); enterSalon(); };
     $('#nkGo', el).onclick = () => go($('#nkIn', el).value);
     $('#nkIn', el).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) go(e.target.value); };
@@ -3487,6 +3532,26 @@ function drawPixelCrown(c, cx, by, px) {   // cx=가운데, by=아래쪽, px=도
   c.fillStyle = '#fff8d0'; c.fillRect(x0 + px, y0 + 2 * px, px, px);   // 반짝 하이라이트
   c.restore();
 }
+/* V9.10 고양이 방과 메인 화면 방 미리보기가 같은 벽지·바닥·가구 위치를 쓴다 */
+const ROOM_ZONE = { x0: 0.05, x1: 0.95, y0: 0.55, y1: 0.98 };   // 가구 바닥 기준점이 놓일 수 있는 곳
+function roomFurnScale(w, h) { return Math.min(w, h) / 260 * 1.2; }
+function drawRoomBase(c, w, h, p) {
+  const room = p.room || {}, W = WALLS[room.wall] || WALLS[0], F = FLOORS[room.floor || 0] || FLOORS[0];
+  c.fillStyle = W[0]; c.fillRect(0, 0, w, h * 0.62); c.fillStyle = W[1]; for (let x = 0; x < w; x += 24) c.fillRect(x, 0, 10, h * 0.62);
+  c.fillStyle = F[0]; c.fillRect(0, h * .62, w, h);
+  if (room.floor) { c.fillStyle = '#ffffff42'; for (let xx = 0; xx < w; xx += 36) for (let yy = 0; yy < h * .38; yy += 36) if ((xx + yy) % 72 === 0) c.fillRect(xx, h * .62 + yy, 35, 35); }
+  c.strokeStyle = OUT; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h * 0.62); c.lineTo(w, h * 0.62); c.stroke();
+  decoCloud(c, w * 0.7, h * 0.2, w * 0.03); c.strokeStyle = OUT; c.strokeRect(w * 0.08, h * 0.1, w * 0.22, h * 0.25); c.fillStyle = '#d6ecff'; c.fillRect(w * 0.08 + 2, h * 0.1 + 2, w * 0.22 - 4, h * 0.25 - 4);
+}
+function drawRoomZone(c, w, h, holding) {
+  const Z = ROOM_ZONE; c.save(); c.fillStyle = holding ? 'rgba(127,214,173,.22)' : 'rgba(255,255,255,.16)'; c.fillRect(Z.x0 * w, Z.y0 * h, (Z.x1 - Z.x0) * w, (Z.y1 - Z.y0) * h);
+  c.setLineDash([8, 6]); c.strokeStyle = holding ? '#2f9e78' : 'rgba(91,58,41,.55)'; c.lineWidth = 2; c.strokeRect(Z.x0 * w, Z.y0 * h, (Z.x1 - Z.x0) * w, (Z.y1 - Z.y0) * h); c.restore();
+}
+function furnHit(p, q, w, h) {   // 가구 잡기: 그림 크기만큼 넉넉한 판정(바닥 기준점에서 위로)
+  const sc = roomFurnScale(w, h); let best = null, bd = 1e9;
+  p.room.furn.forEach(f => { const dx = Math.abs(q.x - f.x) * w, up = (f.y - q.y) * h; if (dx < 52 * sc && up > -18 * sc && up < 110 * sc) { const d = dx + Math.abs(up - 35 * sc); if (d < bd) { bd = d; best = f; } } });
+  return best;
+}
 function startSalonScene(cv, p, rep, now) {
   const list = aliveCats(p).slice().sort((a, b) => (b === rep) - (a === rep)).slice(0, 4);
   const hearts = []; let lay = [], lastT = null; const wd = makeWanderers(list.length, 23);
@@ -3498,7 +3563,7 @@ function startSalonScene(cv, p, rep, now) {
   const stop = onFrame(t => {
     if (!cv.isConnected) return stop();
     const { w, h } = fitMain(cv); const c = cv.getContext('2d');
-    drawSalonRoom(c, w, h, t);
+    drawRoomBase(c, w, h, p); { const sc = roomFurnScale(w, h); p.room.furn.slice().sort((a, b) => a.y - b.y).forEach(f => drawFurniture(c, f.id, f.x * w, f.y * h, sc)); }   // V9.10 방에 둔 가구가 그대로 보이는 방 미리보기
     if (!list.length) {   // 아직 모신 고양이가 없으면 빈 쿠션 위에 반짝임
       for (let i = 0; i < 3; i++) decoStar(c, w * (0.84 + i * 0.04), h * (0.68 - (i % 2) * 0.06) + Math.sin(t * 3 + i) * 2, 3 + Math.sin(t * 4 + i), '#fff3a0');
       return;
@@ -3566,7 +3631,7 @@ SCREENS.salon = {
 function showBag() {
   const p = P();
   modal(`<h3>🎒 ${t('bagTitle')}</h3><table>${ITEM_IDS.map(id => `<tr><td>${esc(tsub('items_', id))}</td><td>×${p.items[id] || 0}</td><td class="small">${esc(tsub('itemDesc', id))}</td></tr>`).join('')}
-    <tr><td>${t('cloth')}</td><td>×${p.cloth}</td><td></td></tr><tr><td>${t('frags')}</td><td>×${p.frags}</td><td></td></tr></table><div class="row c" style="margin-top:8px"><button class="btn" id="bgX">${t('close')}</button></div>`, b => $('#bgX', b).onclick = closeModal);
+    <tr><td>${t('cloth')}</td><td>×${p.cloth}</td><td></td></tr><tr><td>${t('frags')}</td><td>×${p.frags}</td><td></td></tr></table><p class="small" style="margin-top:8px">💡 ${esc(t('itemHowTo'))}</p><div class="row c" style="margin-top:8px"><button class="btn" id="bgX">${t('close')}</button></div>`, b => $('#bgX', b).onclick = closeModal);
 }
 /* 이별 장면: 떠난 고양이마다 정확히 한 번 */
 function runFarewells() {
@@ -3631,13 +3696,13 @@ SCREENS.card = {
   render(el) {
     const p = P(), st = p && p.stage; if (!st) return show('salon');
     if (st.state === 'play') return show('play');
-    const tool = p.equipped; const cuts = expectedCuts(p, st, tool); const stars = difficultyStars(p, st, tool);
+    const tool = p.equipped; const cuts = expectedCuts(p, st, tool); const stars = stageDiff(p, st);
     const royal = PERS_BASE[st.pers.base].royal; const bonus = CONFIG.rarityBonus[st.rarity] * (royal ? 2 : 1); const fee = CONFIG.challengeFee[st.rarity] || 0;
     const fxList = Object.entries(st.ap.fx).filter(([k, v]) => v).map(([k, v]) => tsub('fx_', v));
     const rep = repCat(p); 
     const toolsHtml = CONFIG.toolOrder.filter(id => p.tools[id].own).map(id => { const tl = p.tools[id], m = toolMax(id); const broken = toolBroken(p, id); const T = CONFIG.tools[id];
       const durTxt = m === null ? t('unlimited') : `${tl.dur}/${m}`; const dis = !tl.own || broken;
-      return `<button class="btn sm ${id === tool ? 'mint' : ''} tlPick" data-id="${id}" ${dis ? 'disabled' : ''}><canvas class="tlIco" width="84" height="84" data-ic="${id}"></canvas>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}<br><span class="small">${toolBadge(id)}${tl.nip ? ' · 🌿' + tl.nip : ''}</span><br><span class="small">${broken ? t('toolBroken') : `${t('power')} ${effPower(p, id, 0)} · ${t('dur')} ${durTxt}`}</span>${T.skill ? `<br><span class="small">✨ ${t('skill_' + T.skill)}</span>` : ''}</button>`; }).join('');
+      return `<div class="tlCell"><button class="btn sm ${id === tool ? 'mint' : ''} tlPick" data-id="${id}" ${dis ? 'disabled' : ''}><canvas class="tlIco" width="84" height="84" data-ic="${id}"></canvas>${esc(tsub('tools_', id))}${tl.up ? ' +' + tl.up : ''}<br><span class="small">${toolBadge(id)}${tl.nip ? ' · 🌿' + tl.nip : ''}</span><br><span class="small">${broken ? t('toolBroken') : `${t('power')} ${effPower(p, id, 0)} · ${t('dur')} ${durTxt}`}</span>${T.skill ? `<br><span class="small">✨ ${t('skill_' + T.skill)}</span>` : ''}</button>${m !== null ? `<button class="btn sm tlFix" data-fix="${id}">🔧 ${t('repair')} ${tl.dur}/${m}${tl.dur < m ? ' · ' + repairCost(p, id) + '🪙' : ''}</button>` : ''}</div>`; }).join('');
     el.innerHTML = `<div class="card" style="text-align:center">${catCanvas(200, 170)}
       <div><b style="font-size:17px">${esc(apLabel(st.ap))}</b></div><div>${rarTagOf(st.rarity, !!st.cafe)} <span class="tag">${t('idNo')} ${esc(st.catId.slice(-6).toUpperCase())}</span></div>
       ${fxList.length ? `<div class="small" style="margin-top:4px">✨ ${fxList.map(esc).join(' · ')}</div>` : ''}</div>
@@ -3650,7 +3715,7 @@ SCREENS.card = {
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)})</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
-        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.baseCoins + bonus })}</td></tr>
+        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins })}</span></td></tr>
         ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('howtoBody')[3])}</div></div>
@@ -3667,6 +3732,7 @@ SCREENS.card = {
       el.firstElementChild.after(goFast)
     }$$('.tlIco', el).forEach(cv => drawToolIcon(cv.getContext('2d'), cv.dataset.ic));
     $$('.tlPick', el).forEach(b => b.onclick = () => { if (equipTool(P(), b.dataset.id)) show('card'); });
+    $$('.tlFix', el).forEach(b => b.onclick = () => repairBox(b.dataset.fix, () => show('card')));
     const go = () => { const p = P(); if (!p.stage || p.stage.state === 'play') return show('play'); startStage(p, p.stage); Snd.play('pop'); show('play'); };
     const giveUpNow = () => { const p2 = P(), s2 = p2.stage; closeModal(); if (!s2 || s2.state === 'play' || s2.settled) return; settle(p2, s2, 'skip'); show('result'); };
     const askFee = () => {   // 레전더리 이상: "○○ 등장! 코인 N개로 도전하시겠습니까?" 예 → 내고 바로 시작 / 아니오 → 떠나보냄
@@ -3991,19 +4057,19 @@ function touchControls(cv,fit){
  if(dodge.textContent!==label)dodge.textContent=label
  dodge.classList.toggle('safe',evading())
  }
- pad(on&&!evading()&&stg()?.sel!=null);if(prev!==on){prev=on;fit()}}
+ pad(false);if(prev!==on){prev=on;fit()}}   // V9.10: 엄지 패드 대신 흰 발톱을 직접 터치
 }
 
 const Game = {
   stageId: null, phase: 'paw', hold: null, beh: null, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: 0, ending: null, lastOx: 0, lastOy: 0, bladeX: 260, lastWarnSec: -1, msg: null,
-  reset(st) { this.bladeY = CLAW.y; this.aligned = false; this.chopT = -9; this.revealUntil = 0; this.sleepUntil = 0; this.autoPerfect = false; this.shield = false; this.boss = BOSS_OF[st.ap && st.ap.arch] ? { kind: BOSS_OF[st.ap.arch], state: 'idle', next: performance.now() / 1000 + 3, t0: 0, hit: false, x: 0 } : null; this.J = { shake: 0, shakeT: 0, stop: 0, flash: 0, flashCol: '#fff', chips: [], pops: [], slash: null, combo: 0, ep: [], elem: elemOf(st.ap, st.rarity) }; Object.assign(this, { stageId: st.id, phase: st.sel !== null && st.claws[st.sel] && !st.claws[st.sel].done ? 'zoom' : 'paw', hold: null, beh: { mode: 'idle', until: performance.now() / 1000 + 1.5, ox: 0, oy: 0, tx: 0, ty: 0 }, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: performance.now() / 1000 + 6, ending: null, lastOx: 0, lastOy: 0, lastWarnSec: -1, msg: null, zoomT: 1 }); }
+  reset(st) { this.bladeY = CLAW.y; this.aligned = false; this.chopT = -9; this.revealUntil = 0; this.sleepUntil = 0; this.autoPerfect = false; this.shield = false; this.boss = BOSS_OF[st.ap && st.ap.arch] ? { kind: BOSS_OF[st.ap.arch], state: 'idle', next: performance.now() / 1000 + 3, t0: 0, hit: false, x: 0 } : null; this.J = { shake: 0, shakeT: 0, stop: 0, flash: 0, flashCol: '#fff', chips: [], pops: [], slash: null, combo: 0, ep: [], elem: elemOf(st.ap, st.rarity) }; Object.assign(this, { backAt: 0, pausePerf: 0, stageId: st.id, phase: st.sel !== null && st.claws[st.sel] && !st.claws[st.sel].done ? 'zoom' : 'paw', hold: null, beh: { mode: 'idle', until: performance.now() / 1000 + 1.5, ox: 0, oy: 0, tx: 0, ty: 0 }, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: performance.now() / 1000 + 6, ending: null, lastOx: 0, lastOy: 0, lastWarnSec: -1, msg: null, zoomT: 1 }); }
 };
 function stg() { const p = P(); return p && p.stage; }
 function intensity(p, st, nowS) {
   const pb = PERS_BASE[st.pers.base], tp = PERS_TEMP[st.pers.temp];
   if (st.calmUntil > Clock.now()) return 0;
   const amp = [0.55, 0.75, 0.95, 1.32, 1.45, 1.62, 1.8][st.rarity]   /* V9.9.17: 레전더리 흔들림 1.2→1.32 */ * (1 + 0.07 * (st.level - 1)) * (st.cafe ? CAFE_EASE.sway : 1);   // 냥이시대 식구는 덜 흔들림
-  const perk = st.repSnap && st.repSnap.perk === 'steady' ? perkV('steady', st.repSnap.cafe) : 0;
+  const perk = st.repSnap && st.repSnap.perk === 'steady' ? perkV('steady', st.repSnap.mul ?? st.repSnap.cafe) : 0;
   const nip = 1 - CONFIG.catnip.calm * nipOf(p, p.equipped) / 100;
   return amp * pb.amp * tp.mul * (1 - st.pers.calm) * (1 - steady9(p,p.equipped)) * toolType(p.equipped).sway * nip * (1 - perk);
 }
@@ -4037,7 +4103,7 @@ function maybeDisrupt(p, st, nowS) {
   if (st.rarity < 3 || Game.dis || nowS < Game.nextDis) return;
   Game.nextDis = nowS + 5 + Math.random() * 4;
   const fx = st.ap.fx; let kind = fx.fur === 'flame' ? 'fire' : (fx.fur === 'ice' || fx.aura === 'snow') ? 'frost' : fx.aura === 'spark' ? 'thunder' : (fx.fur === 'sakura' || fx.aura === 'petals') ? 'petal' : (fx.fur === 'galaxy' || fx.aura === 'meteor') ? 'teleport' : (Math.random() < 0.5 ? 'fog' : 'teleport');
-  if (st.repSnap && st.repSnap.perk === 'block' && (st.disruptUsed | 0) < (st.repSnap.cafe ? 2 : 1)) { st.disruptUsed = (st.disruptUsed | 0) + 1; saveDB(); Game.msg = { txt: t('blocked'), until: nowS + 1.2 }; return; }
+  if (st.repSnap && st.repSnap.perk === 'block' && (st.disruptUsed | 0) < (st.repSnap.cafe ? 2 : Math.round(st.repSnap.mul || 1))) { st.disruptUsed = (st.disruptUsed | 0) + 1; saveDB(); Game.msg = { txt: t('blocked'), until: nowS + 1.2 }; return; }
   if (st.yarn > 0) { st.yarn--; saveDB(); Game.msg = { txt: t('blocked'), until: nowS + 1.2 }; return; }
   Game.dis = { kind, t0: nowS, until: nowS + 2.4 }; Game.msg = { txt: tsub('dis_', kind), until: nowS + 1.2 };
   if (kind === 'teleport') { Game.beh.tx = (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 40); Game.beh.ox = Game.beh.tx; Game.beh.ty = (Math.random() < 0.5 ? -1 : 1) * 30; Game.beh.oy = Game.beh.ty; }
@@ -4056,41 +4122,81 @@ function drawDisruption(c, nowS) {
   c.restore();
 }
 
+/* V9.10 일시정지: 고양이 움직임·보스 기술·아이템 효과 시간을 멈춘 만큼 뒤로 민다 */
+function shiftTimes(st,s,cms){
+ if(s>0){
+ if(Game.beh)for(const k of ['until','start'])if(Number.isFinite(Game.beh[k]))Game.beh[k]+=s
+ const b=Game.boss;if(b)for(const k of ['next','t0','lt','until','nextAt','end','start'])if(Number.isFinite(b[k])&&b[k]>0)b[k]+=s
+ for(const k of ['nextDis','sleepUntil','revealUntil','ignoreUntil','zoomT0','chopT','lastCutAt','backAt'])if(Number.isFinite(Game[k])&&Game[k]>0)Game[k]+=s
+ if(Game.dis){Game.dis.t0+=s;Game.dis.until+=s}
+ if(Game.msg&&Game.msg.until)Game.msg.until+=s
+ if(Game.hold)Game.hold.t0+=s
+ if(Game.J&&Game.J.stop)Game.J.stop+=s
+ }
+ if(cms>0){if(st.calmUntil>0)st.calmUntil+=cms;if(st.riddle&&st.riddle.showUntil)st.riddle.showUntil+=cms}
+}
+function pauseRun(){const st=stg();if(!st||st.paused)return false;st.paused=true;if(!Game.pausePerf)Game.pausePerf=performance.now();if(!st.pausedAt)st.pausedAt=Clock.now();saveDB();return true}
+function resumeRun(){
+ const st=stg();if(!st)return
+ const s=Game.pausePerf?(performance.now()-Game.pausePerf)/1000:0,cms=st.pausedAt?Math.max(0,Clock.now()-st.pausedAt):0
+ shiftTimes(st,s,cms);Game.pausePerf=0;delete st.pausedAt;st.paused=false
+ Game.ignoreUntil=Math.max(Game.ignoreUntil||0,performance.now()/1000+.25);saveDB()
+}
+function resumeFix(st){   // 홈·새로고침·QR 등 어떤 경로로 돌아와도 같은 규칙으로 이어서 하기
+ const s=Game.pausePerf?(performance.now()-Game.pausePerf)/1000:0,cms=st.pausedAt?Math.max(0,Clock.now()-st.pausedAt):0
+ shiftTimes(st,s,cms);Game.pausePerf=0;delete st.pausedAt;st.paused=false
+ Game.hold=null;Game.backAt=0;if(Game.J)Game.J.stop=0;if(Game.boss)Game.boss.away=false
+ if(Game.ending&&st.state==='play'&&!st.settled)Game.ending=null
+ const cl=st.sel!=null&&st.claws[st.sel]
+ if(cl&&!cl.done){Game.phase='zoom';Game.zoomT=1}else{st.sel=null;Game.phase='paw'}
+ Game.ignoreUntil=performance.now()/1000+.3
+}
+function openPause(){
+ const st=stg();if(!st||st.state!=='play'||Game.ending||st.paused||!$('#play')||document.querySelector('dialog.coach[open]'))return
+ const L3=thumbText,dlg=document.createElement('dialog');dlg.className='coach pauseBox'
+ const done=()=>{if(!dlg.isConnected)return;dlg.close();dlg.remove();resumeRun()}
+ const sw=(id,lbl,on)=>`<button class="btn sm ${on?'mint':''}" id="${id}">${lbl} · ${on?t('on'):t('off')}</button>`
+ const draw=()=>{
+ dlg.innerHTML=`<b>⏸ ${L3('일시정지','Paused','一時停止')}</b><h2>${L3('잠깐 쉬어 가요','Taking a break','ひと休み')}</h2><p>${L3('인내심·고양이 움직임·보스 기술·아이템 효과 시간이 모두 멈춰 있어요.','Patience, cat moves, boss skills and item timers are all paused.','がまん・猫の動き・ボス技・アイテムの効果時間がすべて止まっています。')}</p><div class="row c">${sw('psM','♪ '+t('bgmLabel'),DB.music)}${sw('psS','🔔 '+t('sfxLabel'),DB.sound)}</div><button class="btn pink" id="psGo">▶ ${L3('계속하기','Continue','つづける')}</button><button class="btn sm" id="psHome">${t('home')}</button>`
+ $('#psM',dlg).onclick=()=>{setMusic(!DB.music);draw()}
+ $('#psS',dlg).onclick=()=>{setSfx(!DB.sound);draw()}
+ $('#psGo',dlg).onclick=done
+ $('#psHome',dlg).onclick=()=>{dlg.close();dlg.remove();show('salon')}
+ }
+ dlg.oncancel=e=>{e.preventDefault();done()}
+ $('#play').append(dlg);pauseRun();draw()
+ try{dlg.showModal()}catch(e){done()}
+}
 function coach(st,n){
  if(!st.guide||Game.ending||n<=st.taught)return
  st.taught=n
  const L3=(ko,en,ja)=>thumbText(ko,en,ja)
  const step=[
- [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 꾹 누르고, 발톱이 나오면 손을 떼세요.','Hold one small pink toe bean, then let go when the claw comes out.','前足の小さなピンクの肉球を長押しして、爪が出たら指を離してね。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Items below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに合計2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
- [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('마우스는 자를 곳을 클릭하세요. 터치는 원하는 방향으로 밀어 조준하고 손을 뗀 뒤 다시 톡 누르세요. 발이 움직이면 잠시 기다려도 돼요.','With a mouse, click where to cut. On touch, drag to aim, lift your finger, then tap again. If the paw moves, it is fine to wait.','マウスは切る場所をクリック。タッチは好きな方向にずらして狙い、指を離してからもう一度タップ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
+ [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 0.6초 꾹 누른 뒤 손을 떼면 발톱이 확대돼요.','Hold one small pink toe bean for 0.6s, then let go to zoom in on the claw.','前足の小さなピンクの肉球を0.6秒長押しして指を離すと、ツメが拡大するよ。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Items below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに合計2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
+ [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('분홍색 혈관 오른쪽의 흰 발톱을 직접 클릭하거나 터치하면 그 자리가 잘려요. 따로 깎기 버튼은 없어요. 0.25초 안에 연달아 누르면 잘리지 않고 인내심만 줄어요. 발이 움직이면 잠시 기다려도 돼요.','Click or tap the white claw right of the pink to snip right there. There is no separate cut button. Pressing again within 0.25s does not cut and only lowers patience. If the paw moves, it is fine to wait.','ピンクの血管の右にある白いツメを直接クリック・タップすると、そこで切れるよ。切るボタンはないよ。0.25秒以内に連打すると切れずに、がまんだけ減るよ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
  [L3('첫 발톱 성공!','First claw done!','最初の爪、成功！'),L3('지금 '+stageScoreSum(st)+'점이에요. 발톱당 최고 20점, 다섯 개 합계 80점이 목표예요.','You have '+stageScoreSum(st)+' pts. Each claw is worth up to 20; aim for 80 across all five.','いま'+stageScoreSum(st)+'点。爪1本で最高20点、5本合計80点が目標だよ。'),L3('완주하면 코인을 받아요. 남은 인내심이 50% 이상이면 2배, 30~49%면 1.5배예요. 빨리빨리 깎을수록 이득이에요. 젤리를 처음 꾹 누르는 동안은 인내심이 줄지 않아요.','Finish to earn coins: ×2 with 50%+ patience left, ×1.5 with 30–49%. The faster, the better. Patience does not drop while you first hold a toe bean.','完走するとコインがもらえるよ。残りの忍耐が50%以上なら2倍、30〜49%なら1.5倍。テキパキ切るほどお得だよ。最初に肉球を長押ししている間は忍耐が減らないよ。'),L3('계속하기','Continue','続ける')]
  ][n]
  const popup=document.createElement('dialog')
  popup.className='coach'
  popup.innerHTML='<b>'+L3('첫 집사 수업','First lesson','はじめてのお世話')+'　'+(n+1)+' / 3</b><h2>'+step[0]+'</h2><p>'+step[1]+'</p><p>'+step[2]+'</p><button class="btn pink">'+step[3]+'</button><button class="btn sm">'+L3('안내 건너뛰기','Skip guide','案内をスキップ')+'</button>'
  $('#play').append(popup)
- const at=performance.now(),b=Game.boss
- st.paused=true
+ pauseRun()   // 수업을 읽는 동안 인내심·움직임·기술이 모두 멈춘다
  const resume=skip=>{
- if(!st.paused)return
- const ms=performance.now()-at
- if(st.riddle)st.riddle.showUntil+=ms
- if(Game.beh)Game.beh.until+=ms/1000
- if(b)for(const key of ['next','until','nextAt','end','start'])if(Number.isFinite(b[key])&&b[key]>0)b[key]+=ms/1000
+ if(!popup.isConnected)return
  if(skip||n===2){st.guide=false;DB.taught=true;P().learned=true}
- st.paused=false;Game.ignoreUntil=performance.now()/1000+.25
- popup.close();popup.remove();saveDB()
+ popup.close();popup.remove();resumeRun()
  }
  popup.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>resume(i===1))
  popup.oncancel=e=>{e.preventDefault();resume(true)}
- popup.showModal()
+ try{popup.showModal()}catch(e){resume(false)}
 }
 
 SCREENS.play = {
   render(el) {
     const p = P(), st = p && p.stage; if (!st || st.state !== 'play') return enterSalon();
-    st.paused=false;el.id = 'play';
+    el.id = 'play';
     if (Game.stageId !== st.id) Game.reset(st);
+    resumeFix(st);
     el.innerHTML = `<div class="hud"><span id="hS">${t('hud_score')}</span><b id="vS">0</b><span id="hP">${t('hud_pat')}</span><b id="vP">100%</b><b id="patRate">🪙×2</b><div class="meter" data-tier="2"><i id="bP"></i><span class="bands"><b>×1</b><b>×1.5</b><b>×2</b></span></div><button id="prefs" aria-label="${t('settings')}">⚙</button></div>
       <div class="subline"><div class="clawdots" id="dots"></div><span id="lvl"></span><button id="vD"></button></div>
       <div id="gcWrap"><canvas id="gc" width="${LW * 2}" height="${LH * 2}"></canvas></div>
@@ -4107,13 +4213,13 @@ SCREENS.play = {
       cv.width=Math.round(cw*ratio);cv.height=Math.round(ch*ratio);PLAYS=cv.width/LW
     }
     const ro=new ResizeObserver(fit);ro.observe($('#gcWrap',el));this._observer=ro
-    $('#prefs',el).onclick=()=>el.classList.toggle('open-settings')
+    $('#prefs',el).onclick=()=>openPause()
     $('#vD',el).onclick=()=>el.classList.toggle('tools-open')
-    const persist=()=>{if(el.isConnected&&st.state==='play'&&P()?.stage===st)saveDB()}
+    const persist=()=>{const s=stg();if(el.isConnected&&s&&s.state==='play'&&!s.settled){if(document.hidden&&!Game.ending&&!s.paused)openPause();saveDB()}}   // 다른 앱으로 가면 일시정지 창을 띄우고 저장
     this._persist=persist;window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',persist)
     fit(); const syncPad=touchControls(cv,fit);syncPad(); window.addEventListener('resize', fit); this._fit = fit;
     const toLocal = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * LW / r.width, y: (e.clientY - r.top) * LH / r.height }; };   // 마우스·터치 동일 판정
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); if(!e.isPrimary)return;if(e.pointerType!=='mouse'){Game.touchAim=true;if(Game.phase==='zoom')return} try { cv.setPointerCapture(e.pointerId); } catch (_) { } Snd.ensure(); onDown(toLocal(e)); });
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); if(!e.isPrimary)return;const touch=e.pointerType!=='mouse';if(touch)Game.touchAim=true; try { cv.setPointerCapture(e.pointerId); } catch (_) { } Snd.ensure(); onDown(toLocal(e),touch); });
     cv.addEventListener('pointermove', e => { if(!e.isPrimary||Game.phase==='zoom'&&(e.pointerType!=='mouse'||(!e.movementX&&!e.movementY)))return;onMove(toLocal(e)); });
     cv.addEventListener('pointerup', e => { if(e.isPrimary)onUp(toLocal(e)); });
     cv.addEventListener('pointercancel', () => { if (Game.hold) { Game.hold = null; toast(t('cancelHold')); } });
@@ -4128,15 +4234,18 @@ SCREENS.play = {
         return `<button class="tb t${T.tier} ${id === p.equipped ? 'on' : ''}" data-tb="${id}" title="${esc(tsub('tools_', id))}" ${br ? 'disabled' : ''}><canvas width="84" height="84"></canvas><i class="nopx">${esc(t('toolShort_' + id))}</i><u style="width:${m === null ? 100 : Math.round(tl.dur / m * 100)}%"></u>${k < 9 ? `<b class="nopx">${k + 1}</b>` : ''}</button>`; }).join('');
       $$('.tb', tbar).forEach(b => { const cv = $('canvas', b), g = cv.getContext('2d'); drawToolIcon(g, b.dataset.tb);
         b.onclick = () => {switchTool(b.dataset.tb);el.classList.remove('tools-open')}; });
+      const fx = document.createElement('button'); fx.className = 'tbFix'; fx.textContent = '🔧 ' + t('repair'); fx.onclick = () => { el.classList.remove('tools-open'); repairPick(() => { drawTools(); syncSkill(); }); }; tbar.append(fx);
     };
     const switchTool = id => { const p = P(); if (!p.tools[id] || id === p.equipped || Game.ending) return; if (equipTool(p, id)) { Snd.play('pop'); drawTools(); syncSkill(); Game.msg = { txt: '🔄 ' + tsub('tools_', id), until: performance.now() / 1000 + 1 }; } };
     drawTools(); this._drawTools = drawTools;
-    const keyTool = e => { if (!el.isConnected) return document.removeEventListener('keydown', keyTool); if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||st.paused||!$('#modal').hidden)return
+    const keyTool = e => { if (!el.isConnected) return document.removeEventListener('keydown', keyTool); if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||stg()?.paused||!$('#modal').hidden)return
+    if(e.key==='Escape'||e.key==='p'||e.key==='P'){openPause();return}
+    const st=stg();if(!st)return
     const slotIndex=PACK.keys.slice(0,PACK.size).indexOf(e.code?.startsWith('Key')?e.code.slice(3).toLowerCase():e.key.toLowerCase())
     if(slotIndex>=0){useItem(st.slots?.[slotIndex]);return}
     const n = +e.key; if (n >= 1 && n <= 9) { const own = CONFIG.toolOrder.filter(id => P().tools[id].own); if (own[n - 1]) switchTool(own[n - 1]); } };
     document.addEventListener('keydown', keyTool);
-    $('#pOther', el).onclick = () => { const st = stg(); if (!st || Game.ending) return; st.sel = null; saveDB(); Game.phase = 'paw'; };
+    $('#pOther', el).onclick = () => { const st = stg(); if (!st || Game.ending || st.paused || (Game.phase === 'zoom' && Game.zoomT < 1)) return; Game.backAt = 0; Game.hold = null; st.sel = null; saveDB(); Game.phase = 'paw'; };
     $('#pPass', el).onclick = () => { if (Game.ending) return; confirmBox(t('passConfirm'), () => endStage('skip')); };
     $('#pHome', el).onclick = () => show('salon');
     this.relabel = () => { $('#hS').textContent = t('hud_score'); $('#prefs').setAttribute('aria-label',t('settings')); $('#hP').textContent = t('hud_pat'); $('#pOther').textContent = t('otherClaw'); $('#pPass').textContent = t('pass'); $('#pHome').textContent = t('home'); renderItems(); };
@@ -4147,7 +4256,11 @@ SCREENS.play = {
       const nowS = performance.now() / 1000, dt = Math.min(0.05, nowS - last); last = nowS;
       const p = P(), st = p && p.stage;
       if (!st) return;
-      if(st.paused)return; if (!Game.ending && st.state === 'play' && !(Game.J && nowS < Game.J.stop)) tick(p, st, nowS, dt);
+      if(st.paused)return;
+      if (Game.backAt && nowS >= Game.backAt) { Game.backAt = 0; if (Game.phase === 'zoom' && st.sel == null && !Game.ending) Game.phase = 'paw'; }
+      if (!Game.backAt && !Game.ending && Game.phase === 'zoom' && (st.sel == null || !st.claws[st.sel] || st.claws[st.sel].done)) { st.sel = null; Game.phase = 'paw'; }   // 어긋난 상태는 스스로 발바닥으로 복구
+      if (!Game.ending && st.state === 'play' && nowS - (Game.savedT || 0) > 3) { Game.savedT = nowS; saveDB(); }   // 3초마다 저장: 새로고침해도 이어서
+      if (!Game.ending && st.state === 'play' && !(Game.J && nowS < Game.J.stop)) tick(p, st, nowS, dt);
       syncPad();cv.style.cursor = Game.phase === 'zoom' && !Game.ending ? 'none' : 'pointer';
       c.save();drawPlay(c,p,st,nowS);c.restore();
       if(st.guide && !Game.ending){
@@ -4158,7 +4271,7 @@ SCREENS.play = {
       updateHud(p, st);
     });
   },
-  leave() { this._observer?.disconnect(); this._persist?.();window.removeEventListener('pagehide',this._persist);document.removeEventListener('visibilitychange',this._persist); if (this._fit) window.removeEventListener('resize', this._fit); }
+  leave() { this._observer?.disconnect(); { const s = stg(); if (s && s.state === 'play' && !s.settled) { if (!Game.pausePerf) Game.pausePerf = performance.now(); if (!s.pausedAt) s.pausedAt = Clock.now(); Game.hold = null; } } this._persist?.();window.removeEventListener('pagehide',this._persist);document.removeEventListener('visibilitychange',this._persist); if (this._fit) window.removeEventListener('resize', this._fit); }
 };
 // V8 | Equipment, shop and retry
 const range9=[[8,14],[14,22],[55,75],[130,160],[160,190],[190,220],[220,250]]   // V9.5: 에픽 이상 크게 완화(일반·에픽 클리퍼로도 할 만하게)
@@ -4188,9 +4301,9 @@ function forge9(el,p){
  <div class="row"><canvas width="84" height="84"></canvas><div><b>${t('power')}　${value(p)} → ${value(next)}</b><br>${t("steady")} ${+(steady9(p,id)*100).toFixed(1)}% → ${+(steady9(next,id)*100).toFixed(1)}%<br><progress max="10" value="${tl.up}"></progress> +${tl.up}/10<br>🔩 ${p.frags} / ${can?need:'MAX'}</div></div>
  <div class="small">${tr('발톱 1개 예상 횟수 · 정확도에 따라 달라요','Cuts per claw by accuracy','精度別の回数')}</div>
  ${[2,3].map(r=>'<div>'+gradeName(r)+' ('+CONFIG.hardness[r]+')　'+preview9(p,id,r,CONFIG.hardness[r])+' → '+preview9(next,id,r,CONFIG.hardness[r])+'</div>').join('')}
- <div style="font-weight:800;color:#aa3654">${can?tr('하락','Drop','低下')+' '+(100-forgeOdds[tl.up]-risk9(id,tl.up))+'% · '+tr('파괴','Destroy','破壊')+' '+risk9(id,tl.up)+'%':''}</div>
+ <div style="font-weight:800;color:#aa3654">${can?tr('실패 시 −1강','Fail: −1 level','失敗で−1')+' '+(100-forgeOdds[tl.up])+'% · '+tr('파괴 없음','Never destroyed','破壊なし'):''}</div>
  <b>×${forgeScale[tl.up]/100} ${can?' → ×'+forgeScale[need]/100+' · '+tr('성공률 ','Success ','成功率 ')+forgeOdds[tl.up]+'%':'MAX'}</b><small>${tr('전설 이상 +10 · 내구도 50% 초과 시 레전더리 발톱을 완벽 1회 / 기본 2회에 절단','Legendary+ at +10 above 50% durability vs Legendary · Perfect 1 / Base 2','伝説以上+10・耐久50%超で伝説の爪を完璧1回 / 通常2回')}</small><button id="plus9" class="btn pink" ${!can||p.frags<need||toolBroken(p,id)?'disabled':''}>${can?tr('강화 시도','Forge','強化する')+' · 🔩 '+need:t('maxUpg')}</button>
- <button id="trade9" class="btn sm" ${p.coins<200?'disabled':''}>🪙 200 → 🔩 1</button><div class="small">${tr('실패 시 −1강 · 에픽과 전설은 +6 도전부터 파괴 가능','Failure −1 · Epic & Legendary may break from +6','失敗で−1 · エピックと伝説は+6挑戦から破壊あり')}</div>`
+ <button id="trade9" class="btn sm" ${p.coins<200?'disabled':''}>🪙 200 → 🔩 1</button><div class="small">${tr('실패하면 강화 단계만 −1 · 장비는 절대 파괴되지 않아요','Failure only lowers the level by 1 · tools are never destroyed','失敗すると強化値が−1になるだけ · 装備は壊れません')}</div>`
  drawToolIcon(box.querySelector('canvas').getContext('2d'),id)
  const re=()=>show('workshop',{tool:id})
  $('#forgeSelect',box).onchange=e=>show('workshop',{tool:e.target.value})
@@ -4198,7 +4311,7 @@ function forge9(el,p){
  $('#plus9',box).onclick=()=>{hammer9(p,id)}
 }
 
-const PACK={size:3, keys:'qwer', prices:{snack:100,chicken:150,magnifier:250,yarn:300,hourglass:200,treat:3000}}
+const PACK={size:3, keys:'qwer', prices:{snack:40,chicken:60,magnifier:90,yarn:80,hourglass:30,treat:3000}}   // V9.10 소모품 가격 인하
 const ids=Object.keys(PACK.prices).filter(id=>id!=='treat')
 const icons={snack:['🐟','#aff0ce'],chicken:['❄️','#b9e4ff'],magnifier:['🔍','#ffe49c'],yarn:['🛡️','#deccff'],hourglass:['⏳','#ffc4ae'],treat:['🌟','#ffe9a0']}
 const tr=(...a)=>thumbText(...a)
@@ -4211,12 +4324,12 @@ function kit(p){
 }
 const itemName=id=>id==='treat'?tr('전설의 츄르','Legend treat','伝説のおやつ'):tsub('items_',id)
 function effect(id){
- return ({snack:tr('회복 +30','Heal +30','回復 +30'),chicken:tr('3초 진정','Calm 3s','3秒静止'),yarn:tr('방해 방어','Block ×1','防御1回'),magnifier:tr('안전선','Guide','ガイド'),hourglass:tr('회복 +18','Heal +18','回復 +18'),treat:tr('전설 이상 1회 재도전','Legend+ retry','伝説以上の再挑戦')})[id]
+ return ({snack:tr('인내심 +30','Patience +30','がまん +30'),chicken:tr('3초 진정','Calm 3s','3秒静止'),yarn:tr('다음 방해 1회 방어','Blocks next disturbance','次のじゃま1回防御'),magnifier:tr('안전선','Guide','ガイド'),hourglass:tr('인내심 +18','Patience +18','がまん +18'),treat:tr('전설 이상 1회 재도전','Legend+ retry','伝説以上の再挑戦')})[id]
 }
 function badge(id){return '<span class="orb" style="--tone:'+icons[id][1]+'">'+icons[id][0]+'</span>'}
 function slot(id,i,live=false){
  const p=P(),n=p.items[id]||0,empty=tr('빈칸','Empty','空き')
- return `<button type="button" class="pocket" data-i="${i}" ${live&&(!n||p.stage.itemsUsed>=CONFIG.items.perStage)?'disabled':''} title="${id?itemName(id)+' · '+effect(id):empty}">
+ return `<button type="button" class="pocket" data-i="${i}" ${live&&(!n||p.stage.itemsUsed>=CONFIG.items.perStage)?'disabled':''} title="${id?itemName(id)+' · '+tsub('itemDesc',id)+' · ×'+n:empty}">
  <small>${live?PACK.keys[i].toUpperCase():i+1}</small>${id?badge(id)+'<em>×'+n+'</em>':'<span class="orb">＋</span>'}
  <strong>${id?effect(id):empty}</strong>${live?'':'<span>'+(id?itemName(id):tr('선택','Pick','選択'))+'</span>'}</button>`
 }
@@ -4224,7 +4337,7 @@ function mountKit(el){
  const p=P(),list=kit(p)
  el.innerHTML=`<div class="packHead"><b>${tr('아이템 최대 '+PACK.size+'종','Up to '+PACK.size+' items','最大'+PACK.size+'種類')}</b><strong>${tr('장착','Equipped','装備')} ${list.filter(Boolean).length}/${PACK.size}</strong></div>
  <div class="belt">${list.map((id,i)=>slot(id,i)).join('')}</div>
- <div class="packNote">${tr('칸을 눌러 교체 · 한 판에 총 2회 사용','Tap to change · 2 uses per round','タップで変更 · 合計2回まで')}</div>
+ <div class="packNote">${tr('칸을 눌러 교체 · 한 판에 총 2회 사용','Tap to change · 2 uses per round','タップで変更 · 合計2回まで')}</div><div class="packNote small">${list.filter(Boolean).map(id=>itemName(id)+': '+tsub('itemDesc',id)).join(' · ')}</div>
  <button class="btn sm" id="stock">🛒 ${tr('소모품 상점','Shop','ショップ')} · 🪙 ${p.coins}</button>`
  el.querySelectorAll('.pocket').forEach(b=>b.onclick=()=>chooseSlot(+b.dataset.i,el))
  el.querySelector('#stock').onclick=()=>shop(()=>mountKit(el))
@@ -4257,7 +4370,7 @@ function shop(done){
 function renderItems(){
  const p=P(),st=p.stage,box=$('#items');if(!box||!st)return
  const slots=st.slots||(st.slots=kit(p).slice())
- $('#uses').textContent=tr('사용 가능 ','Uses ','残り ')+(CONFIG.items.perStage-st.itemsUsed)+'/2'
+ $('#uses').textContent=t('itemLeft',{n:CONFIG.items.perStage-st.itemsUsed,m:CONFIG.items.perStage})
  box.innerHTML=slots.map((id,i)=>slot(id,i,true)).join('')
  box.querySelectorAll('button').forEach((b,i)=>b.onclick=e=>{e.stopPropagation();useItem(slots[i])})
 }
@@ -4271,7 +4384,7 @@ function retryOffer(el,p,st){
  if(!p.items.treat||p.stage!==st||st.retried||!st.settled)return
  p.items.treat--
  const next=createStage(p,{rarity:st.rarity,arch:st.ap.arch})
- next.claws.forEach((c,i)=>{c.hard=c.rem=st.claws[i].hard});Object.assign(next,{catId:st.catId,ap:st.ap,pers:st.pers,level:st.level,retried:true,slots:st.slots.slice(),guide:false})
+ next.claws.forEach((c,i)=>{c.hard=c.rem=st.claws[i].hard});Object.assign(next,{catId:st.catId,ap:st.ap,pers:st.pers,level:st.level,diff:st.diff,retried:true,slots:st.slots.slice(),guide:false})
  startStage(p,next);show('play')
  })
 }
@@ -4351,7 +4464,7 @@ function tick(p, st, nowS, dt) {
   if (Game.boss && !zz) bossTick(p, st, nowS);
   if (Game.hold) { const k = (nowS - Game.hold.t0) / (CONFIG.holdMs / 1000); Game.hold.k = Math.min(1, k); if (k >= 1 && !Game.hold.ready) { Game.hold.ready = true; Snd.play('pop'); } }
 }
-function onDown(pt) { if(evading())return;
+function onDown(pt, touch) { if(evading())return;
   const p = P(), st = p && p.stage; if (!st || st.state !== 'play' || Game.ending) return;
   const nowS = performance.now() / 1000;
   if (Game.phase === 'paw') {
@@ -4360,14 +4473,16 @@ function onDown(pt) { if(evading())return;
     if (i >= 0) { Game.hold = { i, t0: nowS, k: 0, ready: false }; Snd.play('hold'); }
     return;
   }
-  if (Game.phase === 'zoom') { if (nowS < Game.ignoreUntil) return; Game.touchAim=false;const bx = bossMirror(pt.x); Game.bladeX = bx; Game.bladeY = clamp(pt.y, 30, LH - 30); doCut(p, st, bx, nowS); }
+  if (Game.phase === 'zoom') { if (nowS < Game.ignoreUntil || Game.zoomT < 1 || st.sel == null) return; Game.touchAim=false;const bx = bossMirror(pt.x); Game.bladeX = bx; Game.bladeY = clamp(pt.y, 30, LH - 30);
+    if (touch) { const cl = st.claws[st.sel]; if (cl) { const yC = CLAW.y + Game.lastOy + clawCenterY(clamp((bx - Game.lastOx - CLAW.x0) / CLAW.L, 0, 1), cl.bend); if (Math.abs(Game.bladeY - yC) <= CONFIG.aim.tol * 2.5) Game.bladeY = yC; } }   // 손가락은 위아래를 넉넉히 맞춰 준다
+    doCut(p, st, bx, nowS); }
 }
 function onMove(pt) { if(evading())return;
   if (Game.phase === 'zoom') { Game.touchAim=false;Game.bladeX = clamp(bossMirror(pt.x), 0, LW); Game.bladeY = clamp(pt.y, 30, LH - 30); }
   if (Game.hold) { const toes = pawToes(LW / 2, PAW_CY(), pawSize()); const tp = toes[Game.hold.i]; if (Math.hypot(pt.x - tp.x, pt.y - tp.y) > Math.max(35,tp.r * 1.85)) { Game.hold = null; toast(t('cancelHold')); } }
 }
 function onUp() {
-  const H = Game.hold; if (!H||Game.ending) return; Game.hold = null;
+  const H = Game.hold; if (!H||Game.ending||Game.phase!=='paw') return; Game.hold = null; Game.backAt = 0;
   if (!H.ready && performance.now() / 1000 - H.t0 < CONFIG.holdMs / 1000) { toast(t('cancelHold')); return; }
   const p = P(), st = p.stage; st.sel = H.i;
   const RD = st.riddle; if (RD && !RD.fail && !RD.done.includes(H.i)) {
@@ -4383,7 +4498,7 @@ function scoreAt(cl, localX) {
   const xq = CLAW.x0 + cl.quick * CLAW.L, tip = CLAW.x0 + CLAW.L;
   return clamp(1 + Math.round(9 * (tip - localX) / (tip - xq)), 1, 10);
 }
-function multFor(score, st) { let m = 1; for (const [s, k] of CONFIG.scoreMult) if (score >= s) { m = k; break; } if (score >= 6 && st.repSnap && st.repSnap.perk === 'precise') m *= perkV('precise', st.repSnap.cafe); return m; }
+function multFor(score, st) { let m = 1; for (const [s, k] of CONFIG.scoreMult) if (score >= s) { m = k; break; } if (score >= 6 && st.repSnap && st.repSnap.perk === 'precise') m *= perkV('precise', st.repSnap.mul ?? st.repSnap.cafe); return m; }
 /* ---------- 타격감: 히트스톱 · 화면 흔들림 · 플래시 · 발톱 파편 · 베기 선 · 점수 팝업 ---------- */
 // 고양이에 맞는 타격 속성: 전설은 고양이마다 고유, 나머지는 털·오라 특수효과를 따른다
 const ELEM_BY_ARCH = { taewo: 'fire', frostwyrm: 'ice', stormgriff: 'thunder', venomchimera: 'poison', angelcat: 'holy', devilcat: 'shadow', pharaoh: 'sand', blackmane: 'wind', abyssmer: 'bubble' };
@@ -4739,7 +4854,7 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
   }
   // 4) 유효 절단 — 절단 전 장비 상태로 판정한 뒤 마모 적용
   const score = scoreAt(cl, pLeft);
-  const perkP = st.repSnap && st.repSnap.perk === 'power' ? perkV('power', st.repSnap.cafe) : 0;
+  const perkP = st.repSnap && st.repSnap.perk === 'power' ? perkV('power', st.repSnap.mul ?? st.repSnap.cafe) : 0;
   let power=cut9(effPower(p,toolId,perkP),CONFIG.tools[toolId].tier,st.rarity,cl.hard,toolType(toolId),multFor(score,st),master9(p,toolId))
   if(auto&&st.rarity<3)power=Math.max(power,cl.rem)
   if (cl.spot != null && Math.abs(score - cl.spot) >= CONFIG.spotReset && cl.rem < cl.hard) { cl.rem = cl.hard; cl.cracks = []; }   // 다른 자리로 옮기면 그 자리 발톱을 처음부터 자른다(끝에서 깎아 두고 안쪽에서 한 번에 퍼펙트 방지)
@@ -4763,7 +4878,7 @@ function doCut(p, st, bx, nowS) { if(evading())return;if(st.patience<=0)return e
     st.sel = null; saveDB();
     if (broke) toast(t('toolBrokeMsg', { t: tsub('tools_', toolId) }));
     if (st.claws.every(x => x.done)) return endStage('success');
-    setTimeout(() => { if (Game.stageId === st.id && !Game.ending) Game.phase = 'paw'; }, 650);
+    Game.backAt = nowS + 0.65;   // V9.10: setTimeout 대신 프레임에서 처리(일시정지·홈 이동·다음 발톱과 섞이지 않게)
   } else {
     cl.cracks = (cl.cracks || []).concat([s]).slice(-6); Snd.play('crack'); juice('crack', bx, CLAW.y + Game.lastOy, nowS); Game.msg = { txt: basicDeep ? thumbText('기본 발톱깎이로는 안쪽이 잘 안 잘려요','The basic clipper struggles this deep','基本の爪切りでは奥はなかなか切れない') : t('crack'), until: nowS + (basicDeep ? 1.1 : 0.6) }; Game.fx.push({ kind: 'spark', x: bx, y: CLAW.y + Game.lastOy, t0: nowS });
     saveDB(); if (broke) toast(t('toolBrokeMsg', { t: tsub('tools_', toolId) }));
@@ -4830,7 +4945,7 @@ function drawPlay(c, p, st, nowS) {
     c.fillStyle = OUT; c.fillText(H ? (H.ready ? t('released') : t('holdMore')) : t('pickToe'), LW / 2, LH - 22);
     if (showGuide) { c.font = 'bold 12px sans-serif'; c.fillStyle = '#e8505b'; c.fillText(t('rule5'), LW / 2, LH - 6); }
   } else {
-    Game.zoomT = Math.min(1, (Game.zoomT || 0) + 0.06);
+    Game.zoomT = Number.isFinite(Game.zoomT0) ? clamp((nowS - Game.zoomT0) / 0.3, 0, 1) : 1;   // V9.10: 프레임 수가 아니라 시간(0.3초)으로 전환 → 느린 기기에서도 멈춘 듯 늘어지지 않음
     const cl = st.claws[st.sel] || st.claws.find(x => x.cutAt !== null) || st.claws[0];
     const ox = Math.min(Game.beh.ox,LW-CLAW.x0-CLAW.L-14), oy = Game.beh.oy; Game.lastOx = ox; Game.lastOy = oy;   // 이번 프레임에 그린 이동량 기록
     const zs = 0.6 + 0.4 * Game.zoomT;
@@ -4864,7 +4979,7 @@ function drawPlay(c, p, st, nowS) {
       c.fillStyle = al ? lineCol : 'rgba(91,58,41,.25)'; c.fillRect(bx - bt / 2, yB - 19, bt, 38);
       if (guide) { c.fillStyle = danger ? '#e8505b' : OUT; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.fillText(!al?'—':danger ? t('danger') : t('expScore', { s: scoreAt(cl, localL) }), clamp(bx,52,LW-52), yB - 66); if (cl.mag && st.level > 1) { c.font = '11px sans-serif'; c.fillText('🔍 ' + t('magnifierOn'), LW / 2, 18); } }
       c.fillStyle = OUT; c.font = 'bold 14px sans-serif'; c.textAlign = 'left'; c.fillText(`${t('leftCount')} ${Math.max(0, Math.ceil(cl.rem))}/${cl.hard}`, 10, LH - 10);
-      c.font='bold 16px sans-serif';c.textAlign = 'center'; c.fillText(thumbText('상하좌우로 조준 · 떼고 다시 톡!','Drag in any direction to aim · Tap anywhere to snip','上下左右に動かし、タップで切る'), LW / 2, LH - 32, LW-20);
+      c.font='bold 16px sans-serif';c.textAlign = 'center'; c.fillText(thumbText('분홍 오른쪽 흰 발톱을 클릭·터치해 톡!','Click or tap the white claw right of the pink','ピンクの右の白いツメをタップでパチン'), LW / 2, LH - 32, LW-20);
     }
     // 반응하는 고양이 얼굴
     const mood = Game.beh.mode === 'pull' || Game.beh.mode === 'warn' ? 'sad' : st.calmUntil > Clock.now() ? 'purr' : 'normal';
@@ -4948,7 +5063,7 @@ SCREENS.result = {
     }
     const msg = { hurt: t('hurtMsg'), timeout: t('timeoutMsg'), patience: t('patienceMsg'), skip: t('skipMsg') }[res.outcome];
     el.innerHTML = `<h2>${res.outcome === 'hurt' ? '💔' : '🍃'} ${esc(msg)}</h2>${catCanvas(200, 170)}
-      <div class="card" style="width:100%">${res.outcome === 'hurt' ? `<p>${t('resNothingHurt')}</p><p><b>${t('resHurtScore', { s: res.score < 0 ? '−' + Math.abs(res.score) : res.score })}</b></p>` : `<p>${t('resNothing')}</p>`}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
+      <div class="card" style="width:100%">${res.coins > 0 ? `<p><b>🪙 +${res.coins}</b> ${t('resConsole')}</p>` : ''}${res.outcome === 'hurt' ? `${res.coins > 0 ? '' : `<p>${t('resNothingHurt')}</p>`}<p><b>${t('resHurtScore', { s: res.score < 0 ? '−' + Math.abs(res.score) : res.score })}</b></p>` : res.coins > 0 ? '' : `<p>${t('resNothing')}</p>`}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
       <button class="btn big" id="rsOk">${t('toSalon')}</button>`;
     mountCat($('canvas', el), st.ap, { mood: 'sad', flip: res.outcome !== 'hurt', pose: 'sit' });
     retryOffer(el,p,st);cafeRetryNote(el, st);$('#rsOk', el).onclick = () => { clearStage(P()); show('salon'); };
@@ -5013,18 +5128,19 @@ SCREENS.cats = {
         <div class="small">⭐ ${t('perk')}: ${perkText(c)}</div>
         ${s.status === 'ok' || s.status === 'warn' ? listCareHTML(c) : ''}
         ${alive.length > 1 ? `<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm ${roomPicks(p).includes(c.id) ? 'mint' : ''}" data-pick="${esc(c.id)}">🏠 ${roomPicks(p).includes(c.id) ? t('roomPicked') : t('roomPick')}</button><button class="btn sm" data-rep="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>👑 ${p.rep === c.id ? t('isRep') : t('setRep')}</button></div>` : ''}
-        ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card">${t('noCats')}</div>`}</div>`
+        ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card emptyCard"><p>🐾 ${t('noCats')}</p><div class="row c"><button class="btn pink" id="ctMeet">${t('meetToday')}</button></div></div>`}</div>`
       : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
     $('#cBack', el).onclick = () => show(args && args.from === 'room' ? 'room' : 'salon');
     const fr = args && args.from; $('#tbL', el).onclick = () => show('cats', { tab: 'list', from: fr }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem', from: fr }); $('#tbF', el).onclick = () => show('cats', { tab: 'cafe', from: fr });
     if (tab === 'cafe') {
       $$('.cafeCard', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.cafe); if (!c) return; if (c.left) { mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); } else { const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status) }); r.onclick = () => show('catDetail', { id: c.id }); } });
     } else if (tab === 'list') {
+      if ($('#ctMeet', el)) $('#ctMeet', el).onclick = meetToday;
       $('#soA', el).onclick = () => { catSort = 'aff'; show('cats', { from: fr }); }; $('#soR', el).onclick = () => { catSort = 'recent'; show('cats', { from: fr }); };
       $$('[data-pick]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const r = toggleRoomPick(p, b.dataset.pick); if (r === 'full') { toast(t('roomFull', { n: ROOM_PICK })); return; } saveDB(); Snd.play('pop'); rerenderCatsKeep({ tab: 'list', from: fr }, true); });
       $$('[data-care]', el).forEach(b => b.onclick = e => { e.stopPropagation(); listCare(p, b.dataset.care); });   // 목록에서 바로 돌보기
       $$('[data-rep]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.rep); if (!c || c.left || p.rep === c.id) return; p.rep = c.id; saveDB(); Snd.play('pop'); toast(t('repSet')); show('cats', { tab: 'list', from: fr }); });
-      $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); r.onclick = () => show('catDetail', { id: c.id }); });
+      $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); const cz = $('canvas', r); cz.style.cursor = 'zoom-in'; cz.title = tr('크게 보며 돌보기', 'Care up close', '大きく見てお世話'); cz.onclick = e => { e.stopPropagation(); openCatZoom(c.id, () => rerenderCatsKeep({ tab: 'list', from: fr }, true)); }; r.onclick = () => show('catDetail', { id: c.id }); });
     } else {
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.mem); mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); });
       $$('.memDel', el).forEach(b => b.onclick = e => {   // 추억 카드 삭제: 확인 창에서 [삭제]를 눌러야만 지운다
@@ -5203,6 +5319,100 @@ function listCare(p, key) {   // 목록에서 돌봄 버튼을 눌렀을 때: �
   saveDB(); Snd.play(i === 1 ? 'meow' : 'pop'); toast(CARE_EMO[i] + ' ' + careName(i) + ' · ' + nameL(c));
   rerenderCatsKeep(CUR.args, true);
 }
+/* V9.10 고양이 확대 화면: 방·내가 모시는 고양이 어디서 열어도 같은 화면, 같은 돌봄 데이터(care9·tend9·interact) */
+function drawCareProp(c, kind, x, y, s, k) {
+  c.save(); c.lineWidth = Math.max(1.5, 1.6 * s); c.strokeStyle = OUT; c.lineJoin = 'round';
+  if (kind === 'bowl') {   // 밥그릇 + 사료
+    c.fillStyle = '#8fc9f0'; c.beginPath(); c.moveTo(x - 16 * s, y - 8 * s); c.lineTo(x + 16 * s, y - 8 * s); c.lineTo(x + 12 * s, y); c.lineTo(x - 12 * s, y); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#c98a52'; const n = Math.max(0, 7 - Math.floor(k * 2.4)); for (let i = 0; i < n; i++) { c.beginPath(); c.arc(x - 10 * s + (i % 4) * 6.5 * s, y - 9 * s - Math.floor(i / 4) * 2.5 * s, 2.3 * s, 0, 7); c.fill(); }
+    c.fillStyle = '#ffffff'; c.fillRect(x - 6 * s, y - 5 * s, 3 * s, 2 * s);
+  } else if (kind === 'wand') {   // 깃털 낚싯대
+    c.strokeStyle = '#a77a52'; c.beginPath(); c.moveTo(x + 60 * s, y - 70 * s); c.quadraticCurveTo(x + 30 * s, y - 40 * s, x, y); c.stroke();
+    for (let i = 0; i < 3; i++) { c.fillStyle = ['#ff8fb7', '#ffd35a', '#8fd0ff'][i]; c.strokeStyle = OUT; c.beginPath(); c.ellipse(x + (i - 1) * 3 * s, y + 6 * s, 3 * s, 8 * s, (i - 1) * 0.5 + Math.sin(k * 12) * 0.3, 0, 7); c.fill(); c.stroke(); }
+  } else if (kind === 'brush') {   // 빗
+    c.save(); c.translate(x, y); c.rotate(-0.25); c.fillStyle = '#f0b6c8'; c.beginPath(); c.roundRect(-14 * s, -6 * s, 28 * s, 9 * s, 3 * s); c.fill(); c.stroke();
+    c.fillStyle = '#c98a52'; c.beginPath(); c.roundRect(12 * s, -3.5 * s, 18 * s, 5 * s, 2 * s); c.fill(); c.stroke();
+    c.strokeStyle = '#7a5a4a'; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(-12 * s + i * 4 * s, 3 * s); c.lineTo(-12 * s + i * 4 * s, 7 * s); c.stroke(); } c.restore();
+  }
+  c.restore();
+}
+function openCatZoom(id, onClose) {
+  const p = P(), cat = p && p.cats.find(c => c.id === id && !c.left); if (!cat) return;
+  document.querySelectorAll('dialog.catZoom').forEach(d => d.remove());
+  const ttl = [tr('포만감','Fullness','満腹'), tr('기분','Mood','気分'), tr('기력','Energy','元気'), tr('청결','Clean','清潔')];
+  const acts = [tr('밥 주기','Feed','ごはん'), tr('놀아주기','Play','あそぶ'), tr('낮잠','Nap','おひるね'), tr('빗질','Brush','ブラッシング')];
+  const dlg = document.createElement('dialog'); dlg.className = 'catZoom';
+  dlg.innerHTML = `<div class="czHead"><b class="czName"></b><span class="czTag"></span><button class="btn sm czX" aria-label="${t('close')}">✕</button></div>
+    <canvas class="czCv"></canvas><div class="czMsg" role="status"></div><div class="czLv"></div><div class="vitals czVit"></div>
+    <div class="czActs">${acts.map((a, i) => `<button class="btn" data-ca="${i}"><span>${CARE_EMO[i]}</span>${a}</button>`).join('')}</div>
+    <div class="small czHint">🤚 ${tr('고양이를 직접 눌러 쓰다듬어 주세요 (하루 첫 쓰다듬기는 친밀도 +' + CONFIG.aff.pet + ')', 'Tap the cat to pet it (first pet each day: bond +' + CONFIG.aff.pet + ')', '猫をタップしてなでてね（1日最初は親密度+' + CONFIG.aff.pet + '）')}</div>
+    <div class="row c"><button class="btn sm lav czDress">${t('dress')}</button><button class="btn sm czInfo">${tr('상세 정보', 'Details', 'くわしく')}</button><button class="btn sm czClose">${t('close')}</button></div>`;
+  document.body.append(dlg);
+  const cv = $('.czCv', dlg), now = () => nowEff(p);
+  let anim = null, hearts = [], msg = '', msgUntil = 0, closed = false;
+  const say = (s, ms) => { msg = s; msgUntil = performance.now() + (ms || 2600); paintInfo(); };
+  function paintInfo() {
+    if (!dlg.isConnected) return;
+    const a = care9(cat, now()), st = catState(cat, now()), lv = 1 + Math.floor(a.xp / 50), door = st.status === 'door' || st.status === 'left';
+    $('.czName', dlg).textContent = nameT(cat); $('.czTag', dlg).innerHTML = rarTagOf(cat.rarity, isCafeCat(cat)) + (p.rep === cat.id ? ' <span class="tag repTag">👑</span>' : '');
+    $('.czLv', dlg).innerHTML = `<b>Lv.${lv}</b><progress max="50" value="${a.xp % 50}"></progress><small>${a.xp % 50}/50 XP</small><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b>`;
+    $('.czVit', dlg).innerHTML = a.v.map((v, i) => `<div>${ttl[i]} <b>${Math.floor(v)}</b><progress max="100" value="${v}" style="accent-color:${v < 25 ? '#de566e' : ['#efaa49', '#e9759a', '#3cac91', '#7794da'][i]}"></progress></div>`).join('');
+    $$('[data-ca]', dlg).forEach(b => { const i = +b.dataset.ca; b.disabled = door || !!anim || a.v[i] >= 99 || (i === 1 && a.v[2] < 12); });
+    $('.czMsg', dlg).textContent = performance.now() < msgUntil ? msg : door ? t('doorMsg', Object.assign(nameP(nameL(cat)), { h: Math.ceil((st.remain || 0) / HOUR) })) : '';
+  }
+  const close = () => { if (closed) return; closed = true; try { dlg.close(); } catch (e) { } dlg.remove(); if (onClose) onClose(); };
+  $$('[data-ca]', dlg).forEach(b => b.onclick = () => {
+    if (anim) return; const i = +b.dataset.ca, a = care9(cat, now()), xp0 = a.xp, aff0 = catState(cat, now()).aff, v0 = a.v.slice();
+    if (i === 1 && a.v[2] < 12) return say(tr('기력이 없어요. 먼저 낮잠을 재워 주세요', 'Too tired. Let them nap first', '元気がないよ。先にお昼寝させてね'));
+    if (!tend9(p, cat, i, now())) return say(tr('지금은 충분해요', 'That\'s plenty for now', 'もう十分です'));
+    saveDB(); anim = { i, t0: performance.now() / 1000, dur: 3 }; Snd.play(i === 1 ? 'meow' : i === 2 ? 'pop' : 'purr');
+    const a2 = care9(cat, now()), aff1 = catState(cat, now()).aff, dv = a2.v.map((v, k) => Math.round(v - v0[k])).map((d, k) => d ? ttl[k] + ' ' + (d > 0 ? '+' : '') + d : '').filter(Boolean);
+    say(CARE_EMO[i] + ' ' + acts[i] + ' ✓ ' + dv.join(' · ') + (a2.xp > xp0 ? ' · +' + (a2.xp - xp0) + ' XP' : '') + (aff1 > aff0 ? ' · ♥ +' + (aff1 - aff0) : '') + (Math.floor(a2.xp / 50) > Math.floor(xp0 / 50) ? ' ✨ LEVEL UP' : ''), 3400);
+  });
+  cv.onpointerdown = e => {   // 쓰다듬기: 고양이를 누르면 하트와 골골송
+    e.preventDefault(); const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (Math.abs(x - 0.5) > 0.3 || y < 0.15) return;
+    const nt = performance.now() / 1000; for (let i = 0; i < 4; i++) hearts.push({ x: x + (Math.random() - 0.5) * 0.12, y: y - 0.05, t0: nt + i * 0.08 });
+    Snd.play('purr'); if (!anim || anim.i === 4) anim = { i: 4, t0: nt, dur: 1.8 };
+    const aff0 = catState(cat, now()).aff, r2 = interact(p, cat, 'pet');
+    if (r2.ok) { saveDB(); say('💗 ' + tr('골골송~ 친밀도', 'Purr~ bond', 'ゴロゴロ〜 親密度') + ' +' + (catState(cat, now()).aff - aff0)); }
+    else say('💗 ' + tr('골골골…', 'Purr purr…', 'ゴロゴロ…'), 1500);
+  };
+  $('.czX', dlg).onclick = $('.czClose', dlg).onclick = close;
+  $('.czDress', dlg).onclick = () => { onClose = null; close(); show('catDetail', { id: cat.id, mode: 'dress' }); };
+  $('.czInfo', dlg).onclick = () => { onClose = null; close(); show('catDetail', { id: cat.id }); };
+  dlg.oncancel = e => { e.preventDefault(); close(); };
+  let lastInfo = 0;
+  const stop = onFrame(tt => {
+    if (!dlg.isConnected) return stop();
+    const { w, h } = fitMain(cv), c = cv.getContext('2d'), nt = performance.now() / 1000;
+    if (anim && nt - anim.t0 > anim.dur) { anim = null; paintInfo(); }
+    if (nt - lastInfo > 1) { lastInfo = nt; paintInfo(); }   // 수치 실시간 반영
+    c.setTransform(1, 0, 0, 1, 0, 0); pastelBg(c, w, h, tt * 0.3);
+    c.fillStyle = '#f7dbb8'; c.fillRect(0, h * 0.8, w, h * 0.2); c.strokeStyle = OUT; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h * 0.8); c.lineTo(w, h * 0.8); c.stroke();
+    const s = Math.min(w * 0.95 / OW, h * 1.3 / OH), cx = w / 2, fy = h * 0.92, ps = s * 1.25;   // 화면 가운데 크게
+    const st = catState(cat, now()), a = care9(cat, now()), k = anim ? nt - anim.t0 : 0, I = anim ? anim.i : -1;
+    const o = { t: tt, outfit: cat.outfit, mood: moodOf(st.aff, st.status), noShadow: false };
+    if (!anim && a.v.some(v => v < 20)) o.mood = 'sad';
+    let y = fy, after = null;
+    if (I === 0) { o.mood = 'happy'; o.headDip = 10 + Math.abs(Math.sin(k * 6)) * 4; after = () => drawCareProp(c, 'bowl', cx, fy + 2 * ps, ps, k); }   // 밥: 고개 숙여 냠냠
+    else if (I === 1) {   // 놀이: 장난감을 따라 보다가 앞발로 톡
+      const tx = cx + Math.sin(k * 2.6) * 46 * s, ty = fy - 62 * s - Math.abs(Math.cos(k * 4)) * 16 * s;
+      o.lookX = clamp((tx - cx) / (18 * s), -2.5, 2.5); o.wave = Math.sin(k * 5.2) > 0.2; o.mood = 'happy'; y = fy - Math.abs(Math.sin(k * 5.2)) * 7 * s;
+      after = () => drawCareProp(c, 'wand', tx, ty, ps, k);
+    }
+    else if (I === 2) { o.pose = 'sleep'; o.mood = 'sleep'; after = () => { c.save(); c.font = `900 ${Math.round(16 * s / 1.6)}px sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = '#fff'; for (let i = 0; i < 3; i++) { const q = (k * 0.7 + i / 3) % 1; c.globalAlpha = 1 - q; c.strokeText('Z', cx + 40 * s + q * 26 * s, fy - 60 * s - q * 40 * s); c.fillStyle = '#7794da'; c.fillText('Z', cx + 40 * s + q * 26 * s, fy - 60 * s - q * 40 * s); } c.restore(); }; }
+    else if (I === 3) { o.mood = 'happy'; after = () => { const bx = cx + Math.sin(k * 4) * 18 * s, by = fy - 30 * s; drawCareProp(c, 'brush', bx, by, ps, k); if (Math.sin(k * 8) > 0.6) decoStar(c, bx - 14 * s, by - 10 * s, 4 * s, '#fff3a0'); }; }
+    else if (I === 4) { o.mood = 'happy'; o.lookX = 0; }
+    else { o.lookX = Math.sin(tt * 0.5) * 1.2; }   // 가만히 있을 때도 두리번·숨쉬기·꼬리·깜빡임
+    drawCat(c, cat.ap, cx, y, s, o);
+    if (after) after();
+    if (I === 4 || I === 3) { c.save(); c.font = `900 ${Math.round(13 * s / 1.6)}px sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = '#fff'; const tx = tr('골골골~', 'purr~', 'ゴロゴロ〜'); c.globalAlpha = 0.6 + 0.4 * Math.sin(k * 6); c.strokeText(tx, cx - 46 * s, fy - 78 * s); c.fillStyle = '#b0507a'; c.fillText(tx, cx - 46 * s, fy - 78 * s); c.restore(); }
+    hearts = hearts.filter(H => nt - H.t0 < 1.4);
+    hearts.forEach(H => { const q = nt - H.t0; if (q < 0) return; c.save(); c.globalAlpha = Math.min(1, (1.4 - q) * 2); decoHeart(c, H.x * w + Math.sin(q * 8) * 5, H.y * h - q * 50 * s / 1.6, 7 * s / 1.6, '#ff6f93'); c.restore(); });
+  });
+  dlg.showModal(); paintInfo();
+}
 function roomControls(el,p,RC){
  const r=p.room,roster=aliveCats(p)
  const panel=$('#life9',el),style=$('#style9',el)
@@ -5217,15 +5427,16 @@ function roomControls(el,p,RC){
  if(!cat){panel.innerHTML='<div class="card pink">'+t('noCats')+'</div>';return}
  const now=nowEff(p),a=care9(cat,now),st=catState(cat,now),low=a.v.indexOf(Math.min(...a.v))
  const level=1+Math.floor(a.xp/50)
- panel.innerHTML=`<div class="row"><select id="choose9" aria-label="${t('myCats')}">${roster.map(c=>'<option value="'+esc(c.id)+'" '+(cat===c?'selected':'')+'>'+esc(nameT(c))+'</option>').join('')}</select>
- <button class="btn sm lav" id="detail9">${t('dress')}</button><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b></div>
+ panel.innerHTML=`<div class="catPick9" role="listbox" aria-label="${t('myCats')}">${roster.map(c=>'<button class="'+(cat===c?'on':'')+'" data-pk="'+esc(c.id)+'" role="option" aria-selected="'+(cat===c)+'">'+catCanvas(56,50)+'<span>'+(p.rep===c.id?'👑':'')+esc(nameT(c))+'</span></button>').join('')}</div>
+ <div class="row"><button class="btn sm pink" id="zoom9">🔍 ${tr('크게 보며 돌보기','Care up close','大きく見てお世話')}</button><button class="btn sm lav" id="detail9">${t('dress')}</button><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b></div>
  ${st.status==='warn'?'<div class="card small trustCard">⚠ '+t('trustMsg',nameP(nameL(cat)))+'</div>':''}
  <div class="row lifeLine"><b>Lv.${level} · ${level>=6?tr('단짝','Best friend','親友'):level>=3?tr('친구','Friend','友達'):tr('새 식구','New friend','家族')}</b><progress max="50" value="${a.xp%50}"></progress><small>${a.xp%50}/50 XP</small></div>
  <div class="vitals">${a.v.map((v,i)=>`<div>${menus[i]} <b>${Math.floor(v)}</b><progress max="100" value="${v}" style="accent-color:${v<25?'#de566e':['#efaa49','#e9759a','#3cac91','#7794da'][i]}"></progress></div>`).join('')}</div>
  <p class="wish" role="status">${st.status==='door'?t('doorMsg',{...nameP(nameL(cat)),h:Math.ceil(st.remain/HOUR)}):latest|| (a.v[low]<55?emoji[low]+' '+actions[low]+' '+tr('부탁해요!','please!','お願い！'):tr('골골골… 기분이 좋아요!','Purr… Feeling happy!','ゴロゴロ…'))}</p>
  ${st.status==='door'?'<button id="bring9" class="btn pink">'+t('hug')+'</button>':'<div class="actions9">'+actions.map((text,i)=>'<button class="btn" data-care="'+i+'" '+(a.v[i]>=99||i===1&&a.v[2]<12?'disabled':'')+'><span>'+emoji[i]+'</span>'+text+'</button>').join('')+'</div>'}
  <div class="small">${tr('각 돌봄은 하루 첫 1회에 경험치 10 · 친밀도 4','First of each action daily · +10 XP, +4 bond','各お世話は毎日初回 +10 XP・親密度 +4')}</div>`
- $('#choose9',el).onchange=e=>select(e.target.value)
+ $$('[data-pk]',panel).forEach(b=>{const c=roster.find(x=>x.id===b.dataset.pk);if(c){const s2=catState(c,now);mountCat($('canvas',b),c.ap,{outfit:c.outfit,mood:moodOf(s2.aff,s2.status)})}b.onclick=()=>{if(b.dataset.pk===cat.id)return openCatZoom(cat.id,()=>show('room'));select(b.dataset.pk)}})
+ $('#zoom9',el).onclick=()=>openCatZoom(cat.id,()=>show('room'))
  $('#detail9',el).onclick=()=>show('catDetail',{id:cat.id,mode:'dress'})
  if($('#bring9',el))$('#bring9',el).onclick=()=>{interact(p,cat,'hug');saveDB();paint()}
  $$('[data-care]',panel).forEach(b=>b.onclick=()=>{
@@ -5240,7 +5451,7 @@ function roomControls(el,p,RC){
  })
  }
  paint()
- const runner=onFrame(tt=>{if(!el.isConnected)return runner();if(tt-last>30){last=tt;paint()}})
+ const runner=onFrame(tt=>{if(!el.isConnected)return runner();if(tt-last>30&&!document.querySelector('dialog.catZoom')){last=tt;paint()}})
  const switchTab=decor=>{style.hidden=!decor;panel.hidden=decor;$('#lifeTab',el).classList.toggle('mint',!decor);$('#styleTab',el).classList.toggle('mint',decor)}
  $('#lifeTab',el).onclick=()=>switchTab(false);$('#styleTab',el).onclick=()=>switchTab(true)
  switchTab(!!CUR.args.decor)
@@ -5273,34 +5484,37 @@ SCREENS.room = {
       <div class="row"><button id="pull9" class="btn sm gold">🎁 ${t('capsule')}</button><b>${tr('캡슐에서 획득','Capsule only','ガチャ限定')} · ${p.furnOwn.length+p.walls9.length+p.floors9.length}/25</b></div>
       <b>${t('wall')}</b><div class="row">${WALLS.map((w,i)=>'<button class="btn sm '+(i===room.wall?'mint':'')+'" data-w="'+i+'" '+(i===5||p.walls9.includes(i)?'>':'disabled>🔒 ')+tn(w[2])+'</button>').join('')}</div>
       <b>${tr('바닥','Floor','床')}</b><div class="row">${FLOORS.map((w,i)=>'<button class="btn sm '+(i===room.floor?'mint':'')+'" data-fl="'+i+'" '+(!i||p.floors9.includes(i)?'>':'disabled>🔒 ')+tn(w[1])+'</button>').join('')}</div>
-      <b>${t('furniture')}</b><div class="row">${FURNITURE.map(f=>'<button class="btn sm '+(room.furn.some(x=>x.id===f.id)?'mint':'')+'" data-f="'+f.id+'" '+(hasFurn(p,f.id)?'>':'disabled>🔒 ')+tn(f.n)+'</button>').join('')}</div></div>`;
+      <b>${t('furniture')}</b><div class="row">${FURNITURE.map(f=>'<button class="btn sm '+(room.furn.some(x=>x.id===f.id)?'mint':'')+'" data-f="'+f.id+'" '+(hasFurn(p,f.id)?'>'+(room.furn.some(x=>x.id===f.id)?'✓ ':''):'disabled>🔒 ')+tn(f.n)+'</button>').join('')}</div></div>`;
     $$('[data-fl]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.fl;if(i&&!p.floors9.includes(i))return;room.floor=i;saveDB();show('room',{decor:true})})
     $('#rBack', el).onclick = () => show('salon');
     $('#catsTab', el).onclick = () => show('cats', { from: 'room' });   // 방에 둘 고양이·대표 고르기
     $('#rNames', el).onclick = () => { const q = P(); q.roomNames = q.roomNames === false; saveDB(); Snd.play('pop'); const b = $('#rNames', el); b.classList.toggle('mint', q.roomNames); b.textContent = '🏷️ ' + t('roomNames') + (q.roomNames ? ' ON' : ' OFF'); };   // 고양이 이름표 켜기/끄기
     $$('[data-w]', el).forEach(b => b.onclick = () => { if(+b.dataset.w!==5&&!p.walls9.includes(+b.dataset.w))return;p.room.wall = +b.dataset.w; saveDB(); show('room',{decor:true}); });
-    $$('[data-f]', el).forEach(b => b.onclick = () => { if (!hasFurn(p, b.dataset.f)) return; const i = p.room.furn.findIndex(x => x.id === b.dataset.f); if (i >= 0) p.room.furn.splice(i, 1); else p.room.furn.push({ id: b.dataset.f, x: 0.2 + Math.random() * 0.6, y: 0.75 + Math.random() * 0.2 }); saveDB(); show('room',{decor:true}); });
+    $$('[data-f]', el).forEach(b => b.onclick = () => { if (!hasFurn(p, b.dataset.f)) return; const i = p.room.furn.findIndex(x => x.id === b.dataset.f); if (i >= 0) { p.room.furn.splice(i, 1); toast(tr('가구를 회수했어요. 가구는 계속 갖고 있어요', 'Put away. You still own it', 'しまいました。家具は持ったままです')); } else p.room.furn.push({ id: b.dataset.f, x: 0.2 + Math.random() * 0.6, y: 0.75 + Math.random() * 0.2 }); saveDB(); show('room',{decor:true}); });
     const cv = $('#rmCv', el), c = cv.getContext('2d'); let drag = null, lastT = null;
     const rng = makeRng(99), RC = cats.map((cat, i) => ({ cat, x: cats.length > 1 ? 0.12 + i * 0.76 / (cats.length - 1) : 0.5, lane: i % 3, dir: 1, state: 'idle', until: 0.5 + i * 0.8, at: i, f: null, hop: -9 }));
     const pickCat=roomControls(el,p,RC)
     drawFurniture.spin = drawFurniture.spin || {};
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
     cv.style.touchAction = 'none';
-    cv.onpointerdown = e => { const q = pos(e); let best = null, bd = 0.12; p.room.furn.forEach(f => { const d = Math.hypot(f.x - q.x, (f.y - 0.06) - q.y); if (d < bd) { bd = d; best = f; } }); if(!$('#life9',el).hidden){
-      const near=RC.filter(o=>o.pos).sort((a,b)=>Math.hypot(q.x-a.pos.x,q.y-a.pos.y)-Math.hypot(q.x-b.pos.x,q.y-b.pos.y))[0]
-      if(near&&Math.hypot(near.pos.x-q.x,near.pos.y-q.y)<.18)pickCat(near.cat.id)
-      return
-    }if (best) {drag=best;cv.setPointerCapture(e.pointerId)} };
-    cv.onpointermove = e => { if (!drag) return; const q = pos(e); drag.x = clamp(q.x, 0.05, 0.95); drag.y = clamp(q.y + 0.06, 0.55, 0.98); };
-    cv.onpointerup = () => { if (drag) { drag = null; saveDB(); } };
+    let hitLabels = [];
+    cv.onpointerdown = e => { e.preventDefault(); const q = pos(e), r = cv.getBoundingClientRect();
+      if (!$('#life9', el).hidden) {   // 돌봄 탭: 고양이나 이름표를 누르면 확대 화면
+        const lab = hitLabels.find(L => q.x >= L.x0 && q.x <= L.x1 && q.y >= L.y0 && q.y <= L.y1);
+        const near = RC.filter(o => o.pos).sort((a, b) => Math.hypot(q.x - a.pos.x, q.y - a.pos.y) - Math.hypot(q.x - b.pos.x, q.y - b.pos.y))[0];
+        const cat = lab ? lab.cat : near && Math.hypot(near.pos.x - q.x, near.pos.y - q.y) < .2 ? near.cat : null;
+        if (cat) { room.active = cat.id; saveDB(); Snd.play('pop'); openCatZoom(cat.id, () => show('room')); }
+        return;
+      }
+      const best = furnHit(p, q, r.width, r.height);
+      if (best) { drag = { f: best, dx: best.x - q.x, dy: best.y - q.y }; try { cv.setPointerCapture(e.pointerId); } catch (_) { } Snd.play('hold'); } };
+    cv.onpointermove = e => { if (!drag) return; e.preventDefault(); const q = pos(e); drag.f.x = clamp(q.x + drag.dx, ROOM_ZONE.x0, ROOM_ZONE.x1); drag.f.y = clamp(q.y + drag.dy, ROOM_ZONE.y0, ROOM_ZONE.y1); };
+    cv.onpointerup = cv.onpointercancel = () => { if (drag) { drag = null; saveDB(); Snd.play('pop'); } };
     const stop = onFrame(tt => {
-      if (!cv.isConnected) return stop(); const { w, h } = fitMain(cv); const W = WALLS[p.room.wall] || WALLS[0];
-      c.fillStyle = W[0]; c.fillRect(0, 0, w, h * 0.62); c.fillStyle = W[1]; for (let x = 0; x < w; x += 24) c.fillRect(x, 0, 10, h * 0.62);
-      c.fillStyle=FLOORS[room.floor][0];c.fillRect(0,h*.62,w,h)
-      if(room.floor){c.fillStyle='#ffffff42';for(let xx=0;xx<w;xx+=36)for(let yy=0;yy<h*.38;yy+=36)if((xx+yy)%72===0)c.fillRect(xx,h*.62+yy,35,35)}
-       c.strokeStyle = OUT; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h * 0.62); c.lineTo(w, h * 0.62); c.stroke();
-      decoCloud(c, w * 0.7, h * 0.2, w * 0.03); c.strokeStyle = OUT; c.strokeRect(w * 0.08, h * 0.1, w * 0.22, h * 0.25); c.fillStyle = '#d6ecff'; c.fillRect(w * 0.08 + 2, h * 0.1 + 2, w * 0.22 - 4, h * 0.25 - 4);
-      const fs = Math.min(w, h) / 260, sc = fs * 1.2, dt = lastT === null ? 0 : Math.min(0.1, tt - lastT); lastT = tt;
+      if (!cv.isConnected) return stop(); const { w, h } = fitMain(cv);
+      drawRoomBase(c, w, h, p);
+      const fs = Math.min(w, h) / 260, sc = roomFurnScale(w, h), dt = lastT === null ? 0 : Math.min(0.1, tt - lastT); lastT = tt;
+      if (!$('#style9', el).hidden) drawRoomZone(c, w, h, drag && drag.f);   // 방 꾸미기 중: 옮길 수 있는 곳 점선 안내
       const spotOf = f => { const U = FURN_USE[f.id]; return U ? { x: f.x + U.dx * sc / w, y: f.y * h + U.dy * sc, act: U.act } : null; };
       // 고양이 행동: 쉬기 → 걷기/달리기 → 고양이용품으로 가서 놀기(캣휠 달리기, 캣타워 꼭대기, 침대·해먹 낮잠, 장난감 깡충)
       RC.forEach((R2, i) => {
@@ -5347,14 +5561,15 @@ SCREENS.room = {
         }
         items.push({ y: sortY, draw: () => drawCat(c, cat.ap, x, y, cs, o) });
         const top = y - (o.pose === 'sleep' ? 62 : o.pose === 'walk' ? 64 : 80) * cs;
-        labels.push({ x, y: top, cafe: isCafeCat(cat), txt: (cat===focus?'♥ ':'')+nameT(cat) + (o.pose === 'sleep' ? ' 💤' : '') });
+        labels.push({ x, y: top, cat, cafe: isCafeCat(cat), txt: (cat===focus?'♥ ':'')+nameT(cat) + (o.pose === 'sleep' ? ' 💤' : '') });
       });
       items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
       // 이름표: 머리 위에, 글자는 도트화 뒤 또렷하게
       const dprL = Math.min(2, window.devicePixelRatio || 1), fpx = Math.round(15 * dprL), ph = fpx + 8 * dprL;
       c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
       if (P() && P().roomNames === false) labels.length = 0;   // 이름표 끔
-      labels.forEach(L => { const tw = c.measureText(L.txt).width + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4), ly = Math.max(ph + 4, L.y);
+      hitLabels = [];
+      labels.forEach(L => { const tw = c.measureText(L.txt).width + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4), ly = Math.max(ph + 4, L.y); if (L.cat) hitLabels.push({ cat: L.cat, x0: (lx - tw / 2) / w, x1: (lx + tw / 2) / w, y0: (ly - ph) / h, y1: ly / h });
         c.fillStyle = L.cafe ? '#efe4ff' : '#fffcf4'; c.strokeStyle = L.cafe ? '#7a45c0' : OUT; c.lineWidth = 2 * dprL; c.beginPath(); c.roundRect(lx - tw / 2, ly - ph, tw, ph, ph / 2); c.fill(); c.stroke();
         c.fillStyle = L.cafe ? '#7a45c0' : OUT; c.fillText(L.txt, lx, ly - ph / 2 + 1); });   // 카페 고양이 이름표는 연보라
     });
@@ -5367,6 +5582,7 @@ SCREENS.room = {
 // CAPSULE9 | One persisted transaction per purchase
 const grades9=['common','rare','epic','legendary','secret','eternal']
 const rewards9=[1,3,10,30,100,500]
+const PITY9=[5,15,40,500], FURN_PITY9=20   // V9.10 확정까지 횟수: 레어↑ 5 · 에픽↑ 15 · 레전더리↑ 40 · 시크릿↑ 500 · 에픽 가구 20
 const dupCoins9=[20,40,100,300,1000,3000]   // V9.9.30 중복 가구·벽지·바닥 → 코인(뽑기 1회 100보다 적게: 일반 20 · 레어 40 · 에픽 100 · 레전더리 300 · 시크릿 1000 · 이터널 3000)
 function gradeName(i){return tsub('rar',grades9[i])}
 function prizeName(r){
@@ -5387,7 +5603,11 @@ function roll9(p,rng=Math.random){
  let kind=x<2500?'clothes':x<4000?'hat':x<5500?'accessory':x<7000?'furn':x<7500?'wall':x<8000?'floor':x<9200?'tool':x<9750?'item':'coins'
  let rank=x<8000?(z<500?0:z<800?1:z<950?2:z<990?3:z<999?4:5):x<8800?1:x<9100?2:x<9190?3:x<9199?4:x<9200?5:x>=9700&&x<9750?3:0
  const pity=p.misses9||(p.misses9=[0,0,0,0])
- for(let i=0;i<4;i++)if(pity[i]>=[9,49,99,499][i]&&rank<i+1){rank=i+1;if(x>=9200)kind='furn'}
+ for(let i=0;i<4;i++)if(pity[i]>=PITY9[i]-1&&rank<i+1){rank=i+1;if(x>=9200)kind='furn'}
+ // V9.10 에픽 가구 전용 천장(20회): 이번에 더 높은 등급(레전더리 이상)이 나오면 다음 회차로 이월
+ if(!Number.isInteger(p.furnPity9))p.furnPity9=0
+ if(p.furnPity9>=FURN_PITY9-1&&!(kind==='furn'&&rank>=2)&&rank<=2){kind='furn';rank=2}
+ p.furnPity9=kind==='furn'&&rank>=2?0:p.furnPity9+1
  for(let i=0;i<4;i++)pity[i]=rank>i?0:pity[i]+1
  const out={rank,kind}
  if(kind==='coins'){p.coins+=300;return out}
@@ -5415,7 +5635,7 @@ function roll9(p,rng=Math.random){
  return out
 }
 function purchase9(p,n){
- const free=n===0&&p.shards9>=30,cost=free?0:n===10?900:100
+ const free=n===0&&p.shards9>=30,cost=free?0:n===10?CONFIG.capsule.cost10:CONFIG.capsule.cost
  if((!free&&n!==1&&n!==10)||p.coins<cost)return []
  if(free)p.shards9-=30
  p.coins-=cost
@@ -5512,11 +5732,12 @@ SCREENS.capsule={
  const results=args.results||[],best=results.slice().sort((a,b)=>b.rank-a.rank)[0]
  el.innerHTML=`<div class="row"><button class="btn sm" id="back9">${t('back')}</button><h2 style="flex:1">${t('capsule')}</h2><b>🪙 ${p.coins}</b></div>
  <div class="prizeBox9"><canvas width="84" height="84"></canvas><b>${best?gradeName(best.rank)+' · '+esc(prizeName(best)):tr('오늘은 어떤 선물일까?','A surprise awaits','何が出るかな？')}</b></div>
- <div class="grid2"><button data-draw="1" class="btn pink" ${p.coins<100?'disabled':''}>×1　🪙100</button><button data-draw="10" class="btn gold" ${p.coins<900?'disabled':''}>×10　🪙900</button></div>
+ <div class="grid2"><button data-draw="1" class="btn pink" ${p.coins<CONFIG.capsule.cost?'disabled':''}>×1　🪙${CONFIG.capsule.cost}</button><button data-draw="10" class="btn gold" ${p.coins<CONFIG.capsule.cost10?'disabled':''}>×10　🪙${CONFIG.capsule.cost10}</button></div>
+ <div class="card mint small pityBox"><b>🎯 ${tr('다음 확정 보상까지','Until next guarantee','次の確定まで')}</b><br>${[0,1,2].map(i=>tr(gradeName(i+1)+' 이상 ',gradeName(i+1)+'+ ',gradeName(i+1)+'以上 ')+'<b>'+Math.max(1,PITY9[i]-(p.misses9?.[i]||0))+'</b>'+tr('회','','回')).join(' · ')} · ${tr('에픽 가구 ','Epic furniture ','エピック家具 ')}<b>${Math.max(1,FURN_PITY9-(p.furnPity9||0))}</b>${tr('회','','回')}</div>
  <div class="row c"><button data-draw="0" class="btn sm" ${(p.shards9||0)<30?'disabled':''}>💎 ${p.shards9||0} / 30 → ×1</button><button class="btn sm mint" id="toRoom9">${t('room')}</button></div>
  ${results.length?'<div class="card">'+results.map(q=>'<div class="prLine"><b>'+gradeName(q.rank)+'</b> '+esc(prizeName(q))+(q.copies?'　👗 '+tr(q.copies+'벌째',q.copies+' owned',q.copies+'着目'):q.coins?'　'+tr('중복','Dup','重複')+' 🪙 +'+q.coins:q.shards?'　💎 +'+q.shards:q.dup?'　🔧 +1':'')+'</div>').join('')+'</div>':''}
  <div class="card small">${tr('의상 25% · 모자 15% · 액세서리 15% · 가구 15% · 벽지 5% · 바닥 5% · 장비 12% · 수리 키트 5% · 전설의 츄르 0.5% · 코인 2.5%','Clothing 25% · hats 15% · accessories 15% · furniture 15% · walls 5% · floors 5% · tools 12% · kits 5% · treats 0.5% · coins 2.5%','服25%・帽子15%・小物15%・家具15%・壁5%・床5%・道具12%・修理5%・おやつ0.5%・コイン2.5%')}
- <br>${tr('꾸미기 용품은 중복되면 한 벌 더 · 이미 가진 가구·벽지·바닥은 코인으로','Duplicate outfits add a copy · duplicate furniture, walls and floors turn into coins','服は重複でもう1着・家具・壁・床はコインに')}: ${dupCoins9.map((c,i)=>gradeName(i)+' '+c).join(' · ')} <br>${tr('등급별 보장까지 남은 횟수','Draws to guarantee','確定まで')}<br>${[10,50,100,500].map((n,i)=>gradeName(i+1)+' '+(n-(p.misses9?.[i]||0))).join(' · ')}</div>`
+ <br>${tr('꾸미기 용품은 중복되면 한 벌 더 · 이미 가진 가구·벽지·바닥은 코인으로','Duplicate outfits add a copy · duplicate furniture, walls and floors turn into coins','服は重複でもう1着・家具・壁・床はコインに')}<br><b>${tr('중복 가구·벽지·바닥 코인','Duplicate furniture/wall/floor coins','重複の家具・壁・床のコイン')}</b>: ${dupCoins9.map((c,i)=>gradeName(i)+' 🪙'+c).join(' · ')} <br>${tr('등급별 보장까지 남은 횟수','Draws to guarantee','確定まで')}<br>${PITY9.map((n,i)=>gradeName(i+1)+' '+Math.max(1,n-(p.misses9?.[i]||0))).join(' · ')}<br>${tr('에픽 가구 확정 천장은 레전더리 이상이 나오면 다음 회차로 넘어가요','The epic furniture guarantee carries over when a Legendary or better appears','エピック家具の確定は、レジェンダリー以上が出たら次の回に持ち越し')}</div>`
  const g=el.querySelector('canvas').getContext('2d')
  if(best)art9(g,best);else{g.font='64px system-ui';g.fillText('🎁',2,67)}
  $('#back9',el).onclick=()=>show(args.fromRoom?'room':'salon',{decor:true})
@@ -5557,6 +5778,18 @@ SCREENS.workshop = {
     $$('[data-df]', el).forEach(b => b.onclick = () => { b.disabled = true; if (wsDupFrag(P(), b.dataset.df)) Snd.play('pop'); re(); });
   }
 };
+/* V9.10 순위표: 열 제목(순위·집사 이름·최고 점수·누적 점수·도전 횟수) */
+function playsOf(q) { const s = q.stats || {}; return ['success', 'hurt', 'timeout', 'patience', 'skip'].reduce((a, k) => a + (s[k] | 0), 0); }
+function rankTableHTML(rank, me) {
+  return `<table class="rankT"><thead><tr><th>${t('rkRank')}</th><th>${t('rkName')}</th><th>${t('rkBest')}</th><th>${t('rkTotal')}</th><th>${t('rkPlays')}</th></tr></thead><tbody>${rank.map((q, i) => `<tr${q === me ? ' class="me"' : ''}><td>${i + 1}</td><td>${esc(q.nick)}</td><td>${q.best}</td><td>${q.score}</td><td>${playsOf(q)}</td></tr>`).join('')}</tbody></table>`;
+}
+function meetToday() {   // 빈 화면의 ‘오늘의 고양이 만나기’: 살롱의 만나기 버튼과 같은 흐름
+  const p = P(); if (!p) return show('nick'); Snd.play('pop');
+  if (!p.stage) { createStage(p); saveDB(); }
+  if (p.stage.settled) return show('result');
+  if (p.stage.state === 'play') return show('play');
+  show(p.stage.state === 'reveal' ? 'encounter' : 'card');
+}
 SCREENS.records = {
   render(el) {
     const p = P(); if (!p) return show('nick');
@@ -5566,9 +5799,10 @@ SCREENS.records = {
       <div class="card"><b>${esc(p.nick)}</b> · ${t('rank')}: ${esc(rankOf(p))}<table>
         <tr><th>${t('totalScore')}</th><td>${p.score}</td></tr><tr><th>${t('best')}</th><td>${p.best}</td></tr>
         ${['success', 'hurt', 'patience', 'skip'].map(k => `<tr><th>${t('s_' + k)}</th><td>${p.stats[k]+(k==='patience'?p.stats.timeout:0)}</td></tr>`).join('')}</table></div>
-      <div class="card mint"><b>${t('daily')}</b><table>${days.map(d => `<tr><td>${d}</td><td>${p.daily[d].plays}${t('plays')}</td><td>${t('s_success')} ${p.daily[d].success}</td><td>${p.daily[d].score}</td></tr>`).join('')}</table></div>
-      <div class="card lav"><b>${t('localRank')}</b><table>${rank.map((q, i) => `<tr><td>${i + 1}</td><td>${esc(q.nick)}</td><td>${q.best}</td><td>${q.score}</td></tr>`).join('')}</table><div class="small">${t('storageNote')}</div></div>`;
+      <div class="card mint"><b>${t('daily')}</b>${days.length ? `<table>${days.map(d => `<tr><td>${d}</td><td>${p.daily[d].plays}${t('plays')}</td><td>${t('s_success')} ${p.daily[d].success}</td><td>${p.daily[d].score}</td></tr>`).join('')}</table>` : `<p class="small emptyNote">📅 ${t('noDaily')}</p><div class="row c"><button class="btn pink" id="rcMeet">${t('meetToday')}</button></div>`}</div>
+      <div class="card lav"><b>${t('localRank')}</b>${rankTableHTML(rank, p)}<div class="small">${t('storageNote')}</div></div>`;
     $('#rcBack', el).onclick = () => show('salon');
+    if ($('#rcMeet', el)) $('#rcMeet', el).onclick = meetToday;
   }
 };
 SCREENS.howto = {
