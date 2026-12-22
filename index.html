@@ -117,6 +117,12 @@ canvas.catcv{image-rendering:pixelated;image-rendering:crisp-edges;display:block
 .typing{min-height:54px;font-size:17px;font-weight:700;background:#fffdf8;border:3px solid var(--brown);border-radius:16px;padding:10px;width:100%}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
 .tabs .btn{font-size:12px;padding:4px 8px}
+.btn.gardenTabBtn{border-color:#e0a92e;color:#8a5b00}.tabs .gardenTabBtn.on{background:#ffe59a}
+.card.gardenCard{background:#fff8dc;border:2px solid #edc65a}
+.gdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.gdTile{font:inherit;color:inherit;background:#fffdf5;border:3px solid;border-radius:14px;padding:4px 2px;cursor:zoom-in;display:flex;flex-direction:column;align-items:center;min-width:0}.gdTile span{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog.catZoom.inGarden :is(.czLv,.czVit,.czActs,.czHint,.czMsg,.czDress,.czInfo){display:none}
+
 .tabs .btn.on{background:var(--pink)}
 .small{font-size:12px}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -157,7 +163,7 @@ input[type=text]{border:2px solid var(--line);border-radius:14px;box-shadow:none
 .clawdots span.sel{outline:3px solid #db617c}
 td,th{border-bottom:1px dashed #e9bbc3}th{background:#fce6ee}
 .muted,.small{color:#806570}
-#toast{background:#593d50;color:#fff;border-radius:19px;box-shadow:none}
+#toast{white-space:pre-line;background:#593d50;color:#fff;border-radius:19px;box-shadow:none}
 #gc,.fullcv,canvas.dotcv,.photo{border:2px solid #896976;border-radius:19px;background:#fdf3de;box-shadow:none;margin:0}
 .fullcv,canvas.dotcv{width:100%}
 canvas{image-rendering:pixelated}
@@ -486,7 +492,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.10.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.0';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -539,11 +545,11 @@ ko: {
   success: '다섯 발톱 완주!', resScore: '획득 점수', resCoins: '획득 코인', resBox: '{b} 상자 +{c}', resPerfect: '퍼펙트 보너스 +{c}', resGift: '{n}의 선물: 간식 1개', resWear: '장비 마모', resNothing: '점수·코인·상자·선물 모두 0', resNothingHurt: '코인·상자·선물은 받지 못했어요', resHurtScore: '점수 {s}점 (상처를 줘서 감점) · 누적 점수에도 반영돼요',
   highfive: '하이파이브!', adoptQ: '집사가 되어 주시겠어요?', adoptYes: '모시겠습니다!', adoptNo: '다음 만남으로',
   nameTitle: '이름을 지어 주세요', 
-  careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 40 밑으로 내려가면 빨간색으로 경고하고, 0이 되면 바로 집을 나가요.',
+  careInfo: '돌보는 법: 개별 화면에서 인사(+5), 쓰다듬기(+10), 함께 놀기(+15)를 하루 한 번씩 할 수 있어요. 7일 동안 교류가 없으면 다음 날부터 하루 5씩 친밀도가 줄고, 40 밑으로 내려가면 빨간색으로 경고하고, 0이 되면 햇살정원으로 쉬러 가요. 언제든 다시 데려올 수 있어요.',
   sortAff: '친밀도순', sortRecent: '최근 교류순', noCats: '아직 모시는 고양이가 없어요. 다섯 발톱을 모두 깎고 80점 이상을 받아 보세요!', memories: '추억 카드', noMem: '추억 카드가 없어요.',
   affinity: '친밀도', lastCare: '마지막으로 돌본 날', remain: '남은 시간', daysTog: '함께한 날 {n}일', metOn: '만난 날', leftOn: '집 나간 날', memDel: '삭제', memDelQ: '‘{n}’ 추억 카드를 삭제하시겠습니까?', memDelWarn: '삭제하면 이 추억 카드는 다시 볼 수 없어요.\n되돌릴 수 없어요.', memDeleted: '‘{n}’ 추억 카드를 삭제했어요', firstName: '처음 지어 준 이름',
   greet: '인사하기', pet: '쓰다듬기', play: '함께 놀기', doneToday: '오늘 완료', hug: '붙잡고 안아주기', rename: '이름 바꾸기', cafeNameFixed: '이름은 고정이에요', giftT: '🎁 냥이시대 선물이 도착했어요!', giftD: '진짜 냥이시대 집사님께 드리는 클리퍼예요.\n집사의 공방에서 볼 수 있어요.', giftHaveT: '🎁 냥이시대 선물', giftHaveD: '이 클리퍼는 벌써 집사님 공방에 있어요.\n늘 와 주셔서 고마워요 💜', giftEquip: '바로 장착하기', giftEquipped: '장착했어요', giftHow: '냥이시대 선물 QR로 받을 수 있어요', setRep: '대표 지정', isRep: '대표 고양이', dress: '꾸미기', savePhoto: '현재 모습 저장', saveFirst: '첫 만남 카드 저장',
-  trustMsg: '{name}{ga} 집사님의 신뢰를 잃고 있어요! 친밀도가 0이 되면 집을 나가요.', mood80: '먼저 다가와 꾹꾹이를 해요', mood50: '편안하게 골골송을 불러요', mood31: '조용히 집사님을 기다려요', mood1: '시무룩한 눈으로 바라봐요', mood0: '현관에서 뒤돌아보고 있어요',
+  trustMsg: '{name}{ga} 집사님의 손길을 기다리고 있어요! 친밀도가 0이 되면 햇살정원으로 쉬러 가요.', mood80: '먼저 다가와 꾹꾹이를 해요', mood50: '편안하게 골골송을 불러요', mood31: '조용히 집사님을 기다려요', mood1: '시무룩한 눈으로 바라봐요', mood0: '현관에서 뒤돌아보고 있어요',
   doorMsg: '{name}{ga} 작은 가방을 메고 현관에 있어요. {h}시간 안에 안아 주세요.',
   leftMsg: '{name}{ga} 작은 가방을 메고 뒤돌아본 뒤 집을 나갔어요. 함께한 추억은 카드로 남았어요.',
   actCall: '이름 부르면 다가오기', actPaw: '발 올리기', actSleep: '품에서 잠들기', newAct: '함께한 날 {n}일! 새 동작 “{a}”을 익혔어요.', learned: '익힌 동작',
@@ -557,7 +563,7 @@ ko: {
   dupList: '중복 장비',
   stats: '누적 기록', totalScore: '누적 점수', best: '최고점', s_success: '성공', s_hurt: '상처', s_timeout: '시간 초과', s_patience: '인내심 소진', s_skip: '건너뛰기', daily: '날짜별 기록', plays: '판',
   ranks: ['견습 집사', '초보 집사', '숙련 집사', '베테랑 집사', '명예 집사', '전설의 집사'],
-  updAvail: '새 업데이트(V{v})가 나왔어요!', updNow: '지금 업데이트', updDone: 'V{v}로 업데이트됐어요! ✨', roomNames: '이름', sexF: '여아', sexM: '남아', bornOn: '{d}생', cafeScanT: '냥이시대 QR 찍기', cafeScanD: '매장 QR을 보라색 네모 안에 맞춰 주세요', cafeScanNo: '카메라를 열 수 없어요.\n카메라 사용을 허용했는지 확인하거나, QR 아래 코드를 넣어 주세요.', cafeScanNot: '냥이시대 QR이 아니에요', cafeCodeBtn: '냥이시대 QR · 코드', cafeCodeSub: '매장 QR을 게임 안에서 찍거나 코드를 넣어요', cafeCodeT: '☕ 냥이시대 식구 만나기', cafeCodeD: '매장 QR을 찍거나, QR 아래 코드를 넣어 주세요.\n아이폰 홈 화면 앱은 사파리에서 복사한 코드를 붙여 넣어도 돼요.', cafeScan: 'QR 찍기', cafeCodePh: '코드 입력', cafePaste: '붙여넣기', cafeGo: '만나러 가기', cafeCodeEmpty: '코드를 확인해 주세요', cafePasteNo: '붙여넣기가 안 되면 칸을 길게 눌러 붙여 넣어 주세요', iosAppT: '홈 화면 앱으로 하시나요?', iosAppD: '아이폰은 사파리와 홈 화면 앱의 기록이 따로 저장돼요.\n홈 화면에 추가한 앱으로 하신다면 코드를 복사해서 앱에서 받아 주세요.', iosCopy: '코드 복사 · 앱에서 받기', iosHere: '여기(사파리)에서 할게요', iosCopied: '코드를 복사했어요!\n홈 화면의 젤리 꾹 앱을 열고\n메뉴의 ‘☕ 냥이시대 QR · 코드’에서 📋 붙여넣기를 눌러 주세요.', iosCopyNo: '아래 코드를 길게 눌러 복사한 뒤\n홈 화면 앱의 ‘☕ 냥이시대 QR · 코드’에 넣어 주세요.', roomMore: '방에는 한 번에 {m}마리까지 와요(모신 고양이 {all}마리). 다른 고양이는 번갈아 놀러 오고, 🐾 내가 모시는 고양이에서 ‘방에 두기’로 고를 수 있어요.', roomPick: '방에 두기', roomPicked: '방에 있어요', roomFull: '방에 두기는 {n}마리까지예요', roomPickHint: '방에 두기 {k}/{n} · 나머지 자리엔 다른 고양이가 놀러 와요(방에는 최대 {m}마리)', slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
+  updAvail: '새 업데이트(V{v})가 나왔어요!', updNow: '지금 업데이트', updDone: 'V{v}로 업데이트됐어요! ✨', roomNames: '이름', sexF: '여아', sexM: '남아', bornOn: '{d}생', cafeScanT: '냥이시대 QR 찍기', cafeScanD: '매장 QR을 보라색 네모 안에 맞춰 주세요', cafeScanNo: '카메라를 열 수 없어요.\n카메라 사용을 허용했는지 확인하거나, QR 아래 코드를 넣어 주세요.', cafeScanNot: '냥이시대 QR이 아니에요', cafeCodeBtn: '냥이시대 QR · 코드', cafeCodeSub: '매장 QR을 게임 안에서 찍거나 코드를 넣어요', cafeCodeT: '☕ 냥이시대 식구 만나기', cafeCodeD: '매장 QR을 찍거나, QR 아래 코드를 넣어 주세요.\n아이폰 홈 화면 앱은 사파리에서 복사한 코드를 붙여 넣어도 돼요.', cafeScan: 'QR 찍기', cafeCodePh: '코드 입력', cafePaste: '붙여넣기', cafeGo: '만나러 가기', cafeCodeEmpty: '코드를 확인해 주세요', cafePasteNo: '붙여넣기가 안 되면 칸을 길게 눌러 붙여 넣어 주세요', iosAppT: '홈 화면 앱으로 하시나요?', iosAppD: '아이폰은 사파리와 홈 화면 앱의 기록이 따로 저장돼요.\n홈 화면에 추가한 앱으로 하신다면 코드를 복사해서 앱에서 받아 주세요.', iosCopy: '코드 복사 · 앱에서 받기', iosHere: '여기(사파리)에서 할게요', iosCopied: '코드를 복사했어요!\n홈 화면의 젤리 꾹 앱을 열고\n메뉴의 ‘☕ 냥이시대 QR · 코드’에서 📋 붙여넣기를 눌러 주세요.', iosCopyNo: '아래 코드를 길게 눌러 복사한 뒤\n홈 화면 앱의 ‘☕ 냥이시대 QR · 코드’에 넣어 주세요.', slAutoH: '자동 저장 · 알아서 저장돼요', slManH: '수동 저장', slT: '저장하기 / 불러오기', slAuto: '자동 저장', slN: '저장 {n}', slEmpty: '비어 있어요', slSave: '저장', slLoad: '불러오기', slInfo: '고양이 {c} · Lv.{l} · 🪙 {m}', slSaved: '저장했어요!', slLoaded: '불러왔어요!', slOverQ: '이 칸에 덮어서 저장할까요?', slLoadQ: '{d}에 저장한 기록을 불러올까요?\n지금 기록은 자동 저장 칸에 남겨 둘게요.\n냥이시대 식구는 불러와도 그대로 남아요.', slLast: '마지막 저장: {d}', slFile: '파일로 백업', slFileLoad: '파일에서 불러오기', slNote: '저장 칸은 이 휴대폰 안에 있어요. 인터넷 기록을 지우면 함께 지워지니, 가끔 ‘파일로 백업’도 해 주세요.', cafePerk: '✨ 냥이시대 2배', perkC_steady: '흔들림 완화 30%', perkC_time: '인내심 감소 속도 크게 완화', perkC_coin: '코인 +40%', perkC_rare: '희귀 확률 ×1.6', perkC_power: '절삭력 +6', perkC_block: '방해 2번 차단', perkC_precise: '정밀 배율 ×1.2', cafeTab: '냥이시대 식구들', cafeHeadT: '냥이시대 식구들', cafeHeadD: '고양이 카페 냥이시대에 사는 진짜 고양이들이에요. 매장에 붙은 QR을 찍으면 그 주의 식구가 와요.', cafeNow: '이번 주에도 냥이시대에서 식구가 기다리고 있어요!', cafeEmpty: '아직 식구가 없어요. 냥이시대에 놀러 와서 QR을 찍어 보세요 ☕', cafeMet: '온 날',
   cafeWelcomeT: '☕ 냥이시대 식구가 놀러 왔어요!', cafeReplay: '{name}{ga} 또 놀러 왔어요!\n이미 우리 집 냥이시대 식구라서, 이번 도전은 기록과 보상 없이 함께 즐기는 놀이예요. 🐾', cafeReplayDone: '☕ {name}{ga} 즐겁게 놀고 갔어요!\n이번 도전은 기록과 보상 없이 즐긴 놀이였어요.\n매장의 QR을 찍으면 언제든 다시 놀 수 있어요.', cafeWelcome: '{name}{ga} 발톱을 깎으러 왔어요.\n다섯 발톱을 잘 깎아 주면 집사님네 식구가 돼요!', cafeSee: '만나러 가기', cafeBusy: '지금 만나고 있는 고양이를 먼저 마무리해 주세요.\n그다음 QR을 다시 찍으면 {name}{ga} 와요.', cafeJoined: '☕ 냥이시대 {name}{ga} 식구가 되었어요!', cafeRetry: '☕ {name}{ga} 아쉬워하며 돌아갔어요.\n매장의 QR을 다시 찍으면 몇 번이든 다시 도전할 수 있어요!',
   cafeBad: 'QR 코드를 확인하지 못했어요. 매장에 붙은 QR을 다시 찍어 주세요.', cafeOld: '이번 주 QR이 아니에요. 냥이시대에 붙은 이번 주 QR을 찍어 주세요.', cafeNoCrypto: '이 브라우저에서는 QR을 확인할 수 없어요. Chrome이나 Safari로 열어 주세요.',
   kakaoT: '카카오톡 안에서 열렸어요', kakaoD: '카카오톡 안에서는 기록이 평소 브라우저와 따로 저장돼요.\n다른 브라우저로 열어서 받으면 평소 하던 게임에 식구가 들어가요.', kakaoOpen: '다른 브라우저로 열기', kakaoHere: '여기서 받기',
@@ -578,7 +584,7 @@ ko: {
     '0.25초 이내 연타는 잘리지 않고 인내심만 줄어요. 높은 등급일수록 발톱이 단단해요. 좋은 발톱깎이는 내구도가 닳으니 희귀한 고양이에게 아껴 쓰세요.',
     '1레벨에서는 점선·예상 점수·위험색 안내가 보여요. 2레벨부터는 확대경을 쓴 발톱에만 안내가 나와요.',
     '※ 실제 고양이는 분홍 조직(혈관·신경)과 충분한 간격을 두고 뾰족한 끝만 살짝 다듬어 주세요. 경계에 가까울수록 점수가 높은 것은 게임 규칙일 뿐이에요.',
-    '모시는 고양이는 하루 한 번씩 인사·쓰다듬기·놀기로 돌봐 주세요. 7일이 지나면 친밀도가 하루 5씩 줄고, 40 밑이면 빨간색 경고, 0이 되면 바로 집을 나가요. 집 나간 고양이는 추억 카드로 남아요.'
+    '모시는 고양이는 하루 한 번씩 인사·쓰다듬기·놀기로 돌봐 주세요. 7일이 지나면 친밀도가 하루 5씩 줄고, 40 밑이면 빨간색 경고, 0이 되면 햇살정원으로 쉬러 가요. 방에는 다섯 마리까지 지내고, 언제든 바꿀 수 있어요.'
   ],
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
@@ -599,7 +605,7 @@ ko: {
   card_first: '첫 만남 카드', reveal: '정체가 드러났어요!', walkIn: '살금살금 걸어 들어와요', expScore: '예상 {s}점', danger: '위험!', magnifierOn: '확대경 안내 중', leftCount: '남은 단단함', itemNoUse: '지금은 사용할 수 없어요.',
   rule5: '⚠ 발톱 5개를 모두 다듬어야 보상! 분홍색에 닿으면 즉시 실패',
   keepName: '이 이름으로 저장', save: '저장', nameSuggest: '이 아이의 이름은 {name}{yeyo}. 이대로 부를까요?', nameBlank: '공백만으로는 저장할 수 없어요.', nameChanged: '첫 이름은 처음 저장한 이름으로 남아요.', curName: '현재 이름',
-  repHome: '대표', repGone: '대표 고양이가 집을 나가 대표 효과가 해제됐어요.', playAgainHint: '다음 만남에서 또 다른 고양이를 만나요!', tempPlay: '임시 플레이', dupUsed: '사용함', choose: '선택'
+  repHome: '대표', repGone: '대표 고양이가 햇살정원으로 쉬러 가서 대표 효과가 해제됐어요.', playAgainHint: '다음 만남에서 또 다른 고양이를 만나요!', tempPlay: '임시 플레이', dupUsed: '사용함', choose: '선택'
 },
 en: {
   title: 'Jelly Squish! Claw Snip!', maker: 'Made by 냥이시대', start: 'Start', howto: 'How to Play', introReplay: 'Watch Intro', settings: 'Settings',
@@ -629,11 +635,11 @@ en: {
   success: 'All five claws done!', resScore: 'Score', resCoins: 'Coins', resBox: '{b} box +{c}', resPerfect: 'Perfect bonus +{c}', resGift: 'Gift from {n}: 1 snack', resWear: 'Tool wear', resNothing: 'Score, coins, boxes and gifts are all 0', resNothingHurt: 'No coins, boxes or gifts this time', resHurtScore: 'Score {s} pts (penalty for hurting) · counts toward your total',
   highfive: 'High five!', adoptQ: 'Will you be my butler?', adoptYes: 'I\'d be honored!', adoptNo: 'Next cat',
   nameTitle: 'Give a name', 
-  careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; below 40 it turns red as a warning, and at 0 the cat leaves home right away.',
+  careInfo: 'Care: on each cat\'s page you can Greet (+5), Pet (+10) and Play (+15) once a day each. After 7 days without care, affinity drops 5 per day; below 40 it turns red as a warning, and at 0 the cat goes to rest in the Sunny Garden. You can bring them back anytime.',
   sortAff: 'By affinity', sortRecent: 'By recent care', noCats: 'No cats yet. Trim all five claws and give a name!', memories: 'Memory Cards', noMem: 'No memory cards.',
   affinity: 'Affinity', lastCare: 'Last cared', remain: 'Time left', daysTog: '{n} days together', metOn: 'Met on', leftOn: 'Left home on', memDel: 'Delete', memDelQ: 'Delete the memory card of “{n}”?', memDelWarn: 'Once deleted, you can never see this memory card again.\nThis cannot be undone.', memDeleted: 'Deleted the memory card of “{n}”', firstName: 'First name given',
   greet: 'Greet', pet: 'Pet', play: 'Play', doneToday: 'Done today', hug: 'Hold & hug', rename: 'Rename', cafeNameFixed: 'Name is fixed', giftT: '🎁 A gift from Nyangisidae!', giftD: 'A clipper for true Nyangisidae butlers.\nFind it in the Butler Workshop.', giftHaveT: '🎁 Nyangisidae gift', giftHaveD: 'This clipper is already in your workshop.\nThanks for always visiting 💜', giftEquip: 'Equip now', giftEquipped: 'Equipped', giftHow: 'Get it from a Nyangisidae gift QR', setRep: 'Set as partner', isRep: 'Partner cat', dress: 'Dress up', savePhoto: 'Save current look', saveFirst: 'Save first-meeting card',
-  trustMsg: '{name} is losing trust in you! At 0 affinity, they will leave home.', mood80: 'Comes over to knead you', mood50: 'Purring comfortably', mood31: 'Quietly waiting for you', mood1: 'Looking at you with sad eyes', mood0: 'Looking back from the doorway',
+  trustMsg: '{name} is waiting for your care! At 0 affinity, they will go rest in the Sunny Garden.', mood80: 'Comes over to knead you', mood50: 'Purring comfortably', mood31: 'Quietly waiting for you', mood1: 'Looking at you with sad eyes', mood0: 'Looking back from the doorway',
   doorMsg: '{name} is at the door with a little bag. Hug within {h} hours.',
   leftMsg: '{name} put on a little bag, looked back once, and left home. Your memories remain as a card.',
   actCall: 'Comes when called', actPaw: 'Paw up', actSleep: 'Sleeps in your arms', newAct: '{n} days together! Learned a new move: “{a}”.', learned: 'Learned moves',
@@ -647,7 +653,7 @@ en: {
   dupList: 'Duplicate tools',
   stats: 'Totals', totalScore: 'Total score', best: 'Best', s_success: 'Success', s_hurt: 'Hurt', s_timeout: 'Timeout', s_patience: 'Out of patience', s_skip: 'Skipped', daily: 'Daily log', plays: 'plays',
   ranks: ['Apprentice Butler', 'Novice Butler', 'Skilled Butler', 'Veteran Butler', 'Honored Butler', 'Legendary Butler'],
-  updAvail: 'A new update (V{v}) is here!', updNow: 'Update now', updDone: 'Updated to V{v}! ✨', roomNames: 'Names', sexF: 'Girl', sexM: 'Boy', bornOn: 'Born {d}', cafeScanT: 'Scan the Nyangisidae QR', cafeScanD: 'Fit the café QR inside the purple box', cafeScanNo: 'Could not open the camera.\nCheck that camera access is allowed, or enter the code under the QR.', cafeScanNot: 'This is not a Nyangisidae QR', cafeCodeBtn: 'Nyangisidae QR · Code', cafeCodeSub: 'Scan the café QR in the game or enter its code', cafeCodeT: '☕ Meet a Nyangisidae family cat', cafeCodeD: 'Scan the café QR, or enter the code under it.\nOn an iPhone home-screen app you can also paste a code copied in Safari.', cafeScan: 'Scan QR', cafeCodePh: 'Enter code', cafePaste: 'Paste', cafeGo: 'Go meet', cafeCodeEmpty: 'Please check the code', cafePasteNo: 'If paste does not work, long-press the box and paste', iosAppT: 'Playing in the home-screen app?', iosAppD: 'On iPhone, Safari and the home-screen app keep separate records.\nIf you play in the home-screen app, copy the code and redeem it there.', iosCopy: 'Copy code · use in app', iosHere: 'Play here in Safari', iosCopied: 'Code copied!\nOpen Jelly Paws from your home screen and tap\n📋 Paste in “☕ Nyangisidae QR · Code” on the menu.', iosCopyNo: 'Long-press the code below to copy it,\nthen enter it in “☕ Nyangisidae QR · Code” in the home-screen app.', roomMore: 'Up to {m} cats visit the room at a time ({all} cats in total). Others take turns dropping by; choose with “Keep in room” in 🐾 My cats.', roomPick: 'Keep in room', roomPicked: 'In the room', roomFull: 'You can keep up to {n} cats in the room', roomPickHint: 'Kept in room {k}/{n} · other cats drop by to fill the rest (up to {m} in the room)', slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
+  updAvail: 'A new update (V{v}) is here!', updNow: 'Update now', updDone: 'Updated to V{v}! ✨', roomNames: 'Names', sexF: 'Girl', sexM: 'Boy', bornOn: 'Born {d}', cafeScanT: 'Scan the Nyangisidae QR', cafeScanD: 'Fit the café QR inside the purple box', cafeScanNo: 'Could not open the camera.\nCheck that camera access is allowed, or enter the code under the QR.', cafeScanNot: 'This is not a Nyangisidae QR', cafeCodeBtn: 'Nyangisidae QR · Code', cafeCodeSub: 'Scan the café QR in the game or enter its code', cafeCodeT: '☕ Meet a Nyangisidae family cat', cafeCodeD: 'Scan the café QR, or enter the code under it.\nOn an iPhone home-screen app you can also paste a code copied in Safari.', cafeScan: 'Scan QR', cafeCodePh: 'Enter code', cafePaste: 'Paste', cafeGo: 'Go meet', cafeCodeEmpty: 'Please check the code', cafePasteNo: 'If paste does not work, long-press the box and paste', iosAppT: 'Playing in the home-screen app?', iosAppD: 'On iPhone, Safari and the home-screen app keep separate records.\nIf you play in the home-screen app, copy the code and redeem it there.', iosCopy: 'Copy code · use in app', iosHere: 'Play here in Safari', iosCopied: 'Code copied!\nOpen Jelly Paws from your home screen and tap\n📋 Paste in “☕ Nyangisidae QR · Code” on the menu.', iosCopyNo: 'Long-press the code below to copy it,\nthen enter it in “☕ Nyangisidae QR · Code” in the home-screen app.', slAutoH: 'Auto save · saves by itself', slManH: 'Manual save', slT: 'Save / Load', slAuto: 'Auto save', slN: 'Slot {n}', slEmpty: 'Empty', slSave: 'Save', slLoad: 'Load', slInfo: 'Cats {c} · Lv.{l} · 🪙 {m}', slSaved: 'Saved!', slLoaded: 'Loaded!', slOverQ: 'Overwrite this slot?', slLoadQ: 'Load the record saved on {d}?\nYour current record will be kept in the auto save slot.\nNyangisidae family cats stay with you.', slLast: 'Last save: {d}', slFile: 'Back up to file', slFileLoad: 'Load from file', slNote: 'Save slots live on this phone. Clearing browser data erases them too, so back up to a file now and then.', cafePerk: '✨ Nyangisidae ×2', perkC_steady: 'Shake −30%', perkC_time: 'Much slower patience loss', perkC_coin: 'Coins +40%', perkC_rare: 'Rare chance ×1.6', perkC_power: 'Power +6', perkC_block: 'Blocks 2 disturbances', perkC_precise: 'Precision ×1.2', cafeTab: 'Nyangisidae family', cafeHeadT: 'Nyangisidae family', cafeHeadD: 'Real cats who live at the cat café Nyangisidae. Scan the QR code in the café to welcome this week\'s family member.', cafeNow: 'A family member is waiting at Nyangisidae this week!', cafeEmpty: 'No family members yet. Visit Nyangisidae and scan the QR code ☕', cafeMet: 'Joined',
   cafeWelcomeT: '☕ A Nyangisidae cat came to visit!', cafeReplay: '{name} came to visit again!\n{name} is already part of your Nyangisidae family, so this round is just for fun — no records or rewards. 🐾', cafeReplayDone: '☕ {name} had a great time!\nThis round was just for fun, with no records or rewards.\nScan the café QR code any time to play again.', cafeWelcome: '{name} came for a claw trim.\nTrim all five claws well and {name} will join your family!', cafeSee: 'Go meet', cafeBusy: 'Please finish with the cat you are meeting now.\nThen scan the QR code again and {name} will come.', cafeJoined: '☕ Nyangisidae {name} joined your family!', cafeRetry: '☕ {name} went home a little sad.\nScan the QR code in the café again to try as many times as you like!',
   cafeBad: 'Could not read this QR code. Please scan the QR code in the café again.', cafeOld: 'This is not this week\'s QR code. Please scan this week\'s code at Nyangisidae.', cafeNoCrypto: 'This browser cannot check the QR code. Please open it in Chrome or Safari.',
   kakaoT: 'Opened inside KakaoTalk', kakaoD: 'Inside KakaoTalk, records are saved separately from your usual browser.\nOpen it in another browser so the cat joins your usual game.', kakaoOpen: 'Open in another browser', kakaoHere: 'Get it here',
@@ -668,7 +674,7 @@ en: {
     'Taps within 0.25s don\'t cut and only lower patience. Higher rarities have harder claws. Good clippers wear down, so save them for rare cats.',
     'At level 1 you see a dotted line, expected score and danger colors. From level 2, guides appear only on claws you used a magnifier on.',
     '※ With real cats, keep a generous distance from the pink quick (blood vessels and nerves) and trim only the sharp tip. Scoring near the boundary is just game rules.',
-    'Care for your cats once a day by greeting, petting and playing. After 7 days affinity drops 5 per day; below 40 they turn red, and at 0 they leave right away and remain as memory cards.'
+    'Care for your cats once a day by greeting, petting and playing. After 7 days affinity drops 5 per day; below 40 they turn red, and at 0 they go rest in the Sunny Garden. You can bring them back anytime.'
   ],
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
@@ -689,7 +695,7 @@ en: {
   card_first: 'First-meeting card', reveal: 'Revealed!', walkIn: 'Tiptoeing in', expScore: 'Est. {s}', danger: 'Danger!', magnifierOn: 'Magnifier guide on', leftCount: 'Hardness left', itemNoUse: 'Can\'t use that now.',
   rule5: '⚠ Trim all 5 claws for rewards! Touching pink = instant fail',
   keepName: 'Keep this name', save: 'Save', nameSuggest: 'This little one\'s name is {name}. Shall we call them that?', nameBlank: 'A name can\'t be only spaces.', nameChanged: 'The first-meeting card keeps the first saved name.', curName: 'Current name',
-  repHome: 'Partner', repGone: 'Your partner cat left home; partner perk removed.', playAgainHint: 'Another cat awaits next time!', tempPlay: 'Temporary play', dupUsed: 'Used', choose: 'Choose'
+  repHome: 'Partner', repGone: 'Your partner cat went to rest in the Sunny Garden; partner perk removed.', playAgainHint: 'Another cat awaits next time!', tempPlay: 'Temporary play', dupUsed: 'Used', choose: 'Choose'
 },
 ja: {
   title: 'ぷにっと！ツメちょん！', maker: '制作 냥이시대', start: 'はじめる', howto: 'あそびかた', introReplay: 'オープニング', settings: '設定',
@@ -719,11 +725,11 @@ ja: {
   success: '5本ぜんぶ完走！', resScore: '獲得スコア', resCoins: '獲得コイン', resBox: '{b}ボックス +{c}', resPerfect: 'パーフェクトボーナス +{c}', resGift: '{n}からのプレゼント：おやつ1個', resWear: '道具の摩耗', resNothing: 'スコア・コイン・ボックス・プレゼントはすべて0', resNothingHurt: 'コイン・ボックス・プレゼントはもらえませんでした', resHurtScore: 'スコア {s}点（ケガをさせた減点）・累計スコアにも反映されます',
   highfive: 'ハイタッチ！', adoptQ: 'しもべになってくれますか？', adoptYes: 'お仕えします！', adoptNo: '次の出会いへ',
   nameTitle: '名前をつけてね', 
-  careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、40未満で赤く警告され、0になるとすぐ家を出ていきます。',
+  careInfo: 'お世話：個別画面で「あいさつ(+5)」「なでる(+10)」「あそぶ(+15)」をそれぞれ1日1回できます。7日間ふれあいがないと翌日から1日5ずつ親密度が下がり、40未満で赤く警告され、0になるとひだまりガーデンへ休みに行きます。いつでも連れてこられます。',
   sortAff: '親密度順', sortRecent: '最近のお世話順', noCats: 'まだ猫さまがいません。5本ぜんぶ整えて名前をつけてね！', memories: '思い出カード', noMem: '思い出カードはありません。',
   affinity: '親密度', lastCare: '最後にお世話した日', remain: '残り時間', daysTog: 'いっしょに{n}日', metOn: '出会った日', leftOn: '家出した日', memDel: '削除', memDelQ: '「{n}」の思い出カードを削除しますか？', memDelWarn: '削除するとこの思い出カードは二度と見られません。\n元に戻せません。', memDeleted: '「{n}」の思い出カードを削除しました', firstName: 'はじめての名前',
   greet: 'あいさつ', pet: 'なでる', play: 'あそぶ', doneToday: '今日は完了', hug: '引きとめてぎゅっ', rename: '名前を変更', cafeNameFixed: '名前は固定です', giftT: '🎁 ニャンイシデからのプレゼント！', giftD: '本当のニャンイシデ執事さんへの爪切りです。\n執事の工房で見られます。', giftHaveT: '🎁 ニャンイシデのプレゼント', giftHaveD: 'この爪切りはもう工房にあります。\nいつも来てくれてありがとう 💜', giftEquip: 'すぐ装備する', giftEquipped: '装備しました', giftHow: 'ニャンイシデのプレゼントQRでもらえます', setRep: '相棒にする', isRep: '相棒の猫', dress: 'きせかえ', savePhoto: '今の姿を保存', saveFirst: '出会いカードを保存',
-  trustMsg: '{name}がしもべさんへの信頼をなくしかけています！親密度0で家を出ていきます。', mood80: '自分から来てふみふみ', mood50: 'ごろごろご機嫌', mood31: '静かに待っている', mood1: 'しょんぼりした目', mood0: '玄関でふり返っている',
+  trustMsg: '{name}がお世話を待っています！親密度0でひだまりガーデンへ休みに行きます。', mood80: '自分から来てふみふみ', mood50: 'ごろごろご機嫌', mood31: '静かに待っている', mood1: 'しょんぼりした目', mood0: '玄関でふり返っている',
   doorMsg: '{name}が小さなかばんを背負って玄関にいます。{h}時間以内にぎゅっとしてね。',
   leftMsg: '{name}は小さなかばんを背負い、ふり返ってから家を出ていきました。思い出はカードに残ります。',
   actCall: '名前を呼ぶと来る', actPaw: 'お手', actSleep: '腕の中でおやすみ', newAct: 'いっしょに{n}日！新しいしぐさ「{a}」を覚えたよ。', learned: '覚えたしぐさ',
@@ -737,7 +743,7 @@ ja: {
   dupList: 'ダブり道具',
   stats: '累計記録', totalScore: '累計スコア', best: '最高点', s_success: '成功', s_hurt: 'ケガ', s_timeout: '時間切れ', s_patience: 'がまん切れ', s_skip: 'スキップ', daily: '日別記録', plays: '回',
   ranks: ['見習いしもべ', '新米しもべ', '熟練しもべ', 'ベテランしもべ', '名誉しもべ', '伝説のしもべ'],
-  updAvail: '新しいアップデート(V{v})があります！', updNow: '今すぐ更新', updDone: 'V{v}に更新しました！✨', roomNames: '名前', sexF: '女の子', sexM: '男の子', bornOn: '{d}生まれ', cafeScanT: 'ニャンイシデのQRを読む', cafeScanD: 'お店のQRを紫の枠に合わせてね', cafeScanNo: 'カメラを開けませんでした。\nカメラの許可を確認するか、QRの下のコードを入力してね。', cafeScanNot: 'ニャンイシデのQRではありません', cafeCodeBtn: 'ニャンイシデ QR・コード', cafeCodeSub: 'お店のQRをゲーム内で読むか、コードを入力', cafeCodeT: '☕ ニャンイシデの家族に会う', cafeCodeD: 'お店のQRを読むか、QRの下のコードを入力してね。\niPhoneのホーム画面アプリは、Safariでコピーしたコードを貼り付けてもOK。', cafeScan: 'QRを読む', cafeCodePh: 'コードを入力', cafePaste: '貼り付け', cafeGo: '会いに行く', cafeCodeEmpty: 'コードを確認してね', cafePasteNo: '貼り付けできないときは、欄を長押しして貼り付けてね', iosAppT: 'ホーム画面アプリで遊んでいますか？', iosAppD: 'iPhoneではSafariとホーム画面アプリの記録が別々に保存されます。\nホーム画面アプリで遊ぶなら、コードをコピーしてアプリで受け取ってね。', iosCopy: 'コードをコピー・アプリで受け取る', iosHere: 'ここ(Safari)で遊ぶ', iosCopied: 'コードをコピーしました！\nホーム画面のゼリーぎゅっアプリを開いて\nメニューの「☕ ニャンイシデ QR・コード」で📋 貼り付けを押してね。', iosCopyNo: '下のコードを長押ししてコピーし、\nホーム画面アプリの「☕ ニャンイシデ QR・コード」に入力してね。', roomMore: 'お部屋には一度に{m}匹まで来るよ(おうちの猫は{all}匹)。ほかの猫は交代で遊びに来るよ。🐾 おうちの猫で「お部屋におく」を選べるよ。', roomPick: 'お部屋におく', roomPicked: 'お部屋にいるよ', roomFull: 'お部屋におけるのは{n}匹までです', roomPickHint: 'お部屋 {k}/{n} · 残りの席にはほかの猫が遊びに来るよ(お部屋は最大{m}匹)', slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
+  updAvail: '新しいアップデート(V{v})があります！', updNow: '今すぐ更新', updDone: 'V{v}に更新しました！✨', roomNames: '名前', sexF: '女の子', sexM: '男の子', bornOn: '{d}生まれ', cafeScanT: 'ニャンイシデのQRを読む', cafeScanD: 'お店のQRを紫の枠に合わせてね', cafeScanNo: 'カメラを開けませんでした。\nカメラの許可を確認するか、QRの下のコードを入力してね。', cafeScanNot: 'ニャンイシデのQRではありません', cafeCodeBtn: 'ニャンイシデ QR・コード', cafeCodeSub: 'お店のQRをゲーム内で読むか、コードを入力', cafeCodeT: '☕ ニャンイシデの家族に会う', cafeCodeD: 'お店のQRを読むか、QRの下のコードを入力してね。\niPhoneのホーム画面アプリは、Safariでコピーしたコードを貼り付けてもOK。', cafeScan: 'QRを読む', cafeCodePh: 'コードを入力', cafePaste: '貼り付け', cafeGo: '会いに行く', cafeCodeEmpty: 'コードを確認してね', cafePasteNo: '貼り付けできないときは、欄を長押しして貼り付けてね', iosAppT: 'ホーム画面アプリで遊んでいますか？', iosAppD: 'iPhoneではSafariとホーム画面アプリの記録が別々に保存されます。\nホーム画面アプリで遊ぶなら、コードをコピーしてアプリで受け取ってね。', iosCopy: 'コードをコピー・アプリで受け取る', iosHere: 'ここ(Safari)で遊ぶ', iosCopied: 'コードをコピーしました！\nホーム画面のゼリーぎゅっアプリを開いて\nメニューの「☕ ニャンイシデ QR・コード」で📋 貼り付けを押してね。', iosCopyNo: '下のコードを長押ししてコピーし、\nホーム画面アプリの「☕ ニャンイシデ QR・コード」に入力してね。', slAutoH: 'オートセーブ · 自動で保存', slManH: '手動セーブ', slT: 'セーブ / ロード', slAuto: 'オートセーブ', slN: 'セーブ {n}', slEmpty: '空きスロット', slSave: 'セーブ', slLoad: 'ロード', slInfo: 'ねこ {c} · Lv.{l} · 🪙 {m}', slSaved: 'セーブしました！', slLoaded: 'ロードしました！', slOverQ: 'このスロットに上書きしますか？', slLoadQ: '{d}のセーブをロードしますか？\n今の記録はオートセーブに残します。\nニャンイシデの家族はそのまま残ります。', slLast: '最後のセーブ：{d}', slFile: 'ファイルにバックアップ', slFileLoad: 'ファイルから読み込む', slNote: 'セーブはこのスマホの中にあります。閲覧データを消すと一緒に消えるので、ときどきファイルにもバックアップしてね。', cafePerk: '✨ ニャンイシデ2倍', perkC_steady: 'ブレ30%軽減', perkC_time: 'がまんがとても減りにくい', perkC_coin: 'コイン+40%', perkC_rare: 'レア確率×1.6', perkC_power: '切れ味+6', perkC_block: 'じゃまを2回防ぐ', perkC_precise: '精密倍率×1.2', cafeTab: 'ニャンイシデの家族', cafeHeadT: 'ニャンイシデの家族', cafeHeadD: '猫カフェ「ニャンイシデ」に住む本物の猫たちです。お店のQRを読み取ると、その週の家族がやって来ます。', cafeNow: '今週もニャンイシデで家族が待っています！', cafeEmpty: 'まだ家族がいません。ニャンイシデに遊びに来てQRを読み取ってね ☕', cafeMet: '来た日',
   cafeWelcomeT: '☕ ニャンイシデの家族が遊びに来た！', cafeReplay: '{name}がまた遊びに来ました！\nもうニャンイシデの家族なので、今回は記録もごほうびもない、楽しむためのあそびです。🐾', cafeReplayDone: '☕ {name}は楽しく遊んで帰りました！\n今回は記録もごほうびもない、あそびの挑戦でした。\nお店のQRを読み取れば、いつでもまた遊べます。', cafeWelcome: '{name}が爪切りに来ました。\n5本の爪を上手に切ってあげると、おうちの家族になります！', cafeSee: '会いに行く', cafeBusy: 'いま会っている猫を先に終わらせてね。\nそのあとQRをもう一度読み取ると{name}が来ます。', cafeJoined: '☕ ニャンイシデの{name}が家族になりました！', cafeRetry: '☕ {name}は少しさみしそうに帰りました。\nお店のQRをもう一度読み取れば、何回でも再挑戦できます！',
   cafeBad: 'QRコードを確認できませんでした。お店のQRをもう一度読み取ってください。', cafeOld: '今週のQRではありません。ニャンイシデの今週のQRを読み取ってください。', cafeNoCrypto: 'このブラウザではQRを確認できません。ChromeかSafariで開いてください。',
   kakaoT: 'カカオトークの中で開きました', kakaoD: 'カカオトークの中では、記録がいつものブラウザとは別に保存されます。\n別のブラウザで開いて受け取ると、いつものゲームに家族が入ります。', kakaoOpen: '別のブラウザで開く', kakaoHere: 'ここで受け取る',
@@ -758,7 +764,7 @@ ja: {
     '0.25秒以内の連打は切れず、がまんだけが減ります。レア度が高いほどツメが硬いです。良いツメ切りは耐久度が減るので、レアな猫のために取っておこう。',
     'レベル1では点線・予想スコア・危険色が表示されます。レベル2からは虫めがねを使ったツメだけに表示されます。',
     '※ 本物の猫は、ピンクの部分（血管・神経）から十分に距離をとり、とがった先だけを整えてください。境界に近いほど高得点になるのはゲームのルールです。',
-    'うちの猫さまは1日1回、あいさつ・なでる・あそぶでお世話してね。7日を過ぎると親密度が1日5ずつ下がり、40未満で赤く警告、0になるとすぐ家を出ていきます。家出した猫は思い出カードに残ります。'
+    'うちの猫さまは1日1回、あいさつ・なでる・あそぶでお世話してね。7日を過ぎると親密度が1日5ずつ下がり、40未満で赤く警告、0になるとひだまりガーデンへ休みに行きます。'
   ],
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
@@ -779,7 +785,7 @@ ja: {
   card_first: '出会いカード', reveal: '正体がわかった！', walkIn: 'そろりそろり入ってくる', expScore: '予想{s}点', danger: '危険！', magnifierOn: '虫めがね案内中', leftCount: '残りの硬さ', itemNoUse: '今は使えません。',
   rule5: '⚠ 5本ぜんぶ整えて報酬！ピンクにふれたら即失敗',
   keepName: 'この名前で保存', save: '保存', nameSuggest: 'この子の名前は{name}です。このまま呼びますか？', nameBlank: '空白だけでは保存できません。', nameChanged: '出会いカードには最初に保存した名前が残ります。', curName: '今の名前',
-  repHome: '相棒', repGone: '相棒の猫が家を出たので相棒効果は解除されました。', playAgainHint: '次はまた別の猫に会えるよ！', tempPlay: '一時プレイ', dupUsed: '使用済み', choose: 'えらぶ'
+  repHome: '相棒', repGone: '相棒の猫がひだまりガーデンへ休みに行ったので、相棒効果は解除されました。', playAgainHint: '次はまた別の猫に会えるよ！', tempPlay: '一時プレイ', dupUsed: '使用済み', choose: 'えらぶ'
 }};
 let LANG = 'ko';
 function t(k, p) {
@@ -2269,6 +2275,8 @@ function fitCanvas(cv) { const w = cv.clientWidth || cv.width, h = cv.clientHeig
 function renderMounts(t) {
   for (const [cv, m] of CatMounts) {
     if (!cv.isConnected) { CatMounts.delete(cv); continue; }
+    if (CatMounts.size > 12) { const b = cv.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) continue; }   // V9.11 고양이가 많이 쌓여도 화면에 보이는 것만 그린다
+    if (m.opts.slow) { if (m.next > t) continue; m.next = t + .2; }   // 정원 앨범의 작은 카드는 1초에 5번만
     fitCanvas(cv); const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
     const o = Object.assign({ t }, typeof m.opts === 'function' ? m.opts(t) : m.opts);
     const s = Math.min(cv.width / (o.showBg ? OW : 120), cv.height / (o.showBg ? OH : 105));
@@ -2346,12 +2354,13 @@ function repairCost(p, id) { const m = toolMax(id); if (m === null) return 0; co
 /* ---------- 친밀도 / 함께한 날 / 이별 ---------- */
 function nowEff(p) { const n = Clock.now(); if (!p) return n; if (!(p.maxNow >= 0) || n > p.maxNow) p.maxNow = n; return Math.max(n, p.maxNow); } // 시계가 뒤로 가도 되돌리지 않음
 function catAff(c, now) {
-  if (c.left) return 0; const el = Math.max(0, now - c.lastInteract); const days = Math.floor(el / DAY);
+  if (c.left) return 0; if (c.garden) now = Math.min(now, c.garden); const el = Math.max(0, now - c.lastInteract); const days = Math.floor(el / DAY);
   return clamp(c.baseAff - Math.max(0, days - CONFIG.aff.graceDays) * CONFIG.aff.perDay, 0, CONFIG.aff.max);
 }
 function catZeroAt(c) { return c.lastInteract + (CONFIG.aff.graceDays + Math.ceil(c.baseAff / CONFIG.aff.perDay)) * DAY; }
 function catState(c, now) {
   if (c.left && !isCafeCat(c)) return { aff: 0, status: 'left' };
+  if (c.garden) now = Math.min(now, c.garden);   // 햇살정원에서 쉬는 동안은 친밀도 시간이 멈춘다
   const aff = catAff(c, now), z = catZeroAt(c), leave = z + CONFIG.aff.doorHours * HOUR;
   if (isCafeCat(c)) return { aff: Math.max(0, aff), status: 'ok', remain: Math.max(0, z - now), zeroAt: z, leaveAt: Infinity };   // 냥이시대 식구는 한 번 오면 집을 나가지 않는다(친밀도가 낮으면 시무룩할 뿐)
   if (aff <= 0) return { aff: 0, status: now >= leave ? 'left' : 'door', remain: leave - now, zeroAt: z, leaveAt: leave };
@@ -2365,9 +2374,10 @@ function processDepartures(p) {
   for (const c of p.cats) {
     if (isCafeCat(c) && c.left) { c.left = false; c.leftAt = null; changed = true; }
     if (isCafeCat(c) && c.firstName && c.name !== c.firstName) { c.name = c.firstName; changed = true; }   // 냥이시대 식구 이름은 고정: 예전에 바꿨어도 원래 이름으로   // 혹시 예전에 나간 걸로 저장된 냥이시대 식구는 되돌린다
-    if (c.left || isCafeCat(c)) continue; const st = catState(c, now);
-    if (st.status === 'left') { c.left = true; c.leftAt = st.leaveAt; c.farewellShown = false; changed = true; if (p.rep === c.id) { p.rep = null; p.notices.push('repGone'); } }
+    if (c.left || c.garden || isCafeCat(c)) continue; const st = catState(c, now);
+    if (!c.garden && st.status === 'left') { c.baseAff = CONFIG.aff.warn; c.lastInteract = now; care9(c, now).v = [100, 100, 100, 100]; c.garden = now; changed = true; p.notices.push('rest:' + c.name); if (p.rep === c.id) { p.rep = null; p.notices.push('repGone'); } }   // V9.11 떠나지 않고 햇살정원으로 쉬러 간다(친밀도는 40에서 다시 시작, 포만감·기분·기력·청결은 푹 쉬어 가득)
   }
+  if (ensureRoom(p, now)) { changed = true; p.notices.push('move'); }
   return changed;
 }
 function markDay(c, now) {
@@ -2389,27 +2399,21 @@ function interact(p, c, kind) {
   c.baseAff = clamp(st.aff + CONFIG.aff[kind], 0, CONFIG.aff.max); c.lastInteract = now; c.acts[kind] = today;
   const got = markDay(c, now); return { ok: true, got };
 }
-function aliveCats(p) { return p.cats.filter(c => !c.left); }
-const ROOM_PICK = 3, ROOM_MAX = 5;   // 방에 두기는 3마리까지, 방에는 놀러 오는 고양이까지 최대 5마리
-let ROOM_VIS = null;                 // 이번에 방을 연 동안 놀러 온 고양이(방을 나가면 다시 뽑음)
-function roomPicks(p) { const al = aliveCats(p); return (Array.isArray(p.roomPick) ? p.roomPick : []).filter((id, i, a) => a.indexOf(id) === i && al.some(c => c.id === id)).slice(0, ROOM_PICK); }
-function roomCats(p, focus) {
-  const al = aliveCats(p), by = id => al.find(c => c.id === id), out = [];
-  const add = c => { if (c && !out.includes(c) && out.length < ROOM_MAX) out.push(c); };
-  add(focus); add(by(p.rep)); roomPicks(p).forEach(id => add(by(id)));
-  const rest = al.filter(c => !out.includes(c));
-  if (!ROOM_VIS || ROOM_VIS.nick !== p.nick) { const pool = rest.slice(); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } ROOM_VIS = { nick: p.nick, ids: pool.map(c => c.id) }; }
-  ROOM_VIS.ids.forEach(id => { const c = rest.find(x => x.id === id); if (c) add(c); });
-  rest.forEach(add);   // 새로 생긴 고양이 등 빈자리 채우기
-  return out;
-}
-function toggleRoomPick(p, id) { const cur = roomPicks(p); if (cur.includes(id)) { p.roomPick = cur.filter(x => x !== id); return 'off'; } if (cur.length >= ROOM_PICK) return 'full'; p.roomPick = [...cur, id]; ROOM_VIS = null; return 'on'; }
+function aliveCats(p) { return p.cats.filter(c => !c.left && !c.garden); }   // 집에 있는 고양이(햇살정원에서 쉬는 고양이 제외)
+/* V9.11 햇살정원: 고양이를 떠나보내지 않고 목록만 정리한다. c.garden = 정원에 간 시각(없으면 집). 쉬는 동안 친밀도·돌봄 수치가 멈추고, 부르면 멈춘 만큼 시각을 밀어 그대로 이어진다 */
+function gardenCats(p) { return p.cats.filter(c => !c.left && c.garden).sort((a, b) => b.garden - a.garden); }
+function gardenBlock(p, c, now) { return p.rep === c.id ? 'rep' : c.left || c.garden ? 'no' : catState(c, now).status === 'door' ? 'door' : ''; }
+function toGarden(p, ids, now) { const go = aliveCats(p).filter(c => ids.includes(c.id) && !gardenBlock(p, c, now)); if (!go.length || go.length >= aliveCats(p).length) return 0; go.forEach(c => { care9(c, now); c.garden = now; }); return go.length; }
+function fromGarden(p, id, now) { const c = p.cats.find(x => x.id === id && x.garden && !x.left); if (!c || aliveCats(p).length >= ROOM_MAX) return false; const d = Math.max(0, now - c.garden); c.lastInteract = Math.min(now, c.lastInteract + d); if (c.life9) c.life9.at = Math.min(now, c.life9.at + d); delete c.garden; return true; }
+const ROOM_MAX = 5;   // V9.11 방에는 다섯 마리까지. 나머지는 자동으로 햇살정원에서 쉰다
+function ensureRoom(p, now) { const al = aliveCats(p); if (al.length <= ROOM_MAX) return 0; const old = Array.isArray(p.roomPick) ? p.roomPick : [], rank = c => p.rep === c.id ? 0 : old.includes(c.id) ? 1 : isCafeCat(c) ? 2 : 3; const out = al.slice().sort((a, b) => rank(a) - rank(b) || b.lastInteract - a.lastInteract).slice(ROOM_MAX); out.forEach(c => { care9(c, now); c.garden = now; }); return out.length; }   // 남는 순서: 대표 → 예전 ‘방에 두기’ → 냥이시대 식구 → 최근에 돌본 고양이
+function roomCats(p, focus) { const al = aliveCats(p); return [...new Set([focus, al.find(c => c.id === p.rep), ...al])].filter(Boolean).slice(0, ROOM_MAX); }
 const CAFE_PERK_MUL = 2;   // 냥이시대 식구가 대표일 때 대표 효과 2배(레전더리급)
 const LEGEND_PERK_MUL = 1.5;   // V9.10 레전더리 이상 고양이가 대표면 대표 효과 ×1.5
 function perkMulOf(c) { return !c ? 1 : isCafeCat(c) ? CAFE_PERK_MUL : c.rarity >= 3 ? LEGEND_PERK_MUL : 1; }
 function perkV(id, cafe) { const b = CONFIG.perks[id], m = cafe === true ? CAFE_PERK_MUL : typeof cafe === 'number' ? cafe : 1; if (m === 1) return b; return (id === 'rare' || id === 'precise') ? 1 + (b - 1) * m : b * m; }
 function perkText(c) { return isCafeCat(c) ? t('perkC_' + c.perk) + ' ' + t('cafePerk') : t('perk_' + c.perk) + (perkMulOf(c) > 1 ? ' ' + t('legendPerk') : ''); }   // 냥이시대 식구는 2배 수치로 표시
-function repCat(p) { const c = p.cats.find(x => x.id === p.rep); return c && !c.left ? c : null; }
+function repCat(p) { const c = p.cats.find(x => x.id === p.rep); return c && !c.left && !c.garden ? c : null; }
 function fmtRemain(ms) { ms = Math.max(0, ms); const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / 60000); if (LANG === 'en') return (d ? d + 'd ' : '') + h + 'h ' + m + 'm'; if (LANG === 'ja') return (d ? d + '日 ' : '') + h + '時間 ' + m + '分'; return (d ? d + '일 ' : '') + h + '시간 ' + m + '분'; }
 function rankOf(p) { const s = p.stats.success; const th = [0, 3, 10, 25, 50, 100]; let i = 0; th.forEach((v, k) => { if (s >= v) i = k; }); return t('ranks')[i]; }
 function josa(name, a, b) { if (LANG !== 'ko') return ''; const ch = String(name).charCodeAt(String(name).length - 1); if (ch >= 0xac00 && ch <= 0xd7a3) return (ch - 0xac00) % 28 ? a : b; return b; }
@@ -2716,7 +2720,7 @@ function settle(p, st, outcome) {
   saveDB(); return res;
 }
 function pickSuggestName(p) {
-  const pool = NAME_POOL[LANG] || NAME_POOL.ko; const used = new Set(aliveCats(p).map(c => c.name));
+  const pool = NAME_POOL[LANG] || NAME_POOL.ko; const used = new Set(p.cats.filter(c => !c.left).map(c => c.name));
   const free = pool.filter(n => !used.has(n)); const list = free.length ? free : pool;
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -2742,6 +2746,7 @@ function registerCat(p, name) {
     left: false, leftAt: null, farewellShown: false
   };
   if (st.cafe) { cat.cafe = st.cafe; p.cafeGot = p.cafeGot || {}; p.cafeGot[st.cafe] = cat.id; }   // 발톱을 다 깎고 모셔야 그 기간 받기 완료
+  if (aliveCats(p).length >= ROOM_MAX) { care9(cat, now); cat.garden = now; }   // 방 다섯 자리가 찼으면 새 고양이는 햇살정원으로
   st.registered = true; p.cats.push(cat); p.stage = null; saveDB();
   return { cat };
 }
@@ -2799,7 +2804,7 @@ async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 {
   refreshFromStorage(); p = P(); p.cafeGot = p.cafeGot || {};
   const arch = ARCH_BY_ID[w.arch]; if (!arch) return { err: 'bad' };
   const nm = cafeText(w.arch, 'name').slice(0, 12);
-  if (!p.cafeGot[w.from] && aliveCats(p).some(c => c.ap && c.ap.arch === w.arch)) p.cafeGot[w.from] = 'have';
+  if (!p.cafeGot[w.from] && p.cats.some(c => !c.left && c.ap && c.ap.arch === w.arch)) p.cafeGot[w.from] = 'have';
   const replay = !!p.cafeGot[w.from];   // 이미 받은 식구: 다시 도전은 할 수 있지만 기록·보상은 없다
   if (p.stage) { const s0 = p.stage; if (s0.cafe === w.from && !s0.settled) return { ok: true, stage: s0, name: nm, replay: !!s0.cafeReplay }; return { err: 'busy', name: nm }; }   // 만나던 고양이가 있으면 먼저 마무리
   const backup = JSON.stringify(DB), lastSig = p.lastSig, clover = p.clover;
@@ -2913,7 +2918,7 @@ function cafeProfile(c) {   // '♀ 여아 · 2025.8.24생' (알려 주신 정�
 function cafeListHTML(p) {   // ‘냥이시대 식구들’ 탭: 받은 식구만 하나씩 채워진다(실루엣·빈칸 없음)
   const fam = p.cats.filter(isCafeCat);
   return `<div class="card cafeHead"><b>☕ ${t('cafeHeadT')}</b><div class="small">${t('cafeHeadD')}</div>${cafeActive() ? `<div class="small cafeNow">✨ ${t('cafeNow')}</div>` : ''}</div>
-    <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div>${cafeProfile(c) ? `<div class="small" style="color:#7a45c0">${esc(cafeProfile(c))}</div>` : ''}<div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
+    <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div>${cafeProfile(c) ? `<div class="small" style="color:#7a45c0">${esc(cafeProfile(c))}</div>` : ''}<div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
 }
 function clearStage(p) { refreshFromStorage(); p = P(); if (p.stage && (p.stage.settled || p.stage.state !== 'play')) { p.stage = null; saveDB(); } }
 
@@ -3335,13 +3340,25 @@ function updBanner(v){
   const d=document.createElement('div');d.id='updBar';d.className='card mint';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;width:min(92vw,380px);display:flex;gap:8px;align-items:center;box-shadow:0 4px 0 #68414c'
   d.innerHTML=`<div style="flex:1;font-weight:700;font-size:14px">✨ ${esc(t('updAvail',{v}))}</div><button class="btn sm pink" id="updGo">${t('updNow')}</button><button class="btn sm" id="updX">✕</button>`
   document.body.appendChild(d)
-  $('#updGo',d).onclick=()=>{try{saveDB()}catch(e){}const go=()=>location.reload();if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}).finally(go);else go()}
+  $('#updGo',d).onclick=()=>updGo(v)
   $('#updX',d).onclick=()=>d.remove()
 }
+const updTxt=async ms=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),ms);try{const r=await fetch('./index.html?upd='+Date.now(),{cache:'no-store',signal:a.signal});return r.ok?await r.text():''}catch(e){return ''}finally{clearTimeout(k)}}
+/* 지금 업데이트: 새 파일이 정말 받아지는지 먼저 보고 연다. 안 되면 하던 게임을 그대로 둔다(브라우저 오류 화면으로 넘어가지 않게).
+   주소에 ?v=버전을 붙여 열어 휴대폰에 남은 옛 파일이 다시 열리지 않게 한다. */
+async function updGo(v){
+  const b=$('#updGo');if(!b||b.disabled)return;b.disabled=true;b.textContent=tr('받는 중…','Updating…','更新中…')
+  try{saveDB()}catch(e){}
+  const m=(await updTxt(15000)).match(/const GAME_VER='([0-9.]+)'/)
+  if(!m){b.disabled=false;b.textContent=t('updNow');toast(tr('새 버전을 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 게임은 계속할 수 있어요.','Could not get the new version. Check your connection and try again. You can keep playing.','新しいバージョンを受け取れませんでした。通信を確認してもう一度押してね。ゲームは続けられます。'),4500);return}
+  try{saveDB()}catch(e){}
+  location.replace(location.pathname+'?v='+m[1])
+}
+if(/^\?v=[0-9.]+$/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}   // 업데이트로 열린 뒤 주소를 원래대로
 async function updCheck(force){
   if(LAB||!/^https?:$/.test(location.protocol)||!navigator.onLine)return
   if(!force&&Date.now()-Upd.last<5*60*1000)return;Upd.last=Date.now()
-  try{const txt=await (await fetch('./index.html?upd='+Date.now(),{cache:'no-store'})).text();const m=txt.match(/const GAME_VER='([0-9.]+)'/);if(m&&m[1]!==GAME_VER)updBanner(m[1])}catch(e){}
+  try{const txt=await updTxt(20000);const m=txt.match(/const GAME_VER='([0-9.]+)'/);if(m&&m[1]!==GAME_VER)updBanner(m[1])}catch(e){}
 }
 if(!LAB){
   try{const k='jellyPaws.ver',before=localStorage.getItem(k);if(before&&before!==GAME_VER)setTimeout(()=>toast(t('updDone',{v:GAME_VER})),1200);localStorage.setItem(k,GAME_VER)}catch(e){}
@@ -3493,7 +3510,7 @@ function saveGuard(p) {   // 기록 지키기 안내: 아이폰 홈 화면 안�
   const app = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (ios && !app && !DB.iosTipSeen) { DB.iosTipSeen = true; saveDB(); return modal(`<h3 style="text-align:center">📱 ${t('iosTipT')}</h3><p class="small" style="white-space:pre-line;text-align:center">${t('iosTip')}</p><div class="row c"><button class="btn pink" id="ioOk">${t('iosOk')}</button></div>`, b => { $('#ioOk', b).onclick = closeModal; }); }
   const today = localDate(Clock.now()), week = 7 * 24 * 3600 * 1000;
-  if (!aliveCats(p).length || p.bkAsked === today || (p.lastBackup && Clock.now() - p.lastBackup < week)) return;
+  if (!p.cats.some(c => !c.left) || p.bkAsked === today || (p.lastBackup && Clock.now() - p.lastBackup < week)) return;
   p.bkAsked = today; saveDB();
   modal(`<h3 style="text-align:center">${t('bkNudgeT')}</h3><p class="small" style="white-space:pre-line;text-align:center">${t('bkNudge')}</p><p class="muted small" style="text-align:center">${p.lastBackup ? t('bkLast', { d: localDate(p.lastBackup) }) : t('bkNever')}</p><div class="row c"><button class="btn pink" id="bkGo">💾 ${t('bkSave')}</button><button class="btn" id="bkNo">${t('bkLater')}</button></div>`, b => {
     $('#bkGo', b).onclick = () => { closeModal(); exportSave(P()); }; $('#bkNo', b).onclick = closeModal; });
@@ -3646,7 +3663,11 @@ SCREENS.salon = {
     if ($('#sBk', el)) $('#sBk', el).onclick = () => { Snd.play('pop'); slotMenu(); };
     if ($('#sCafe', el)) $('#sCafe', el).onclick = () => { Snd.play('pop'); cafeCodeMenu(); };   // 게임 안에서 냥이시대 QR·코드   // 메뉴 화면에서 저장하기 / 불러오기
     $('#sHome', el).onclick = () => show('title'); wireShareLinks(el);
-    while (p.notices && p.notices.length) { const n = p.notices.shift(); if (n === 'repGone') toast(t('repGone')); saveDB(); }
+    if (p.notices && p.notices.length) { const ns = p.notices.splice(0), rest = ns.filter(n => String(n).startsWith('rest:')).map(n => n.slice(5)), msg = []; saveDB();
+      if (rest.length) msg.push('🌻 ' + tr(`‘${rest[0]}’${rest.length > 1 ? ' 외 ' + (rest.length - 1) + '마리' : ''} 햇살정원에서 쉬고 있어요. 언제든 데려올 수 있어요`, `${rest[0]}${rest.length > 1 ? ' and ' + (rest.length - 1) + ' more' : ''} went to rest in the Sunny Garden. Bring them back anytime`, `「${rest[0]}」${rest.length > 1 ? 'ほか' + (rest.length - 1) + '匹' : ''}がひだまりガーデンで休んでいます。いつでも連れてこられます`));
+      if (ns.includes('repGone')) msg.push(t('repGone'));
+      if (ns.includes('move')) msg.push('🏠 ' + tr('방에는 다섯 마리가 지내고, 다른 고양이는 햇살정원에서 쉬어요', 'Five cats live in your room; the others rest in the Sunny Garden', 'お部屋には5匹、ほかの子はひだまりガーデンで休みます'));
+      if (msg.length) toast(msg.join('\n'), 4500); }
     setTimeout(runFarewells, 50);
   }
 };
@@ -5116,7 +5137,8 @@ function renderNaming(el, p, st, editing) {
     busy = true; $$('button', box).forEach(b => b.disabled = true);
     const r = registerCat(P(), clean);
     if (r.err === 'blank') { busy = false; toast(t('nameBlank')); $$('button', box).forEach(b => b.disabled = false); return; }
-    if (r.cat) { Snd.play('success'); toast(t('saveOk')); show('catDetail', { id: r.cat.id, fresh: true }); } else enterSalon();
+    if (r.cat && r.cat.garden) { Snd.play('success'); show('cats', { tab: 'garden' }); newCatChoice(r.cat.id); }
+    else if (r.cat) { Snd.play('success'); toast(t('saveOk')); show('catDetail', { id: r.cat.id, fresh: true }); } else enterSalon();
   };
   const view = () => {
     box.innerHTML = `<p style="font-size:17px">${t('nameSuggest', nameP(nm))}</p><div class="row c"><button class="btn pink" id="nmKeep">${t('keepName')}</button><button class="btn" id="nmEdit">${t('rename')}</button></div>`;
@@ -5144,35 +5166,111 @@ function rerenderCatsKeep(args, keepOrder) {   // 목록을 다시 그려도 스
   const sc = catsScroller(), y = sc ? sc.scrollTop : 0; if (keepOrder) catKeepOrder = true; show('cats', args);
   const back = () => { const n = catsScroller(); if (n) n.scrollTop = y; }; back(); requestAnimationFrame(back);
 }
+const gardenName = () => tr('햇살정원', 'Sunny Garden', 'ひだまりガーデン');
+const GD_PAGE = 24; let gdRar = -1, gdPage = 0;   // 정원 앨범: 등급 고르기(-1 전체)와 쪽. 많이 쌓여도 한 번에 24마리만 그린다
+function gardenHTML(p) {
+  const all = gardenCats(p), rs = [...new Set(all.map(c => c.rarity))].sort((a, b) => a - b); if (!rs.includes(gdRar)) gdRar = -1;
+  const g = gdRar < 0 ? all : all.filter(c => c.rarity === gdRar), pages = Math.max(1, Math.ceil(g.length / GD_PAGE)); gdPage = clamp(gdPage, 0, pages - 1);
+  return `<div class="card gardenCard"><canvas class="fullcv dotcv finecv" id="gdCv" style="width:100%;height:300px;min-height:0;flex:none;margin-bottom:6px"></canvas><b>🌻 ${gardenName()} ${all.length ? '· ' + tr(all.length + '마리', all.length + ' cats', all.length + '匹') : ''}</b><div class="small">${tr('햇볕 아래에서 편히 쉬는 곳이에요. 여기서는 돌보지 않아도 친밀도가 그대로예요. 고양이를 누르면 크게 볼 수 있어요.', 'A sunny place to rest. Their bond stays the same without care. Tap a cat to see it up close.', 'ぽかぽか休める場所。お世話しなくても親密度はそのまま。猫を押すと大きく見られます。')}</div></div>
+    ${rs.length > 1 ? `<div class="tabs">${[-1, ...rs].map(k => `<button class="btn ${k === gdRar ? 'on' : ''}" data-gr="${k}">${k < 0 ? tr('전체', 'All', 'すべて') : esc(tsub('rar', RARITIES[k]))} ${k < 0 ? all.length : all.filter(c => c.rarity === k).length}</button>`).join('')}</div>` : ''}
+    ${g.length ? `<div class="gdGrid">${g.slice(gdPage * GD_PAGE, (gdPage + 1) * GD_PAGE).map(c => `<button class="gdTile" data-gd="${esc(c.id)}" style="border-color:${c.rarity ? RAR_COL[c.rarity] : '#e6d9c8'}">${catCanvas(70, 62)}<span>${esc(nameL(c))}</span></button>`).join('')}</div>` : `<div class="card emptyCard"><p>🌻 ${tr('지금은 정원이 조용해요', 'The garden is quiet now', 'いまは静かなお庭です')}</p><p class="small">${tr('고양이가 다섯 마리보다 많아지면 여기서 쉬어요', 'Cats rest here when you have more than five', '5匹より多くなると、ここで休みます')}</p></div>`}
+    ${pages > 1 ? `<div class="row c"><button class="btn sm" id="gdPrev" aria-label="${tr('이전', 'Previous', '前へ')}" ${gdPage ? '' : 'disabled'}>◀</button><b>${gdPage + 1} / ${pages}</b><button class="btn sm" id="gdNext" aria-label="${tr('다음', 'Next', '次へ')}" ${gdPage < pages - 1 ? '' : 'disabled'}>▶</button></div>` : ''}`;
+}
+function sunflower(c, x, y, k, tt) {   // 도트 해바라기(바람에 살랑)
+  const px = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x + a * k), Math.round(y + b * k), Math.ceil(w * k), Math.ceil(h * k)); }, sw = Math.sin(tt * 1.2 + x) * .7;
+  px(-1, -12, 2, 12, '#5fae6b'); px(1, -6, 4, 2, '#7cc785'); px(-5, -9, 4, 2, '#7cc785');
+  [[-3, -21, 6, 3], [-3, -12, 6, 3], [-6, -18, 3, 6], [3, -18, 3, 6], [-5, -20, 2, 2], [3, -20, 2, 2], [-5, -12, 2, 2], [3, -12, 2, 2]].forEach(q => px(q[0] + sw, q[1], q[2], q[3], '#ffcf4a')); px(-3 + sw, -18, 6, 6, '#8a5a3c'); px(-2 + sw, -17, 2, 2, '#a9744f');
+}
+function gardenSun(c, w, h, tt) { c.save(); c.fillStyle = '#ffe28a'; c.beginPath(); c.arc(w * .87, h * .2, h * .1, 0, 7); c.fill(); c.globalAlpha = .3; c.beginPath(); c.arc(w * .87, h * .2, h * (.14 + .01 * Math.sin(tt * 1.5)), 0, 7); c.fill(); c.restore(); }
+const GD_PLAY = 6;   // 정원에 한꺼번에 뛰어노는 고양이 수(고정된 고양이 없이 계속 바뀐다)
+function drawGarden(c, w, h, tt) {   // 정원 배경: 하늘·해·울타리·나무·꽃밭·연못
+  pastelBg(c, w, h, tt, 0); gardenSun(c, w, h * .7, tt);
+  const k = h / 150, px = (x, y, a, b, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.ceil(a), Math.ceil(b)); }, el = (x, y, a, b, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); };
+  c.save(); el(w * .2, h * .56, w * .5, h * .14, '#b5e2b0'); el(w * .85, h * .57, w * .5, h * .15, '#a6d9a4');
+  px(0, h * .52, w, h * .48, '#9fd69a'); px(0, h * .7, w, h * .3, '#8fcb8c'); px(0, h * .87, w, h * .13, '#82c182');
+  for (let x = -4 * k; x < w; x += 13 * k) { px(x, h * .43, 6 * k, 19 * k, '#fffaf2'); px(x + k, h * .43 - 2 * k, 4 * k, 2 * k, '#fffaf2'); px(x + 5 * k, h * .43, k, 19 * k, '#e6d6c6'); } px(0, h * .47, w, 3 * k, '#fff3e4'); px(0, h * .525, w, 3 * k, '#fff3e4');
+  const tx = w * .13, ty = h * .6; px(tx - 5 * k, ty - 34 * k, 10 * k, 36 * k, '#a9744f'); px(tx + 2 * k, ty - 34 * k, 3 * k, 36 * k, '#8a5a3c');
+  const sw = Math.sin(tt * .8) * k; [[-15, -42, 17, 14], [14, -42, 17, 14], [0, -54, 20, 16], [0, -40, 20, 13]].forEach(q => el(tx + q[0] * k + sw, ty + q[1] * k, q[2] * k, q[3] * k, '#6fbf7a')); el(tx - 6 * k + sw, ty - 57 * k, 9 * k, 6 * k, '#8ed597'); [[-17, -40], [10, -50], [18, -38], [-4, -36]].forEach(q => el(tx + q[0] * k + sw, ty + q[1] * k, 2.6 * k, 2.6 * k, '#ff8f8f'));
+  el(w * .8, h * .69, 34 * k, 9 * k, '#e9dcc2'); el(w * .8, h * .69, 31 * k, 7 * k, '#8fd3ee'); el(w * .8 - 8 * k + Math.sin(tt) * 3 * k, h * .68, 9 * k, 1.4 * k, '#d6f3fc'); el(w * .8 + 14 * k, h * .7, 5 * k, 2 * k, '#6fbf7a'); el(w * .8 + 15 * k, h * .69, 2 * k, 1.4 * k, '#ffb3cf');
+  for (let i = 0; i < 26; i++) { const x = (i * 97 + 13) % 100 / 100 * w, y = h * (.62 + (i * 37 % 34) / 100), col = ['#ffffff', '#ffb3cf', '#ffe28a', '#cdb4ff'][i % 4]; px(x - 2 * k, y, 5 * k, k, col); px(x, y - 2 * k, k, 5 * k, col); px(x, y, k, k, '#efb74c'); }
+  [.32, .41, .5, .59, .95].forEach((x, i) => sunflower(c, w * x, h * (.6 + (i % 2) * .015), k * 1.15, tt)); c.restore();
+}
+function drawButterfly(c, x, y, k, tt, col) { const f = .35 + Math.abs(Math.sin(tt * 9)) * .65; c.save(); c.fillStyle = col; [-1, 1].forEach(d => { c.fillRect(x + (d < 0 ? -5 * k * f - k : k), y - 4 * k, 5 * k * f, 4 * k); c.fillRect(x + (d < 0 ? -4 * k * f - k : k), y, 4 * k * f, 3 * k); }); c.fillStyle = '#5b3a45'; c.fillRect(x - k, y - 4 * k, 2 * k, 7 * k); c.restore(); }
+/* 정원에서 뛰어노는 고양이: 랜덤으로 뽑힌 고양이가 옆에서 들어와 걷고·달리고·깡충거리다 나가면, 다른 고양이가 랜덤으로 들어온다 */
+function startGardenScene(cv, p, onPick) {
+  const all = gardenCats(p), n = Math.min(GD_PLAY, all.length), R = (a, b) => a + Math.random() * (b - a); let last = null, hit = [], act = [];
+  const enter = (tt, row, first, gone) => { const free = all.filter(c => !act.some(o => o && o.cat === c)), pool = free.filter(c => c !== gone), cat = (pool.length ? pool : free)[Math.floor(Math.random() * (pool.length || free.length))], dir = Math.random() < .5 ? 1 : -1;
+    return { cat, row, y: .7 + (row + R(.1, .9)) * .27 / n, dir, x: first ? R(.12, .88) : dir > 0 ? -.14 : 1.14, st: Math.random() < .6 ? 'run' : 'walk', until: tt + R(1.2, 3), leave: tt + R(first ? 3 : 7, first ? 14 : 18), wait: first ? 0 : tt + R(.2, 2.5), hop: -9, at: R(0, 9) }; };
+  cv.style.cursor = 'zoom-in'; cv.onclick = e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height, q = hit.filter(o => Math.abs(o.x - x) < o.r && y > o.y0 && y < o.y1).pop(); if (q) { Snd.play('pop'); onPick(q.id); } };
+  const stop = onFrame(tt => { if (!cv.isConnected) return stop(); const c = cv.getContext('2d'), { w, h } = fitMain(cv), dt = last === null ? 0 : Math.min(.1, tt - last); last = tt;
+    if (!act.length) for (let i = 0; i < n; i++) act.push(enter(tt, i, true));
+    act.forEach((o, i) => { if (tt < o.wait) return; const out = tt > o.leave;   // 놀 만큼 놀면 가던 쪽으로 달려 나간다
+      if (out) o.st = 'run';
+      else if (tt > o.until) { const k = Math.random(); o.st = k < .2 ? 'sit' : k < .5 ? 'walk' : k < .88 ? 'run' : 'hop'; o.until = tt + (o.st === 'hop' ? .6 : R(1, 2.8)); if (o.st === 'hop' || o.st === 'run' && Math.random() < .4) o.hop = tt; if (o.x > .1 && o.x < .9 && Math.random() < .4) o.dir *= -1; }
+      o.x += o.dir * { sit: 0, walk: .08, run: .24, hop: .12 }[o.st] * dt; o.at += dt * (o.st === 'run' ? 2 : 1);
+      if (!out) { if (o.x < .07 && o.dir < 0) o.dir = 1; if (o.x > .93 && o.dir > 0) o.dir = -1; }
+      else if (o.x < -.15 || o.x > 1.15) { act[i] = null; act[i] = enter(tt, o.row, false, o.cat); } });
+    drawGarden(c, w, h, tt); hit = [];
+    act.slice().sort((a, b) => a.y - b.y).forEach(o => { if (tt < o.wait) return; const hk = tt - o.hop, up = hk >= 0 && hk < .6 ? Math.sin(hk / .6 * Math.PI) * h * .09 : 0, s = h / 330 * (.72 + (o.y - .7) * 1.1);
+      drawCat(c, o.cat.ap, o.x * w, o.y * h - up, s, { t: o.at, outfit: Object.assign({}, o.cat.outfit, { bg: undefined }), mood: 'happy', flip: o.dir < 0, pose: o.st === 'sit' ? 'sit' : 'walk', run: o.st === 'run' });
+      hit.push({ id: o.cat.id, x: o.x, r: Math.max(.06, 42 * s / w), y0: o.y - (90 * s + up) / h, y1: o.y + .03 }); });
+    [['#ffd35a', 0], ['#ff9fd8', 2.1], ['#b9a2ff', 4.3]].forEach(([col, a], i) => drawButterfly(c, w * (.5 + .42 * Math.sin(tt * (.23 + i * .05) + a)), h * (.36 + .12 * Math.sin(tt * .9 + a * 2)), h / 190, tt + i, col)); });
+}
+const bringName = () => tr('방으로 데려오기', 'Bring to my room', 'お部屋に連れてくる');
+function newCatChoice(id) {   // 방 다섯 자리가 찼을 때 새 고양이: 햇살정원으로 보낼지, 방 고양이와 바꿀지 집사가 정한다
+  const c = P().cats.find(x => x.id === id); if (!c) return;
+  modal(`<h3 style="text-align:center">🎉 ${tr(`‘${esc(nameL(c))}’ 우리 식구가 됐어요!`, `${esc(nameL(c))} joined your family!`, `「${esc(nameL(c))}」が家族になりました！`)}</h3><div class="row c">${catCanvas(150, 130)}</div><p style="text-align:center">${tr('방에 다섯 마리가 다 찼어요. 어디서 지내게 할까요?', 'Your room already has five cats. Where should they stay?', 'お部屋は5匹でいっぱいです。どこで過ごしますか？')}</p>
+    <div class="row c"><button class="btn gardenTabBtn" id="ncG">🌻 ${tr('햇살정원으로 보내기', 'To the Sunny Garden', 'ひだまりガーデンへ')}</button><button class="btn mint" id="ncS">🔄 ${tr('방 고양이와 바꾸기', 'Swap with a room cat', 'お部屋の子と交代')}</button></div>`, b => {
+    mountCat($('canvas', b), c.ap, { mood: 'happy' });
+    $('#ncG', b).onclick = () => { closeModal(); Snd.play('pop'); toast('🌻 ' + tr(`‘${nameL(c)}’ 햇살정원에서 놀고 있어요`, `${nameL(c)} is playing in the Sunny Garden`, `「${nameL(c)}」がひだまりガーデンで遊んでいます`)); };
+    $('#ncS', b).onclick = () => callHome(id, () => show('cats', { tab: 'list' }), () => newCatChoice(id));
+  });
+}
+function callHome(id, after, back) {
+  const q = P(), c = q.cats.find(x => x.id === id && x.garden && !x.left); if (!c) return;
+  const done = () => { saveDB(); Snd.play('meow'); toast('🏠 ' + tr(`‘${nameL(c)}’ 방으로 돌아왔어요!`, `${nameL(c)} is back in your room!`, `「${nameL(c)}」がお部屋に戻ってきました！`)); if (after) after(); };
+  if (fromGarden(q, id, nowEff(q))) return done();
+  const home = aliveCats(q);   // 다섯 자리가 찼을 때
+  modal(`<h3 style="text-align:center">🏠 ${tr('방이 꽉 찼어요', 'Your room is full', 'お部屋がいっぱいです')}</h3><p class="small" style="text-align:center">${tr(`‘${esc(nameL(c))}’ 대신 햇살정원에서 쉴 고양이를 골라 주세요`, `Who should rest in the garden instead of ${esc(nameL(c))}?`, `「${esc(nameL(c))}」の代わりにお庭で休む子を選んでね`)}</p><div class="choices">${home.map(x => `<button class="pick" data-sw="${esc(x.id)}" ${q.rep === x.id ? 'disabled' : ''}>${catCanvas(52, 46)}<span>${nameH(x)}<br><b>${q.rep === x.id ? '👑 ' + tr('대표 고양이', 'Main cat', '代表の子') : t('affinity') + ' ' + catState(x, nowEff(q)).aff}</b></span><strong>${q.rep === x.id ? '🔒' : '🌻'}</strong></button>`).join('')}</div><button class="btn" id="swNo">${t('cancel')}</button>`, b => {
+    $$('[data-sw]', b).forEach(btn => { const x = home.find(y => y.id === btn.dataset.sw); mountCat($('canvas', btn), x.ap, { outfit: x.outfit, mood: 'happy' }); btn.onclick = () => { const n = nowEff(q); if (!toGarden(q, [x.id], n)) return; closeModal(); if (fromGarden(q, id, n)) done(); }; });
+    $('#swNo', b).onclick = () => { closeModal(); if (back) back(); };
+  });
+}
 SCREENS.cats = {
   render(el, args) {
     const p = P(); if (!p) return show('nick'); processDepartures(p); saveDB();
     const now = nowEff(p); const tab = (args && args.tab) || 'list';
     const alive = aliveCats(p).map(c => ({ c, s: catState(c, now) }));
-    const inRm = new Set(roomPicks(p)), keep = catKeepOrder ? lastCatOrder : null; catKeepOrder = false;
-    alive.sort((a, b) => { if ((a.c.id === p.rep) !== (b.c.id === p.rep)) return a.c.id === p.rep ? -1 : 1;   /* 대표 고양이는 맨 위 */ if (inRm.has(a.c.id) !== inRm.has(b.c.id)) return inRm.has(a.c.id) ? -1 : 1;   /* 그다음 방에 있는 고양이 */ if (keep) { const ia = keep.indexOf(a.c.id), ib = keep.indexOf(b.c.id); return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib); }   /* 목록에서 돌본 직후엔 순서 그대로 */ const wa = a.s.status !== 'ok' ? 0 : 1, wb = b.s.status !== 'ok' ? 0 : 1; if (wa !== wb) return wa - wb; return catSort === 'aff' ? a.s.aff - b.s.aff : b.c.lastInteract - a.c.lastInteract; });
+    const keep = catKeepOrder ? lastCatOrder : null; catKeepOrder = false;
+    alive.sort((a, b) => { if ((a.c.id === p.rep) !== (b.c.id === p.rep)) return a.c.id === p.rep ? -1 : 1;   /* 대표 고양이는 맨 위 */ if (keep) { const ia = keep.indexOf(a.c.id), ib = keep.indexOf(b.c.id); return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib); }   /* 목록에서 돌본 직후엔 순서 그대로 */ const wa = a.s.status !== 'ok' ? 0 : 1, wb = b.s.status !== 'ok' ? 0 : 1; if (wa !== wb) return wa - wb; return catSort === 'aff' ? a.s.aff - b.s.aff : b.c.lastInteract - a.c.lastInteract; });
     lastCatOrder = alive.map(x => x.c.id);
     const gone = p.cats.filter(c => c.left);
     el.innerHTML = `<div class="row"><button class="btn sm" id="cBack">${t('back')}</button><h2 style="flex:1">${t('myCats')}</h2></div>
-      <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">${t('myCats')} (${alive.length})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
-      ${tab === 'cafe' ? cafeListHTML(p) : tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
-      ${alive.length > 1 ? `<div class="small" style="text-align:center">🏠 ${t('roomPickHint', { n: ROOM_PICK, m: ROOM_MAX, k: roomPicks(p).length })}</div>` : ''}
+      <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">🏠 ${tr('우리 방', 'My room', 'お部屋')} (${alive.length}/${ROOM_MAX})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn gardenTabBtn ${tab === 'garden' ? 'on' : ''}" id="tbG">🌻 ${gardenName()} (${gardenCats(p).length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
+      ${tab === 'cafe' ? cafeListHTML(p) : tab === 'garden' ? gardenHTML(p) : tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
+      <div class="small" style="text-align:center">🏠 ${tr('방에는 다섯 마리까지 지내요. 더 모시면 자동으로 햇살정원에서 쉬어요.', 'Up to five cats live in your room. Any more rest in the Sunny Garden automatically.', 'お部屋には5匹まで。それ以上は自動でひだまりガーデンで休みます。')}</div>
       <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${rarTagOf(c.rarity, isCafeCat(c))} ${p.rep === c.id ? `<span class="tag repTag">👑 ${t('repHome')}</span>` : ''}
         <div class="small">${esc(apLabel(c.ap))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
         <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b> · ${t('lastCare')} ${localDate(c.lastInteract)}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
         <div class="small">⭐ ${t('perk')}: ${perkText(c)}</div>
         ${s.status === 'ok' || s.status === 'warn' ? listCareHTML(c) : ''}
-        ${alive.length > 1 ? `<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm ${roomPicks(p).includes(c.id) ? 'mint' : ''}" data-pick="${esc(c.id)}">🏠 ${roomPicks(p).includes(c.id) ? t('roomPicked') : t('roomPick')}</button><button class="btn sm" data-rep="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>👑 ${p.rep === c.id ? t('isRep') : t('setRep')}</button></div>` : ''}
-        ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card emptyCard"><p>🐾 ${t('noCats')}</p><div class="row c"><button class="btn pink" id="ctMeet">${t('meetToday')}</button></div></div>`}</div>`
-      : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
+        ${alive.length > 1 ? `<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm gardenTabBtn" data-rest="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>🌻 ${tr('정원에서 쉬기', 'Rest in garden', 'お庭で休む')}</button><button class="btn sm" data-rep="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>👑 ${p.rep === c.id ? t('isRep') : t('setRep')}</button></div>` : ''}
+        ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card emptyCard"><p>🐾 ${gardenCats(p).length ? tr('지금은 방이 비어 있어요. 고양이들은 햇살정원에서 쉬고 있어요', 'Your room is empty. Your cats are resting in the Sunny Garden', 'お部屋は空っぽ。猫たちはひだまりガーデンで休んでいます') : t('noCats')}</p><div class="row c"><button class="btn pink" id="ctMeet">${t('meetToday')}</button></div></div>`}${alive.length < ROOM_MAX && gardenCats(p).length ? `<button class="btn gardenTabBtn" data-togd="1" style="width:100%">＋ ${tr(`빈자리 ${ROOM_MAX - alive.length} · 햇살정원에서 데려오기`, `${ROOM_MAX - alive.length} free · bring from the Sunny Garden`, `空き${ROOM_MAX - alive.length} · ひだまりガーデンから連れてくる`)}</button>` : ''}</div>`
+      : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
     $('#cBack', el).onclick = () => show(args && args.from === 'room' ? 'room' : 'salon');
-    const fr = args && args.from; $('#tbL', el).onclick = () => show('cats', { tab: 'list', from: fr }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem', from: fr }); $('#tbF', el).onclick = () => show('cats', { tab: 'cafe', from: fr });
+    const fr = args && args.from; $('#tbL', el).onclick = () => show('cats', { tab: 'list', from: fr }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem', from: fr }); $('#tbF', el).onclick = () => show('cats', { tab: 'cafe', from: fr }); $('#tbG', el).onclick = () => show('cats', { tab: 'garden', from: fr });
     if (tab === 'cafe') {
-      $$('.cafeCard', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.cafe); if (!c) return; if (c.left) { mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); } else { const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status) }); r.onclick = () => show('catDetail', { id: c.id }); } });
+      $$('.cafeCard', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.cafe); if (!c) return; if (c.left) { mountCat($('canvas', r), c.firstAp, { mood: 'happy' }); r.onclick = () => openMemoryCard(c); } else { const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status) }); r.onclick = () => c.garden ? openCatZoom(c.id, () => show('cats', { tab: 'cafe', from: fr })) : show('catDetail', { id: c.id }); } });
+    } else if (tab === 'garden') {
+      const reG = () => rerenderCatsKeep({ tab: 'garden', from: fr }), zoom = id => openCatZoom(id, reG); startGardenScene($('#gdCv', el), p, zoom);
+      $$('[data-gd]', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.gd); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: 'purr', slow: true }); r.onclick = () => zoom(c.id); });
+      $$('[data-gr]', el).forEach(b => b.onclick = () => { gdRar = +b.dataset.gr; gdPage = 0; reG(); });
+      if ($('#gdPrev', el)) { $('#gdPrev', el).onclick = () => { gdPage--; reG(); }; $('#gdNext', el).onclick = () => { gdPage++; reG(); }; }
     } else if (tab === 'list') {
+      $$('[data-togd]', el).forEach(b => b.onclick = () => show('cats', { tab: 'garden', from: fr }));
       if ($('#ctMeet', el)) $('#ctMeet', el).onclick = meetToday;
       $('#soA', el).onclick = () => { catSort = 'aff'; show('cats', { from: fr }); }; $('#soR', el).onclick = () => { catSort = 'recent'; show('cats', { from: fr }); };
-      $$('[data-pick]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const r = toggleRoomPick(p, b.dataset.pick); if (r === 'full') { toast(t('roomFull', { n: ROOM_PICK })); return; } saveDB(); Snd.play('pop'); rerenderCatsKeep({ tab: 'list', from: fr }, true); });
+      $$('[data-rest]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const q = P(), c = q.cats.find(x => x.id === b.dataset.rest); if (!c || !toGarden(q, [c.id], nowEff(q))) return; saveDB(); Snd.play('pop'); toast('🌻 ' + tr(`‘${nameL(c)}’ 햇살정원에서 쉬고 있어요`, `${nameL(c)} is resting in the Sunny Garden`, `「${nameL(c)}」がひだまりガーデンで休んでいます`)); rerenderCatsKeep({ tab: 'list', from: fr }, true); });
       $$('[data-care]', el).forEach(b => b.onclick = e => { e.stopPropagation(); listCare(p, b.dataset.care); });   // 목록에서 바로 돌보기
       $$('[data-rep]', el).forEach(b => b.onclick = e => { e.stopPropagation(); const c = p.cats.find(x => x.id === b.dataset.rep); if (!c || c.left || p.rep === c.id) return; p.rep = c.id; saveDB(); Snd.play('pop'); toast(t('repSet')); show('cats', { tab: 'list', from: fr }); });
       $$('.catrow', el).forEach(r => { const c = p.cats.find(x => x.id === r.dataset.id); const s = catState(c, now); mountCat($('canvas', r), c.ap, { outfit: c.outfit, mood: moodOf(s.aff, s.status), bag: s.status === 'door' }); const cz = $('canvas', r); cz.style.cursor = 'zoom-in'; cz.title = tr('크게 보며 돌보기', 'Care up close', '大きく見てお世話'); cz.onclick = e => { e.stopPropagation(); openCatZoom(c.id, () => rerenderCatsKeep({ tab: 'list', from: fr }, true)); }; r.onclick = () => show('catDetail', { id: c.id }); });
@@ -5218,7 +5316,7 @@ function savePhoto(cat, first) {
 SCREENS.catDetail = {
   render(el, args) {
     const p = P(); if (!p) return show('nick'); processDepartures(p);
-    const c = p.cats.find(x => x.id === args.id); if (!c || c.left) { saveDB(); return show('cats'); }
+    const c = p.cats.find(x => x.id === args.id); if (!c || c.left || c.garden) { saveDB(); return show('cats', c && c.garden ? { tab: 'garden' } : undefined); }
     const now = nowEff(p), s = catState(c, now), today = localDate(now);
     const mode = args.mode || 'care'; let anim = { kind: null, t0: 0 };
     el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${nameH(c)}</h2>${p.rep === c.id ? `<span class="tag repTag">👑 ${t('isRep')}</span>` : ''}</div>
@@ -5322,6 +5420,7 @@ function inventory9(p){
 function furnOwned(p){return p.furnOwn||[]}
 function hasFurn(p,id){return FURN_CAPSULE.includes(id)&&furnOwned(p).includes(id)}
 function care9(cat,now){
+ if(cat.garden)now=Math.min(now,cat.garden)   // 햇살정원에서는 돌봄 수치도 멈춘다
  const a=cat.life9||(cat.life9={at:now,v:[55,60,50,68],xp:0,marks:{}})
  const hours=Math.max(0,(now-a.at)/HOUR)
  a.v=a.v.map((v,i)=>clamp(v-hours*[3,2,2.4,1.5][i],0,100));a.at=Math.max(a.at,now)
@@ -5372,16 +5471,16 @@ function drawCareProp(c, kind, x, y, s, k) {
   c.restore();
 }
 function openCatZoom(id, onClose) {
-  const p = P(), cat = p && p.cats.find(c => c.id === id && !c.left); if (!cat) return;
+  const p = P(), cat = p && p.cats.find(c => c.id === id && !c.left); if (!cat) return;   // 햇살정원 고양이는 크게 보기와 방으로 데려오기만
   document.querySelectorAll('dialog.catZoom').forEach(d => d.remove());
   const ttl = [tr('포만감','Fullness','満腹'), tr('기분','Mood','気分'), tr('기력','Energy','元気'), tr('청결','Clean','清潔')];
   const acts = [tr('밥 주기','Feed','ごはん'), tr('놀아주기','Play','あそぶ'), tr('낮잠','Nap','おひるね'), tr('빗질','Brush','ブラッシング')];
-  const dlg = document.createElement('dialog'); dlg.className = 'catZoom';
+  const dlg = document.createElement('dialog'); dlg.className = 'catZoom' + (cat.garden ? ' inGarden' : '');
   dlg.innerHTML = `<div class="czHead"><b class="czName"></b><span class="czTag"></span><button class="btn sm czX" aria-label="${t('close')}">✕</button></div>
     <canvas class="czCv"></canvas><div class="czMsg" role="status"></div><div class="czLv"></div><div class="vitals czVit"></div>
     <div class="czActs">${acts.map((a, i) => `<button class="btn" data-ca="${i}"><span>${CARE_EMO[i]}</span>${a}</button>`).join('')}</div>
     <div class="small czHint">🤚 ${tr('고양이를 직접 눌러 쓰다듬어 주세요 (하루 첫 쓰다듬기는 친밀도 +' + CONFIG.aff.pet + ')', 'Tap the cat to pet it (first pet each day: bond +' + CONFIG.aff.pet + ')', '猫をタップしてなでてね（1日最初は親密度+' + CONFIG.aff.pet + '）')}</div>
-    <div class="row c"><button class="btn sm lav czDress">${t('dress')}</button><button class="btn sm czInfo">${tr('상세 정보', 'Details', 'くわしく')}</button><button class="btn sm czClose">${t('close')}</button></div>`;
+    <div class="row c">${cat.garden ? `<button class="btn mint czHome">🏠 ${bringName()}</button>` : ''}<button class="btn sm lav czDress">${t('dress')}</button><button class="btn sm czInfo">${tr('상세 정보', 'Details', 'くわしく')}</button><button class="btn sm czClose">${t('close')}</button></div>`;
   document.body.append(dlg);
   const cv = $('.czCv', dlg), now = () => nowEff(p);
   let anim = null, hearts = [], msg = '', msgUntil = 0, closed = false;
@@ -5389,7 +5488,7 @@ function openCatZoom(id, onClose) {
   function paintInfo() {
     if (!dlg.isConnected) return;
     const a = care9(cat, now()), st = catState(cat, now()), lv = 1 + Math.floor(a.xp / 50), door = st.status === 'door' || st.status === 'left';
-    $('.czName', dlg).textContent = nameT(cat); $('.czTag', dlg).innerHTML = rarTagOf(cat.rarity, isCafeCat(cat)) + (p.rep === cat.id ? ' <span class="tag repTag">👑</span>' : '');
+    $('.czName', dlg).textContent = nameT(cat); $('.czTag', dlg).innerHTML = rarTagOf(cat.rarity, isCafeCat(cat)) + (p.rep === cat.id ? ' <span class="tag repTag">👑</span>' : '') + (cat.garden ? ' <span class="tag">🌻</span>' : '');
     $('.czLv', dlg).innerHTML = `<b>Lv.${lv}</b><progress max="50" value="${a.xp % 50}"></progress><small>${a.xp % 50}/50 XP</small><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b>`;
     $('.czVit', dlg).innerHTML = a.v.map((v, i) => `<div>${ttl[i]} <b>${Math.floor(v)}</b><progress max="100" value="${v}" style="accent-color:${v < 25 ? '#de566e' : ['#efaa49', '#e9759a', '#3cac91', '#7794da'][i]}"></progress></div>`).join('');
     $$('[data-ca]', dlg).forEach(b => { const i = +b.dataset.ca; b.disabled = door || !!anim || a.v[i] >= 99 || (i === 1 && a.v[2] < 12); });
@@ -5409,12 +5508,14 @@ function openCatZoom(id, onClose) {
     if (Math.abs(x - 0.5) > 0.3 || y < 0.15) return;
     const nt = performance.now() / 1000; for (let i = 0; i < 4; i++) hearts.push({ x: x + (Math.random() - 0.5) * 0.12, y: y - 0.05, t0: nt + i * 0.08 });
     Snd.play('purr'); if (!anim || anim.i === 4) anim = { i: 4, t0: nt, dur: 1.8 };
+    if (cat.garden) return;   // 정원에서는 하트만(수치는 그대로)
     const aff0 = catState(cat, now()).aff, r2 = interact(p, cat, 'pet');
     if (r2.ok) { saveDB(); say('💗 ' + tr('골골송~ 친밀도', 'Purr~ bond', 'ゴロゴロ〜 親密度') + ' +' + (catState(cat, now()).aff - aff0)); }
     else say('💗 ' + tr('골골골…', 'Purr purr…', 'ゴロゴロ…'), 1500);
   };
   $('.czX', dlg).onclick = $('.czClose', dlg).onclick = close;
   $('.czDress', dlg).onclick = () => { onClose = null; close(); show('catDetail', { id: cat.id, mode: 'dress' }); };
+  if (cat.garden) $('.czHome', dlg).onclick = () => { const after = onClose; close(); callHome(cat.id, after); };
   $('.czInfo', dlg).onclick = () => { onClose = null; close(); show('catDetail', { id: cat.id }); };
   dlg.oncancel = e => { e.preventDefault(); close(); };
   let lastInfo = 0;
@@ -5424,7 +5525,8 @@ function openCatZoom(id, onClose) {
     if (anim && nt - anim.t0 > anim.dur) { anim = null; paintInfo(); }
     if (nt - lastInfo > 1) { lastInfo = nt; paintInfo(); }   // 수치 실시간 반영
     c.setTransform(1, 0, 0, 1, 0, 0); pastelBg(c, w, h, tt * 0.3);
-    c.fillStyle = '#f7dbb8'; c.fillRect(0, h * 0.8, w, h * 0.2); c.strokeStyle = OUT; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h * 0.8); c.lineTo(w, h * 0.8); c.stroke();
+    if (cat.garden) { gardenSun(c, w, h, tt); [.06, .2, .8, .94].forEach((x, i) => sunflower(c, w * x, h * (.9 + (i % 2) * .05), h / 80, tt)); }
+    else { c.fillStyle = '#f7dbb8'; c.fillRect(0, h * 0.8, w, h * 0.2); c.strokeStyle = OUT; c.lineWidth = 2; c.beginPath(); c.moveTo(0, h * 0.8); c.lineTo(w, h * 0.8); c.stroke(); }
     const s = Math.min(w * 0.95 / OW, h * 1.3 / OH), cx = w / 2, fy = h * 0.92, ps = s * 1.25;   // 화면 가운데 크게
     const st = catState(cat, now()), a = care9(cat, now()), k = anim ? nt - anim.t0 : 0, I = anim ? anim.i : -1;
     const o = { t: tt, outfit: cat.outfit, mood: moodOf(st.aff, st.status), noShadow: false };
@@ -5504,7 +5606,6 @@ function demo9(p){
 }
 
 SCREENS.room = {
-  leave() { ROOM_VIS = null; },   // 방을 나가면 다음에 놀러 올 고양이를 새로 뽑음
   render(el) {
     const p = P(); if (!p) return show('nick'); if (processDepartures(p)) saveDB();
     { const nowT = nowEff(p), low = aliveCats(p).filter(c => catState(c, nowT).status === 'warn'); if (low.length) toast('⚠ ' + t('trustMsg', nameP(nameL(low[0]))) + (low.length > 1 ? ' (+' + (low.length - 1) + ')' : '')); }
@@ -5513,7 +5614,7 @@ SCREENS.room = {
     if(focus)room.active=focus.id
     all.forEach(q=>care9(q,nowEff(p)));saveDB()
     el.innerHTML = `<div class="row"><button class="btn sm" id="rBack">${t('back')}</button><h2 style="flex:1">${t('room')}</h2><button class="btn sm ${p.roomNames === false ? '' : 'mint'}" id="rNames">🏷️ ${t('roomNames')} ${p.roomNames === false ? 'OFF' : 'ON'}</button></div>
-      <canvas class="fullcv dotcv finecv" id="rmCv" style="min-height:300px;box-shadow:0 -3px 0 var(--brown),0 3px 0 var(--brown),-3px 0 0 var(--brown),3px 0 0 var(--brown);margin:3px"></canvas><div class="small">${t('roomHint')}</div>${all.length > cats.length ? `<div class="small" style="color:#7a45c0">🏠 ${t('roomMore', { m: ROOM_MAX, all: all.length })}</div>` : ''}
+      <canvas class="fullcv dotcv finecv" id="rmCv" style="min-height:300px;box-shadow:0 -3px 0 var(--brown),0 3px 0 var(--brown),-3px 0 0 var(--brown),3px 0 0 var(--brown);margin:3px"></canvas><div class="small">${t('roomHint')}</div>${gardenCats(p).length ? `<button class="btn sm gardenTabBtn" id="toGd">🌻 ${tr(`햇살정원에서 ${gardenCats(p).length}마리가 놀고 있어요 · 보러 가기`, `${gardenCats(p).length} playing in the Sunny Garden · visit`, `ひだまりガーデンで${gardenCats(p).length}匹が遊んでいます · 見に行く`)}</button>` : ''}
       <div class="grid3"><button id="lifeTab" class="btn sm">♥ ${tr('돌봄','Care','お世話')}</button><button id="styleTab" class="btn sm">✦ ${tr('방 꾸미기','Decorate','模様替え')}</button><button id="catsTab" class="btn sm">🐾 ${t('myCats')}</button></div>
       <div id="life9"></div><div class="card" id="style9">
       <div class="row"><button id="pull9" class="btn sm gold">🎁 ${t('capsule')}</button><b>${tr('캡슐에서 획득','Capsule only','ガチャ限定')} · ${p.furnOwn.length+p.walls9.length+p.floors9.length}/25</b></div>
@@ -5522,6 +5623,7 @@ SCREENS.room = {
       <b>${t('furniture')}</b><div class="row">${FURNITURE.map(f=>'<button class="btn sm '+(room.furn.some(x=>x.id===f.id)?'mint':'')+'" data-f="'+f.id+'" '+(hasFurn(p,f.id)?'>'+(room.furn.some(x=>x.id===f.id)?'✓ ':''):'disabled>🔒 ')+tn(f.n)+'</button>').join('')}</div></div>`;
     $$('[data-fl]',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.fl;if(i&&!p.floors9.includes(i))return;room.floor=i;saveDB();show('room',{decor:true})})
     $('#rBack', el).onclick = () => show('salon');
+    if ($('#toGd', el)) $('#toGd', el).onclick = () => show('cats', { tab: 'garden', from: 'room' });
     $('#catsTab', el).onclick = () => show('cats', { from: 'room' });   // 방에 둘 고양이·대표 고르기
     $('#rNames', el).onclick = () => { const q = P(); q.roomNames = q.roomNames === false; saveDB(); Snd.play('pop'); const b = $('#rNames', el); b.classList.toggle('mint', q.roomNames); b.textContent = '🏷️ ' + t('roomNames') + (q.roomNames ? ' ON' : ' OFF'); };   // 고양이 이름표 켜기/끄기
     $$('[data-w]', el).forEach(b => b.onclick = () => { if(+b.dataset.w!==5&&!p.walls9.includes(+b.dataset.w))return;p.room.wall = +b.dataset.w; saveDB(); show('room',{decor:true}); });
@@ -5996,6 +6098,7 @@ function validateSave(o) {
     for (const ap of [c.ap, c.firstAp]) { if (!ap || !ARCH_BY_ID[ap.arch] || !PAT[ap.pattern] || !ap.col || !ap.col.base || !/^#[0-9a-f]{6}$/i.test(ap.col.base.h) || !ap.ph || !ap.fx || !Array.isArray(ap.marks)) return false; }
     if (!c.outfit || Object.entries(c.outfit).some(([sl, id]) => !SLOTS.includes(sl) || !p.outfits.includes(id) || OUTFIT_BY_ID[id].slot !== sl)) return false;
     if (!isNum(c.baseAff) || c.baseAff < 0 || c.baseAff > 100 || !isNum(c.lastInteract) || !isNum(c.metAt) || !c.acts || typeof c.acts !== 'object') return false;
+    if (c.garden !== undefined && (!isNum(c.garden) || c.garden <= 0)) return false;   // 햇살정원에 간 시각(없으면 집)
     if (!isInt(c.daysTogether, 0, 1e6) || !Array.isArray(c.unlocked) || typeof c.left !== 'boolean' || !PERK_IDS.includes(c.perk) || !isInt(c.rarity, 0, 6)) return false;
   }
   if (p.rep !== null && (!ids.has(p.rep) || p.cats.find(c => c.id === p.rep).left)) return false;
