@@ -119,6 +119,8 @@ canvas.catcv{image-rendering:pixelated;image-rendering:crisp-edges;display:block
 .tabs .btn{font-size:12px;padding:4px 8px}
 .btn.gardenTabBtn{border-color:#e0a92e;color:#8a5b00}.tabs .gardenTabBtn.on{background:#ffe59a}
 .card.gardenCard{background:#fff8dc;border:2px solid #edc65a}
+.czHead.two{flex-wrap:wrap}.czHead.two .czName{flex:1 1 60%;min-width:0}.czHead.two .czX{order:1}.czHead.two .czTag{order:2;flex:1 1 100%}
+.brd{color:#1f7d68;font-weight:800;font-size:.82em}.gdTile .brd,.catPick9 .brd{font-size:10.5px}
 .gdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
 .gdTile{font:inherit;color:inherit;background:#fffdf5;border:3px solid;border-radius:14px;padding:4px 2px;cursor:zoom-in;display:flex;flex-direction:column;align-items:center;min-width:0}.gdTile span{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dialog.catZoom.inGarden :is(.czLv,.czVit,.czActs,.czHint,.czMsg,.czDress,.czInfo){display:none}
@@ -495,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -584,7 +586,7 @@ ko: {
     ['✂️ 발톱 깎기', ['누른 자리가 바로 잘려요. 분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
     ['🪙 보상', ['기본 보상은 난이도에 따라 100~350코인이에요.', '인내심이 50% 이상이면 2배, 30% 이상이면 1.5배예요.', '실패하면 위로 코인 20개, 패스·포기는 0개예요.']],
     ['🐾 고양이 모시기', ['80점 이상이면 고양이를 모시고 이름을 지어 줄 수 있어요.', '하루 한 번 인사·쓰다듬기·놀기로 돌봐 주세요.', '7일 동안 못 돌보면 친밀도가 하루 5씩 줄어요.']],
-    ['🌻 방과 햇살정원', ['방에는 다섯 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '친밀도가 0이 되어도 떠나지 않고 정원에서 쉬어요.']],
+    ['🌻 방과 햇살정원', ['방에는 다섯 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '오래 못 돌보면 떠나지 않고 정원에서 쉬어요. 대표 고양이만 늘 방에 있어요.']],
     ['🔧 클리퍼와 아이템', ['등급이 높은 고양이일수록 발톱이 단단해요.', '클리퍼는 쓸수록 닳아요. 수리하거나 강화하면 다시 튼튼해져요.', '아이템은 시작 전에 3종까지 넣고, 한 판에 2번까지 써요.']]
   ],
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
@@ -672,7 +674,7 @@ en: {
     ['✂️ Trimming', ['It snips right where you press. Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
     ['🪙 Rewards', ['Base rewards are 100–350 coins by difficulty.', 'Patience at 50% or more doubles it; 30% or more gives ×1.5.', 'Failing gives 20 consolation coins; passing or giving up gives 0.']],
     ['🐾 Taking cats in', ['Score 80 or more to take the cat in and name them.', 'Greet, pet and play once a day.', 'After 7 days without care, affinity drops 5 a day.']],
-    ['🌻 Room & Sunny Garden', ['Up to five cats live in your room.', 'The others play in the Sunny Garden. Bring them back anytime.', 'Even at 0 affinity they never leave; they rest in the garden.']],
+    ['🌻 Room & Sunny Garden', ['Up to five cats live in your room.', 'The others play in the Sunny Garden. Bring them back anytime.', 'Cats you miss for a long time never leave; they rest in the garden. Only your partner cat always stays in the room.']],
     ['🔧 Clippers & items', ['Higher rarities have harder claws.', 'Clippers wear down. Repair or enhance them to restore durability.', 'Pack up to 3 kinds of items and use 2 per round.']]
   ],
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
@@ -760,7 +762,7 @@ ja: {
     ['✂️ ツメ切り', ['押したところですぐ切れます。ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
     ['🪙 ごほうび', ['基本報酬は難易度に応じて100~350コイン。', 'がまん50%以上で2倍、30%以上で1.5倍。', '失敗はなぐさめコイン20、パス・あきらめは0。']],
     ['🐾 猫をお迎え', ['80点以上で猫をお迎えして名前をつけられます。', '1日1回、あいさつ・なでる・あそぶでお世話してね。', '7日お世話がないと親密度が1日5ずつ下がります。']],
-    ['🌻 お部屋とひだまりガーデン', ['お部屋には5匹まで。', 'ほかの子はひだまりガーデンで遊びます。いつでも連れてこられます。', '親密度が0でも出ていかず、お庭で休みます。']],
+    ['🌻 お部屋とひだまりガーデン', ['お部屋には5匹まで。', 'ほかの子はひだまりガーデンで遊びます。いつでも連れてこられます。', '長くお世話できなくても出ていかず、お庭で休みます。相棒の猫だけはいつもお部屋にいます。']],
     ['🔧 ツメ切りとアイテム', ['レア度が高いほどツメが硬いです。', 'ツメ切りは使うと減ります。修理や強化で元気に戻ります。', 'アイテムは始める前に3種まで入れて、1回に2つまで使えます。']]
   ],
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
@@ -1662,6 +1664,8 @@ function nameL(c) {   // 보여 줄 이름: 냥이시대 식구는 그 언어 �
   return nm;
 }
 function nameH(c) { return (isCafeCat(c) ? `<span class="cafeName">${cafeBrand()}</span> ` : '') + esc(nameL(c)); }   // 이름 HTML: 카페 고양이는 앞에 보라 이름표
+function breedOf(c) { const ap = c.ap || c.firstAp || {}; return tn(BREEDS[ap.breed] || BREEDS.mix); }   // 고양이 종(늘 나온다)
+function brdH(c) { return `<span class="brd">${esc(breedOf(c))}</span>`; }   // 이름 옆에 다른 색으로
 function nameT(c) { return (isCafeCat(c) ? cafeBrand() + ' ' : '') + nameL(c); }
 function drawChoker(g, ap, G, side) {   // 카페 고양이 초커: 연보라 띠 + 동그란 이름표 펜던트
   const L = ap._look; if (!L || !L.choker) return;
@@ -1999,18 +2003,18 @@ function drawBag(g, G) { line(g, [[G.bx - 8, G.by - G.bry + 1], [G.bx + G.brx, G
 
 /* 도트화: 반투명 가장자리 제거 + 색을 15비트로 줄인 뒤, 드물게 쓰인 중간색(안티앨리어싱 번짐)은
    가장 가까운 주요 색으로 바꿔 손으로 찍은 픽셀 아트처럼 또렷하게 만든다 */
-const CRISP = { cnt: new Uint32Array(32768), map: new Int32Array(32768), stamp: new Uint32Array(32768), gen: 0 };
+const CRISP = { cnt: new Uint32Array(32768), map: new Int32Array(32768), stamp: new Uint32Array(32768), gen: 0, used: [] };
 function crisp(g, w, h, alphaCut, minCount, keep, avoid) {
-  const im = g.getImageData(0, 0, w, h), d = im.data, C = CRISP, cnt = C.cnt; cnt.fill(0); C.gen++;
+  const im = g.getImageData(0, 0, w, h), d = im.data, C = CRISP, cnt = C.cnt, used = []; for (const k of C.used) cnt[k] = 0; C.used = used; C.gen++;
   let total = 0;
   for (let i = 0; i < d.length; i += 4) {
     const a = d[i + 3]; if (a === 0) continue;
     if (alphaCut && a < 110) { d[i + 3] = 0; continue; }
     if (a < 255) { const k = 255 / a; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); d[i + 3] = 255; }
-    const key = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3); cnt[key]++; total++;
+    const key = (d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | (d[i + 2] >> 3); if (cnt[key]++ === 0) used.push(key); total++;
   }
   const minN = minCount || 4, majors = [], kept = new Set();
-  for (let k = 0; k < 32768; k++) if (cnt[k] >= minN) majors.push(k);
+  used.sort((a, b) => a - b); for (const k of used) if (cnt[k] >= minN) majors.push(k);
   if (keep) for (const hx of keep) { if (!hx || hx[0] !== '#') continue; const v = parseInt(hx.slice(1, 7), 16), k = ((v >> 19) & 31) << 10 | ((v >> 11) & 31) << 5 | ((v >> 3) & 31); if (cnt[k] && cnt[k] < minN) { cnt[k] = minN; majors.push(k); kept.add(k); } }   // 눈동자처럼 작아도 꼭 남길 색
   const av = new Set(); if (avoid) for (const hx of avoid) { const v = parseInt(hx.slice(1, 7), 16); av.add(((v >> 19) & 31) << 10 | ((v >> 11) & 31) << 5 | ((v >> 3) & 31)); }   // 옷 색: 비슷한 색만 옷 색으로(털·테두리 중간색이 옷 색으로 번지지 않게)
   if (!majors.length) { g.putImageData(im, 0, 0); return; }
@@ -2200,7 +2204,7 @@ function drawCatSide(g, ap, G, o) {
 const CatSpr = { hold: false, left: 1 };   // 방 장면: 고양이 그림은 1초에 약 11번만 새로 그리고(한 화면에 한 마리씩), 자리는 매번 부드럽게 옮긴다. hold = 가구를 끄는 중
 function drawCat(ctx, ap, fx, fy, s, o) {
   o = o || {};
-  if (o.cache && ctx.canvas.__defer) { const C = o.cache, now = performance.now(), sig = [o.pose, o.mood, o.run, o.wave, o.lookX, o.noShadow].join(); if (C.cv && (CatSpr.hold || (C.sig === sig && (now - C.at < 90 || CatSpr.left <= 0)))) return placeCat(ctx, C.cv, fx, fy, s, o, true); C.sig = sig; C.at = now; CatSpr.left--; }
+  if (o.cache) { const C = o.cache, now = performance.now(), sig = [o.pose, o.mood, o.run, o.wave, o.lookX, o.noShadow, o.open].join(); if (C.cv && (CatSpr.hold || (C.sig === sig && (now - C.at < 110 || CatSpr.left <= 0)))) return placeCat(ctx, C.cv, fx, fy, s, o, true); C.sig = sig; C.at = now; CatSpr.left--; }
   const g = getOff(); ap = lookOf(ap);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, OFF.width, OFF.height); g.setTransform(RES, 0, 0, RES, 0, 0);
   const G = catGeom(ap, o); const of = o.outfit || {};
@@ -2270,6 +2274,7 @@ function placeCat(ctx, img, fx, fy, s, o, ready) {   // 완성된 고양이 그�
     DEF.push({ img: bc, m: ctx.getTransform(), a: ctx.globalAlpha, flip: !!o.flip, fx, y: fy - FOOT_Y * s, dw, dh, smooth: ctx.imageSmoothingEnabled });
     ctx.restore(); return;
   }
+  if (o.cache && !ready) { const bc = o.cache.cv || (o.cache.cv = document.createElement('canvas')); if (bc.width !== img.width || bc.height !== img.height) { bc.width = img.width; bc.height = img.height; } const bg = bc.getContext('2d'); bg.clearRect(0, 0, bc.width, bc.height); bg.drawImage(img, 0, 0); }
   if (o.flip) { ctx.translate(fx, 0); ctx.scale(-1, 1); ctx.drawImage(OFF, -dw / 2, fy - FOOT_Y * s, dw, dh); }
   else ctx.drawImage(OFF, fx - dw / 2, fy - FOOT_Y * s, dw, dh);
   ctx.restore();
@@ -2277,13 +2282,17 @@ function placeCat(ctx, img, fx, fy, s, o, ready) {   // 완성된 고양이 그�
 /* 화면 속 고양이 캔버스 자동 애니메이션 레지스트리 */
 const CatMounts = new Map();
 function mountCat(cv, ap, opts) { CatMounts.set(cv, { ap, opts: opts || {} }); fitCanvas(cv); }
-function fitCanvas(cv) { const w = cv.clientWidth || cv.width, h = cv.clientHeight || cv.height; const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } }
+function fitCanvas(cv) { if (!cv.clientWidth && cv.isConnected) return; cv.__dirty = true; const w = cv.clientWidth || cv.width, h = cv.clientHeight || cv.height; const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); } }
 function renderMounts(t) {
   if (CatSpr.hold) return;   // 가구를 끄는 동안 아래 작은 고양이 그림은 쉰다
-  for (const [cv, m] of CatMounts) {
-    if (!cv.isConnected) { CatMounts.delete(cv); continue; }
-    if (CatMounts.size > 12) { const b = cv.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) continue; }   // V9.11 고양이가 많이 쌓여도 화면에 보이는 것만 그린다
-    if (m.opts.slow) { if (m.next > t) continue; m.next = t + .2; }   // 정원 앨범의 작은 카드는 1초에 5번만
+  // 한 번에 몰아 그리지 않는다: 때가 된 것만, 한 화면에 약 5ms까지(처음 나오는 그림은 먼저)
+  const due = [], many = CatMounts.size > 12; for (const [cv, m] of CatMounts) { if (!cv.isConnected) CatMounts.delete(cv); else if (!(m.next > t)) due.push([cv, m]); }
+  due.sort((a, b) => (a[1].next || 0) - (b[1].next || 0)); const t0 = performance.now(); let drawn = 0;
+  for (const [cv, m] of due) {
+    if (drawn && performance.now() - t0 > (m.next ? 5 : 14)) break;
+    if (many) { const b = cv.getBoundingClientRect(); if (b.bottom < -80 || b.top > innerHeight + 80) { m.next = t + .15; continue; } }   // V9.11 고양이가 많이 쌓여도 화면에 보이는 것만 그린다
+    if (!cv.clientWidth) { m.next = t + .15; continue; }   // 숨은 칸의 그림은 쉰다(예전에는 다시 그릴 때마다 크기가 두 배로 커졌다)
+    drawn++; m.next = t + (m.opts.slow ? .2 : typeof m.opts === 'function' || cv.width > 260 ? .033 : .1);
     fitCanvas(cv); const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
     const o = Object.assign({ t }, typeof m.opts === 'function' ? m.opts(t) : m.opts);
     const s = Math.min(cv.width / (o.showBg ? OW : 120), cv.height / (o.showBg ? OH : 105));
@@ -2381,8 +2390,10 @@ function processDepartures(p) {
   for (const c of p.cats) {
     if (isCafeCat(c) && c.left) { c.left = false; c.leftAt = null; changed = true; }
     if (isCafeCat(c) && c.firstName && c.name !== c.firstName) { c.name = c.firstName; changed = true; }   // 냥이시대 식구 이름은 고정: 예전에 바꿨어도 원래 이름으로   // 혹시 예전에 나간 걸로 저장된 냥이시대 식구는 되돌린다
-    if (c.left || c.garden || isCafeCat(c)) continue; const st = catState(c, now);
-    if (!c.garden && st.status === 'left') { c.baseAff = CONFIG.aff.warn; c.lastInteract = now; care9(c, now).v = [100, 100, 100, 100]; c.garden = now; changed = true; p.notices.push('rest:' + c.name); if (p.rep === c.id) { p.rep = null; p.notices.push('repGone'); } }   // V9.11 떠나지 않고 햇살정원으로 쉬러 간다(친밀도는 40에서 다시 시작, 포만감·기분·기력·청결은 푹 쉬어 가득)
+    if (c.left || c.garden) continue;
+    if (now >= catZeroAt(c) + CONFIG.aff.doorHours * HOUR) {   // 오래 못 돌봄(냥이시대 식구도 똑같이)
+      if (p.rep === c.id) { c.baseAff = CONFIG.aff.warn; c.lastInteract = now; changed = true; continue; }   // 대표 고양이만 방에 고정: 정원으로 가지 않고 친밀도 40에서 다시 시작
+      c.baseAff = CONFIG.aff.warn; c.lastInteract = now; care9(c, now).v = [100, 100, 100, 100]; c.garden = now; changed = true; p.notices.push('rest:' + c.name); }   // V9.11 떠나지 않고 햇살정원으로 쉬러 간다(친밀도는 40에서 다시 시작, 포만감·기분·기력·청결은 푹 쉬어 가득)
   }
   if (ensureRoom(p, now)) { changed = true; p.notices.push('move'); }
   return changed;
@@ -2413,7 +2424,7 @@ function gardenBlock(p, c, now) { return p.rep === c.id ? 'rep' : c.left || c.ga
 function toGarden(p, ids, now) { const go = aliveCats(p).filter(c => ids.includes(c.id) && !gardenBlock(p, c, now)); if (!go.length || go.length >= aliveCats(p).length) return 0; go.forEach(c => { care9(c, now); c.garden = now; }); return go.length; }
 function fromGarden(p, id, now) { const c = p.cats.find(x => x.id === id && x.garden && !x.left); if (!c || aliveCats(p).length >= ROOM_MAX) return false; const d = Math.max(0, now - c.garden); c.lastInteract = Math.min(now, c.lastInteract + d); if (c.life9) c.life9.at = Math.min(now, c.life9.at + d); delete c.garden; return true; }
 const ROOM_MAX = 5;   // V9.11 방에는 다섯 마리까지. 나머지는 자동으로 햇살정원에서 쉰다
-function ensureRoom(p, now) { const al = aliveCats(p); if (al.length <= ROOM_MAX) return 0; const old = Array.isArray(p.roomPick) ? p.roomPick : [], rank = c => p.rep === c.id ? 0 : old.includes(c.id) ? 1 : isCafeCat(c) ? 2 : 3; const out = al.slice().sort((a, b) => rank(a) - rank(b) || b.lastInteract - a.lastInteract).slice(ROOM_MAX); out.forEach(c => { care9(c, now); c.garden = now; }); return out.length; }   // 남는 순서: 대표 → 예전 ‘방에 두기’ → 냥이시대 식구 → 최근에 돌본 고양이
+function ensureRoom(p, now) { const al = aliveCats(p); if (al.length <= ROOM_MAX) return 0; const rank = c => p.rep === c.id ? 0 : 1; const out = al.slice().sort((a, b) => rank(a) - rank(b) || b.lastInteract - a.lastInteract).slice(ROOM_MAX); out.forEach(c => { care9(c, now); c.garden = now; }); return out.length; }   // 대표만 고정, 나머지는 냥이시대 식구도 똑같이 최근에 돌본 순서
 function roomCats(p, focus) { const al = aliveCats(p); return [...new Set([focus, al.find(c => c.id === p.rep), ...al])].filter(Boolean).slice(0, ROOM_MAX); }
 const CAFE_PERK_MUL = 2;   // 냥이시대 식구가 대표일 때 대표 효과 2배(레전더리급)
 const LEGEND_PERK_MUL = 1.5;   // V9.10 레전더리 이상 고양이가 대표면 대표 효과 ×1.5
@@ -2824,7 +2835,7 @@ async function cafeRedeem(p, code) {   // 결과: { ok, stage, replay } 또는 {
 }
 function cafeWelcome(st) {   // QR로 온 카페 고양이: 만나러 가기 → 평소처럼 발톱 깎기
   const fake = { name: st.cafeName, ap: st.ap };
-  modal(`<h3 style="text-align:center">${t('cafeWelcomeT')}</h3><canvas id="cfCv" class="dotcv" style="width:100%;height:190px"></canvas><p style="text-align:center"><b>${nameH(fake)}</b></p><p class="small" style="text-align:center;white-space:pre-line">${t(st.cafeReplay ? 'cafeReplay' : 'cafeWelcome', nameP(st.cafeName))}</p><div class="row c"><button class="btn pink" id="cfSee">✂️ ${t('cafeSee')}</button></div>`, b => {
+  modal(`<h3 style="text-align:center">${t('cafeWelcomeT')}</h3><canvas id="cfCv" class="dotcv" style="width:100%;height:190px"></canvas><p style="text-align:center"><b>${nameH(fake)}</b> ${brdH(fake)}</p><p class="small" style="text-align:center;white-space:pre-line">${t(st.cafeReplay ? 'cafeReplay' : 'cafeWelcome', nameP(st.cafeName))}</p><div class="row c"><button class="btn pink" id="cfSee">✂️ ${t('cafeSee')}</button></div>`, b => {
     mountCat($('#cfCv', b), st.ap, { mood: 'happy' });
     $('#cfSee', b).onclick = () => { closeModal(); const s = P().stage; if (!s) return show('salon'); if (s.state === 'play') return show('play'); show(s.state === 'reveal' ? 'encounter' : 'card'); };
   });
@@ -2925,7 +2936,7 @@ function cafeProfile(c) {   // '♀ 여아 · 2025.8.24생' (알려 주신 정�
 function cafeListHTML(p) {   // ‘냥이시대 식구들’ 탭: 받은 식구만 하나씩 채워진다(실루엣·빈칸 없음)
   const fam = p.cats.filter(isCafeCat);
   return `<div class="card cafeHead"><b>☕ ${t('cafeHeadT')}</b><div class="small">${t('cafeHeadD')}</div>${cafeActive() ? `<div class="small cafeNow">✨ ${t('cafeNow')}</div>` : ''}</div>
-    <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div>${cafeProfile(c) ? `<div class="small" style="color:#7a45c0">${esc(cafeProfile(c))}</div>` : ''}<div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
+    <div class="list">${fam.length ? fam.map(c => `<div class="card catrow cafeCard" data-cafe="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${brdH(c)}${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${esc(cafeText(c.ap.arch, 'intro'))}</div>${cafeProfile(c) ? `<div class="small" style="color:#7a45c0">${esc(cafeProfile(c))}</div>` : ''}<div class="small">${t('cafeMet')} ${localDate(c.metAt)}</div></div></div>`).join('') : `<div class="card">${t('cafeEmpty')}</div>`}</div>`;
 }
 function clearStage(p) { refreshFromStorage(); p = P(); if (p.stage && (p.stage.settled || p.stage.state !== 'play')) { p.stage = null; saveDB(); } }
 
@@ -3128,9 +3139,9 @@ function hookDotText(cv) {   // 도트 캔버스의 fillText/strokeText를 기�
 }
 /* ---------- 공용 애니메이션 루프 ---------- */
 const Loop = { fns: new Set(), t0: performance.now() };
-function onFrame(fn) { Loop.fns.add(fn); return () => Loop.fns.delete(fn); }
-function frame(now) { const t = (now - Loop.t0) / 1000; document.querySelectorAll('canvas.dotcv').forEach(hookDotText); document.querySelectorAll('canvas.finecv').forEach(cv => { cv.__defer = []; }); renderMounts(t); for (const f of Array.from(Loop.fns)) { try { f(t); } catch (e) { console.error(e); } } document.querySelectorAll('canvas.dotcv').forEach(pixelateCanvas); requestAnimationFrame(frame); }
-function fitMain(cv) { const r = cv.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(10, Math.round(r.width * dpr)), h = Math.max(10, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return { w, h, dpr }; }
+function onFrame(fn, gap) { let last = -9; const run = gap ? t => { if (t - last < gap - .004 && t >= last) return; last = t; fn(t); } : fn; Loop.fns.add(run); return () => Loop.fns.delete(run); }   // gap = 다시 그리는 간격(초)
+function frame(now) { if (now - (Loop.prev || 0) < 11 && CUR.name !== 'play') { requestAnimationFrame(frame); return; } Loop.prev = now;   /* 120Hz 화면에서 두 배로 일하지 않게(깎기 화면은 그대로) */ const t = (now - Loop.t0) / 1000; document.querySelectorAll('canvas.dotcv').forEach(hookDotText); document.querySelectorAll('canvas.finecv').forEach(cv => { cv.__defer = []; }); renderMounts(t); for (const f of Array.from(Loop.fns)) { try { f(t); } catch (e) { console.error(e); } } document.querySelectorAll('canvas.dotcv').forEach(cv => { if (cv.__dirty) { cv.__dirty = false; pixelateCanvas(cv); } }); requestAnimationFrame(frame); }
+function fitMain(cv) { cv.__dirty = true; const r = cv.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(10, Math.round(r.width * dpr)), h = Math.max(10, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return { w, h, dpr }; }
 
 /* =====================================================================
    SCREENS
@@ -3235,7 +3246,7 @@ SCREENS.intro = {
       else if (sc === 2) { const pr = clamp(sceneT / 1.5, 0, 1); drawPawPad(c, w / 2, h * 0.55, Math.min(w, h) * 0.38, cats[1].ap ? cats[1] : cats[1], { press: 1, pressAmt: (Math.sin(sceneT * 3) * 0.5 + 0.5) * pr, claws: [0, 0, pr, 0, 0], sel: 2, t }); }
       else if (sc === 3) { drawIntroClaw(c, w, h, s, sceneT); }
       else { drawCat(c, cats[0], w * 0.3, h * 0.85, s * 0.8, { t, mood: 'happy', clawOut: 0.5 + 0.5 * Math.sin(t * 3) }); drawCat(c, cats[1], w * 0.7, h * 0.85, s * 0.8, { t: t + 1, mood: 'happy', wave: true }); for (let i = 0; i < 4; i++) decoHeart(c, w * (0.2 + i * 0.2), h * 0.3 - ((t * 20 + i * 30) % 60) * s * 0.4, 4 * s, '#ff9fb8'); }
-    });
+    }, .033);
     function t_lines() { return t('intro'); }
   },
   relabel() { setT($('#introNext'), t('next') + ' ▶'); setT($('#introSkip'), 'SKIP'); setT($('#introHint'), t('tapSkip')); },
@@ -3411,7 +3422,7 @@ SCREENS.title={render(el){
  {   // 배경: 레전더리 태워의 커다란 실루엣(천천히 숨 쉬듯 움직임)
     const sv=$('#tSil'),sg=sv.getContext('2d'),tw=SCREENS.title.taewo||(SCREENS.title.taewo=genAppearance(3,777,null,{arch:'taewo'}))
     const stopS=onFrame(z=>{ if(!sv.isConnected)return stopS(); const {w,h}=fitMain(sv); sg.setTransform(1,0,0,1,0,0); sg.clearRect(0,0,w,h)
-      const k=Math.min(h*0.5/96,w*0.98/OW); drawCat(sg,tw,w/2,h*0.3+(FOOT_Y-64)*k,k,{t:z*0.6,front:true,noShadow:true,mood:'normal',silhouette:'#6b3f55'}) })
+      const k=Math.min(h*0.5/96,w*0.98/OW); drawCat(sg,tw,w/2,h*0.3+(FOOT_Y-64)*k,k,{t:z*0.6,front:true,noShadow:true,mood:'normal',silhouette:'#6b3f55'}) },.12)
   }
   const cv=$('#trio'),g=cv.getContext('2d'),[a,b,c]=DEMO.get()
  const stop=onFrame(z=>{
@@ -3425,7 +3436,7 @@ SCREENS.title={render(el){
  drawCat(g,cat,x,y-Math.max(0,Math.sin(t*2))*3,k,{t,mood:'happy',wave:true,clawOut:.65+.35*Math.cos(t*3),front:true})
  }
  for(let i=0;i<3;i++){let x=[29,204,293][i],y=[44,18,53][i]+Math.sin(z*3+i)*3;for(let [j,line] of ['0110110','1111111','1111111','0111110','0011100','0001000'].entries())for(let k=0;k<7;k++)if(+line[k])r(x+k*2,y+j*2,2,2,'#f47791')}
- })
+ },.05)
 }}
 SCREENS.practice={render(el){
  const tr=gardenText
@@ -3600,11 +3611,14 @@ function drawRoomBase(c, w, h, p, k) {   // k = 도트 한 칸 크기: 주면 �
 }
 function roomStill(cv, w, h, p, zone) {   // 벽지·바닥·창문은 바뀔 때만 한 번 그려 고정한다(가구를 끌어도 다시 그리지 않음)
   const key = [w, h, p.room.wall, p.room.floor || 0, zone].join(); if (cv.__still && cv.__stillKey === key) return;
-  const k = Math.max(2, Math.round(DOT * Math.min(2, window.devicePixelRatio || 1))), bw = Math.ceil(w / k), bh = Math.ceil(h / k), a = document.createElement('canvas'), b = document.createElement('canvas'), out = document.createElement('canvas');
-  a.width = w; a.height = h; drawRoomBase(a.getContext('2d'), w, h, p, k);
-  b.width = bw; b.height = bh; const g = b.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; g.drawImage(a, 0, 0, bw * k, bh * k, 0, 0, bw, bh); crisp(g, bw, bh, false);
-  out.width = w; out.height = h; const c = out.getContext('2d'); c.imageSmoothingEnabled = false; c.drawImage(b, 0, 0, bw * k, bh * k); if (zone) drawRoomZone(c, w, h);
-  cv.__still = out; cv.__stillKey = key;
+  stillBg(cv, w, h, (c, k) => drawRoomBase(c, w, h, p, k), zone ? c => drawRoomZone(c, w, h) : null); cv.__stillKey = key;
+}
+function stillBg(cv, w, h, draw, over) {   // 배경을 따로 그려 도트화해 둔다(cv.__still). 캔버스는 다시 쓴다
+  const k = gridOf(cv), bw = Math.ceil(w / k), bh = Math.ceil(h / k), S = cv.__stillBuf || (cv.__stillBuf = ['a', 'b', 'o'].map(() => document.createElement('canvas'))), [a, b, o] = S;
+  a.className = 'dotcv'; if (a.width !== w || a.height !== h) { a.width = o.width = w; a.height = o.height = h; } if (b.width !== bw || b.height !== bh) { b.width = bw; b.height = bh; }
+  const ac = a.getContext('2d', { willReadFrequently: true }), g = b.getContext('2d', { willReadFrequently: true }), c = o.getContext('2d'); ac.clearRect(0, 0, w, h); draw(ac, k);
+  g.imageSmoothingEnabled = false; g.clearRect(0, 0, bw, bh); g.drawImage(a, 0, 0, bw * k, bh * k, 0, 0, bw, bh); crisp(g, bw, bh, false);
+  c.imageSmoothingEnabled = false; c.clearRect(0, 0, w, h); c.drawImage(b, 0, 0, bw * k, bh * k); if (over) over(c); cv.__still = o;
 }
 function drawRoomZone(c, w, h) {
   const Z = ROOM_ZONE; c.save();
@@ -3631,9 +3645,9 @@ function startSalonScene(cv, p, rep, now) {
   const stop = onFrame(t => {
     if (!cv.isConnected) return stop();
     const { w, h } = fitMain(cv); const c = cv.getContext('2d');
-    drawRoomBase(c, w, h, p, gridOf(cv)); { const sc = roomFurnScale(w, h); p.room.furn.slice().sort((a, b) => a.y - b.y).forEach(f => drawFurniture(c, f.id, f.x * w, f.y * h, sc)); }   // V9.10 방에 둔 가구가 그대로 보이는 방 미리보기
+    roomStill(cv, w, h, p, false); CatSpr.left = 1; { const sc = roomFurnScale(w, h); p.room.furn.slice().sort((a, b) => a.y - b.y).forEach(f => drawFurniture(c, f.id, f.x * w, f.y * h, sc)); }   // V9.10 방에 둔 가구가 그대로 보이는 방 미리보기
     if (!list.length) {   // 아직 모신 고양이가 없으면 빈 쿠션 위에 반짝임
-      for (let i = 0; i < 3; i++) decoStar(c, w * (0.84 + i * 0.04), h * (0.68 - (i % 2) * 0.06) + Math.sin(t * 3 + i) * 2, 3 + Math.sin(t * 4 + i), '#fff3a0');
+      for (let i = 0; i < 3; i++) drawLater(c, () => decoStar(c, w * (0.84 + i * 0.04), h * (0.68 - (i % 2) * 0.06) + Math.sin(t * 3 + i) * 2, 3 + Math.sin(t * 4 + i), '#fff3a0'));
       return;
     }
     const base = Math.min(w / 330, h / 135);
@@ -3642,9 +3656,9 @@ function startSalonScene(cv, p, rep, now) {
     lay = list.map((cat, i) => {
       const isRep = cat === rep, s = base * 0.95, sad = sadOf(i), W = wd[i], P = wanderPose(W, t);
       const fy = h * (0.93 - W.lane * 0.04) - P.jump * h * 0.14;
-      return { cat, s, sad, x: W.x, fy, walk: P.pose === 'walk', flip: P.flip, isRep, at: W.at + i * 1.3, lookX: P.lookX };
+      return { cat, s, sad, x: W.x, fy, walk: P.pose === 'walk', flip: P.flip, isRep, at: W.at + i * 1.3, lookX: P.lookX, spr: W.spr || (W.spr = {}) };
     }).sort((a, b) => a.fy - b.fy).map(L => {
-      drawCat(c, L.cat.ap, L.x * w, L.fy, L.s, { t: L.at, mood: L.sad ? 'sad' : 'happy', pose: L.walk ? 'walk' : 'sit', flip: L.flip, lookX: L.lookX, outfit: L.cat.outfit });
+      drawCat(c, L.cat.ap, L.x * w, L.fy, L.s, { t: L.at, mood: L.sad ? 'sad' : 'happy', pose: L.walk ? 'walk' : 'sit', flip: L.flip, lookX: L.lookX, outfit: L.cat.outfit, cache: L.spr });
       if (L.isRep) { const cp = Math.max(2, Math.round(L.s * 1.8)); const hx = L.walk ? (L.flip ? -1 : 1) * crownSideDX * L.s : 0, top = L.walk ? crownSideTop : 59; const cy = L.fy - top * L.s + (Math.sin(t * 3) > 0 ? 0 : cp); drawLater(c, () => drawPixelCrown(c, L.x * w + hx, cy, cp)); }   // 옆으로 걸을 땐 머리 쪽으로   // 대표 고양이는 머리 위 도트 왕관
       return { x: L.x, hw: 30 * L.s / w, top: (L.fy - 95 * L.s) / h, bot: L.fy / h };
     });
@@ -3662,7 +3676,7 @@ SCREENS.salon = {
     const meetLbl = st ? (st.state === 'play' ? t('resumePlay') : t('resumeMeet')) : t('meet');
     el.innerHTML = `<div class="card pink"><div class="row"><b style="font-size:18px">${esc(p.nick)}</b><span class="tag">${esc(rankOf(p))}</span><span class="sp" style="flex:1"></span><span>🪙 <b>${p.coins}</b></span></div>
       <div class="row small" style="margin-top:4px"><span>${t('level')} ${levelOf(p)}</span><span>· ${t('streak')} ${p.streak}</span><span>· ${t('totalScore')} ${p.score}</span><span>· ${t('best')} ${p.best}</span></div></div>
-      ${rep ? `<div class="card row" style="flex-wrap:nowrap">${catCanvas(84, 78)}<div><b>${nameH(rep)}</b> <span class="tag">${t('repHome')}</span><div class="small">${t('perk')}: ${perkText(rep)}</div></div></div>` : ''}
+      ${rep ? `<div class="card row" style="flex-wrap:nowrap">${catCanvas(84, 78)}<div><b>${nameH(rep)}</b> ${brdH(rep)} <span class="tag">${t('repHome')}</span><div class="small">${t('perk')}: ${perkText(rep)}</div></div></div>` : ''}
       <canvas class="fullcv dotcv finecv" id="salonCv" style="min-height:150px;max-height:190px;flex:0 0 170px;cursor:pointer"></canvas>
       <button class="btn big pink" id="sMeet">${meetLbl}</button>
       <button id="store8" class="btn sm gold">🛒 ${tr('소모품 상점','Supply shop','ショップ')}</button>
@@ -3759,7 +3773,7 @@ SCREENS.encounter = {
         if (!sil) $('#encTxt', el).textContent = apLabel(st.ap);
       }
       if (tt > total) done();
-    });
+    }, .033);
   },
   relabel() { $('#encSkip').textContent = t('skip'); }
 };
@@ -5016,14 +5030,22 @@ function drawRiddle(c, st, toes, nowS) {
     if (vis) drawGlyph(c, RD.glyph[i], x, y, 2.6, k < RD.idx ? '#ffffff' : '#e0a020', '#7a5320'); else { c.font = '900 18px sans-serif'; c.fillStyle = '#c8a060'; c.fillText('?', x, y + 6); }
     if (k < 4) { c.fillStyle = '#7a5320'; c.fillText('›', x + 27, y + 5); } }
 }
+function playBg(c, nowS) {   // 깎기 화면 배경: 구름과 별은 1초에 8번만 새로 그려 두고 깐다(발톱·클리퍼는 매번 그린다)
+  const cv = c.canvas, B = Game.bg || (Game.bg = document.createElement('canvas'));
+  if (B.width !== cv.width || B.height !== cv.height || !(Math.abs(nowS - B.at) < .125)) {
+    if (B.width !== cv.width || B.height !== cv.height) { B.width = cv.width; B.height = cv.height; } B.className = cv.className; B.at = nowS;
+    const g = B.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, B.width, B.height); g.setTransform(PLAYS, 0, 0, PLAYS, 0, 0); pastelBg(g, LW, LH, nowS * 0.5);
+  }
+  c.drawImage(B, 0, 0, B.width / PLAYS, B.height / PLAYS);
+}
 function drawPlay(c, p, st, nowS) {
   c.setTransform(PLAYS, 0, 0, PLAYS, 0, 0); c.clearRect(0, 0, LW, LH);
   const [shx, shy] = shakeOff(nowS); c.setTransform(PLAYS, 0, 0, PLAYS, shx * PLAYS, shy * PLAYS);
-  pastelBg(c, LW, LH, nowS * 0.5);
+  playBg(c, nowS); CatSpr.left = 1; if (!Game.spr || Game.spr.st !== st) Game.spr = { st };
   const showGuide = st.level === 1 || LAB;   // 연습장은 늘 안내선
   if (Game.phase === 'paw' || Game.ending && Game.ending.outcome !== 'hurt' && Game.phase !== 'zoom') {
     const H = Game.hold;
-    if(!st.riddle)drawCat(c, st.ap, 50, Math.max(68,PAW_CY()-pawSize()*1.02), .78, { t: nowS, mood: H ? 'normal' : 'happy', lookX: 1.5 });
+    if(!st.riddle)drawCat(c, st.ap, 50, Math.max(68,PAW_CY()-pawSize()*1.02), .78, { cache: Game.spr, t: nowS, mood: H ? 'normal' : 'happy', lookX: 1.5 });
     const toes = drawPawPad(c, LW / 2, PAW_CY(), pawSize(), st.ap, { sel: H ? H.i : null, pressAmt: H ? H.k : 0, claws: st.claws.map((cl, i) => H && H.i === i ? H.k : 0), done: st.claws.map(cl => cl.done), ring: H ? H.k : undefined, t: nowS });
     if (st.riddle) drawRiddle(c, st, toes, nowS);
     c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; { const tw = Math.max(c.measureText(H ? (H.ready ? t('released') : t('holdMore')) : t('pickToe')).width, showGuide ? 300 : 0) + 24; c.fillStyle = 'rgba(255,255,255,.82)'; rrect(c, LW / 2 - tw / 2, LH - (showGuide ? 42 : 40), tw, showGuide ? 40 : 26, 13); c.fill(); }
@@ -5068,7 +5090,7 @@ function drawPlay(c, p, st, nowS) {
     }
     // 반응하는 고양이 얼굴
     const mood = Game.beh.mode === 'pull' || Game.beh.mode === 'warn' ? 'sad' : st.calmUntil > Clock.now() ? 'purr' : 'normal';
-    drawCat(c, st.ap, LW - 62, 112, 0.9, { t: nowS, mood: Game.ending && Game.ending.outcome === 'hurt' ? 'sad' : mood, open: Game.ending && Game.ending.outcome === 'hurt' });
+    drawCat(c, st.ap, LW - 62, 112, 0.9, { cache: Game.spr, t: nowS, mood: Game.ending && Game.ending.outcome === 'hurt' ? 'sad' : mood, open: Game.ending && Game.ending.outcome === 'hurt' });
     Game.fx = Game.fx.filter(f => nowS - f.t0 < 0.4); Game.fx.forEach(f => { const k = (nowS - f.t0) / 0.4; for (let i = 0; i < 6; i++) { const a = i * 1.05; c.fillStyle = '#fff3a0'; c.fillRect(f.x + Math.cos(a) * k * 22, f.y + Math.sin(a) * k * 22, 3, 3); } });
   }
   if (Game.msg && nowS < Game.msg.until) { c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = '#fff'; c.strokeText(Game.msg.txt, LW / 2, 44); c.fillStyle = OUT; c.fillText(Game.msg.txt, LW / 2, 44); }
@@ -5090,20 +5112,20 @@ function drawPlay(c, p, st, nowS) {
         const S = 1.8, gy = LH * 0.8;
         if (angry) {
           const leave = Math.max(0, kk - 1.1), x = LW / 2 + leave * leave * 110 + leave * 70, shake = kk < 1.1 ? Math.sin(kk * 60) * 3 : 0, hop = kk < 1.1 ? Math.abs(Math.sin(kk * 9)) * 10 : 0;
-          drawCat(c, st.ap, x + shake, gy - hop, S, { t: nowS * (leave ? 2.5 : 1), mood: 'angry', pose: leave ? 'walk' : 'sit', run: true, flip: false });
+          drawCat(c, st.ap, x + shake, gy - hop, S, { cache: Game.spr, t: nowS * (leave ? 2.5 : 1), mood: 'angry', pose: leave ? 'walk' : 'sit', run: true, flip: false });
           if (kk < 1.1) { c.font = '900 30px sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#fff'; const tx = LW / 2 + 90, ty = gy - 170 - Math.sin(kk * 8) * 4; c.strokeText(LANG === 'en' ? 'HISS!' : LANG === 'ja' ? 'シャーッ!' : '하악!', tx, ty); c.fillStyle = '#e8506b'; c.fillText(LANG === 'en' ? 'HISS!' : LANG === 'ja' ? 'シャーッ!' : '하악!', tx, ty);
             for (let i = 0; i < 3; i++) { const a = -1.2 + i * 0.6, r = 70 + (kk * 30) % 14; c.strokeStyle = '#e8506b'; c.lineWidth = 3; c.beginPath(); c.moveTo(LW / 2 + Math.cos(a) * r, gy - 100 + Math.sin(a) * r); c.lineTo(LW / 2 + Math.cos(a) * (r + 12), gy - 100 + Math.sin(a) * (r + 12)); c.stroke(); } }
           else for (let i = 0; i < 5; i++) { const dk = (leave * 3 + i * 0.2) % 1; c.fillStyle = `rgba(200,180,170,${0.7 - dk * 0.7})`; c.beginPath(); c.arc(x - 40 - i * 14 - dk * 20, gy - 6 - dk * 10, 6 + dk * 8, 0, 7); c.fill(); }
         } else {
           const walk = Math.max(0, kk - 1.2), x = LW / 2 + walk * 95, look = walk > 0 && Math.sin(walk * 2.2) > 0.85;
-          drawCat(c, st.ap, x, gy, S, { t: nowS, mood: 'cry', pose: walk && !look ? 'walk' : 'sit', flip: false });
+          drawCat(c, st.ap, x, gy, S, { cache: Game.spr, t: nowS, mood: 'cry', pose: walk && !look ? 'walk' : 'sit', flip: false });
           for (let i = 0; i < 8; i++) { const tk = (kk * 1.4 + i / 8) % 1, side = i % 2 ? 1 : -1, ex = walk ? x + 30 * S : x + side * 13 * S, ey = gy - 40 * S;   // 뚝뚝 떨어지는 눈물
             c.fillStyle = '#9ad7fb'; c.strokeStyle = '#5aa9c8'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(ex + side * tk * 10, ey + tk * 46, 3, 4.5, 0, 0, 7); c.fill(); c.stroke(); }
           c.font = '900 22px sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#fff'; const tt = LANG === 'en' ? 'sniff…' : LANG === 'ja' ? 'ぐすん…' : '흑흑…'; c.strokeText(tt, x, gy - 160); c.fillStyle = '#5aa9c8'; c.fillText(tt, x, gy - 160);
         }
       }
     }
-    else { c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(0, 0, LW, LH); drawCat(c, st.ap, LW / 2 + k * 160, LH * 0.8, 1.2, { t: nowS, pose: 'walk', mood: 'sad', flip: false }); }
+    else { c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(0, 0, LW, LH); drawCat(c, st.ap, LW / 2 + k * 160, LH * 0.8, 1.2, { cache: Game.spr, t: nowS, pose: 'walk', mood: 'sad', flip: false }); }
   }
 }
 
@@ -5202,7 +5224,7 @@ function gardenHTML(p) {
   const g = gdRar < 0 ? all : all.filter(c => c.rarity === gdRar), pages = Math.max(1, Math.ceil(g.length / GD_PAGE)); gdPage = clamp(gdPage, 0, pages - 1);
   return `<div class="card gardenCard"><canvas class="fullcv dotcv finecv" id="gdCv" style="width:100%;height:300px;min-height:0;flex:none;margin-bottom:6px"></canvas><b>🌻 ${gardenName()} ${all.length ? '· ' + tr(all.length + '마리', all.length + ' cats', all.length + '匹') : ''}</b><div class="small">${tr('햇볕 아래에서 편히 쉬는 곳이에요. 여기서는 돌보지 않아도 친밀도가 그대로예요. 고양이를 누르면 크게 볼 수 있어요.', 'A sunny place to rest. Their bond stays the same without care. Tap a cat to see it up close.', 'ぽかぽか休める場所。お世話しなくても親密度はそのまま。猫を押すと大きく見られます。')}</div></div>
     ${rs.length > 1 ? `<div class="tabs">${[-1, ...rs].map(k => `<button class="btn ${k === gdRar ? 'on' : ''}" data-gr="${k}">${k < 0 ? tr('전체', 'All', 'すべて') : esc(tsub('rar', RARITIES[k]))} ${k < 0 ? all.length : all.filter(c => c.rarity === k).length}</button>`).join('')}</div>` : ''}
-    ${g.length ? `<div class="gdGrid">${g.slice(gdPage * GD_PAGE, (gdPage + 1) * GD_PAGE).map(c => `<button class="gdTile" data-gd="${esc(c.id)}" style="border-color:${c.rarity ? RAR_COL[c.rarity] : '#e6d9c8'}">${catCanvas(70, 62)}<span>${esc(nameL(c))}</span></button>`).join('')}</div>` : `<div class="card emptyCard"><p>🌻 ${tr('지금은 정원이 조용해요', 'The garden is quiet now', 'いまは静かなお庭です')}</p><p class="small">${tr('고양이가 다섯 마리보다 많아지면 여기서 쉬어요', 'Cats rest here when you have more than five', '5匹より多くなると、ここで休みます')}</p></div>`}
+    ${g.length ? `<div class="gdGrid">${g.slice(gdPage * GD_PAGE, (gdPage + 1) * GD_PAGE).map(c => `<button class="gdTile" data-gd="${esc(c.id)}" style="border-color:${c.rarity ? RAR_COL[c.rarity] : '#e6d9c8'}">${catCanvas(70, 62)}<span>${esc(nameL(c))}</span>${brdH(c)}</button>`).join('')}</div>` : `<div class="card emptyCard"><p>🌻 ${tr('지금은 정원이 조용해요', 'The garden is quiet now', 'いまは静かなお庭です')}</p><p class="small">${tr('고양이가 다섯 마리보다 많아지면 여기서 쉬어요', 'Cats rest here when you have more than five', '5匹より多くなると、ここで休みます')}</p></div>`}
     ${pages > 1 ? `<div class="row c"><button class="btn sm" id="gdPrev" aria-label="${tr('이전', 'Previous', '前へ')}" ${gdPage ? '' : 'disabled'}>◀</button><b>${gdPage + 1} / ${pages}</b><button class="btn sm" id="gdNext" aria-label="${tr('다음', 'Next', '次へ')}" ${gdPage < pages - 1 ? '' : 'disabled'}>▶</button></div>` : ''}`;
 }
 function sunflower(c, x, y, k, tt) {   // 도트 해바라기(바람에 살랑)
@@ -5227,11 +5249,11 @@ function drawGarden(c, w, h, tt) {   // 정원 배경: 하늘·해·울타리·�
 function drawButterfly(c, x, y, k, tt, col) { const f = .35 + Math.abs(Math.sin(tt * 9)) * .65; c.save(); c.fillStyle = col; [-1, 1].forEach(d => { c.fillRect(x + (d < 0 ? -5 * k * f - k : k), y - 4 * k, 5 * k * f, 4 * k); c.fillRect(x + (d < 0 ? -4 * k * f - k : k), y, 4 * k * f, 3 * k); }); c.fillStyle = '#5b3a45'; c.fillRect(x - k, y - 4 * k, 2 * k, 7 * k); c.restore(); }
 /* 정원에서 뛰어노는 고양이: 랜덤으로 뽑힌 고양이가 옆에서 들어와 걷고·달리고·깡충거리다 나가면, 다른 고양이가 랜덤으로 들어온다 */
 function startGardenScene(cv, p, onPick) {
-  const all = gardenCats(p), n = Math.min(GD_PLAY, all.length), R = (a, b) => a + Math.random() * (b - a); let last = null, hit = [], act = [];
+  const all = gardenCats(p), n = Math.min(GD_PLAY, all.length), R = (a, b) => a + Math.random() * (b - a); let last = null, hit = [], act = [], bgAt = -9;
   const enter = (tt, row, first, gone) => { const free = all.filter(c => !act.some(o => o && o.cat === c)), pool = free.filter(c => c !== gone), cat = (pool.length ? pool : free)[Math.floor(Math.random() * (pool.length || free.length))], dir = Math.random() < .5 ? 1 : -1;
     return { cat, row, y: .7 + (row + R(.1, .9)) * .27 / n, dir, x: first ? R(.12, .88) : dir > 0 ? -.14 : 1.14, st: Math.random() < .6 ? 'run' : 'walk', until: tt + R(1.2, 3), leave: tt + R(first ? 3 : 7, first ? 14 : 18), wait: first ? 0 : tt + R(.2, 2.5), hop: -9, at: R(0, 9) }; };
   cv.style.cursor = 'zoom-in'; cv.onclick = e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height, q = hit.filter(o => Math.abs(o.x - x) < o.r && y > o.y0 && y < o.y1).pop(); if (q) { Snd.play('pop'); onPick(q.id); } };
-  const stop = onFrame(tt => { if (!cv.isConnected) return stop(); const c = cv.getContext('2d'), { w, h } = fitMain(cv), dt = last === null ? 0 : Math.min(.1, tt - last); last = tt;
+  const stop = onFrame(tt => { if (!cv.isConnected) return stop(); if (cv.__still && document.querySelector('dialog.catZoom[open]')) return; const c = cv.getContext('2d'), { w, h } = fitMain(cv), dt = last === null ? 0 : Math.min(.1, tt - last); last = tt;
     if (!act.length) for (let i = 0; i < n; i++) act.push(enter(tt, i, true));
     act.forEach((o, i) => { if (tt < o.wait) return; const out = tt > o.leave;   // 놀 만큼 놀면 가던 쪽으로 달려 나간다
       if (out) o.st = 'run';
@@ -5239,11 +5261,11 @@ function startGardenScene(cv, p, onPick) {
       o.x += o.dir * { sit: 0, walk: .08, run: .24, hop: .12 }[o.st] * dt; o.at += dt * (o.st === 'run' ? 2 : 1);
       if (!out) { if (o.x < .07 && o.dir < 0) o.dir = 1; if (o.x > .93 && o.dir > 0) o.dir = -1; }
       else if (o.x < -.15 || o.x > 1.15) { act[i] = null; act[i] = enter(tt, o.row, false, o.cat); } });
-    drawGarden(c, w, h, tt); hit = [];
+    if (!cv.__still || cv.__still.width !== w || cv.__still.height !== h || tt - bgAt > .2) { bgAt = tt; stillBg(cv, w, h, g => drawGarden(g, w, h, tt)); } CatSpr.left = 1; hit = [];   // 구름·나무는 1초에 5번, 고양이와 나비는 매번 부드럽게
     act.slice().sort((a, b) => a.y - b.y).forEach(o => { if (tt < o.wait) return; const hk = tt - o.hop, up = hk >= 0 && hk < .6 ? Math.sin(hk / .6 * Math.PI) * h * .09 : 0, s = h / 330 * (.72 + (o.y - .7) * 1.1);
-      drawCat(c, o.cat.ap, o.x * w, o.y * h - up, s, { t: o.at, outfit: Object.assign({}, o.cat.outfit, { bg: undefined }), mood: 'happy', flip: o.dir < 0, pose: o.st === 'sit' ? 'sit' : 'walk', run: o.st === 'run' });
+      drawCat(c, o.cat.ap, o.x * w, o.y * h - up, s, { t: o.at, outfit: Object.assign({}, o.cat.outfit, { bg: undefined }), mood: 'happy', flip: o.dir < 0, pose: o.st === 'sit' ? 'sit' : 'walk', run: o.st === 'run', cache: o.spr || (o.spr = {}) });
       hit.push({ id: o.cat.id, x: o.x, r: Math.max(.06, 42 * s / w), y0: o.y - (90 * s + up) / h, y1: o.y + .03 }); });
-    [['#ffd35a', 0], ['#ff9fd8', 2.1], ['#b9a2ff', 4.3]].forEach(([col, a], i) => drawButterfly(c, w * (.5 + .42 * Math.sin(tt * (.23 + i * .05) + a)), h * (.36 + .12 * Math.sin(tt * .9 + a * 2)), h / 190, tt + i, col)); });
+    [['#ffd35a', 0], ['#ff9fd8', 2.1], ['#b9a2ff', 4.3]].forEach(([col, a], i) => drawLater(c, () => drawButterfly(c, w * (.5 + .42 * Math.sin(tt * (.23 + i * .05) + a)), h * (.36 + .12 * Math.sin(tt * .9 + a * 2)), h / 190, tt + i, col))); });
 }
 const bringName = () => tr('방으로 데려오기', 'Bring to my room', 'お部屋に連れてくる');
 function newCatChoice(id) {   // 방 다섯 자리가 찼을 때 새 고양이: 햇살정원으로 보낼지, 방 고양이와 바꿀지 집사가 정한다
@@ -5260,7 +5282,7 @@ function callHome(id, after, back) {
   const done = () => { saveDB(); Snd.play('meow'); toast('🏠 ' + tr(`‘${nameL(c)}’ 방으로 돌아왔어요!`, `${nameL(c)} is back in your room!`, `「${nameL(c)}」がお部屋に戻ってきました！`)); if (after) after(); };
   if (fromGarden(q, id, nowEff(q))) return done();
   const home = aliveCats(q);   // 다섯 자리가 찼을 때
-  modal(`<h3 style="text-align:center">🏠 ${tr('방이 꽉 찼어요', 'Your room is full', 'お部屋がいっぱいです')}</h3><p class="small" style="text-align:center">${tr(`‘${esc(nameL(c))}’ 대신 햇살정원에서 쉴 고양이를 골라 주세요`, `Who should rest in the garden instead of ${esc(nameL(c))}?`, `「${esc(nameL(c))}」の代わりにお庭で休む子を選んでね`)}</p><div class="choices">${home.map(x => `<button class="pick" data-sw="${esc(x.id)}" ${q.rep === x.id ? 'disabled' : ''}>${catCanvas(52, 46)}<span>${nameH(x)}<br><b>${q.rep === x.id ? '👑 ' + tr('대표 고양이', 'Main cat', '代表の子') : t('affinity') + ' ' + catState(x, nowEff(q)).aff}</b></span><strong>${q.rep === x.id ? '🔒' : '🌻'}</strong></button>`).join('')}</div><button class="btn" id="swNo">${t('cancel')}</button>`, b => {
+  modal(`<h3 style="text-align:center">🏠 ${tr('방이 꽉 찼어요', 'Your room is full', 'お部屋がいっぱいです')}</h3><p class="small" style="text-align:center">${tr(`‘${esc(nameL(c))}’ 대신 햇살정원에서 쉴 고양이를 골라 주세요`, `Who should rest in the garden instead of ${esc(nameL(c))}?`, `「${esc(nameL(c))}」の代わりにお庭で休む子を選んでね`)}</p><div class="choices">${home.map(x => `<button class="pick" data-sw="${esc(x.id)}" ${q.rep === x.id ? 'disabled' : ''}>${catCanvas(52, 46)}<span>${nameH(x)} ${brdH(x)}<br><b>${q.rep === x.id ? '👑 ' + tr('대표 고양이', 'Main cat', '代表の子') : t('affinity') + ' ' + catState(x, nowEff(q)).aff}</b></span><strong>${q.rep === x.id ? '🔒' : '🌻'}</strong></button>`).join('')}</div><button class="btn" id="swNo">${t('cancel')}</button>`, b => {
     $$('[data-sw]', b).forEach(btn => { const x = home.find(y => y.id === btn.dataset.sw); mountCat($('canvas', btn), x.ap, { outfit: x.outfit, mood: 'happy' }); btn.onclick = () => { const n = nowEff(q); if (!toGarden(q, [x.id], n)) return; closeModal(); if (fromGarden(q, id, n)) done(); }; });
     $('#swNo', b).onclick = () => { closeModal(); if (back) back(); };
   });
@@ -5278,14 +5300,14 @@ SCREENS.cats = {
       <div class="tabs"><button class="btn ${tab === 'list' ? 'on' : ''}" id="tbL">🏠 ${tr('우리 방', 'My room', 'お部屋')} (${alive.length}/${ROOM_MAX})</button><button class="btn ${tab === 'mem' ? 'on' : ''}" id="tbM">${t('memories')} (${p.cats.length})</button><button class="btn gardenTabBtn ${tab === 'garden' ? 'on' : ''}" id="tbG">🌻 ${gardenName()} (${gardenCats(p).length})</button><button class="btn cafeTabBtn ${tab === 'cafe' ? 'on' : ''}" id="tbF">☕ ${t('cafeTab')} (${p.cats.filter(isCafeCat).length})</button></div>
       ${tab === 'cafe' ? cafeListHTML(p) : tab === 'garden' ? gardenHTML(p) : tab === 'list' ? `<div class="tabs"><button class="btn ${catSort === 'aff' ? 'on' : ''}" id="soA">${t('sortAff')}</button><button class="btn ${catSort === 'recent' ? 'on' : ''}" id="soR">${t('sortRecent')}</button></div>
       <div class="small" style="text-align:center">🏠 ${tr('방에는 다섯 마리까지 지내요. 더 모시면 자동으로 햇살정원에서 쉬어요.', 'Up to five cats live in your room. Any more rest in the Sunny Garden automatically.', 'お部屋には5匹まで。それ以上は自動でひだまりガーデンで休みます。')}</div>
-      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${rarTagOf(c.rarity, isCafeCat(c))} ${p.rep === c.id ? `<span class="tag repTag">👑 ${t('repHome')}</span>` : ''}
-        <div class="small">${esc(apLabel(c.ap))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
+      <div class="list">${alive.length ? alive.map(({ c, s }) => `<div class="card catrow ${s.status !== 'ok' ? 'pink' : ''}" data-id="${esc(c.id)}">${catCanvas(70, 64)}<div style="flex:1;min-width:0"><b>${nameH(c)}</b> ${brdH(c)} ${rarTagOf(c.rarity, isCafeCat(c))} ${p.rep === c.id ? `<span class="tag repTag">👑 ${t('repHome')}</span>` : ''}
+        <div class="small">${esc(tn(PAT_NAMES[c.ap.pattern]))}</div><div class="bar" style="margin:3px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
         <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b> · ${t('lastCare')} ${localDate(c.lastInteract)}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
         <div class="small">⭐ ${t('perk')}: ${perkText(c)}</div>
         ${s.status === 'ok' || s.status === 'warn' ? listCareHTML(c) : ''}
         ${alive.length > 1 ? `<div class="row" style="gap:6px;margin-top:4px"><button class="btn sm gardenTabBtn" data-rest="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>🌻 ${tr('정원에서 쉬기', 'Rest in garden', 'お庭で休む')}</button><button class="btn sm" data-rep="${esc(c.id)}" ${p.rep === c.id ? 'disabled' : ''}>👑 ${p.rep === c.id ? t('isRep') : t('setRep')}</button></div>` : ''}
         ${s.status === 'warn' ? `<div class="small trustLow">⚠ ${t('trustMsg', nameP(nameL(c)))}</div>` : ''}${s.status === 'door' ? `<div class="small">🎒 ${t('doorMsg', Object.assign(nameP(nameL(c)), { h: Math.ceil(s.remain / HOUR) }))}</div>` : ''}</div></div>`).join('') : `<div class="card emptyCard"><p>🐾 ${gardenCats(p).length ? tr('지금은 방이 비어 있어요. 고양이들은 햇살정원에서 쉬고 있어요', 'Your room is empty. Your cats are resting in the Sunny Garden', 'お部屋は空っぽ。猫たちはひだまりガーデンで休んでいます') : t('noCats')}</p><div class="row c"><button class="btn pink" id="ctMeet">${t('meetToday')}</button></div></div>`}${alive.length < ROOM_MAX && gardenCats(p).length ? `<button class="btn gardenTabBtn" data-togd="1" style="width:100%">＋ ${tr(`빈자리 ${ROOM_MAX - alive.length} · 햇살정원에서 데려오기`, `${ROOM_MAX - alive.length} free · bring from the Sunny Garden`, `空き${ROOM_MAX - alive.length} · ひだまりガーデンから連れてくる`)}</button>` : ''}</div>`
-      : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b>${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
+      : `<div class="list">${p.cats.length ? p.cats.map(c => `<div class="card catrow" data-mem="${esc(c.id)}">${catCanvas(70, 64)}<div><b>${esc(c.firstName)}</b> ${brdH(c)}${c.left ? ` <span class="tag">${t('depart')}</span>` : c.garden ? ` <span class="tag">🌻 ${gardenName()}</span>` : ''}<div class="small">${t('metOn')} ${localDate(c.metAt)}${c.left ? ` · ${t('leftOn')} ${localDate(c.leftAt)}` : ''}</div></div>${c.left ? `<button class="btn sm memDel" data-del="${esc(c.id)}" aria-label="${esc(t('memDel') + ' ' + c.firstName)}">🗑 ${t('memDel')}</button>` : ''}</div>`).join('') : `<div class="card">${t('noMem')}</div>`}</div>`}`;
     $('#cBack', el).onclick = () => show(args && args.from === 'room' ? 'room' : 'salon');
     const fr = args && args.from; $('#tbL', el).onclick = () => show('cats', { tab: 'list', from: fr }); $('#tbM', el).onclick = () => show('cats', { tab: 'mem', from: fr }); $('#tbF', el).onclick = () => show('cats', { tab: 'cafe', from: fr }); $('#tbG', el).onclick = () => show('cats', { tab: 'garden', from: fr });
     if (tab === 'cafe') {
@@ -5348,9 +5370,9 @@ SCREENS.catDetail = {
     const c = p.cats.find(x => x.id === args.id); if (!c || c.left || c.garden) { saveDB(); return show('cats', c && c.garden ? { tab: 'garden' } : undefined); }
     const now = nowEff(p), s = catState(c, now), today = localDate(now);
     const mode = args.mode || 'care'; let anim = { kind: null, t0: 0 };
-    el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${nameH(c)}</h2>${p.rep === c.id ? `<span class="tag repTag">👑 ${t('isRep')}</span>` : ''}</div>
+    el.innerHTML = `<div class="row"><button class="btn sm" id="dBack">${t('back')}</button><h2 style="flex:1">${nameH(c)} ${brdH(c)}</h2>${p.rep === c.id ? `<span class="tag repTag">👑 ${t('isRep')}</span>` : ''}</div>
       <div class="card" style="text-align:center"><canvas class="catcv" id="dCv" style="width:100%;height:230px"></canvas>
-      <div class="small">${esc(apLabel(c.ap))} ${rarTagOf(c.rarity, isCafeCat(c))} · ${esc(persName(c.pers))}</div>
+      <div class="small">${esc(tn(PAT_NAMES[c.ap.pattern]))} ${rarTagOf(c.rarity, isCafeCat(c))} · ${esc(persName(c.pers))}</div>
       <div class="bar" style="margin:6px 0"><i style="width:${s.aff}%;background:${s.aff < CONFIG.aff.warn ? '#e0334f' : '#7fd6ad'}"></i></div>
       <div class="small">${t('affinity')} <b class="${s.aff < CONFIG.aff.warn ? 'trustLow' : ''}">${s.aff}</b>/100 · ${t('daysTog', { n: c.daysTogether || 0 })} · ${t('lastCare')} ${localDate(c.lastInteract)}</div>
       <div class="small">${esc(moodText(s.aff, s.status))}${s.status !== 'ok' ? ` · ${t('remain')} ${fmtRemain(s.remain)}` : ''}</div>
@@ -5416,7 +5438,7 @@ function drawFurniture(c, id, x, y, s) {
   const k = Math.max(1, Math.round(s)), u = Math.abs(s / k - 1) < 0.15 ? 1 : s / k, X0 = Math.ceil(68 * u), Y0 = Math.ceil(112 * u), key = id + '|' + u.toFixed(3), now = performance.now();
   let S = FURN_SPR.get(key);
   if (!S) { if (FURN_SPR.size > 80) FURN_SPR.clear(); const cv = document.createElement('canvas'); cv.width = X0 * 2; cv.height = Y0 + Math.ceil(20 * u); S = { cv, g: cv.getContext('2d', { willReadFrequently: true }), at: -1 }; FURN_SPR.set(key, S); }
-  if (S.at < 0 || (FURN_ANIM.includes(id) && now - S.at > 66)) { S.at = now; S.g.clearRect(0, 0, S.cv.width, S.cv.height); furnVec(S.g, id, X0, Y0, u); crisp(S.g, S.cv.width, S.cv.height, true, 3); }
+  if (S.at < 0 || (FURN_ANIM.includes(id) && now - S.at > 120 && (CatSpr.left > 0 || now - S.at > 300))) { if (S.at > 0) CatSpr.left--; S.at = now; S.g.clearRect(0, 0, S.cv.width, S.cv.height); furnVec(S.g, id, X0, Y0, u); crisp(S.g, S.cv.width, S.cv.height, true, 3); }
   const dw = S.cv.width * k, dh = S.cv.height * k;
   DEF.push({ img: S.cv, m: c.getTransform(), a: c.globalAlpha, flip: false, fx: Math.round(x - X0 * k) + dw / 2, y: Math.round(y - Y0 * k), dw, dh, smooth: false });
 }
@@ -5519,7 +5541,7 @@ function openCatZoom(id, onClose) {
   const ttl = [tr('포만감','Fullness','満腹'), tr('기분','Mood','気分'), tr('기력','Energy','元気'), tr('청결','Clean','清潔')];
   const acts = [tr('밥 주기','Feed','ごはん'), tr('놀아주기','Play','あそぶ'), tr('낮잠','Nap','おひるね'), tr('빗질','Brush','ブラッシング')];
   const dlg = document.createElement('dialog'); dlg.className = 'catZoom' + (cat.garden ? ' inGarden' : '');
-  dlg.innerHTML = `<div class="czHead"><b class="czName"></b><span class="czTag"></span><button class="btn sm czX" aria-label="${t('close')}">✕</button></div>
+  dlg.innerHTML = `<div class="czHead${isCafeCat(cat) ? ' two' : ''}"><b class="czName"></b><span class="czTag"></span><button class="btn sm czX" aria-label="${t('close')}">✕</button></div>
     <canvas class="czCv"></canvas><div class="czMsg" role="status"></div><div class="czLv"></div><div class="vitals czVit"></div>
     <div class="czActs">${acts.map((a, i) => `<button class="btn" data-ca="${i}"><span>${CARE_EMO[i]}</span>${a}</button>`).join('')}</div>
     <div class="small czHint">🤚 ${tr('고양이를 직접 눌러 쓰다듬어 주세요 (하루 첫 쓰다듬기는 친밀도 +' + CONFIG.aff.pet + ')', 'Tap the cat to pet it (first pet each day: bond +' + CONFIG.aff.pet + ')', '猫をタップしてなでてね（1日最初は親密度+' + CONFIG.aff.pet + '）')}</div>
@@ -5531,7 +5553,7 @@ function openCatZoom(id, onClose) {
   function paintInfo() {
     if (!dlg.isConnected) return;
     const a = care9(cat, now()), st = catState(cat, now()), lv = 1 + Math.floor(a.xp / 50), door = st.status === 'door' || st.status === 'left';
-    $('.czName', dlg).textContent = nameT(cat); $('.czTag', dlg).innerHTML = rarTagOf(cat.rarity, isCafeCat(cat)) + (p.rep === cat.id ? ' <span class="tag repTag">👑</span>' : '') + (cat.garden ? ' <span class="tag">🌻</span>' : '');
+    $('.czName', dlg).innerHTML = nameH(cat) + ' ' + brdH(cat); $('.czTag', dlg).innerHTML = rarTagOf(cat.rarity, isCafeCat(cat)) + (p.rep === cat.id ? ' <span class="tag repTag">👑</span>' : '') + (cat.garden ? ' <span class="tag">🌻</span>' : '');
     $('.czLv', dlg).innerHTML = `<b>Lv.${lv}</b><progress max="50" value="${a.xp % 50}"></progress><small>${a.xp % 50}/50 XP</small><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b>`;
     $('.czVit', dlg).innerHTML = a.v.map((v, i) => `<div>${ttl[i]} <b>${Math.floor(v)}</b><progress max="100" value="${v}" style="accent-color:${v < 25 ? '#de566e' : ['#efaa49', '#e9759a', '#3cac91', '#7794da'][i]}"></progress></div>`).join('');
     $$('[data-ca]', dlg).forEach(b => { const i = +b.dataset.ca; b.disabled = door || !!anim || a.v[i] >= 99 || (i === 1 && a.v[2] < 12); });
@@ -5607,7 +5629,7 @@ function roomControls(el,p,RC){
  if(!cat){panel.innerHTML='<div class="card pink">'+t('noCats')+'</div>';return}
  const now=nowEff(p),a=care9(cat,now),st=catState(cat,now),low=a.v.indexOf(Math.min(...a.v))
  const level=1+Math.floor(a.xp/50)
- panel.innerHTML=`<div class="catPick9" role="listbox" aria-label="${t('myCats')}">${roster.map(c=>'<button class="'+(cat===c?'on':'')+'" data-pk="'+esc(c.id)+'" role="option" aria-selected="'+(cat===c)+'">'+catCanvas(56,50)+'<span>'+(p.rep===c.id?'👑':'')+esc(nameT(c))+'</span></button>').join('')}</div>
+ panel.innerHTML=`<div class="catPick9" role="listbox" aria-label="${t('myCats')}">${roster.map(c=>'<button class="'+(cat===c?'on':'')+'" data-pk="'+esc(c.id)+'" role="option" aria-selected="'+(cat===c)+'">'+catCanvas(56,50)+'<span>'+(p.rep===c.id?'👑':'')+esc(nameT(c))+'</span>'+brdH(c)+'</button>').join('')}</div>
  <div class="row"><button class="btn sm pink" id="zoom9">🔍 ${tr('크게 보며 돌보기','Care up close','大きく見てお世話')}</button><button class="btn sm lav" id="detail9">${t('dress')}</button><b class="${st.aff < CONFIG.aff.warn ? 'trustLow' : ''}">♥ ${st.aff}</b></div>
  ${st.status==='warn'?'<div class="card small trustCard">⚠ '+t('trustMsg',nameP(nameL(cat)))+'</div>':''}
  <div class="row lifeLine"><b>Lv.${level} · ${level>=6?tr('단짝','Best friend','親友'):level>=3?tr('친구','Friend','友達'):tr('새 식구','New friend','家族')}</b><progress max="50" value="${a.xp%50}"></progress><small>${a.xp%50}/50 XP</small></div>
@@ -5695,7 +5717,8 @@ SCREENS.room = {
       if (d.on) { saveDB(); Snd.play('pop'); }
       else if (d.tap && e.type === 'pointerup') { room.active = d.tap.id; saveDB(); Snd.play('pop'); openCatZoom(d.tap.id, () => show('room')); } };
     const stop = onFrame(tt => {
-      if (!cv.isConnected) { CatSpr.hold = false; return stop(); } const { w, h } = fitMain(cv), moving = !!(drag && drag.on);
+      if (!cv.isConnected) { CatSpr.hold = false; return stop(); } if (cv.__still && document.querySelector('dialog.catZoom[open]')) return;   // 확대 화면이 열려 있으면 뒤의 방은 쉰다
+      const { w, h } = fitMain(cv), moving = !!(drag && drag.on);
       roomStill(cv, w, h, p, !$('#style9', el).hidden); CatSpr.left = 1;   // 벽지·바닥은 고정
       const fs = Math.min(w, h) / 260, sc = roomFurnScale(w, h), dt = lastT === null || moving ? 0 : Math.min(0.1, tt - lastT); lastT = tt;   // 가구를 끄는 동안 고양이는 잠깐 기다린다
       const spotOf = f => { const U = FURN_USE[f.id]; return U ? { x: f.x + U.dx * sc / w, y: f.y * h + U.dy * sc, act: U.act } : null; };
@@ -5744,17 +5767,20 @@ SCREENS.room = {
         }
         o.cache = R2.spr || (R2.spr = {}); items.push({ y: sortY, draw: () => drawCat(c, cat.ap, x, y, cs, o) });
         const top = y - (o.pose === 'sleep' ? 62 : o.pose === 'walk' ? 64 : 80) * cs;
-        labels.push({ x, y: top, cat, cafe: isCafeCat(cat), txt: (cat===focus?'♥ ':'')+nameT(cat) + (o.pose === 'sleep' ? ' 💤' : '') });
+        labels.push({ x, y: top, cat, r2: R2, br: breedOf(cat), cafe: isCafeCat(cat), txt: (cat===focus?'♥ ':'')+nameT(cat) + (o.pose === 'sleep' ? ' 💤' : '') });
       });
       items.sort((a, b) => a.y - b.y).forEach(it => it.draw()); hearts9.forEach(fn => drawLater(c, fn));
       // 이름표: 머리 위에, 글자는 도트화 뒤 또렷하게
       const dprL = Math.min(2, window.devicePixelRatio || 1), fpx = Math.round(15 * dprL), ph = fpx + 8 * dprL;
       c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
       if (P() && P().roomNames === false) labels.length = 0;   // 이름표 끔
-      hitLabels = [];
-      labels.forEach(L => { const tw = c.measureText(L.txt).width + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4), ly = Math.max(ph + 4, L.y); if (L.cat) hitLabels.push({ cat: L.cat, x0: (lx - tw / 2) / w, x1: (lx + tw / 2) / w, y0: (ly - ph) / h, y1: ly / h });
+      hitLabels = []; const fbr = Math.round(11 * dprL), put = [];
+      labels.forEach(L => { c.font = `900 ${fpx}px sans-serif`; const nw = c.measureText(L.txt).width; c.font = `800 ${fbr}px sans-serif`; const bw = c.measureText(L.br).width, gap = 5 * dprL, tw = nw + gap + bw + 14 * dprL, lx = clamp(L.x, tw / 2 + 4, w - tw / 2 - 4);
+        let y0 = Math.max(ph + 4, L.y), to = y0; for (let n = 0; n < 6; n++) { const q = put.find(o => Math.abs(o.x - lx) < (o.w + tw) / 2 + 2 && Math.abs(o.y - to) < ph + 2); if (!q) break; to = q.y - ph - 3; if (to < ph + 4) { to = y0; break; } }   // 겹치는 이름표는 위로 비켜선다
+        put.push({ x: lx, y: to, w: tw }); L.r2.lift = lerp(L.r2.lift || 0, to - y0, .4); const ly = Math.max(ph + 4, y0 + L.r2.lift), left = lx - tw / 2 + 7 * dprL; if (L.cat) hitLabels.push({ cat: L.cat, x0: (lx - tw / 2) / w, x1: (lx + tw / 2) / w, y0: (ly - ph) / h, y1: ly / h });
         drawLater(c, () => { c.fillStyle = L.cafe ? '#efe4ff' : '#fffcf4'; c.strokeStyle = L.cafe ? '#7a45c0' : OUT; c.lineWidth = 2 * dprL; c.beginPath(); c.roundRect(lx - tw / 2, ly - ph, tw, ph, ph / 2); c.fill(); c.stroke();
-          c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = L.cafe ? '#7a45c0' : OUT; CanvasRenderingContext2D.prototype.fillText.call(c, L.txt, lx, ly - ph / 2 + 1); }); });   // 카페 고양이 이름표는 연보라
+          const ink = CanvasRenderingContext2D.prototype.fillText; c.font = `900 ${fpx}px sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = L.cafe ? '#7a45c0' : OUT; ink.call(c, L.txt, left, ly - ph / 2 + 1);
+          c.font = `800 ${fbr}px sans-serif`; c.fillStyle = '#1f7d68'; ink.call(c, L.br, left + nw + gap, ly - ph / 2 + 1); }); });   // 카페 고양이 이름표는 연보라
     });
   }
 };
@@ -5996,11 +6022,11 @@ SCREENS.howto = {
       ${t('howtoSec').map(([h, l]) => `<details class="card howsec"><summary>${esc(h)}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
       <div class="card howreal"><b>🐱 ${esc(t('realCatT'))}</b><div class="small">${esc(t('realCat'))}</div></div>`;
     $('#hBack', el).onclick = () => show((args && args.back) || 'title');
-    const cvs = $$('.howcv', el), cats = DEMO.get();
+    const cvs = $$('.howcv', el), cats = DEMO.get(); let turn = 0;
     const stop = onFrame(tt => {
-      if (!el.isConnected) return stop();
-      cvs.forEach(cv => { const { w, h } = fitMain(cv), c = cv.getContext('2d'); c.fillStyle = '#fdf3de'; c.fillRect(0, 0, w, h); c.fillStyle = '#f6e3c4'; c.fillRect(0, h * 0.9, w, h * 0.1); drawHowScene(c, w, h, +cv.dataset.h, tt, cats); });
-    });
+      if (!el.isConnected || !cvs.length || !cvs[0].isConnected) return stop();
+      const first = turn < cvs.length; (first ? cvs.slice(turn, turn += 2) : [cvs[turn++ % cvs.length]]).forEach(cv => { const { w, h } = fitMain(cv), c = cv.getContext('2d'); c.fillStyle = '#fdf3de'; c.fillRect(0, 0, w, h); c.fillStyle = '#f6e3c4'; c.fillRect(0, h * 0.9, w, h * 0.1); drawHowScene(c, w, h, +cv.dataset.h, tt, cats); });
+    }, .016);
   }
 };
 // 게임 방법 그림 장면 (i: 0 만남, 1 젤리 꾹, 2 자르기, 3 분홍 실패, 4 다섯 발톱 보상, 5 시간·인내심)
