@@ -438,16 +438,16 @@ const CONFIG = {
   aim: { tol: 15, snap: 15 },   // 발톱깎이 자유 이동: 발톱 중심선과 위아래 ±tol 안이어야 잘림, snap 안이면 딸깍 맞물림
   tools: {   // type: clipper(무난) · scissors(깊게 싹둑, 흔들림↑) · nipper(힘 세고 딱딱한 발톱에 강함, 마모↑) / nip: 캣닙 속성치 범위 / skill: 레전더리 액티브 스킬
     peach:   { tier: 0, type: 'clipper',  power: 10, steady: 0.00, max: null, repair: 0,   blade: 7, view: 1.00, nip: [0, 0],   col: '#ffc9b3', colD: '#f29b7c' },
-    mint:    { tier: 1, type: 'clipper',  power: 15, steady: 0.20, max: 150,  repair: 150, blade: 5, view: 0.85, nip: [5, 20],  col: '#b4efd8', colD: '#6fcca8' },
-    acorn:   { tier: 1, type: 'scissors', power: 14, steady: 0.12, max: 140,  repair: 150, blade: 6, view: 0.85, nip: [5, 20],  col: '#e9c79a', colD: '#b8864a' },
-    puff:    { tier: 1, type: 'nipper',   power: 15, steady: 0.15, max: 110,  repair: 170, blade: 4, view: 0.85, nip: [5, 20],  col: '#f4f0ff', colD: '#b9addb' },
-    moon:    { tier: 2, type: 'clipper',  power: 22, steady: 0.40, max: 100,  repair: 500, blade: 4, view: 0.70, nip: [15, 40], col: '#dccfff', colD: '#a994e8' },
-    rainbow: { tier: 2, type: 'scissors', power: 19, steady: 0.30, max: 95,   repair: 500, blade: 5, view: 0.70, nip: [15, 40], col: '#ffd6ec', colD: '#e88ab8' },
-    gummy:   { tier: 2, type: 'nipper',   power: 21, steady: 0.35, max: 80,   repair: 520, blade: 3, view: 0.70, nip: [15, 40], col: '#ffb8a0', colD: '#e8785a' },
-    star:    { tier: 3, type: 'clipper',  power: 32, steady: 0.65, max: 60,   repair: 1200, blade: 3, view: 0.55, nip: [35, 80], col: '#ffe69a', colD: '#eebb45', skill: 'reveal',  fx: 'star' },
-    meteor:  { tier: 3, type: 'scissors', power: 27, steady: 0.55, max: 55,   repair: 1200, blade: 4, view: 0.55, nip: [35, 80], col: '#c8d8ff', colD: '#7f95e0', skill: 'perfect', fx: 'rainbow' },
-    crown:   { tier: 3, type: 'nipper',   power: 29, steady: 0.60, max: 50,   repair: 1250, blade: 3, view: 0.55, nip: [35, 80], col: '#ffd35a', colD: '#d99a20', skill: 'shield',  fx: 'gold' },
-    fairy:   { tier: 3, type: 'clipper',  power: 28, steady: 0.60, max: 60,   repair: 1200, blade: 3, view: 0.55, nip: [50, 95], col: '#c8f5b8', colD: '#6cc05a', skill: 'sleep',   fx: 'catnip' }
+    mint:    { tier: 1, type: 'clipper',  power: 15, steady: 0.20, max: 150,  repair: 30, blade: 5, view: 0.85, nip: [5, 20],  col: '#b4efd8', colD: '#6fcca8' },
+    acorn:   { tier: 1, type: 'scissors', power: 14, steady: 0.12, max: 140,  repair: 30, blade: 6, view: 0.85, nip: [5, 20],  col: '#e9c79a', colD: '#b8864a' },
+    puff:    { tier: 1, type: 'nipper',   power: 15, steady: 0.15, max: 110,  repair: 30, blade: 4, view: 0.85, nip: [5, 20],  col: '#f4f0ff', colD: '#b9addb' },
+    moon:    { tier: 2, type: 'clipper',  power: 22, steady: 0.40, max: 100,  repair: 50, blade: 4, view: 0.70, nip: [15, 40], col: '#dccfff', colD: '#a994e8' },
+    rainbow: { tier: 2, type: 'scissors', power: 19, steady: 0.30, max: 95,   repair: 50, blade: 5, view: 0.70, nip: [15, 40], col: '#ffd6ec', colD: '#e88ab8' },
+    gummy:   { tier: 2, type: 'nipper',   power: 21, steady: 0.35, max: 80,   repair: 50, blade: 3, view: 0.70, nip: [15, 40], col: '#ffb8a0', colD: '#e8785a' },
+    star:    { tier: 3, type: 'clipper',  power: 32, steady: 0.65, max: 60,   repair: 70, blade: 3, view: 0.55, nip: [35, 80], col: '#ffe69a', colD: '#eebb45', skill: 'reveal',  fx: 'star' },
+    meteor:  { tier: 3, type: 'scissors', power: 27, steady: 0.55, max: 55,   repair: 70, blade: 4, view: 0.55, nip: [35, 80], col: '#c8d8ff', colD: '#7f95e0', skill: 'perfect', fx: 'rainbow' },
+    crown:   { tier: 3, type: 'nipper',   power: 29, steady: 0.60, max: 50,   repair: 70, blade: 3, view: 0.55, nip: [35, 80], col: '#ffd35a', colD: '#d99a20', skill: 'shield',  fx: 'gold' },
+    fairy:   { tier: 3, type: 'clipper',  power: 28, steady: 0.60, max: 60,   repair: 70, blade: 3, view: 0.55, nip: [50, 95], col: '#c8f5b8', colD: '#6cc05a', skill: 'sleep',   fx: 'catnip' }
   },
   toolTypes: { clipper: { pow: 1, sway: 1, wear: 1 }, scissors: { pow: 1.5, sway: 1.35, wear: 1 }, nipper: { pow: 1.2, hard: 1.5, sway: 1, wear: 1.6 } },
   catnip: { calm: 0.5, time: 0.3, maxRoll: 0.04 },   // 캣닙 100일 때 움직임 −50%, 시간 +30% / 레전더리는 4% 확률로 100
@@ -477,7 +477,7 @@ const CONFIG = {
   chimeraChance: 0.05            // 레전더리 고양이 중 키메라가 나올 확률(전체로는 약 0.2%, 500번에 1번꼴)
 };
 for(const [id,tier,power,color] of [['nova',4,46,'#7efbe5'],['aurora',5,66,'#f2aeff']]){   // V9.6: 82→46, 105→66 (전체 곡선에 맞춤) + 고유 능력 passive
- CONFIG.tools[id]={...CONFIG.tools.star,tier,power,col:color,colD:tier===4?'#21988d':'#9151d0',max:70,repair:tier===4?3000:6000,passive:tier===4?'guard':'bloom'}
+ CONFIG.tools[id]={...CONFIG.tools.star,tier,power,col:color,colD:tier===4?'#21988d':'#9151d0',max:70,repair:tier===4?85:100,passive:tier===4?'guard':'bloom'}
  CONFIG.toolOrder.push(id)
 }
 // 냥이시대 집사 클리퍼: 캡슐에서는 안 나오고 냥이시대 선물 QR·코드로만 받는다.
@@ -486,7 +486,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.10.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.10.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -2341,6 +2341,7 @@ function applyWear(p, id, amt) {
   if (p.tools[id].dur <= 0) { if (p.equipped === id) p.equipped = 'peach'; return true; }
   return false;
 }
+// V9.10.2 수리는 강화보다 늘 훨씬 싸게: 완전 수리가 가장 싼 강화(조각 1개 = 200코인)의 절반을 넘지 않는다(check.cjs에서 검사)
 function repairCost(p, id) { const m = toolMax(id); if (m === null) return 0; const miss = (m - p.tools[id].dur) / m; return Math.ceil(CONFIG.tools[id].repair * miss); }
 /* ---------- 친밀도 / 함께한 날 / 이별 ---------- */
 function nowEff(p) { const n = Clock.now(); if (!p) return n; if (!(p.maxNow >= 0) || n > p.maxNow) p.maxNow = n; return Math.max(n, p.maxNow); } // 시계가 뒤로 가도 되돌리지 않음
