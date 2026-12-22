@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.5';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.11.6';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
 
 /* ---------- utils ---------- */
@@ -529,11 +529,11 @@ ko: {
   riddleTitle: '스핑크스의 수수께끼: 순서대로 깎아라', riddleMemo: '순서를 기억하세요! {n}', riddleOk: '수수께끼를 풀었다! 코인 ×1.5', riddleWrong: '순서가 틀렸다… 인내심 −{n}초', riddleFail: '수수께끼 실패… 그래도 다섯 발톱을 마저!', resRiddle: '스핑크스의 수수께끼 해결! 코인 ×{m}',
   offClaw: '발톱에 안 맞았어요! 위아래를 맞춰요', 
   feeRow: '도전비', feeVal: '{c}코인 (도전할 때 내요)', rlRow: '성공 보상 룰렛', rlVal: '코인 ×1 ~ ×10', payQ: '✨ {r} 등장! ✨<br>코인 {c}개로 도전하시겠습니까?', payYes: '예', payNo: '아니오', payHint: '다섯 발톱을 모두 다듬으면 보상 룰렛을 돌려 코인이 최대 10배! 실패하면 도전비는 돌아오지 않아요.', payGo: '{c}코인 내고 도전!', noCoinFee: '코인이 부족해요. {c}코인이 필요해요.', giveUp: '포기하기', giveUpQ: '정말 포기할까요?', giveUpHint: '고양이가 떠나고 이번 만남의 보상은 없어요. 도전비는 들지 않아요.', giveUpYes: '포기할래요', keepGo: '조금 더 고민할래요', rlTitle: '보상 룰렛!', rlWin: '×{m}! 코인 {c}개 획득!', rlSpin: '두근두근…',
-  howtoPics: [['고양이 만나기', '살롱에서 오늘의 고양이를 만나요'], ['젤리 꾹', '0.6초 누르고 떼면 발톱이 커져요'], ['흰 끝만 톡', '밀어서 맞추고, 떼었다가 톡 쳐요'], ['분홍은 안 돼요', '조금만 닿아도 바로 실패예요'], ['다섯 발톱 완성', '모두 깎아야 보상을 받아요'], ['인내심 지키기', '빨리 끝낼수록 보상이 커져요']], tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
+  howtoPics: [['고양이 만나기', '살롱에서 고양이를 만나요'], ['젤리 꾹', '0.6초 누르고 떼면 발톱이 커져요'], ['흰 끝만 톡', '밀어서 맞추고, 떼었다가 톡 쳐요'], ['분홍은 안 돼요', '조금만 닿아도 바로 실패예요'], ['다섯 발톱 완성', '모두 깎아야 보상을 받아요'], ['인내심 지키기', '빨리 끝낼수록 보상이 커져요']], tapSkip: '화면을 누르면 다음 · 건너뛰기는 오른쪽 위',
   skip: '건너뛰기 ▶▶', next: '다음', back: '뒤로', home: '홈', ok: '확인', cancel: '취소', close: '닫기', yes: '네', no: '아니요',
   intro: ['오늘, 처음으로 고양이 발톱을 깎아 보기로 했어요.', '그런데… 도대체 어디까지 깎아야 하죠?', '말랑한 젤리를 꾹 누르면 발톱이 쏙!', '투명한 발톱 속 분홍 조직은 절대 건드리면 안 돼요.', '초보 집사의 첫 손질, 지금 시작합니다!'],
   nickTitle: '집사 이름을 알려 주세요', nickPh: '닉네임 (최대 12자)', nickGo: '이 이름으로 시작', nickSaved: '저장된 집사', nickLast: '마지막 저장 {d}', nickDel: '지우기', nickDelQ: '‘{n}’ 집사를 지울까요?', nickDelWarn: '해당 데이터가 삭제됩니다.\n코인·고양이·장비·기록이 모두 사라지고 되돌릴 수 없어요.', nickDelYes: '삭제', nickDeleted: '‘{n}’ 집사를 지웠어요', nickEmpty: '닉네임을 입력해 주세요.', localRank: '로컬 순위 (이 브라우저)',
-  salon: '살롱', meet: '오늘의 고양이 만나러 가기 🐾', resumeMeet: '기다리는 고양이에게 돌아가기', resumePlay: '진행 중인 손질로 돌아가기 ⏱',
+  salon: '살롱', meet: '고양이 만나러 가기 🐾', resumeMeet: '기다리는 고양이에게 돌아가기', resumePlay: '진행 중인 손질로 돌아가기 ⏱',
   myCats: '내가 모시는 고양이', room: '고양이 방', capsule: '캡슐 뽑기', workshop: '집사의 공방', records: '기록', bag: '가방',
   missing: '보고 싶어 하는 고양이 {n}마리', coins: '코인', level: '레벨', rank: '직급', streak: '연승',
   useClover: '클로버 사용', cloverOn: '🍀 다음 만남 희귀 확률 UP 적용 중', cloverUsed: '클로버를 사용했어요! 다음 만남의 희귀 확률이 올라가요.',
@@ -592,7 +592,7 @@ ko: {
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
-  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 18 회복', magnifier: '사용하면 발톱 한 개에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 오늘의 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '오늘의 고양이 만나기 🐾', failPay: '실패해도 위로 코인 {c} · 패스·포기는 0', resConsole: '위로 코인 (실패 보상)', legendPerk: '(레전더리 대표 ×1.5)',
+  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 18 회복', magnifier: '사용하면 발톱 한 개에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '실패해도 위로 코인 {c} · 패스·포기는 0', resConsole: '위로 코인 (실패 보상)', legendPerk: '(레전더리 대표 ×1.5)',
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
@@ -617,11 +617,11 @@ en: {
   riddleTitle: "Sphinx's riddle: trim in order", riddleMemo: 'Remember the order! {n}', riddleOk: 'Riddle solved! Coins ×1.5', riddleWrong: 'Wrong order… Patience −{n}s', riddleFail: 'Riddle failed… finish all five anyway!', resRiddle: "Solved the Sphinx's riddle! Coins ×{m}",
   offClaw: 'Missed the claw! Line it up', 
   feeRow: 'Entry fee', feeVal: '{c} coins (paid when you start)', rlRow: 'Reward roulette', rlVal: 'Coins ×1 – ×10', payQ: '✨ A {r} cat appeared! ✨<br>Challenge for {c} coins?', payYes: 'Yes', payNo: 'No', payHint: 'Trim all five claws and spin the reward roulette for up to 10× coins! The fee is not returned if you fail.', payGo: 'Pay {c} & start!', noCoinFee: 'Not enough coins. You need {c}.', giveUp: 'Give up', giveUpQ: 'Give up on this cat?', giveUpHint: 'The cat will leave and there is no reward. No fee is charged.', giveUpYes: 'Give up', keepGo: 'Let me think', rlTitle: 'Reward Roulette!', rlWin: '×{m}! {c} coins!', rlSpin: 'Spinning…',
-  howtoPics: [['Meet a cat', 'Find today\'s cat in the salon'], ['Hold the jelly', 'Hold 0.6s, release to zoom in'], ['Snip the white tip', 'Drag to aim, let go, then tap'], ['Avoid the pink', 'Even a slight touch fails'], ['Finish all five', 'Trim every claw for the reward'], ['Keep them calm', 'The faster you finish, the more you earn']], tapSkip: 'Tap for next · Skip at top right',
+  howtoPics: [['Meet a cat', 'Find a cat in the salon'], ['Hold the jelly', 'Hold 0.6s, release to zoom in'], ['Snip the white tip', 'Drag to aim, let go, then tap'], ['Avoid the pink', 'Even a slight touch fails'], ['Finish all five', 'Trim every claw for the reward'], ['Keep them calm', 'The faster you finish, the more you earn']], tapSkip: 'Tap for next · Skip at top right',
   skip: 'Skip ▶▶', next: 'Next', back: 'Back', home: 'Home', ok: 'OK', cancel: 'Cancel', close: 'Close', yes: 'Yes', no: 'No',
   intro: ['Today I decided to trim a cat\'s claws for the very first time.', 'But… how far am I supposed to cut?', 'Squish the soft jelly bean and the claw pops out!', 'Never touch the pink quick inside the clear claw.', 'A beginner butler\'s first trim starts now!'],
   nickTitle: 'What should we call you?', nickPh: 'Nickname (max 12)', nickGo: 'Start with this name', nickSaved: 'Saved butlers', nickLast: 'Last saved {d}', nickDel: 'Delete', nickDelQ: 'Delete butler “{n}”?', nickDelWarn: 'This data will be deleted.\nCoins, cats, tools and records will all be gone and cannot be restored.', nickDelYes: 'Delete', nickDeleted: 'Deleted “{n}”', nickEmpty: 'Please enter a nickname.', localRank: 'Local ranking (this browser)',
-  salon: 'Salon', meet: 'Meet today\'s cat 🐾', resumeMeet: 'Back to the waiting cat', resumePlay: 'Back to the trim in progress ⏱',
+  salon: 'Salon', meet: 'Go meet a cat 🐾', resumeMeet: 'Back to the waiting cat', resumePlay: 'Back to the trim in progress ⏱',
   myCats: 'My Cats', room: 'Cat Room', capsule: 'Capsule', workshop: 'Butler\'s Workshop', records: 'Records', bag: 'Bag',
   missing: '{n} cat(s) miss you', coins: 'Coins', level: 'Level', rank: 'Rank', streak: 'Streak',
   useClover: 'Use Clover', cloverOn: '🍀 Rare chance UP for next cat', cloverUsed: 'Clover used! The next cat is more likely to be rare.',
@@ -680,7 +680,7 @@ en: {
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
-  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 18 patience', magnifier: 'Use to show a guide line on one claw', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet today\'s cat to make your first one!', meetToday: 'Meet today\'s cat 🐾', failPay: 'Failing still gives {c} coins · pass/give up gives 0', resConsole: 'consolation coins', legendPerk: '(Legendary partner ×1.5)',
+  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 18 patience', magnifier: 'Use to show a guide line on one claw', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Failing still gives {c} coins · pass/give up gives 0', resConsole: 'consolation coins', legendPerk: '(Legendary partner ×1.5)',
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
@@ -705,11 +705,11 @@ ja: {
   riddleTitle: 'スフィンクスの謎：順番どおりに切れ', riddleMemo: '順番を覚えて！ {n}', riddleOk: '謎が解けた！コイン×1.5', riddleWrong: '順番ちがい… がまん−{n}秒', riddleFail: '謎は失敗… でも5本ぜんぶ整えよう！', resRiddle: 'スフィンクスの謎を解いた！コイン×{m}',
   offClaw: '爪に当たってない！上下を合わせて', 
   feeRow: '挑戦料', feeVal: '{c}コイン（挑戦するときに支払い）', rlRow: '成功ごほうびルーレット', rlVal: 'コイン ×1〜×10', payQ: '✨ {r}が登場！ ✨<br>コイン{c}枚で挑戦しますか？', payYes: 'はい', payNo: 'いいえ', payHint: '爪5本をぜんぶ整えたらルーレットでコインが最大10倍！失敗すると挑戦料は戻りません。', payGo: '{c}コイン払って挑戦！', noCoinFee: 'コインが足りません。{c}コイン必要です。', giveUp: 'あきらめる', giveUpQ: '本当にあきらめる？', giveUpHint: 'ねこは帰ってしまい、今回のごほうびはありません。挑戦料はかかりません。', giveUpYes: 'あきらめる', keepGo: 'もう少し考える', rlTitle: 'ごほうびルーレット！', rlWin: '×{m}！コイン{c}枚！', rlSpin: 'ドキドキ…',
-  howtoPics: [['猫に会う', 'サロンで今日の猫に会おう'], ['肉球をぎゅっ', '0.6秒押して離すと拡大'], ['白い先だけパチン', 'なぞって合わせ、離してタップ'], ['ピンクはダメ', '少しでもふれると失敗'], ['5本ぜんぶ完成', '全部整えるとごほうび'], ['がまんを守る', '早く終わるほどごほうびアップ']], tapSkip: 'タップでつぎへ · スキップは右上',
+  howtoPics: [['猫に会う', 'サロンで猫に会おう'], ['肉球をぎゅっ', '0.6秒押して離すと拡大'], ['白い先だけパチン', 'なぞって合わせ、離してタップ'], ['ピンクはダメ', '少しでもふれると失敗'], ['5本ぜんぶ完成', '全部整えるとごほうび'], ['がまんを守る', '早く終わるほどごほうびアップ']], tapSkip: 'タップでつぎへ · スキップは右上',
   skip: 'スキップ ▶▶', next: 'つぎへ', back: 'もどる', home: 'ホーム', ok: 'OK', cancel: 'キャンセル', close: 'とじる', yes: 'はい', no: 'いいえ',
   intro: ['今日、はじめて猫のツメを切ってみることにしました。', 'でも…どこまで切ればいいの？', 'ぷにぷに肉球をぎゅっと押すと、ツメがにゅっ！', '透明なツメの中のピンク色の部分には、絶対にふれちゃダメ。', '新米しもべの初めてのお手入れ、スタート！'],
   nickTitle: 'しもべの名前をおしえてね', nickPh: 'ニックネーム（12文字まで）', nickGo: 'この名前ではじめる', nickSaved: '保存済みのしもべ', nickLast: '最終保存 {d}', nickDel: '削除', nickDelQ: '「{n}」を削除しますか？', nickDelWarn: 'このデータは削除されます。\nコイン・ねこ・道具・記録がすべて消え、元に戻せません。', nickDelYes: '削除', nickDeleted: '「{n}」を削除しました', nickEmpty: 'ニックネームを入力してね。', localRank: 'ローカルランキング（このブラウザ）',
-  salon: 'サロン', meet: '今日の猫に会いに行く 🐾', resumeMeet: '待っている猫のところへ', resumePlay: '途中のお手入れに戻る ⏱',
+  salon: 'サロン', meet: '猫に会いに行く 🐾', resumeMeet: '待っている猫のところへ', resumePlay: '途中のお手入れに戻る ⏱',
   myCats: 'うちの猫さま', room: 'ねこ部屋', capsule: 'カプセル', workshop: 'しもべの工房', records: '記録', bag: 'かばん',
   missing: '会いたがっている猫 {n}匹', coins: 'コイン', level: 'レベル', rank: '称号', streak: '連勝',
   useClover: 'クローバーを使う', cloverOn: '🍀 次の出会いのレア確率UP中', cloverUsed: 'クローバーを使ったよ！次の出会いのレア確率がアップ。',
@@ -768,7 +768,7 @@ ja: {
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
-  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん18回復', magnifier: '使うとツメ1本に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。今日の猫に会って最初の記録を残そう！', meetToday: '今日の猫に会いに行く 🐾', failPay: '失敗でもなぐさめコイン{c} · パス・あきらめは0', resConsole: 'なぐさめコイン（失敗）', legendPerk: '（レジェンダリー相棒×1.5）',
+  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん18回復', magnifier: '使うとツメ1本に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '失敗でもなぐさめコイン{c} · パス・あきらめは0', resConsole: 'なぐさめコイン（失敗）', legendPerk: '（レジェンダリー相棒×1.5）',
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
@@ -5994,7 +5994,7 @@ function playsOf(q) { const s = q.stats || {}; return ['success', 'hurt', 'timeo
 function rankTableHTML(rank, me) {
   return `<table class="rankT"><thead><tr><th>${t('rkRank')}</th><th>${t('rkName')}</th><th>${t('rkBest')}</th><th>${t('rkTotal')}</th><th>${t('rkPlays')}</th></tr></thead><tbody>${rank.map((q, i) => `<tr${q === me ? ' class="me"' : ''}><td>${i + 1}</td><td>${esc(q.nick)}</td><td>${q.best}</td><td>${q.score}</td><td>${playsOf(q)}</td></tr>`).join('')}</tbody></table>`;
 }
-function meetToday() {   // 빈 화면의 ‘오늘의 고양이 만나기’: 살롱의 만나기 버튼과 같은 흐름
+function meetToday() {   // 빈 화면의 ‘고양이 만나러 가기’: 살롱의 만나기 버튼과 같은 흐름
   const p = P(); if (!p) return show('nick'); Snd.play('pop');
   dropEnded(p); if (!p.stage) { createStage(p); saveDB(); }
   if (p.stage.settled) return show('result');
