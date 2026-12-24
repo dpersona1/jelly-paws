@@ -385,6 +385,9 @@ dialog.prize.solar{border-color:#ffe09b;background:radial-gradient(circle,#ffefa
 #forge9 .row{justify-content:center}
 #sc-encounter.ep9 canvas{outline:4px solid #b28ded;box-shadow:0 0 26px #af87e8}
 #sc-encounter.lg9 canvas{outline:4px solid #ffb84a;box-shadow:0 0 26px #ffbc37}
+#sc-encounter.my9 canvas{outline:5px solid #7fe8d8;animation:my9 1.4s ease-in-out infinite}#sc-encounter.et9 canvas{animation:et9 2s linear infinite}
+@keyframes my9{0%,100%{box-shadow:0 0 30px #7fe8d8,0 0 60px #c7a2f0}50%{box-shadow:0 0 50px #ff9fd8,0 0 90px #7fe8d8}}
+@keyframes et9{0%{box-shadow:0 0 50px #ff9fb8;outline-color:#ff9fb8}25%{box-shadow:0 0 60px #ffd35a;outline-color:#ffd35a}50%{box-shadow:0 0 60px #9fe0b8;outline-color:#9fe0b8}75%{box-shadow:0 0 60px #9fd0ff;outline-color:#9fd0ff}100%{box-shadow:0 0 50px #ff9fb8;outline-color:#ff9fb8}}
 @media(max-height:640px){#sc-room{gap:5px;padding:5px 10px 12px}#life9{padding:6px}#sc-room #rmCv{height:166px}}
 </style><style>dialog.smith{margin:auto;text-align:center;border:3px solid #ffd389;border-radius:24px;background:radial-gradient(#713e68,#241d40);color:white;min-width:min(360px,92vw);padding:23px;overflow:hidden}
 .smith::backdrop{background:#201831bb}.smith h2{color:#ffdfa4;margin:14px auto}
@@ -497,7 +500,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.12.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.12.3';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -581,7 +584,7 @@ ko: {
   wall: '벽지', furniture: '가구', roomHint: '가구는 언제든 끌어서 옮길 수 있어요. 배치된 가구 버튼을 다시 누르면 회수돼요. ‘돌봄’에서 고양이를 누르면 크게 보며 돌볼 수 있어요.',
   bagTitle: '가방', itemUsed: '{i} 사용!', noItem: '없어요',
   farewellTitle: '안녕, 고마웠어', depart: '집 나간 고양이',
-  rewardNote: '발톱 5개를 모두 다듬어야 보상을 받아요. 분홍색에 닿거나 인내심이 바닥나면 위로 코인 20개만, 패스·포기하면 0이에요.', realCatT: '진짜 고양이는요', realCat: '실제 고양이는 분홍 혈관에서 넉넉히 떨어져 뾰족한 끝만 살짝 다듬어 주세요. 가까울수록 점수가 높은 건 게임 규칙이에요.',
+  rewardNote: '발톱 5개를 모두 다듬으면 완주 보너스까지 받아요. 분홍색에 닿거나 인내심이 바닥나면 위로 코인 20에 깎은 발톱만큼 조금 더, 패스·포기하면 0이에요.', realCatT: '진짜 고양이는요', realCat: '실제 고양이는 분홍 혈관에서 넉넉히 떨어져 뾰족한 끝만 살짝 다듬어 주세요. 가까울수록 점수가 높은 건 게임 규칙이에요.',
   howtoSec: [
     ['✂️ 발톱 깎기', ['화면을 밀어 칼날을 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭해요.', '분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
     ['🪙 보상', ['기본 보상은 난이도에 따라 100~350코인이에요.', '인내심이 50% 이상이면 2배, 30% 이상이면 1.5배예요.', '실패하면 위로 코인 20개, 패스·포기는 0개예요.']],
@@ -669,7 +672,7 @@ en: {
   wall: 'Wallpaper', furniture: 'Furniture', roomHint: 'Drag furniture anytime to move it. Tap a placed item\'s button again to put it away. In Care, tap a cat to see it up close.',
   bagTitle: 'Bag', itemUsed: 'Used {i}!', noItem: 'None',
   farewellTitle: 'Goodbye, thank you', depart: 'Left home',
-  rewardNote: 'Trim all 5 claws to get the reward. Touching the pink or running out of patience gives only 20 consolation coins; passing or giving up gives 0.', realCatT: 'For real cats', realCat: 'With real cats, stay well away from the pink quick and trim only the sharp tip. Scoring more near the pink is just a game rule.',
+  rewardNote: 'Trim all 5 claws to get the full clear bonus too. Touching the pink or running out of patience gives 20 consolation coins plus a little per trimmed claw; passing or giving up gives 0.', realCatT: 'For real cats', realCat: 'With real cats, stay well away from the pink quick and trim only the sharp tip. Scoring more near the pink is just a game rule.',
   howtoSec: [
     ['✂️ Trimming', ['Drag anywhere to line up the blade, let go, then tap to snip at the blade. With a mouse, move and click.', 'Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
     ['🪙 Rewards', ['Base rewards are 100–350 coins by difficulty.', 'Patience at 50% or more doubles it; 30% or more gives ×1.5.', 'Failing gives 20 consolation coins; passing or giving up gives 0.']],
@@ -757,7 +760,7 @@ ja: {
   wall: '壁紙', furniture: '家具', roomHint: '家具はいつでもドラッグして動かせます。置いた家具のボタンをもう一度押すとしまえます。「お世話」で猫をタップすると大きく見られます。',
   bagTitle: 'かばん', itemUsed: '{i}を使った！', noItem: 'なし',
   farewellTitle: 'さよなら、ありがとう', depart: '家出した猫',
-  rewardNote: 'ツメ5本すべてを整えると報酬がもらえます。ピンクにふれる・がまん切れはなぐさめコイン20だけ、パス・あきらめは0です。', realCatT: '本物の猫は', realCat: '本物の猫は、ピンクの血管から十分に離して、とがった先だけを整えてください。近いほど高得点なのはゲームのルールです。',
+  rewardNote: 'ツメ5本すべてを整えると完走ボーナスももらえます。ピンクにふれる・がまん切れはなぐさめコイン20と切ったツメの分だけ少し、パス・あきらめは0です。', realCatT: '本物の猫は', realCat: '本物の猫は、ピンクの血管から十分に離して、とがった先だけを整えてください。近いほど高得点なのはゲームのルールです。',
   howtoSec: [
     ['✂️ ツメ切り', ['画面をなぞって刃を合わせ、指を離してからタップすると刃の位置で切れます。マウスは動かしてクリック。', 'ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
     ['🪙 ごほうび', ['基本報酬は難易度に応じて100~350コイン。', 'がまん50%以上で2倍、30%以上で1.5倍。', '失敗はなぐさめコイン20、パス・あきらめは0。']],
@@ -1052,10 +1055,10 @@ const ARCH = [
   A('abyssmer', 3, 'chimera', { chimera: true, pats: ['solid', 'smoke'], fam: ['bluegray', 'silver', 'lilac'], eyes: ['aqua', 'blue'], ears: ['normal'], tails: ['long'], fur: ['medium'], cfx: { fur: ['aurora'], aura: ['float'], breath: 'bubble', horn2: 'fin', tailfx: 'fishtail' } }),
   // ----- 미스틱 (5)
   A('whitetiger', 4, 'wild', { retired: true, pats: ['whitetiger'], fam: ['white', 'pale'], eyes: ['blue'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
-  A('goldlion', 4, 'wild', { pats: ['lion'], fam: ['gold', 'honey'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true }),
-  A('blackjaguar', 4, 'wild', { pats: ['jaguar'], fam: ['black', 'charcoal'], eyes: ['yellow', 'amber', 'green'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true }),
-  A('kingcheetah', 4, 'wild', { pats: ['kingcheetah'], fam: ['gold', 'sand'], eyes: ['amber'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true }),
-  A('snowlynx', 4, 'wild', { pats: ['lynx'], fam: ['pale', 'silver'], eyes: ['blue', 'aqua'], ears: ['tall'], tuft: true, tails: ['bob'], fur: ['long'], tex: ['fluffy'], wild: true }),
+  A('goldlion', 4, 'wild', { pats: ['lion'], fam: ['gold', 'honey'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true, fx: { wings: ['feather'], aura: ['spark'] } }),
+  A('blackjaguar', 4, 'wild', { pats: ['jaguar'], fam: ['black', 'charcoal'], eyes: ['yellow', 'amber', 'green'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true, fx: { wings: ['dragon'], aura: ['float'] } }),
+  A('kingcheetah', 4, 'wild', { pats: ['kingcheetah'], fam: ['gold', 'sand'], eyes: ['amber'], ears: ['short'], tails: ['long'], bodies: ['slim'], wild: true, fx: { wings: ['feather'], aura: ['spark'] } }),
+  A('snowlynx', 4, 'wild', { pats: ['lynx'], fam: ['pale', 'silver'], eyes: ['blue', 'aqua'], ears: ['tall'], tuft: true, tails: ['bob'], fur: ['long'], tex: ['fluffy'], wild: true, fx: { wings: ['icewing'], aura: ['snow'] } }),
   // ----- 시크릿 (6) — 특수 털 + 날개 + 주변 효과 필수
   A('flamelion', 5, 'fantasy', { pats: ['lion'], fam: ['red', 'gold', 'honey'], eyes: ['amber', 'yellow'], ears: ['short'], tails: ['tuft'], bodies: ['stout'], mane: true, wild: true, fx: { fur: ['flame'], wings: ['feather', 'dragon'], aura: ['spark', 'meteor', 'float'] } }),
   A('wingtiger', 5, 'fantasy', { pats: ['whitetiger'], fam: ['white', 'pale'], eyes: ['blue', 'aqua'], ears: ['short'], tails: ['long'], bodies: ['stout'], wild: true, fx: { fur: ['ice'], wings: ['icewing', 'feather'], aura: ['snow'] } }),
@@ -1243,7 +1246,7 @@ function genAppearanceOnce(rarity, seed, opt) {
     chosen.forEach(k => { ap.fx[k] = r.pick(FX[k]); });
   }
   if (arch.cfx) { const C = arch.cfx; ['fur', 'wings', 'aura'].forEach(k => { if (C[k]) ap.fx[k] = r.pick(C[k]); }); ['breath', 'horn2', 'tailfx'].forEach(k => { if (C[k]) ap.fx[k] = C[k]; }); }
-  if (rarity === 4 && r.chance(0.5)) ap.fx.aura = r.pick(['float', 'spark', 'snow']);
+  if (rarity === 4) { ap.fx.wings = r.pick(fxPref.wings || FX.wings); ap.fx.aura = r.pick(fxPref.aura || ['float', 'spark', 'snow']); }   // V9.12.3 미스틱도 날개·오라
   if (rarity < 5 && r.chance(CONFIG.mutationChance)) ap.fx.mut = r.pick(FX.mutation);
   if (ap.fx.eye === 'odd') { const other = r.pick(['blue', 'yellow', 'green', 'amber'].filter(g => g !== eg)); ap.eyeR = r.pick(EYES[other]); }
   if (houseSpecial) ap.houseSpecial = true;
@@ -1903,6 +1906,30 @@ function softShade(g, ap, part, G) {   // 도트 명암: 왼쪽 위 하이라이
   E(g, cx, cy + ry * 1.02, rx * 0.95, ry * 0.3, dark ? mix(B, '#000000', 0.25) : mix(B, '#b9a2f0', 0.22));
   if (H) E(g, cx - rx * 0.5, cy - ry * 0.62, rx * 0.2, ry * 0.1, mix(B, '#ffffff', dark ? 0.25 : 0.6), -0.35);
 }
+function drawMajesty(g, ap, G, front, o) {   // V9.12.3 미스틱·시크릿·이터널 후광(도트 처리 뒤에도 남게 진하게)
+  const r = ap.rarity | 0; if (r < 4 || (o && o.silhouette)) return; const t = G.t || 0;
+  const cx = G.bx, cy = (G.hy + G.by) / 2 - 4, R = r === 4 ? 56 : r === 5 ? 62 : 68;
+  const hue = (t * 60) % 360, cols = r === 4 ? ['#7fe8d8', '#c7f7ef'] : r === 5 ? ['#ff9fd8', '#ffd35a'] : null;
+  g.save();
+  if (!front) {
+    const n = r === 4 ? 10 : r === 5 ? 12 : 16;
+    for (let i = 0; i < n; i++) {
+      const an = i / n * Math.PI * 2 + t * (r === 6 ? 0.6 : 0.35), w = 0.075, L = R * (i % 2 ? 0.82 : 1) * (0.92 + 0.08 * Math.sin(t * 3 + i));
+      g.globalAlpha = 0.85; g.fillStyle = cols ? cols[i % 2] : `hsl(${(hue + i * 22) % 360},95%,72%)`;
+      g.beginPath(); g.moveTo(cx + Math.cos(an) * 16, cy + Math.sin(an) * 16); g.lineTo(cx + Math.cos(an - w) * L, cy + Math.sin(an - w) * L); g.lineTo(cx + Math.cos(an + w) * L, cy + Math.sin(an + w) * L); g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+    if (r === 6) { g.strokeStyle = OUT; g.lineWidth = 3.4; g.beginPath(); g.ellipse(G.hx, G.hy - G.ry - 7, 13, 3.6, 0, 0, 7); g.stroke(); g.strokeStyle = '#ffe066'; g.lineWidth = 2; g.stroke(); }   // 이터널: 머리 위 고리
+  } else {
+    const n = r === 4 ? 4 : r === 5 ? 5 : 7;
+    for (let i = 0; i < n; i++) {
+      const an = i / n * Math.PI * 2 + t * 1.2, rr = R * 0.8, x = cx + Math.cos(an) * rr, y = cy + Math.sin(an) * rr * 0.55;
+      const sz = 3.6 + Math.sin(t * 5 + i * 1.7) * 1.4;
+      decoStar(g, x, y, sz, cols ? (i % 2 ? '#ffffff' : cols[0]) : `hsl(${(hue + i * 50) % 360},100%,80%)`);
+    }
+  }
+  g.restore();
+}
 function drawAura(g, ap, G, front) {
   const a = ap.fx.aura; if (!a) return; const t = G.t, r = makeRng(ap.seed + 77);
   for (let i = 0; i < 9; i++) {
@@ -2210,6 +2237,7 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   const G = catGeom(ap, o); const of = o.outfit || {};
   if (o.showBg && of.bg) drawOutfitBg(g, of.bg, G.t);
   const side = o.side || (o.pose === 'walk' && !o.front);
+  drawMajesty(g, ap, G, false, o);
   if (side) drawCatSide(g, ap, G, o);
   else {
   if (G.lift) E(g, G.bx, FOOT_Y + 1, 14, 2.5, '#000000', 0, 0.12);
@@ -2235,7 +2263,7 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   headPath(g, ap, G, 2.2); g.fillStyle = OUT; g.fill();
   headPath(g, ap, G); g.fillStyle = C_(ap, 'base'); g.fill();
   g.save(); headPath(g, ap, G); g.clip(); paintPattern(g, ap, 'h', G); furTexture(g, ap, 'h', G); softShade(g, ap, 'h', G); furFx(g, ap, 'h', G); g.restore();
-  drawFoldEars(g, ap, G); drawFace(g, ap, G, o); drawChoker(g, ap, G, false); drawHorns2(g, ap, G, false); drawBreath(g, ap, G, o, false);
+  drawFoldEars(g, ap, G); drawFace(g, ap, G, o); drawChoker(g, ap, G, false); drawHorns2(g, ap, G, false); drawBreath(g, ap, G, o, false); drawMajesty(g, ap, G, true, o);
   if (of.back === 'cape') { const y = G.hy + G.ry * 0.96; line(g, [[G.hx - 10, y - 1], [G.hx + 10, y - 1]], 4, OUT); line(g, [[G.hx - 10, y - 1], [G.hx + 10, y - 1]], 2.4, '#b9a2f0'); E(g, G.hx, y, 2.6, 2.6, OUT); E(g, G.hx, y, 1.8, 1.8, '#ffcf5a'); }
   if (of.back === 'backpack') for (const sd of [-1, 1]) { line(g, [[G.bx + sd * 8, G.by - G.bry + 1], [G.bx + sd * 10, G.by + 3]], 3.6, OUT); line(g, [[G.bx + sd * 8, G.by - G.bry + 1], [G.bx + sd * 10, G.by + 3]], 2, '#ff9fb8'); }
   if (of.neck) drawOutfitNeck(g, of.neck, G);
@@ -3748,13 +3776,15 @@ SCREENS.encounter = {
     const p = P(), st = p && p.stage; if (!st) return show('salon');
     el.classList.add('center');
     el.innerHTML = `<canvas class="fullcv dotcv" id="encCv"></canvas><div class="typing" id="encTxt" style="text-align:center">${t('rustle')}</div><button class="btn sm pink" id="encSkip">${t('skip')}</button>`;
-    const cv = $('#encCv', el), c = cv.getContext('2d'); const t0 = performance.now(); const r = st.cafe ? 2 : st.rarity; el.classList.add(r>=3?'lg9':r===2?'ep9':'normal9');const total = r === 0 ? 3.6 : 4.4; let sfx = 0;
+    const cv = $('#encCv', el), c = cv.getContext('2d'); const t0 = performance.now(); const r = st.cafe ? 2 : st.rarity; el.classList.add(r>=4?'my9':r>=3?'lg9':r===2?'ep9':'normal9');if(r===6)el.classList.add('et9');const total = r === 0 ? 3.6 : r >= 4 ? 5.8 : 4.4; let sfx = 0;
     const done = () => { stop(); const p = P(); if (p.stage && p.stage.state === 'reveal') { p.stage.state = 'card'; saveDB(); } show('card'); };
     $('#encSkip', el).onclick = done;
     const stop = onFrame(() => {
       if (!cv.isConnected) return stop();
       const tt = (performance.now() - t0) / 1000; const { w, h } = fitMain(cv); const s = Math.min(w / 150, h / 125);
       const dark = r >= 4 && tt > 1.2;
+      const quake = r >= 4 && tt > 2.85 && tt < 3.5 ? (3.5 - tt) * (r === 6 ? 16 : r === 5 ? 12 : 9) * s : 0;   // V9.12.3 정체가 드러날 때 화면 흔들림
+      c.setTransform(1, 0, 0, 1, quake ? Math.sin(tt * 70) * quake : 0, quake ? Math.cos(tt * 55) * quake * 0.6 : 0);
       if (dark) { c.fillStyle = r >= 6 ? '#1d1838' : r === 5 ? '#2a2140' : '#1f2a33'; c.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) decoStar(c, (i * 71 % 100) / 100 * w, (i * 43 % 100) / 100 * h * 0.8, (1 + Math.sin(tt * 3 + i)) * s * 0.6, i % 3 ? '#ffffff' : '#fff3a0'); }
       else pastelBg(c, w, h, tt);
       // 1) 풀숲과 발자국
@@ -3773,11 +3803,24 @@ SCREENS.encounter = {
       // 3) 실루엣 → 4) 전신 공개
       if (tt > 2.0) {
         const walkIn = r === 0 ? clamp((tt - 2.0) / 1.0, 0, 1) : 1;
+        if (r >= 4 && tt > 2.85) {   // V9.12.3 공개 뒤에도 뒤에서 빛줄기가 돈다
+          const k = clamp((tt - 2.85) / 0.4, 0, 1), n = r === 6 ? 24 : r === 5 ? 18 : 14;
+          for (let i = 0; i < n; i++) { const an = i / n * Math.PI * 2 + tt * 0.5; c.fillStyle = r === 6 ? `hsla(${(tt * 80 + i * 15) % 360},100%,75%,${0.35 * k})` : r === 5 ? `rgba(255,159,216,${0.3 * k})` : `rgba(127,232,216,${0.3 * k})`; c.beginPath(); c.moveTo(w / 2, h * 0.62); c.lineTo(w / 2 + Math.cos(an - 0.06) * w * 1.2, h * 0.62 + Math.sin(an - 0.06) * w * 1.2); c.lineTo(w / 2 + Math.cos(an + 0.06) * w * 1.2, h * 0.62 + Math.sin(an + 0.06) * w * 1.2); c.closePath(); c.fill(); }
+          if (tt < 3.25) { c.fillStyle = `rgba(255,255,255,${(3.25 - tt) / 0.4 * 0.85})`; c.fillRect(-20, -20, w + 40, h + 40); }   // 번쩍
+          if (sfx === 2) { sfx = 3; Snd.play('perfect'); if (r >= 5) Snd.play('roar'); }
+        }
         const x = r === 0 ? lerp(w * 1.1, w / 2, walkIn) : w / 2;
         const sil = tt < 2.9; const sc = s * (r === 0 ? 1 : lerp(0.7, 1, clamp((tt - 2) / 0.9, 0, 1)));
         drawCat(c, st.ap, x, h * 0.93, sc, { t: tt, pose: walkIn < 1 ? 'walk' : 'sit', silhouette: sil ? '#3a2a30' : null, flip: walkIn < 1, mood: 'normal' });
         if (!sil) $('#encTxt', el).textContent = apLabel(st.ap);
+        if (r >= 4 && !sil) {   // V9.12.3 등급 이름을 크게
+          const k = clamp((tt - 2.9) / 0.35, 0, 1), sz = Math.round(lerp(40, 26, k) * Math.min(1.4, s * 0.55));
+          c.save(); c.globalAlpha = k; c.textAlign = 'center'; c.font = `900 ${sz}px sans-serif`; c.lineWidth = 6; c.strokeStyle = '#2a1d33';
+          const label = '✦ ' + tsub('rar', RARITIES[r]) + ' ✦'; c.strokeText(label, w / 2, h * 0.16);
+          c.fillStyle = r === 6 ? `hsl(${(tt * 120) % 360},100%,72%)` : RAR_COL[r]; c.fillText(label, w / 2, h * 0.16); c.restore();
+        }
       }
+      c.setTransform(1, 0, 0, 1, 0, 0);
       if (tt > total) done();
     }, .033);
   },
@@ -3808,7 +3851,7 @@ SCREENS.card = {
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
         <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${CONFIG.rarityBonus[st.rarity] ? ` + 💎 ${CONFIG.rarityBonus[st.rarity]}` : ''}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins, k: Math.round(CONFIG.diffCoins[stars - 1] * CONFIG.clawCoinRate) })}</span></td></tr>
-        ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
+        ${LORE[st.ap.arch] ? `<tr><th>📜 ${tr('전설','Legend','伝説')}</th><td class="small">${loreOf(st.ap.arch)}</td></tr>` : ''}${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${bossDescOf(st.ap.arch)}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('rewardNote'))}</div></div>
       <div id="pack"></div><div class="card mint" id="toolCard"><b>${t('chooseTool')}</b><div class="tabs" style="margin-top:6px"><button class="btn" data-tt="equip">✂ ${t('equip')}</button><button class="btn" data-tt="fix">🔧 ${t('repair')}</button></div><div id="ttEquip"><div class="grid2" style="margin-top:6px">${toolsHtml}</div></div><div id="ttFix">${repairTabHTML(p)}</div></div>
@@ -4163,7 +4206,7 @@ function touchControls(cv,fit){
 
 const Game = {
   stageId: null, phase: 'paw', hold: null, beh: null, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: 0, ending: null, lastOx: 0, lastOy: 0, bladeX: 260, lastWarnSec: -1, msg: null,
-  reset(st) { this.bladeY = CLAW.y; this.aligned = false; this.chopT = -9; this.revealUntil = 0; this.sleepUntil = 0; this.autoPerfect = false; this.shield = false; this.boss = BOSS_OF[st.ap && st.ap.arch] ? { kind: BOSS_OF[st.ap.arch], state: 'idle', next: performance.now() / 1000 + 3, t0: 0, hit: false, x: 0 } : null; this.J = { shake: 0, shakeT: 0, stop: 0, flash: 0, flashCol: '#fff', chips: [], pops: [], slash: null, combo: 0, ep: [], elem: elemOf(st.ap, st.rarity) }; Object.assign(this, { backAt: 0, pausePerf: 0, stageId: st.id, phase: st.sel !== null && st.claws[st.sel] && !st.claws[st.sel].done ? 'zoom' : 'paw', hold: null, beh: { mode: 'idle', until: performance.now() / 1000 + 1.5, ox: 0, oy: 0, tx: 0, ty: 0 }, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: performance.now() / 1000 + 6, ending: null, lastOx: 0, lastOy: 0, lastWarnSec: -1, msg: null, zoomT: 1 }); }
+  reset(st) { this.bladeY = CLAW.y; this.aligned = false; this.chopT = -9; this.revealUntil = 0; this.sleepUntil = 0; this.autoPerfect = false; this.shield = false; this.boss = BOSS_OF[st.ap && st.ap.arch] ? { kind: BOSS_OF[st.ap.arch], mix: BOSS_MIX[st.ap.arch] || null, round: 0, pace: BOSS_PACE[st.rarity] || 1, state: 'idle', next: performance.now() / 1000 + 3, t0: 0, hit: false, x: 0 } : null; this.J = { shake: 0, shakeT: 0, stop: 0, flash: 0, flashCol: '#fff', chips: [], pops: [], slash: null, combo: 0, ep: [], elem: elemOf(st.ap, st.rarity) }; Object.assign(this, { backAt: 0, pausePerf: 0, stageId: st.id, phase: st.sel !== null && st.claws[st.sel] && !st.claws[st.sel].done ? 'zoom' : 'paw', hold: null, beh: { mode: 'idle', until: performance.now() / 1000 + 1.5, ox: 0, oy: 0, tx: 0, ty: 0 }, lastCutAt: 0, ignoreUntil: 0, pieces: [], fx: [], dis: null, nextDis: performance.now() / 1000 + 6, ending: null, lastOx: 0, lastOy: 0, lastWarnSec: -1, msg: null, zoomT: 1 }); }
 };
 function stg() { const p = P(); return p && p.stage; }
 function intensity(p, st, nowS) {
@@ -4704,7 +4747,28 @@ function useSkill(id) {
 function revealing(nowS) { return Game.revealUntil && nowS < Game.revealUntil; }
 function sleeping(nowS) { return Game.sleepUntil && nowS < Game.sleepUntil; }
 /* ---------- 전설 보스 기믹 ---------- */
-const BOSS_OF = { taewo: 'fire', frostwyrm: 'ice', stormgriff: 'thunder', devilcat: 'devil', pharaoh: 'riddle', venomchimera: 'poison', angelcat: 'holy', blackmane: 'wind', abyssmer: 'bubble' };
+const BOSS_OF = { taewo: 'fire', frostwyrm: 'ice', stormgriff: 'thunder', devilcat: 'devil', pharaoh: 'riddle', venomchimera: 'poison', angelcat: 'holy', blackmane: 'wind', abyssmer: 'bubble',
+  goldlion: 'wind', blackjaguar: 'devil', kingcheetah: 'thunder', snowlynx: 'ice',   // V9.12.3 미스틱
+  flamelion: 'fire', wingtiger: 'ice', thunderleo: 'thunder', mooncat: 'holy', forestlion: 'wind', galaxycat: 'devil',   // 시크릿
+  eternal: 'holy', eternal2: 'bubble' };   // 이터널(BOSS_MIX로 두 기술 번갈아)
+const BOSS_MIX = { eternal: ['holy', 'thunder', 'fire'], eternal2: ['bubble', 'devil', 'ice'] };   // 이터널: 기술을 차례로 바꿔 쓴다
+const BOSS_PACE = { 4: 0.9, 5: 0.8, 6: 0.72 };   // 등급이 높을수록 기술 간격이 짧다(레전더리 1)
+function bossDescOf(arch) { const m = BOSS_MIX[arch]; return m ? m.map(k => t('bossDesc_' + k)).join('<br>') : t('bossDesc_' + BOSS_OF[arch]); }
+const LORE = {
+  goldlion: ['해 뜨는 초원을 다스리던 황금 갈기의 왕. 한 번 포효하면 바람이 무릎을 꿇어요.', 'The golden-maned king of the sunrise plains. One roar and the wind kneels.', '日の出の草原を治めた黄金のたてがみの王。ひと吠えで風もひれ伏す。'],
+  blackjaguar: ['밤의 정글에 사는 그림자. 눈앞에 있어도 진짜 모습은 보이지 않는대요.', 'A shadow of the night jungle. Even up close, its true shape stays hidden.', '夜のジャングルの影。目の前にいても本当の姿は見えないという。'],
+  kingcheetah: ['번개보다 빠르다는 초원의 질주왕. 지나간 자리엔 불꽃이 튀어요.', 'The plains\' speed king, faster than lightning. Sparks fly where it runs.', '稲妻より速い草原の疾走王。走った跡に火花が散る。'],
+  snowlynx: ['눈보라 속에서만 모습을 드러내는 설원의 파수꾼.', 'The snowfield sentinel who appears only in blizzards.', '吹雪の中にだけ姿を見せる雪原の番人。'],
+  flamelion: ['화산 깊은 곳에서 태어난 불꽃의 사자. 숨결 하나로 밤을 낮으로 바꿔요.', 'A lion born deep in a volcano. One breath turns night into day.', '火山の奥で生まれた炎の獅子。ひと息で夜を昼に変える。'],
+  wingtiger: ['만년설 봉우리를 날아다니는 하얀 수호신. 날갯짓마다 서리가 내려요.', 'The white guardian flying over eternal snow peaks. Frost falls with every wingbeat.', '万年雪の峰を飛ぶ白き守り神。羽ばたくたびに霜が降る。'],
+  thunderleo: ['먹구름을 타고 다니는 뇌전의 표범. 울음소리가 곧 천둥이에요.', 'A leopard riding storm clouds. Its cry is the thunder itself.', '黒雲に乗る雷光のヒョウ。鳴き声がそのまま雷になる。'],
+  mooncat: ['보름달 밤에만 내려오는 달의 고양이. 눈부신 달빛으로 길을 숨겨요.', 'A cat that descends only on full-moon nights, hiding paths in dazzling light.', '満月の夜にだけ降りてくる月の猫。まぶしい月光で道を隠す。'],
+  forestlion: ['천 년 숲을 지키는 정령 사자. 숲바람이 언제나 곁을 따라요.', 'The spirit lion guarding a thousand-year forest, always followed by the forest wind.', '千年の森を守る精霊の獅子。森の風がいつもそばにいる。'],
+  galaxycat: ['은하수를 건너온 별의 고양이. 별빛 착시로 눈을 속여요.', 'A star cat that crossed the Milky Way, fooling eyes with starlight illusions.', '天の川を渡ってきた星の猫。星明かりの錯覚で目をだます。'],
+  eternal: ['세상이 처음 빛나던 날부터 있었다는 영원의 별고양이. 빛·번개·불꽃을 차례로 다뤄요.', 'The Eternal Star Cat, here since the world first shone. Wields light, lightning and fire in turn.', '世界が初めて輝いた日からいるという永遠の星猫。光・雷・炎を順に操る。'],
+  eternal2: ['모든 고양이의 꿈을 엮는다는 꿈결의 고양이. 거품·환상·서리를 차례로 펼쳐요.', 'The Dreamweave Cat who weaves every cat\'s dreams. Unfolds bubbles, illusions and frost in turn.', 'すべての猫の夢を紡ぐという夢紡ぎの猫。泡・幻・霜を順に広げる。']
+};
+function loreOf(arch) { const l = LORE[arch]; return l ? tr(l[0], l[1], l[2]) : ''; }
 function bossActive(kind) { const B = Game.boss; return B && B.kind === kind && B.state === 'act'; }
 function bossMirror(x) { return x; }
 function bossQuick(cl, nowS) {   // 악마의 속임수: 분홍 살이 실제보다 짧아 보인다. 가끔 진짜 위치가 번쩍 보임
@@ -4712,23 +4776,24 @@ function bossQuick(cl, nowS) {   // 악마의 속임수: 분홍 살이 실제보
   return k < 0.14 ? cl.quick : Math.max(0.12, cl.quick - C.fake);
 }
 function bossTick(p, st, nowS) {
-  const B = Game.boss; if (!B || B.kind === 'riddle') return; const C = CONFIG.boss[B.kind];
+  const B = Game.boss; if (!B || B.kind === 'riddle') return; let C = CONFIG.boss[B.kind];
   if (Game.phase !== 'zoom') { if (B.state !== 'idle') { B.state = 'idle'; B.next = nowS + 1; } else B.next = Math.max(B.next, nowS + CONFIG.boss.firstDelay); B.lt = nowS; return; }   // 발가락 고를 땐 쉬어 가고, 확대하면 곧 기술
   const dt = Math.min(0.1, Math.max(0, nowS - (B.lt || nowS))); B.lt = nowS;
   if (B.state === 'idle' && nowS >= B.next) {
+    if (B.mix) { B.kind = B.mix[(B.round++) % B.mix.length]; C = CONFIG.boss[B.kind]; }   // V9.12.3 이터널: 기술을 차례로
     B.state = 'warn'; B.t0 = nowS; B.hit = false;
     if (B.kind === 'thunder' || B.kind === 'poison') B.x = CLAW.x0 + 50 + Math.random() * (CLAW.L - 80) + Game.lastOx;
     if (B.kind === 'bubble') B.seed = Math.random() * 1000;
     Game.msg = { txt: t('boss_warn_' + B.kind), until: nowS + C.warn + 0.2 }; Snd.play('warn');
   } else if (B.state === 'warn' && nowS - B.t0 >= C.warn) {
-    if(st.yarn>0){st.yarn--;B.state='idle';B.next=nowS+C.every;saveDB();toast(t('blocked'));return}
+    if(st.yarn>0){st.yarn--;B.state='idle';B.next=nowS+C.every*(B.pace||1);saveDB();toast(t('blocked'));return}
     B.state = 'act'; B.t0 = nowS;
     if (B.kind === 'fire') Snd.play('el_fire');
     if (B.kind === 'thunder') { Snd.play('el_zap'); if (!evading() && Math.abs(Game.bladeX - B.x) < C.r) bossHit(st, nowS, C.pen, 'thunder'); else Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
     if (B.kind === 'ice') {   // 피하기: 얼기 직전에 발톱깎이를 오른쪽 안전 칸으로 빼면 안 언다 / 왕관 방패도 막음
-      if (evading() || Game.bladeX >= CONFIG.boss.fire.safeX) { B.state = 'idle'; B.next = nowS + C.every; Game.msg = { txt: t('boss_dodge'), until: nowS + 0.9 }; }
-      else if (Game.shield) { Game.shield = false; B.state = 'idle'; B.next = nowS + C.every; Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); }
-      else if (guardBlock(st, nowS)) { B.state = 'idle'; B.next = nowS + C.every; }
+      if (evading() || Game.bladeX >= CONFIG.boss.fire.safeX) { B.state = 'idle'; B.next = nowS + C.every * (B.pace || 1); Game.msg = { txt: t('boss_dodge'), until: nowS + 0.9 }; }
+      else if (Game.shield) { Game.shield = false; B.state = 'idle'; B.next = nowS + C.every * (B.pace || 1); Game.msg = { txt: t('skillBlocked'), until: nowS + 1.3 }; Snd.play('perfect'); }
+      else if (guardBlock(st, nowS)) { B.state = 'idle'; B.next = nowS + C.every * (B.pace || 1); }
       else { B.thaw = 0; Snd.play('el_ice'); Game.msg = { txt: t('boss_frozen'), until: nowS + 1.4 }; }
     }
     if (B.kind === 'devil') { Snd.play('el_dark'); Game.msg = { txt: t('boss_mirror'), until: nowS + 1.6 }; }
@@ -4739,7 +4804,7 @@ function bossTick(p, st, nowS) {
     if (B.kind === 'poison' && !evading() && !B.hit && Math.abs(Game.bladeX - B.x) < C.r) bossHit(st, nowS, C.pen, 'poison');
     if (B.kind === 'wind' && !evading()) Game.bladeX = Math.max(0, Game.bladeX - C.push * dt);
     if (B.kind === 'fire' && !evading() && !B.hit && nowS - B.t0 > 0.2 && Game.bladeX < C.safeX) bossHit(st, nowS, C.pen, 'fire');
-    if (nowS - B.t0 >= C.act - (B.kind === 'ice' ? (B.thaw || 0) : 0)) { B.state = 'idle'; B.next = nowS + C.every * (0.85 + Math.random() * 0.3); if ((B.kind === 'fire' || B.kind === 'poison') && !B.hit) Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
+    if (nowS - B.t0 >= C.act - (B.kind === 'ice' ? (B.thaw || 0) : 0)) { B.state = 'idle'; B.next = nowS + C.every * (B.pace || 1) * (0.85 + Math.random() * 0.3); if ((B.kind === 'fire' || B.kind === 'poison') && !B.hit) Game.msg = { txt: t('boss_dodge'), until: nowS + 0.8 }; }
   }
 }
 function passiveOf() { const p = P(); return p && CONFIG.tools[p.equipped] && CONFIG.tools[p.equipped].passive; }
@@ -6326,7 +6391,7 @@ SCREENS.lab={
  <select aria-label="동물 선택" id="beast">${options(a.r)}</select>
  <div class="card" style="text-align:center;background:linear-gradient(#fff0d8,#fffdf9)">${catCanvas(206,172)}
  <div>${rarTag(a.r)} <b>${tn(BREEDS[stage.ap.breed])}</b></div>
- <p style="margin:8px 0;font-size:14px">${BOSS_OF[a.id]?t('bossDesc_'+BOSS_OF[a.id]):persName(stage.pers)}</p>
+ <p style="margin:8px 0;font-size:14px">${BOSS_OF[a.id]?(LORE[a.id]?'📜 '+loreOf(a.id)+'<br>':'')+bossDescOf(a.id):persName(stage.pers)}</p>
  </div>
  <label>연습용 강화 단계 <select id="trialLevel">${Array.from({length:11},(_,i)=>'<option value="'+i+'" '+(p.tools[labTool].up===i?'selected':'')+'>+'+i+'</option>').join('')}</select> · 흔들림 감소 ${+(steady9(p,labTool)*100).toFixed(1)}%</label><select aria-label="발톱깎이" id="labTool">${CONFIG.toolOrder.map(id=>'<option value="'+id+'" '+(id===labTool?'selected':'')+'>'+tsub('tools_',id)+' · 절삭력 '+effPower(p,id,0)+'</option>').join('')}</select>
  <div style="text-align:center">인내심 50%부터 ×2 · 30%부터 ×1.5 · 발톱 강도 ${stage.claws[0].hard} · 발톱당 ${preview9(p,labTool,stage.rarity,stage.claws[0].hard)}회</div>
