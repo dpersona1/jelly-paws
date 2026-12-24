@@ -497,8 +497,8 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.11';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
-const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
+const GAME_VER='9.12.0';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const DEV=location.hash==='#dev'&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -6083,7 +6083,7 @@ function drawHowScene(c, w, h, i, t, cats) {
 /* ---------- 내보내기 / 불러오기 ---------- */
 function exportSave(p) {
   p.lastBackup = Clock.now(); saveDB();   // 마지막 백업 시각(백업 알림용)
-  const data = { format: 'jelly-paws-save', version: 1, exportedAt: Clock.now(), nickname: p.nick, data: JSON.parse(JSON.stringify(p)) };
+  const data = { format: 'jelly-paws-save', version: 1, exportedAt: Clock.now(), nickname: p.nick, data: JSON.parse(JSON.stringify(p)) }; if (DEV) data.dev = true;   // 개발자 기록 표시(본게임에서 불러오지 못하게)
   const name = 'jelly-paws_' + p.nick + '_' + localDate(Clock.now()) + '.json', blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
   const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   try {   // 휴대폰: 공유 창으로 ‘파일에 저장’·메신저 나에게 보내기 등 원하는 곳에 백업을 남긴다
@@ -6188,6 +6188,7 @@ function importSaveFile(file) {
     let o = null; try { o = JSON.parse(fr.result); } catch (e) { return toast(t('importBad')); }
     if (o && o.data) ensureTools(o.data);
     if (!validateSave(o)) return toast(t('importBad'));
+    if (o.dev && !DEV) return toast(tr('개발자 테스트 기록은 본게임으로 불러올 수 없어요.', 'Developer test records can\'t be loaded into the game.', '開発者テストの記録は本編に読み込めません。'));
     const data = o.data; data.stage = (data.stage && data.stage.ap && ARCH_BY_ID[data.stage.ap.arch]) ? data.stage : null;
     if (!Array.isArray(data.notices)) data.notices = [];
     const put = nick => {
@@ -6308,8 +6309,69 @@ function paintMenuIcon(cv) {
 }
 let species='taewo',labTool='star'
 const beasts=ARCH.filter(a=>!a.retired&&(a.r===3||a.r===2&&a.kind==='wild'))
+/* V9.12.0 개발자 테스트(#dev): 모든 등급·품종, 집사 레벨, 고양이 레벨, 모든 클리퍼 +0~+10, 모든 아이템으로 밸런스를 맞춰 본다. 본게임·연습장 기록과 따로 저장 */
+let devR = 3, devSp = null, devLv = 6
+function devHard(r, lv) { const f = r <= CONFIG.levelEaseMaxRarity ? (CONFIG.levelEase[lv] ?? 1) : 1; return Math.max(1, Math.floor(CONFIG.hardness[r] * f)); }   // 등급 기준 강도 × 집사 레벨 완화(커먼·레어만)
+function devRender(el) {
+ const p = DB.players['개발자'] || newPlayer('개발자'); DB.current = p.nick; DB.players[p.nick] = p
+ Object.entries(p.tools).forEach(([id, x]) => { x.own = true; x.dur = toolMax(id) })   // 내구도는 늘 가득(닳은 상태가 결과를 흐리지 않게)
+ p.coins = Math.max(p.coins, 999999); p.frags = Math.max(p.frags || 0, 9999); p.cloth = Math.max(p.cloth || 0, 9999)
+ ITEM_IDS.forEach(id => { if ((p.items[id] || 0) < 99) p.items[id] = 99 })
+ p.stats.success = devLv - 1   // 집사 레벨 = 성공 횟수 + 1
+ if (!p.tools[labTool]) labTool = 'peach'; p.equipped = labTool
+ const pool = ARCH.filter(a => !a.retired && a.r === devR); if (!pool.some(a => a.id === devSp)) devSp = pool[0] && pool[0].id
+ const a = ARCH_BY_ID[devSp], stage = createStage(p, { rarity: a.r, arch: a.id }), H = devHard(a.r, devLv)
+ stage.claws.forEach(c => { c.rem = c.hard = H })
+ saveDB()
+ const fx = id => !!CONFIG.tools[id].fixed, nm = id => tsub('tools_', id), bn = x => x.breed && BREEDS[x.breed] ? tn(BREEDS[x.breed]) : x.id
+ const hits = (q, id, r, h) => devLv <= 1 ? '1' : preview9(q, id, r, h)   // Lv.1은 어디든 한 번에 잘림
+ const withUp = (id, k) => ({ ...p, tools: { ...p.tools, [id]: { ...p.tools[id], up: k } } })
+ const pc = v => (v * 100).toFixed(1) + '%', TH = 'style="padding:3px 4px;border-bottom:1px solid #e8d6c8;white-space:nowrap"', TD = 'style="padding:3px 4px;text-align:center;white-space:nowrap"'
+ const tbl = (head, rows) => `<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12.5px;width:100%"><tr>${head.map(x => `<th ${TH}>${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td ${TD}>${x}</td>`).join('')}</tr>`).join('')}</table></div>`
+ const allTools = tbl(['클리퍼', '강화', '힘', '흔들림 감소', '내구도', '발톱당 타격'], CONFIG.toolOrder.map(id => [(id === labTool ? '▶ ' : '') + nm(id), fx(id) ? '고정' : '+' + p.tools[id].up, effPower(p, id, 0), pc(steady9(p, id)), toolMax(id) === null ? '∞' : toolMax(id), hits(p, id, a.r, H)]))
+ const ups = tbl(['강화', '힘', '흔들림 감소', '발톱당 타격'], Array.from({ length: CONFIG.upgradeMax + 1 }, (_, k) => { const q = withUp(labTool, k); return [(k === p.tools[labTool].up ? '▶ ' : '') + '+' + k, effPower(q, labTool, 0), pc(steady9(q, labTool)), hits(q, labTool, a.r, H)] }))
+ const rars = tbl(['등급', '발톱 강도', '발톱당 타격'], RARITIES.map((k, r) => { const h = devHard(r, devLv); return [(r === a.r ? '▶ ' : '') + tsub('rar', k), h, hits(p, labTool, r, h)] }))
+ const lvs = tbl(['집사 레벨', '발톱 강도', '발톱당 타격'], [1, 2, 3, 4, 5, 6].map(lv => { const h = devHard(a.r, lv); return [(lv === devLv ? '▶ ' : '') + 'Lv.' + lv + (lv === 6 ? '+' : ''), h, lv <= 1 ? '1' : preview9(p, labTool, a.r, h)] }))
+ const cats = aliveCats(p), catLv = cats.length ? 1 + Math.floor(care9(cats[0], Clock.now()).xp / 50) : 1
+ el.innerHTML = `<h2>🛠 개발자 테스트 · 밸런스</h2>
+ <div class="small" style="text-align:center">본게임·연습장 기록과 따로 저장 · 아이템 99개·코인 넉넉히 · 내구도 늘 가득</div>
+ <div class="card"><b>집사 레벨</b> <span class="small">(커먼·레어는 레벨이 낮을수록 발톱이 무름 · Lv.1은 한 번에 잘림)</span><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px">${[1, 2, 3, 4, 5, 6].map(lv => `<button class="btn sm ${lv === devLv ? 'pink' : ''}" data-lv="${lv}">Lv.${lv}${lv === 6 ? '+' : ''}</button>`).join('')}</div></div>
+ <div class="card"><b>고양이 등급</b><div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px">${RARITIES.map((k, r) => `<button class="btn sm ${r === devR ? 'pink' : ''}" data-r="${r}">${tsub('rar', k)}</button>`).join('')}</div>
+ <select aria-label="품종" id="dvSp" style="margin-top:6px;width:100%">${pool.map(x => `<option value="${x.id}" ${x.id === devSp ? 'selected' : ''}>${bn(x)}${x.kind === 'cafe' ? ' (냥이시대 식구)' : ''}</option>`).join('')}</select>
+ <div style="text-align:center;margin-top:6px">${catCanvas(170, 140)}<div>${rarTag(a.r)} <b>${bn(stage.ap)}</b> · 집사 Lv.${devLv} · 발톱 강도 ${H}</div></div></div>
+ <div class="card"><b>클리퍼·강화</b>
+ <select aria-label="클리퍼" id="dvTool" style="width:100%;margin-top:4px">${CONFIG.toolOrder.map(id => `<option value="${id}" ${id === labTool ? 'selected' : ''}>${nm(id)}</option>`).join('')}</select>
+ <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><label>이 클리퍼 <select id="dvUp" ${fx(labTool) ? 'disabled' : ''}>${Array.from({ length: CONFIG.upgradeMax + 1 }, (_, i) => `<option value="${i}" ${p.tools[labTool].up === i ? 'selected' : ''}>+${i}</option>`).join('')}</select></label>
+ <label>모든 클리퍼 <select id="dvUpAll"><option value="">한꺼번에…</option>${Array.from({ length: CONFIG.upgradeMax + 1 }, (_, i) => `<option value="${i}">+${i}</option>`).join('')}</select></label></div>
+ <div class="small" style="margin-top:4px">흔들림 감소 ${pc(steady9(p, labTool))} · 힘 ${effPower(p, labTool, 0)} · 이 고양이 발톱당 ${hits(p, labTool, a.r, H)}회</div></div>
+ <div class="card"><b>아이템</b><div id="pack"></div></div>
+ <label style="text-align:center"><input type="checkbox" id="withGuide"> 첫판 안내 보기</label>
+ <button class="btn pink big" id="tryNow">발톱 깎기 시작</button>
+ <details class="card" open><summary><b>📊 모든 클리퍼 · 이 고양이 기준</b></summary>${allTools}</details>
+ <details class="card"><summary><b>📈 ${nm(labTool)} 강화 단계별</b></summary>${ups}</details>
+ <details class="card"><summary><b>🐾 ${nm(labTool)} 등급별 (집사 Lv.${devLv})</b></summary>${rars}</details>
+ <details class="card"><summary><b>🎓 ${nm(labTool)} 집사 레벨별 (이 고양이)</b></summary>${lvs}</details>
+ <div class="card"><b>고양이 레벨(돌봄)</b> <span class="small">· 내가 모시는 고양이 ${cats.length}마리 · 지금 Lv.${catLv}</span>
+ <div class="row" style="gap:4px;flex-wrap:wrap;margin-top:4px">${[1, 2, 3, 4, 5, 6, 8, 10].map(k => `<button class="btn sm ${k === catLv ? 'mint' : ''}" data-clv="${k}">Lv.${k}</button>`).join('')}</div>
+ <div class="small">Lv.3 친구 · Lv.6 단짝 · 고양이가 없으면 아래 버튼으로 예시 고양이가 들어와요</div></div>
+ <div class="row c" style="gap:6px;flex-wrap:wrap"><button class="btn sm mint" data-go="room">고양이 방</button><button class="btn sm gold" data-go="capsule">캡슐 뽑기</button><button class="btn sm lav" data-go="workshop">집사의 공방(실제 강화)</button><button class="btn sm" data-go="cats">내가 모시는 고양이</button></div>
+ <div class="row c"><button class="btn sm" id="dvReset">개발자 기록 처음부터</button></div>`
+ mountCat(el.querySelector('canvas'), stage.ap, { mood: 'normal' })
+ mountKit(el.querySelector('#pack'))
+ $$('[data-lv]', el).forEach(b => b.onclick = () => { devLv = +b.dataset.lv; show('lab') })
+ $$('[data-r]', el).forEach(b => b.onclick = () => { devR = +b.dataset.r; devSp = null; show('lab') })
+ $$('[data-clv]', el).forEach(b => b.onclick = () => { if (!aliveCats(p).length) demo9(p); const k = +b.dataset.clv, nowT = Clock.now(); aliveCats(p).forEach(c => { care9(c, nowT).xp = (k - 1) * 50 }); saveDB(); show('lab') })
+ $('#dvSp', el).onchange = e => { devSp = e.target.value; show('lab') }
+ $('#dvTool', el).onchange = e => { labTool = e.target.value; show('lab') }
+ $('#dvUp', el).onchange = e => { p.tools[labTool].up = +e.target.value; saveDB(); show('lab') }
+ $('#dvUpAll', el).onchange = e => { if (e.target.value === '') return; const k = +e.target.value; CONFIG.toolOrder.forEach(id => { if (!fx(id)) p.tools[id].up = k }); saveDB(); show('lab') }
+ $$('[data-go]', el).forEach(b => b.onclick = () => { demo9(p); show(b.dataset.go) })
+ $('#dvReset', el).onclick = () => confirmBox('개발자 기록을 처음부터 다시 만들까요? (본게임 기록은 그대로)', () => { DB.players['개발자'] = newPlayer('개발자'); saveDB(); closeModal(); show('lab') })
+ $('#tryNow', el).onclick = () => { stage.guide = $('#withGuide', el).checked; stage.taught = -1; startStage(p, stage); show('play') }
+}
 SCREENS.lab={
  render(el){
+ if(DEV)return devRender(el)
  const p=DB.players['연습집사']||newPlayer('연습집사');DB.current=p.nick;DB.players[p.nick]=p
  Object.entries(p.tools).forEach(([id,x])=>{if(!x.own){x.own=true;x.dur=toolMax(id)}})
  p.equipped=labTool
