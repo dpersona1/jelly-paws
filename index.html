@@ -420,7 +420,7 @@ dialog.prize.solar{border-color:#ffe09b;background:radial-gradient(circle,#ffefa
 const CONFIG = {
   // 10,000칸 정수 추첨 (일반, 레어, 에픽, 레전더리, 미스틱, 시크릿, 이터널)
   rarityWeights: [5500, 2800, 1200, 400, 90, 9, 1],
-  hardness:      [11,18,65,145,175,205,235],
+  hardness:      [11,18,48,145,175,205,235],   // V9.12.1 에픽 65 → 48(실전 45~50)
   baseTime: 30, legendTime: 28,
   rarityBonus:   [0,50,200,450,700,1000,2000],
   // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=못 피했을 때 깎이는 인내심(초)
@@ -441,7 +441,7 @@ const CONFIG = {
   roulette: [[1, 45], [2, 33], [3, 15], [5, 6], [10, 1]],   // 도전비를 낸 판의 성공 보상 룰렛 [배수, 확률%] — ×10은 1%(100번에 1번), 평균 약 2배
   warnSec: 5,
   baseCoins: 50, perfectBonus: 80, royalBonusMult: 2,
-  diffCoins: [100, 140, 190, 260, 350], failCoins: 20,   // V9.10 난이도별 기본 보상(아주 쉬움→아주 어려움) · 실패 위로 코인(패스·포기 0)
+  diffCoins: [100, 140, 190, 260, 350], failCoins: 20, clawCoinRate: 0.1,   // V9.12.1 발톱 하나당 = 기본 보상의 10%(실패해도 깎은 만큼) · 나머지는 완주 보너스   // V9.10 난이도별 기본 보상(아주 쉬움→아주 어려움) · 실패 위로 코인(패스·포기 0)
   streakBoxes: { 3: ['bronze', 20], 5: ['silver', 50], 10: ['gold', 100] },
   hurtScore: -20,
   rapidMs: 250, rapidPatience: 6, cutPatience: 0, missPatience: 4, startPatience: 100,
@@ -460,7 +460,7 @@ const CONFIG = {
     crown:   { tier: 3, type: 'nipper',   power: 29, steady: 0.60, max: 50,   repair: 70, blade: 3, view: 0.55, nip: [35, 80], col: '#ffd35a', colD: '#d99a20', skill: 'shield',  fx: 'gold' },
     fairy:   { tier: 3, type: 'clipper',  power: 28, steady: 0.60, max: 60,   repair: 70, blade: 3, view: 0.55, nip: [50, 95], col: '#c8f5b8', colD: '#6cc05a', skill: 'sleep',   fx: 'catnip' }
   },
-  toolTypes: { clipper: { pow: 1, sway: 1, wear: 1 }, scissors: { pow: 1.5, sway: 1.35, wear: 1 }, nipper: { pow: 1.2, hard: 1.5, sway: 1, wear: 1.6 } },
+  toolTypes: { clipper: { pow: 1, sway: 1, wear: 1 }, scissors: { pow: 1.25, sway: 1.35, wear: 1 }, nipper: { pow: 1.2, hard: 1.5, sway: 1, wear: 1.6 } },
   catnip: { calm: 0.5, time: 0.3, maxRoll: 0.04 },   // 캣닙 100일 때 움직임 −50%, 시간 +30% / 레전더리는 4% 확률로 100
   skills: { reveal: 3, sleep: 5 },                    // 분홍 살 보이기 3초, 잠재우기 5초
 
@@ -497,8 +497,8 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.11.11';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
-const LAB=location.hash==='#test';const SAVE_KEY=LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';
+const GAME_VER='9.12.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -592,7 +592,7 @@ ko: {
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
-  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 18 회복', magnifier: '사용하면 발톱 한 개에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '실패해도 위로 코인 {c} · 패스·포기는 0', resConsole: '위로 코인 (실패 보상)', legendPerk: '(레전더리 대표 ×1.5)',
+  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 24 회복', magnifier: '사용하면 남은 발톱 전체에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '실패해도 위로 코인 {c} + 깎은 발톱 하나당 {k} · 완주하면 완주 보너스 · 패스·포기는 0', resConsole: '위로 코인 (실패 보상)', legendPerk: '(레전더리 대표 ×1.5)',
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
@@ -680,7 +680,7 @@ en: {
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
-  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 18 patience', magnifier: 'Use to show a guide line on one claw', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Failing still gives {c} coins · pass/give up gives 0', resConsole: 'consolation coins', legendPerk: '(Legendary partner ×1.5)',
+  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 24 patience', magnifier: 'Use to show guide lines on all remaining claws', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Failing still gives {c} coins + {k} per trimmed claw · full clear adds a bonus · pass/give up gives 0', resConsole: 'consolation coins', legendPerk: '(Legendary partner ×1.5)',
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
@@ -768,7 +768,7 @@ ja: {
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
-  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん18回復', magnifier: '使うとツメ1本に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '失敗でもなぐさめコイン{c} · パス・あきらめは0', resConsole: 'なぐさめコイン（失敗）', legendPerk: '（レジェンダリー相棒×1.5）',
+  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん24回復', magnifier: '使うと残りのツメ全部に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '失敗でもなぐさめコイン{c} + 切ったツメ1本ごとに{k} · 完走でボーナス · パス・あきらめは0', resConsole: 'なぐさめコイン（失敗）', legendPerk: '（レジェンダリー相棒×1.5）',
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
@@ -2708,6 +2708,7 @@ function settle(p, st, outcome) {
     const royal = PERS_BASE[st.pers.base].royal;
     res.diff = stageDiff(p, st); res.bonus = 0; void royal;
     let coins = CONFIG.diffCoins[res.diff - 1];   // V9.10 난이도가 높을수록 기본 보상이 크다
+    res.clawPay = Math.round(coins * CONFIG.clawCoinRate) * 5; res.fullBonus = coins - res.clawPay;   // 발톱 5개 보상 + 완주 보너스(합계는 그대로)
     if (res.score === 100) { res.perfect = true; coins += CONFIG.perfectBonus; }
     p.streak++;
     let box = CONFIG.streakBoxes[p.streak]; if (!box && p.streak > 10 && p.streak % 10 === 0) box = CONFIG.streakBoxes[10];
@@ -2728,7 +2729,7 @@ function settle(p, st, outcome) {
     p.stats.success++; dl.score += res.score; dl.success++;
   } else {
     p.streak = 0;
-    if (outcome !== 'skip' && !st.retried) { res.coins = CONFIG.failCoins; p.coins += res.coins; }   // 실패 위로 코인(한 번만: settled로 중복 정산 막음 · 츄르 재도전은 없음)
+    if (outcome !== 'skip' && !st.retried) { const base = CONFIG.diffCoins[stageDiff(p, st) - 1] || CONFIG.diffCoins[0]; res.clawsDone = st.claws.filter(c => c.done).length; res.perClaw = Math.round(base * CONFIG.clawCoinRate); res.coins = CONFIG.failCoins + res.clawsDone * res.perClaw; p.coins += res.coins; }   // V9.12.1 위로 코인 + 깎은 발톱 수만큼(완주보다는 늘 적다)   // 실패 위로 코인(한 번만: settled로 중복 정산 막음 · 츄르 재도전은 없음)
     if (outcome === 'hurt') { res.score = CONFIG.hurtScore; p.score += res.score; dl.score += res.score; p.stats.hurt++; }
     else if (outcome === 'timeout') p.stats.timeout++;
     else if (outcome === 'patience') p.stats.patience++;
@@ -3805,7 +3806,7 @@ SCREENS.card = {
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)}) ${repairBtn(p, tool)}</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
-        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins })}</span></td></tr>
+        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins, k: Math.round(CONFIG.diffCoins[stars - 1] * CONFIG.clawCoinRate) })}</span></td></tr>
         ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('rewardNote'))}</div></div>
@@ -4376,7 +4377,7 @@ SCREENS.play = {
   leave() { this._observer?.disconnect(); { const s = stg(); if (s && s.state === 'play' && !s.settled) { if (!Game.pausePerf) Game.pausePerf = performance.now(); if (!s.pausedAt) s.pausedAt = Clock.now(); Game.hold = null; } } this._persist?.();window.removeEventListener('pagehide',this._persist);document.removeEventListener('visibilitychange',this._persist); if (this._fit) window.removeEventListener('resize', this._fit); }
 };
 // V8 | Equipment, shop and retry
-const range9=[[8,14],[14,22],[55,75],[130,160],[160,190],[190,220],[220,250]]   // V9.5: 에픽 이상 크게 완화(일반·에픽 클리퍼로도 할 만하게)
+const range9=[[8,14],[14,22],[45,50],[130,160],[160,190],[190,220],[220,250]]   // V9.5: 에픽 이상 크게 완화(일반·에픽 클리퍼로도 할 만하게)
 function cut9(power,tier,r,hard,type,mult,master=false){
  const k=tier===0&&r>=2?(r===2?.65:.45):1
  let dmg=power*k*mult
@@ -4414,7 +4415,7 @@ function forge9(el,p){
  $('#plus9',box).onclick=()=>{hammer9(p,id)}
 }
 
-const PACK={size:3, keys:'qwer', prices:{snack:40,chicken:60,magnifier:90,yarn:80,hourglass:30,treat:3000}}   // V9.10 소모품 가격 인하
+const PACK={size:3, keys:'qwer', prices:{snack:40,chicken:60,magnifier:50,yarn:80,hourglass:20,treat:3000}}   // V9.12.1 확대경 90→50 · 모래시계 30→20   // V9.10 소모품 가격 인하
 const ids=Object.keys(PACK.prices).filter(id=>id!=='treat')
 const icons={snack:['🐟','#aff0ce'],chicken:['❄️','#b9e4ff'],magnifier:['🔍','#ffe49c'],yarn:['🛡️','#deccff'],hourglass:['⏳','#ffc4ae'],treat:['🌟','#ffe9a0']}
 const tr=(...a)=>thumbText(...a)
@@ -4427,7 +4428,7 @@ function kit(p){
 }
 const itemName=id=>id==='treat'?tr('전설의 츄르','Legend treat','伝説のおやつ'):tsub('items_',id)
 function effect(id){
- return ({snack:tr('인내심 +30','Patience +30','がまん +30'),chicken:tr('3초 진정','Calm 3s','3秒静止'),yarn:tr('다음 방해 1회 방어','Blocks next disturbance','次のじゃま1回防御'),magnifier:tr('안전선','Guide','ガイド'),hourglass:tr('인내심 +18','Patience +18','がまん +18'),treat:tr('전설 이상 1회 재도전','Legend+ retry','伝説以上の再挑戦')})[id]
+ return ({snack:tr('인내심 +30','Patience +30','がまん +30'),chicken:tr('3초 진정','Calm 3s','3秒静止'),yarn:tr('다음 방해 1회 방어','Blocks next disturbance','次のじゃま1回防御'),magnifier:tr('발톱 전체 안전선','Guide on all claws','全部のツメにガイド'),hourglass:tr('인내심 +24','Patience +24','がまん +24'),treat:tr('전설 이상 1회 재도전','Legend+ retry','伝説以上の再挑戦')})[id]
 }
 function badge(id){return '<span class="orb" style="--tone:'+icons[id][1]+'">'+icons[id][0]+'</span>'}
 function slot(id,i,live=false){
@@ -4517,13 +4518,13 @@ function shine(result,label){
 function useItem(id) {
   const p = P(), st = p.stage; if (!st || Game.ending || st.state !== 'play') return;
   if(st.paused||!id||!st.slots?.includes(id))return
-  if((id==='magnifier'&&(st.magNext||st.claws[st.sel]?.mag))||(id==='chicken'&&st.calmUntil>Clock.now())||(id==='yarn'&&st.yarn>0))return toast(t('itemNoUse'))
+  if((id==='magnifier'&&st.claws.every(c=>c.done||c.mag))||(id==='chicken'&&st.calmUntil>Clock.now())||(id==='yarn'&&st.yarn>0))return toast(t('itemNoUse'))
   if(st.patience<=0)return endStage('patience');if(['snack','hourglass'].includes(id)&&st.patience>=99)return toast(thumbText('인내심이 가득해요','Patience is full','がまんは満タンです'));if (st.itemsUsed >= CONFIG.items.perStage || !(p.items[id] > 0)) return toast(t('itemNoUse'));
   if (id === 'snack') { const pb = PERS_BASE[st.pers.base]; st.patience = Math.min(100, st.patience + Math.round(CONFIG.items.snack * (pb.snack || 1))); }
   else if (id === 'chicken') st.calmUntil = Clock.now() + CONFIG.items.chickenSec * 1000;
   else if (id === 'yarn') st.yarn = (st.yarn || 0) + 1;
-  else if (id === 'hourglass') st.patience=Math.min(100,st.patience+18);
-  else if (id === 'magnifier') { if (st.sel !== null && !st.claws[st.sel].done) st.claws[st.sel].mag = true; else st.magNext = true; }
+  else if (id === 'hourglass') st.patience=Math.min(100,st.patience+24);
+  else if (id === 'magnifier') { st.claws.forEach(c => { if (!c.done) c.mag = true; }); st.magNext = false; }   // V9.12.1 남은 발톱 전체에 안전선
   p.items[id]--; st.itemsUsed++; saveDB(); Snd.play('pop'); toast(t('itemUsed', { i: tsub('items_', id) })); renderItems();
 }
 function setT(el, v) { v = String(v); if (!el || el.dataset.v === v) return; el.dataset.v = v; el.textContent = v; if (!el.closest('#play')&&typeof pixelizeText==='function') pixelizeText(el); }   // 바뀔 때만, 그 자리에서 바로 도트 글자로(깜빡임·흔들림 방지)
@@ -5146,6 +5147,7 @@ SCREENS.result = {
       el.innerHTML = `<h2>🎉 ${t('success')}</h2>${catCanvas(220, 180)}<button class="btn sm gold" id="hf">🙌 ${t('highfive')}</button>
         <div class="card" style="width:100%;text-align:left"><table>
           <tr><th>${t('resScore')}</th><td><b>${res.score}</b> / 100</td></tr>
+          ${res.clawPay ? `<tr><th>${tr('발톱 보상','Claw reward','ツメ報酬')}</th><td>🐾 5 × ${res.clawPay / 5} = ${res.clawPay}　·　🏁 ${tr('완주 보너스','Full clear bonus','完走ボーナス')} +${res.fullBonus}</td></tr>` : ''}
           ${res.patRate ? `<tr><th>${t('hud_pat')}</th><td>${res.pct}%　<b style="color:#14684f">🪙 ${res.beforePat} × ${res.patRate}</b></td></tr>` : ''}
           <tr><th>${t('resCoins')}</th><td><b id="rsCoins">+${res.mult && !st.rlSeen ? res.preMult : res.coins}</b> ${res.mult ? ` <b id="rsMult">× ${st.rlSeen ? res.mult : '?'}</b>` : ''}</td></tr>
           ${res.perfect ? `<tr><td colspan="2">✨ ${t('resPerfect', { c: CONFIG.perfectBonus })}</td></tr>` : ''}
@@ -5174,7 +5176,7 @@ SCREENS.result = {
     }
     const msg = { hurt: t('hurtMsg'), timeout: t('timeoutMsg'), patience: t('patienceMsg'), skip: t('skipMsg') }[res.outcome];
     el.innerHTML = `<h2>${res.outcome === 'hurt' ? '💔' : '🍃'} ${esc(msg)}</h2>${catCanvas(200, 170)}
-      <div class="card" style="width:100%">${res.coins > 0 ? `<p><b>🪙 +${res.coins}</b> ${t('resConsole')}</p>` : ''}${res.outcome === 'hurt' ? `${res.coins > 0 ? '' : `<p>${t('resNothingHurt')}</p>`}<p><b>${t('resHurtScore', { s: res.score < 0 ? '−' + Math.abs(res.score) : res.score })}</b></p>` : res.coins > 0 ? '' : `<p>${t('resNothing')}</p>`}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
+      <div class="card" style="width:100%">${res.coins > 0 ? `<p><b>🪙 +${res.coins}</b> ${t('resConsole')}</p>${res.clawsDone ? `<p class="small">${tr(`위로 ${CONFIG.failCoins} + 깎은 발톱 ${res.clawsDone}개 × ${res.perClaw}`, `Consolation ${CONFIG.failCoins} + ${res.clawsDone} claws × ${res.perClaw}`, `なぐさめ${CONFIG.failCoins} + ツメ${res.clawsDone}本 × ${res.perClaw}`)}</p>` : ''}` : ''}${res.outcome === 'hurt' ? `${res.coins > 0 ? '' : `<p>${t('resNothingHurt')}</p>`}<p><b>${t('resHurtScore', { s: res.score < 0 ? '−' + Math.abs(res.score) : res.score })}</b></p>` : res.coins > 0 ? '' : `<p>${t('resNothing')}</p>`}<p class="small">${t('resWear')}: ${res.wear ? '−' + res.wear : '0'}</p><p class="small">${t('playAgainHint')}</p></div>
       <button class="btn big" id="rsOk">${t('toSalon')}</button>`;
     mountCat($('canvas', el), st.ap, { mood: 'sad', flip: res.outcome !== 'hurt', pose: 'sit' });
     retryOffer(el,p,st);cafeRetryNote(el, st);$('#rsOk', el).onclick = () => { clearStage(P()); show('salon'); };
@@ -5979,7 +5981,7 @@ SCREENS.workshop = {
         <div class="row" style="margin-top:6px"><button class="btn sm mint" data-eq="${id}" ${p.equipped === id || toolBroken(p, id) ? 'disabled' : ''}>${t('equip')}</button>
         ${m !== null ? `<button class="btn sm pink" data-rp="${id}" ${cost <= 0 || p.coins < cost ? 'disabled' : ''}>${t('fullRepair')} (${cost}🪙)</button><button class="btn sm" data-kit="${id}" ${!(p.items.kit > 0) || tl.dur >= m ? 'disabled' : ''}>${t('kitRepair')} ×${p.items.kit || 0}${tl.dur < m ? ` → ${kitTo}` : ''}</button>` : ''}
         ${CONFIG.tools[id].fixed ? `<span class="small" style="color:#7a45c0;font-weight:800">🔒 ${tr("강화·수리 없는 냥이시대 고정 클리퍼","Fixed Nyangisidae clipper · no forge or repair","強化・修理なしの固定爪切り")}</span>` : `<button class="btn sm lav" data-up="${id}">⚒ ${tr("강화 보기","Forge","強化")}</button>`}</div></div>`; };
-    el.innerHTML = `<div class="row"><button class="btn sm" id="wBack">${t('back')}</button><h2 style="flex:1">${t('workshop')}</h2><span>🪙 <b>${p.coins}</b> · 🔩 ${p.frags}</span></div>
+    el.innerHTML = `<div class="row"><button class="btn sm" id="wBack">${t('back')}</button><h2 style="flex:1">${t('workshop')}</h2><span>🪙 <b>${p.coins}</b> · 🔩 ${p.frags}</span></div><div class="small" style="margin:2px 0 6px">🔩 ${tr('강화 조각 얻는 법: 캡슐에서 이미 가진 클리퍼가 또 나오면 여기서 분해(+' + CONFIG.dupToFrags + ') · 코인 200으로 1개 교환', 'Get shards: dismantle a duplicate clipper from capsules here (+' + CONFIG.dupToFrags + ') · or trade 200 coins for 1', '強化のかけら：ガチャで重複した爪切りをここで分解(+' + CONFIG.dupToFrags + ') · コイン200で1個交換')}</div>
       <div id="forge9" class="card"></div>${CONFIG.toolOrder.map(toolRow).join('')}
       <div class="card lav"><b>${t('dupList')}</b>${p.dups.length ? p.dups.map(d => `<div class="row" style="margin-top:4px"><span>${esc(tsub('tools_', d.id))}</span><button class="btn sm pink" data-dr="${d.uid}" ${p.tools[d.id].dur >= toolMax(d.id) ? 'disabled' : ''}>${t('dupRepair')}</button><button class="btn sm" data-df="${d.uid}">${t('dupFrag')}</button></div>`).join('') : `<div class="small">${t('noItem')}</div>`}</div>`;
     const re = () => show('workshop');
@@ -6083,7 +6085,7 @@ function drawHowScene(c, w, h, i, t, cats) {
 /* ---------- 내보내기 / 불러오기 ---------- */
 function exportSave(p) {
   p.lastBackup = Clock.now(); saveDB();   // 마지막 백업 시각(백업 알림용)
-  const data = { format: 'jelly-paws-save', version: 1, exportedAt: Clock.now(), nickname: p.nick, data: JSON.parse(JSON.stringify(p)) };
+  const data = { format: 'jelly-paws-save', version: 1, exportedAt: Clock.now(), nickname: p.nick, data: JSON.parse(JSON.stringify(p)) }; if (DEV) data.dev = true;   // 개발자 기록 표시(본게임에서 불러오지 못하게)
   const name = 'jelly-paws_' + p.nick + '_' + localDate(Clock.now()) + '.json', blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
   const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   try {   // 휴대폰: 공유 창으로 ‘파일에 저장’·메신저 나에게 보내기 등 원하는 곳에 백업을 남긴다
@@ -6188,6 +6190,7 @@ function importSaveFile(file) {
     let o = null; try { o = JSON.parse(fr.result); } catch (e) { return toast(t('importBad')); }
     if (o && o.data) ensureTools(o.data);
     if (!validateSave(o)) return toast(t('importBad'));
+    if (o.dev && !DEV) return toast(tr('개발자 테스트 기록은 본게임으로 불러올 수 없어요.', 'Developer test records can\'t be loaded into the game.', '開発者テストの記録は本編に読み込めません。'));
     const data = o.data; data.stage = (data.stage && data.stage.ap && ARCH_BY_ID[data.stage.ap.arch]) ? data.stage : null;
     if (!Array.isArray(data.notices)) data.notices = [];
     const put = nick => {
@@ -6308,8 +6311,10 @@ function paintMenuIcon(cv) {
 }
 let species='taewo',labTool='star'
 const beasts=ARCH.filter(a=>!a.retired&&(a.r===3||a.r===2&&a.kind==='wild'))
+
 SCREENS.lab={
  render(el){
+ 
  const p=DB.players['연습집사']||newPlayer('연습집사');DB.current=p.nick;DB.players[p.nick]=p
  Object.entries(p.tools).forEach(([id,x])=>{if(!x.own){x.own=true;x.dur=toolMax(id)}})
  p.equipped=labTool
