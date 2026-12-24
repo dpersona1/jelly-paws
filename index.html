@@ -422,7 +422,7 @@ const CONFIG = {
   rarityWeights: [5500, 2800, 1200, 400, 90, 9, 1],
   hardness:      [11,18,48,145,175,205,235],   // V9.12.1 에픽 65 → 48(실전 45~50)
   baseTime: 30, legendTime: 28,
-  rarityBonus:   [0,50,200,450,700,1000,2000],
+  rarityBonus:   [0,50,200,450,700,1000,2000],   // V9.12.2 성공하면 등급 보너스로 더해 준다(인내심 배율 전에)
   // 전설 보스 기믹: 확대(깎기) 화면에서만 진행. every=간격(초), warn=예고, act=지속, pen=못 피했을 때 깎이는 인내심(초)
   // 계산(별빛 +0, 퍼펙트 6번 기준): 한 판 약 15초 + 기술 약 3번. 다 피하면 ×1.5, 70% 피하면 대체로 통과, 하나도 못 피하면 실패
   boss: {
@@ -497,7 +497,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.12.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.12.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -2706,9 +2706,10 @@ function settle(p, st, outcome) {
   if (outcome === 'success') {
     res.score = stageScoreSum(st);
     const royal = PERS_BASE[st.pers.base].royal;
-    res.diff = stageDiff(p, st); res.bonus = 0; void royal;
+    res.diff = stageDiff(p, st); res.bonus = CONFIG.rarityBonus[st.rarity] || 0; void royal;
     let coins = CONFIG.diffCoins[res.diff - 1];   // V9.10 난이도가 높을수록 기본 보상이 크다
     res.clawPay = Math.round(coins * CONFIG.clawCoinRate) * 5; res.fullBonus = coins - res.clawPay;   // 발톱 5개 보상 + 완주 보너스(합계는 그대로)
+    coins += res.bonus;   // V9.12.2 고양이 등급 보너스
     if (res.score === 100) { res.perfect = true; coins += CONFIG.perfectBonus; }
     p.streak++;
     let box = CONFIG.streakBoxes[p.streak]; if (!box && p.streak > 10 && p.streak % 10 === 0) box = CONFIG.streakBoxes[10];
@@ -3806,7 +3807,7 @@ SCREENS.card = {
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)}) ${repairBtn(p, tool)}</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
-        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins, k: Math.round(CONFIG.diffCoins[stars - 1] * CONFIG.clawCoinRate) })}</span></td></tr>
+        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${CONFIG.rarityBonus[st.rarity] ? ` + 💎 ${CONFIG.rarityBonus[st.rarity]}` : ''}${(void bonus, '')}<br><span class="small">${t('failPay', { c: CONFIG.failCoins, k: Math.round(CONFIG.diffCoins[stars - 1] * CONFIG.clawCoinRate) })}</span></td></tr>
         ${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${t('bossDesc_' + BOSS_OF[st.ap.arch])}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('rewardNote'))}</div></div>
@@ -5147,7 +5148,7 @@ SCREENS.result = {
       el.innerHTML = `<h2>🎉 ${t('success')}</h2>${catCanvas(220, 180)}<button class="btn sm gold" id="hf">🙌 ${t('highfive')}</button>
         <div class="card" style="width:100%;text-align:left"><table>
           <tr><th>${t('resScore')}</th><td><b>${res.score}</b> / 100</td></tr>
-          ${res.clawPay ? `<tr><th>${tr('발톱 보상','Claw reward','ツメ報酬')}</th><td>🐾 5 × ${res.clawPay / 5} = ${res.clawPay}　·　🏁 ${tr('완주 보너스','Full clear bonus','完走ボーナス')} +${res.fullBonus}</td></tr>` : ''}
+          ${res.clawPay ? `<tr><th>${tr('발톱 보상','Claw reward','ツメ報酬')}</th><td>🐾 5 × ${res.clawPay / 5} = ${res.clawPay}　·　🏁 ${tr('완주 보너스','Full clear bonus','完走ボーナス')} +${res.fullBonus}${res.bonus ? `　·　💎 ${tr('등급 보너스','Rarity bonus','レア度ボーナス')} +${res.bonus}` : ''}</td></tr>` : ''}
           ${res.patRate ? `<tr><th>${t('hud_pat')}</th><td>${res.pct}%　<b style="color:#14684f">🪙 ${res.beforePat} × ${res.patRate}</b></td></tr>` : ''}
           <tr><th>${t('resCoins')}</th><td><b id="rsCoins">+${res.mult && !st.rlSeen ? res.preMult : res.coins}</b> ${res.mult ? ` <b id="rsMult">× ${st.rlSeen ? res.mult : '?'}</b>` : ''}</td></tr>
           ${res.perfect ? `<tr><td colspan="2">✨ ${t('resPerfect', { c: CONFIG.perfectBonus })}</td></tr>` : ''}
