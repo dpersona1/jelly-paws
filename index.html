@@ -515,7 +515,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.15.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.16.0';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -851,6 +851,8 @@ const FAM = {
   mochablue: ['#a7a3a9'],
   jujucream: ['#ece1d3'],
   jujuseal: ['#6e5244'],
+  pungcream: ['#deccbb'],
+  punggray: ['#83787f'],
   tawny:    ['#c99558', '#d4a466', '#bd8a4e', '#dcae74', '#c4904f'],
   sand:     ['#e7d3a8', '#eedcb5', '#dfc99c', '#f2e2c0', '#e2cfa2'],
   pale:     ['#e9ecef', '#eef0f2', '#e2e6ea', '#f3f4f6', '#dde2e6']
@@ -978,6 +980,7 @@ const ARCH = [
   A('burmese', 1, 'house', { pats: ['solid'], fam: ['chocolate', 'brown', 'lilac', 'bluegray'], eyes: ['yellow'], bodies: ['stout', 'normal'] }),
   // ── 냥이시대 카페 고양이: 매장 QR로만 받는다(무작위 뽑기에서 제외) ──
   A('juju', 1, 'cafe', { breed: 'ragdoll', cafe: true, pats: ['bipoint'], fam: ['jujucream'], ptDark: ['jujuseal'], eyes: ['blue'], fur: ['medium'], tex: ['fluffy'], ears: ['normal'], tails: ['fluffy'], bodies: ['normal'] }),
+  A('pungi', 1, 'cafe', { breed: 'selkirk', cafe: true, pats: ['mitted'], fam: ['pungcream'], ptDark: ['punggray'], eyes: ['blue'], fur: ['long'], tex: ['curly'], ears: ['normal'], tails: ['fluffy'], bodies: ['chubby'] }),
   A('mocha', 1, 'cafe', { breed: 'scottish', cafe: true, pats: ['tabbywhite'], fam: ['mochablue'], eyes: ['amber'], fur: ['short'], tex: ['straight'], ears: ['normal'], tails: ['long'], bodies: ['chubby'] }),
   A('havana', 1, 'house', { pats: ['solid'], fam: ['chocolate'], eyes: ['green'], ears: ['tall'], bodies: ['slim', 'normal'] }),
   A('egyptianmau', 1, 'house', { pats: ['spotted'], fam: ['silver', 'honey', 'charcoal'], eyes: ['green'], ears: ['tall', 'normal'], bodies: ['slim', 'normal'] }),
@@ -1476,6 +1479,7 @@ const WILD_LOOK = {
   kodkod:     { round: true, head: 1.0 }
 };
 const CAFE_LOOK = {   // 카페 고양이 고유 특징
+  pungi: { big: 1.14, ear: 0.8, spread: 1.08, ruff: 1, eye: '#86b0da', eyeS: 7, earIn: '#c3a3ac', nose2: ['#51464d', '#f3a3b0'], ruffCol: '#fdfaf5', legF: '#8f848b', legH: '#fbf6ef', pung: true, choker: '#4fbdf0', pendant: '#fff3c4' },   // 풍이: 셀커크 렉스. 회색 얼굴에 하얀 다이아 무늬 + 콧등 흰 줄, 분홍·진회색 반반 코, 푸른 회색 눈, 하얀 가슴 갈기, 회색 앞다리에 흰 발끝, 하얀 뒷다리, 하늘색 목걸이
   mocha: { noseDot: true, big: 1.08, tailLenMul: 0.67, choker: '#b98cf2', pendant: '#fff3c4' },
   juju: { head: 0.9, choker: '#ff3d9a', pendant: '#fff3c4' }   // 쥬쥬: 씰 바이 랙돌, 작은 얼굴, 중장모 복슬 꼬리, 핫핑크 목걸이   // 모카: 왼쪽 콧구멍 옆 작은 점, 통통, 냥이시대 연보라 초커 + '모카' 이름표 펜던트
 };
@@ -1574,6 +1578,7 @@ function lookOf(ap) {   // 품종 생김새를 반영한 사본 (집고양이만
   if (L.tail && ap.fur !== 'short') { q.tailThick = ap.tailThick * L.tail; if (q.tail !== 'bob') q.tail = 'fluffy'; }
   if (L.tuft) { q.tuft = true; q.tuftLen = L.tuft; }
   if (L.fold) { q.fold = true; q.earTilt = 0; }
+  if (L.eye) q.eyeL = q.eyeR = L.eye;
   if (L.legs === 'short') q.shortLeg = true;
   if (L.tailMul) q.tailThick = ap.tailThick * L.tailMul;
   if (L.tailLenMul) q.tailLen = ap.tailLen * L.tailLenMul;   // 꼬리 길이 배율(카페 고양이 맞춤)
@@ -1653,6 +1658,52 @@ function bigSpots(g, ap, part, G, kind) {   // 도트 격자에 맞춘 반점 (�
     if (kind === 'jaguar') dot(x, y, 1, 1, D);   // 재규어: 고리 안 가운데 점
   }
 }
+function paintPung(g, ap, H, G, D, W) {   // 풍이 무늬: 앞·옆·자는 모습 모두 같은 특징
+  const hx = G.hx, hy = G.hy, rx = G.rx, ry = G.ry, sideFace = G.side && G.pose !== 'sleep';
+  if (H) {
+    const mx = sideFace ? hx + rx * 0.16 : hx;
+    E(g, mx, hy + ry * 0.1, rx * 0.88, ry * 0.94, mix(C_(ap, 'base'), D, 0.38)); E(g, mx, hy + ry * 0.12, rx * 0.76, ry * 0.78, D);   // 회색 얼굴
+    E(g, sideFace ? hx + rx * 0.7 : hx, hy + ry * 1.02, rx * (sideFace ? 0.6 : 0.46), ry * 0.36, W);   // 하얀 턱
+    const x = sideFace ? hx + rx * 0.5 : hx, k = sideFace ? 0.75 : 1;
+    poly(g, [[x, hy - ry * 0.72], [x + 4.4 * k, hy - ry * 0.24], [x + 1.6 * k, hy + ry * 0.1], [x - 1.6 * k, hy + ry * 0.1], [x - 4.4 * k, hy - ry * 0.24]], W);   // 미간 하얀 다이아
+    if (sideFace) poly(g, [[hx + rx * 0.62, hy + ry * 0.1], [hx + rx * 0.74, hy + ry * 0.1], [hx + rx * 0.8, hy + ry * 0.26], [hx + rx * 0.62, hy + ry * 0.26]], W);
+    else poly(g, [[hx - 1.6, hy + ry * 0.17], [hx + 1.6, hy + ry * 0.17], [hx + 3.6, hy + ry * 0.38], [hx - 3.6, hy + ry * 0.38]], W);   // 콧등 흰 줄
+    return;
+  }
+  const bx = G.bx, by = G.by, bw = G.brx, bh = G.bry;
+  E(g, bx, by - bh * 0.35, bw * 0.95, bh * 0.72, mix(C_(ap, 'base'), D, 0.3));   // 등·옆구리에 도는 회갈색
+  if (G.side) return;
+  for (const sd of [-1, 1]) E(g, bx + sd * 10.6, by + bh * 0.5, 6.8, bh * 0.95, ap._look.legF);   // 회색 앞다리
+}
+function wavy(g, x, y, a, L, w, col) {   // 물결치는 털 한 가닥
+  const c = Math.cos(a), s = Math.sin(a), q = L * 0.3; g.save(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y);
+  g.quadraticCurveTo(x + c * L * 0.25 - s * q, y + s * L * 0.25 + c * q, x + c * L * 0.5, y + s * L * 0.5); g.quadraticCurveTo(x + c * L * 0.75 + s * q, y + s * L * 0.75 - c * q, x + c * L, y + s * L); g.stroke(); g.restore();
+}
+function furPung(g, ap, H, G) {   // 풍이 털: 동그란 고리 대신 결을 따라 흐르는 물결(셀커크 렉스 장모)
+  const B = C_(ap, 'base'), dk = mix(B, '#6b5560', 0.42), lt = mix(B, '#ffffff', 0.55);
+  if (H) {
+    const flip = G.side && G.pose !== 'sleep';
+    for (const a of [2.95, 2.55, 2.15, 3.45, 0.2, 0.6, 1.0, -0.3]) { if (flip && Math.cos(a) > 0) continue; const x = G.hx + Math.cos(a) * G.rx * 0.86, y = G.hy + Math.sin(a) * G.ry * 0.86, d = Math.cos(a) < 0 ? 2.1 : 1.04; wavy(g, x, y, d, 7, 1.3, dk); wavy(g, x + 2.4, y, d, 6, 1.2, lt); }
+    if (flip) for (const [u, v] of [[-0.42, -0.2], [-0.55, 0.3], [-0.2, 0.62]]) { wavy(g, G.hx + u * G.rx, G.hy + v * G.ry, 2, 7, 1.3, dk); wavy(g, G.hx + u * G.rx + 2.6, G.hy + v * G.ry, 2, 6, 1.2, lt); }
+    for (const u of [-0.34, 0.34]) wavy(g, G.hx + u * G.rx, G.hy - G.ry * 0.96, u < 0 ? 2.2 : 0.94, 6, 1.3, dk);
+    return;
+  }
+  const n = G.side ? 7 : 5;
+  for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) { const u = -0.86 + (i + (r ? 0.5 : 0)) * 1.72 / (n - 0.5); if (!G.side && Math.abs(u) < 0.5) continue; const x = G.bx + u * G.brx, y = G.by + (r ? 0.1 : -0.7) * G.bry; wavy(g, x, y, 1.75, 9, 1.4, dk); wavy(g, x + 2.4, y + 1, 1.75, 8, 1.3, lt); }
+}
+function tailPung(g, pts, W, D) {   // 풍이 꼬리: 양옆으로 삐죽삐죽 나온 풍성한 털
+  const n = pts.length - 1, T = [];
+  for (let i = 2; i <= n; i++) { const a = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]), w = W(i) / 2; for (const sd of [-1, 1]) { if ((i + (sd > 0 ? 1 : 0)) % 2) continue; const at = (d, o) => [pts[i][0] + Math.cos(a) * d - Math.sin(a) * o * sd, pts[i][1] + Math.sin(a) * d + Math.cos(a) * o * sd]; T.push([at(-4, w * 0.6), at(3.5, w + 2.6), at(3, w * 0.4)]); } }
+  for (const q of T) poly(g, q, OUT, OUT, 4.2);
+  return () => { for (const q of T) poly(g, q, D); for (let i = 2; i < n; i += 2) { const a = Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]); wavy(g, pts[i][0], pts[i][1], a + 0.35, 6, 1.3, i % 4 ? mix(D, '#ffffff', 0.3) : mix(D, '#4a3a48', 0.35)); } };
+}
+function bibPung(g, ap, G) {   // 풍이의 풍성한 하얀 가슴 갈기: 아래로 갈수록 모이는 털 다발
+  const L = ap._look, sf = G.side, cx = sf ? G.hx + 7 : G.hx, y0 = G.hy + G.ry * 0.62, w = sf ? 15 : 18.5, h = sf ? 20 : 28;
+  const path = q => { g.beginPath(); g.moveTo(cx - w - q, y0); const P = [[-1.04, 0.4], [-0.76, 0.44], [-0.68, 0.64], [-0.4, 0.62], [-0.32, 0.86], [-0.14, 0.8], [0, 1.02], [0.14, 0.8], [0.32, 0.86], [0.4, 0.62], [0.68, 0.64], [0.76, 0.44], [1.04, 0.4]]; for (const [u, v] of P) g.lineTo(cx + u * (w + q), y0 + v * h + q * 0.9); g.lineTo(cx + w + q, y0); g.closePath(); };
+  joinLine(g, ap, [() => bodyPath(g, ap, G)], c => { path(2); g.fillStyle = c; g.fill(); }, 0.26);
+  path(0); g.fillStyle = L.ruffCol; g.fill();
+  g.save(); path(0); g.clip(); for (const [u, v] of [[-0.62, 0.36], [-0.3, 0.5], [0.05, 0.56], [0.36, 0.5], [0.66, 0.36]]) wavy(g, cx + u * w, y0 + v * h, 1.57 - u * 0.5, 7, 1.3, '#d8cdd6'); g.restore();
+}
 /* 무늬 — part 'h'(머리) / 'b'(몸통) 클립 내부에서 그린다 */
 function paintPattern(g, ap, part, G) {
   const P = ap.pattern, B = C_(ap, 'base'), D = (ap._look && ap._look.stripeCol) || C_(ap, 'dark'), S = C_(ap, 'sec'), W = C_(ap, 'white');
@@ -1703,6 +1754,7 @@ function paintPattern(g, ap, part, G) {
       if (P === 'blaze' && H) { const bw = ap.blazeW * G.rx; poly(g, [[G.hx - bw * 0.35, G.hy - G.ry * 1.05], [G.hx + bw * 0.35, G.hy - G.ry * 1.05], [G.hx + bw, G.hy + G.ry * 0.4], [G.hx - bw, G.hy + G.ry * 0.4]], W); muzzleW(0.95); }
       break;
     case 'point': case 'mitted': case 'bipoint': case 'lynxpoint':
+      if (ap._look && ap._look.pung) { paintPung(g, ap, H, G, D, W); break; }
       if (H) {
         E(g, G.hx, G.hy + G.ry * 0.28, G.rx * ap.mask * 1.05, G.ry * ap.mask * 0.95, D, 0, 0.45);
         E(g, G.hx, G.hy + G.ry * 0.32, G.rx * ap.mask * 0.78, G.ry * ap.mask * 0.72, D, 0, 0.85);
@@ -1782,7 +1834,12 @@ function brdH(c) { return `<span class="brd">${esc(breedOf(c))}</span>`; }   // 
 function nameT(c) { return (isCafeCat(c) ? cafeBrand() + ' ' : '') + nameL(c); }
 function drawChoker(g, ap, G, side) {   // 카페 고양이 초커: 연보라 띠 + 동그란 이름표 펜던트
   const L = ap._look; if (!L || !L.choker) return;
-  const x = side ? G.hx - G.rx * 0.45 : G.hx, y = G.hy + G.ry * (side ? 1.12 : 1.2), w = side ? G.rx * 0.4 : G.rx * 0.56;   // 턱선 바로 아래(얼굴과 안 겹치게)
+  if (side && L.pung) {   // 풍이 옆모습: 목덜미에서 턱 아래로 목선을 따라 둥글게(머리 뒤로 들어가는 부분은 가림)
+    const hx = G.hx, hy = G.hy, rx = G.rx, ry = G.ry, band = (w, c) => curve(g, hx - rx * 0.8, hy + ry * 0.7, hx - rx * 0.3, hy + ry * 1.62, hx + rx * 0.56, hy + ry * 1.12, w, c);
+    g.save(); headPath(g, ap, G, 1); g.rect(0, 0, OW, OH); g.clip('evenodd'); band(6.4, OUT); band(4.2, L.choker); g.restore();
+    const qx = hx + rx * 0.2, qy = hy + ry * 1.27 + 5; E(g, qx, qy, 4.6, 4.6, OUT); E(g, qx, qy, 3.6, 3.6, L.pendant); E(g, qx, qy, 1.9, 1.9, L.choker); E(g, qx - 1.2, qy - 1.3, 0.9, 0.9, '#ffffff'); return;
+  }
+  const x = side ? G.hx - G.rx * 0.45 : G.hx, y = G.hy + G.ry * (side ? 1.12 : L.pung ? 1.14 : 1.2), w = side ? G.rx * 0.4 : G.rx * (L.pung ? 0.44 : 0.56);   // 턱선 바로 아래(얼굴과 안 겹치게)
   line(g, [[x - w, y - 2.5], [x, y + 1], [x + w, y - 2.5]], 6, OUT); line(g, [[x - w, y - 2.5], [x, y + 1], [x + w, y - 2.5]], 4.2, L.choker);
     const px0 = side ? x + w * 0.55 : x, py = y + 5; E(g, px0, py, 4.6, 4.6, OUT); E(g, px0, py, 3.6, 3.6, L.pendant); E(g, px0, py, 1.9, 1.9, L.choker); E(g, px0 - 1.2, py - 1.3, 0.9, 0.9, '#ffffff');
 }
@@ -1822,8 +1879,8 @@ function drawEars(g, ap, G, o) {
     if (ap.pattern === 'lynx' || ap.pattern === 'tiger' || ap.pattern === 'whitetiger') { g.save(); tri(e.b1, e.apex, e.b2); g.clip(); E(g, e.apex[0], e.apex[1], 5, 5, C_(ap, 'dark')); g.restore(); }
     const cxm = (e.b1[0] + e.b2[0] + e.apex[0]) / 3, cym = (e.b1[1] + e.b2[1] + e.apex[1]) / 3 + 1.6, k = 0.56;
     const sh = q => [cxm + (q[0] - cxm) * k, cym + (q[1] - cym) * k];
-    tri(sh(e.b1), sh(e.apex), sh(e.b2), PINK_IN);
-    { const q = sh(e.apex), r = sh(side < 0 ? e.b2 : e.b1), u = sh(side < 0 ? e.b1 : e.b2); line(g, [q, r], 1.4, shade(PINK_IN, -0.16)); const f = mix(C_(ap, 'base'), '#ffffff', 0.72); for (const k of [0.25, 0.55]) line(g, [[lerp(u[0], r[0], k), lerp(u[1], r[1], k) + 1.5], [lerp(u[0], q[0], 0.3 + k * 0.45), lerp(u[1], q[1], 0.3 + k * 0.45)]], 1.3, f); }
+    const PIN = (ap._look && ap._look.earIn) || PINK_IN; tri(sh(e.b1), sh(e.apex), sh(e.b2), PIN);
+    { const q = sh(e.apex), r = sh(side < 0 ? e.b2 : e.b1), u = sh(side < 0 ? e.b1 : e.b2); line(g, [q, r], 1.4, shade(PIN, -0.16)); const f = mix(C_(ap, 'base'), '#ffffff', 0.72); for (const k of [0.25, 0.55]) line(g, [[lerp(u[0], r[0], k), lerp(u[1], r[1], k) + 1.5], [lerp(u[0], q[0], 0.3 + k * 0.45), lerp(u[1], q[1], 0.3 + k * 0.45)]], 1.3, f); }
     if (ap.fur !== 'short' || ap.tex === 'fluffy') line(g, [[cxm, cym + 2], [lerp(cxm, e.apex[0], 0.5), lerp(cym, e.apex[1], 0.5)]], 2, '#ffffff');
     if (ap.tuft) { const tl = ap.tuftLen || 5; line(g, [e.apex, [e.apex[0] + side * 1.5, e.apex[1] - tl]], 2, OUT); if (tl > 6) line(g, [[e.apex[0] - side, e.apex[1] + 1], [e.apex[0] + side * 3.5, e.apex[1] - tl * 0.7]], 1.6, OUT); }   // 메인쿤·노르웨이 숲: 긴 스라소니 귀털
   }
@@ -1837,10 +1894,11 @@ function tailPoints(ap, G, phaseAdd) {
   return pts;
 }
 function tailStroke(g, ap, pts, w0, oc) {   // 옆모습·잠자기 꼬리: 끝으로 갈수록 가늘게, 무늬(고리·끝 색)도 함께
-  const n = pts.length - 1, B = partColor(ap, 'tail', 0) || C_(ap, 'base'), D = C_(ap, 'dark'), P = ap.pattern, W = i => w0 * (ap.tail === 'fluffy' ? 0.85 + 0.4 * Math.sin(i / n * Math.PI) : ap.tail === 'bob' ? 1.15 : 1.08 - i / n * 0.3);
+  const n = pts.length - 1, B = partColor(ap, 'tail', 0) || C_(ap, 'base'), D = C_(ap, 'dark'), P = ap.pattern, PU = ap._look && ap._look.pung, W = i => w0 * (PU ? 0.9 + 0.45 * Math.sin(Math.min(1, i / n * 1.05) * Math.PI) + (i % 2 ? 0.2 : -0.06) : ap.tail === 'fluffy' ? 0.85 + 0.4 * Math.sin(i / n * Math.PI) : ap.tail === 'bob' ? 1.15 : 1.08 - i / n * 0.3);
   const colAt = v => P === 'cow' ? (v > 1 - ap.tailDark ? D : B) : P === 'calico' ? C_(ap, ap.tailCol) : P === 'van' || P === 'harlequin' ? C_(ap, 'sec') : ['point', 'mitted', 'bipoint'].includes(P) ? (v > 0.25 ? D : mix(B, D, v * 3)) : P === 'lynx' && v > 0.6 ? D : ['mackerel', 'cheese', 'tiger', 'whitetiger', 'classic', 'lynxpoint', 'snowleo', 'clouded', 'leopard', 'cheetah', 'kingcheetah'].includes(P) ? (Math.floor(v * (ap.tailRings || 4) * 2) % 2 === 1 && v > 0.2 ? (ap._look && ap._look.stripeCol) || D : B) : B;
+  const fin = PU && oc === undefined ? tailPung(g, pts, W, D) : null;
   if (oc !== 0) for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], W(i) + (oc ? 3 : 4.2), oc || OUT);
-  for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], W(i), colAt(i / n));
+  for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], W(i), colAt(i / n)); if (fin) fin();
   if (ap.tail === 'tuft') { const q = pts[n]; E(g, q[0], q[1], 5.2, 4.6, OUT); E(g, q[0], q[1], 3.6, 3, D); }
 }
 function joinLine(g, ap, regs, draw, a) {   // V9.15.1 부위 테두리: 몸 바깥쪽은 짙은 윤곽, 몸 안쪽에서 겹치는 자리는 옅은 그늘만
@@ -1878,7 +1936,7 @@ function drawTail(g, ap, G, o) {
   for (const pa of tails) {
     const pts = tailPoints(ap, G, pa), n = pts.length - 1;
     const w0 = 4.6 * ap.tailThick;
-    const wAt = i => { const s = i / n; if (ap.tail === 'fluffy') return w0 * (0.9 + 0.35 * Math.sin(s * Math.PI)); if (ap.tail === 'bob') return w0 * 1.2; return w0 * (1 - s * 0.3); };
+    const wAt = i => { const s = i / n; if (ap._look && ap._look.pung) return w0 * (0.95 + 0.45 * Math.sin(s * Math.PI) + (i % 2 ? 0.2 : -0.06)); if (ap.tail === 'fluffy') return w0 * (0.9 + 0.35 * Math.sin(s * Math.PI)); if (ap.tail === 'bob') return w0 * 1.2; return w0 * (1 - s * 0.3); };
     const P = ap.pattern;
     const colAt = i => {
       const s = i / n, B = C_(ap, 'base'), D = C_(ap, 'dark');
@@ -1890,8 +1948,9 @@ function drawTail(g, ap, G, o) {
       if (P === 'lynx' && s > 0.6) return D;
       return B;
     };
+    const fin = ap._look && ap._look.pung ? tailPung(g, pts, wAt, C_(ap, 'dark')) : null;
     for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], wAt(i) + 4.2, OUT);
-    for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], wAt(i), colAt(i));
+    for (let i = 1; i <= n; i++) line(g, [pts[i - 1], pts[i]], wAt(i), colAt(i)); if (fin) fin();
     const tip = pts[n]; drawTailTip(g, ap, pts, G.t);
     if (ap.tail === 'tuft') { E(g, tip[0], tip[1], 4.2, 3.6, OUT); E(g, tip[0], tip[1], 3.2, 2.7, C_(ap, 'dark')); }
     if (ap.fx.mut === 'startip' || ap.fx.tailfx === 'comet') { g.fillStyle = '#fff3a0'; starPath(g, tip[0], tip[1], 3.4); g.fill(); g.strokeStyle = OUT; g.lineWidth = 0.8; g.stroke(); }
@@ -1946,6 +2005,7 @@ function furTexture(g, ap, part, G) {
   const H = part === 'h'; const cx = H ? G.hx : G.bx, cy = H ? G.hy : G.by, rx = H ? G.rx : G.brx, ry = H ? G.ry : G.bry;
   const B = C_(ap, 'base');
   // 그림자(크림 털은 복숭아/연보라 그림자)
+  if (ap._look && ap._look.pung) return furPung(g, ap, H, G);
   const sh = lum(B) > 200 ? (ap.seed % 2 ? '#f6c9c0' : '#dccff2') : shade(B, -0.18);
   if (!H && !G.side) E(g, G.bx, G.by - G.bry * 0.95, G.brx * 0.9, G.bry * 0.38, sh, 0, 0.55);
   if (H) E(g, cx, cy + ry * 1.05, rx * 0.9, ry * 0.2, sh, 0, 0.16);
@@ -1972,7 +2032,7 @@ function furFx(g, ap, part, G) {   // 특수 털 — 기본 무늬가 읽히도�
 }
 
 function drawRuff(g, ap, G) {
-  const L = ap._look; if (!L || !L.ruff || ap.fur === 'short') return;
+  const L = ap._look; if (!L || !L.ruff || ap.fur === 'short') return; if (L.pung) return bibPung(g, ap, G);
   const amp = ap.tex === 'curly' ? 0.16 : ap.fur === 'xlong' ? 0.4 : ap.fur === 'long' ? 0.34 : 0.2;
   const cx = G.hx, cy = G.hy + G.ry * 0.82, rx = G.rx * 0.8 * L.ruff, ry = G.ry * 0.52 * Math.min(1.2, L.ruff);
   const path = grow => { g.beginPath(); for (let i = 0; i <= 72; i++) { const th = i / 72 * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
@@ -2028,6 +2088,7 @@ function drawPaws(g, ap, G, o) {
 }
 function drawEye(p, cx, cy, ec, W, H) {   // 까만 콩 눈: 동그란 진한 눈 + 아래쪽 눈동자 색 + 큰 반짝임
   const INK = '#2e2226', x0 = Math.round(cx - W / 2), y0 = Math.round(cy - H / 2), A = ec || '#6fb6ff';
+  if (W === 7) { ['..III..', '.IIIII.', 'IWWIIII', 'IWWIIII', 'IAIIIAI', 'IAAAAWI', '.IAAAI.', '..III..'].forEach((r, j) => { for (let i = 0; i < 7; i++) if (r[i] !== '.') p(x0 + i, y0 + j, 1, 1, r[i] === 'I' ? INK : r[i] === 'W' ? '#ffffff' : A); }); return; }   // 풍이: 작고 동그란 눈
   const cut = j => j === 0 || j === H - 1 ? 2 : j === 1 || j === H - 2 ? 1 : 0;
   for (let j = 0; j < H; j++) p(x0 + cut(j), y0 + j, W - cut(j) * 2, 1, INK);
   p(x0 + 2, y0 + H - 4, W - 4, 1, A); p(x0 + 1, y0 + H - 3, W - 2, 1, A); p(x0 + 2, y0 + H - 2, W - 4, 1, mix(A, '#ffffff', 0.45));
@@ -2042,7 +2103,7 @@ function drawFace(g, ap, G, o) {   // V9.15 또렷한 도트 얼굴: 1도트 단
   const sad = mood === 'sad' || mood === 'door' || mood === 'cry', angry = mood === 'angry';
   const lookX = Math.round(o.lookX || 0), LK = ap._look || {}, B = C_(ap, 'base');
   const hx = Math.round(G.hx), hy = G.hy, rx = G.rx, ry = G.ry, INK = '#2e2226', dk = lum(B) < 105;
-  const flat = LK.face === 'flat', bigE = flat || LK.jewel, eyX = Math.round(rx * (flat ? 0.42 : 0.47)), eyY = Math.round(hy + ry * (flat ? 0.1 : 0.06)), W = bigE ? 10 : 8, H = bigE ? 10 : 9;
+  const flat = LK.face === 'flat', bigE = flat || LK.jewel, eyX = Math.round(rx * (flat ? 0.42 : 0.47)), eyY = Math.round(hy + ry * (flat ? 0.1 : 0.06)), W = LK.eyeS || (bigE ? 10 : 8), H = LK.eyeS || (bigE ? 10 : 9);
   const ny = Math.round(hy + ry * (flat ? 0.3 : 0.38));
   for (const s of [-1, 1]) {
     const ex = hx + s * eyX + lookX, ec = s < 0 ? ap.eyeL : ap.eyeR, cx = hx + s * rx * 0.72;
@@ -2062,6 +2123,7 @@ function drawFace(g, ap, G, o) {   // V9.15 또렷한 도트 얼굴: 1도트 단
   const mc = dk ? mix(B, '#ffffff', 0.5) : INK;
   if (flat) p(hx - 3, ny - 3, 6, 1, mix(B, '#5b3a29', 0.45));   // 눌린 코 주름
   if (LK.round) { p(hx - 3, ny - 1, 6, 2, '#c97a7a'); p(hx - 2, ny + 1, 4, 1, '#c97a7a'); } else { p(hx - 2, ny - 1, 4, 1, '#f08a9c'); p(hx - 1, ny, 2, 1, '#f08a9c'); }
+  if (LK.nose2) { p(hx - 3, ny - 1, 6, 1, LK.nose2[0]); p(hx - 2, ny, 4, 1, LK.nose2[0]); p(hx - 1, ny + 1, 2, 1, LK.nose2[0]); p(hx, ny - 1, 3, 1, LK.nose2[1]); p(hx, ny, 1, 1, LK.nose2[1]); }   // 풍이: 분홍·진회색 반반 코
   if (LK.noseDot) p(hx - 4, ny - 1, 2, 2, '#5d4b4f');
   if (ap.tear) for (const s of [-1, 1]) { const x0 = hx + s * (eyX - 4), y0 = eyY + 4, x1 = hx + s * 5, y1 = ny + 4, n = Math.max(3, Math.round(Math.hypot(x1 - x0, y1 - y0))); for (let k = 0; k <= n; k++) p(lerp(x0, x1, k / n) - 1, lerp(y0, y1, k / n), 2, 2, INK); }   // 치타: 눈에서 입까지 검은 눈물 줄
   if (angry) { p(hx - 4, ny + 2, 8, 5, INK); p(hx - 3, ny + 2, 1, 2, '#ffffff'); p(hx + 2, ny + 2, 1, 2, '#ffffff'); p(hx - 2, ny + 5, 4, 1, '#ff94a2'); }   // 하악!
@@ -2382,11 +2444,11 @@ function drawCatSide(g, ap, G, o) {
   const SW = [[6, -5, -6, 5], [1, 2, -1, 1], [-5, 6, 5, -6], [2, 1, 1, -1]][fr], LF = [[0, 0, 0, 0], [0, 3, 0, 3], [0, 0, 0, 0], [3, 0, 3, 0]][fr];   // [앞 가까운, 앞 먼, 뒤 가까운, 뒤 먼] 발 위치와 들기
   const leg = (x, k, far) => {   // 허벅지가 도톰하고 발목이 가는 다리 + 둥근 발
     const m = ap.shortLeg ? 0.5 : ap.rarity === 3 ? 1.35 : 1, x2 = x + SW[k] * m, y2 = FOOT_Y - LF[k] * m, top = S.by + (k > 1 ? 0 : 1), hind = k > 1, W = hind ? 7 : 5.6, w = 4.4;
-    const col = far ? shade(base, -0.16) : base, pc = far ? shade(pawCol, -0.14) : pawCol, kx = (x + x2) / 2 + (hind ? -1.5 : 0.8), ky = (top + y2) / 2;
+    const lb = (ap._look && (k > 1 ? ap._look.legH : ap._look.legF)) || base, col = far ? shade(lb, -0.16) : lb, pc = far ? shade(pawCol, -0.14) : pawCol, kx = (x + x2) / 2 + (hind ? -1.5 : 0.8), ky = (top + y2) / 2;
     const body = gr => { g.beginPath(); g.moveTo(x - W - gr, top - 2 - gr); g.quadraticCurveTo(kx - w - 1.5 - gr, ky, x2 - w - gr, y2 - 1); g.lineTo(x2 + w + gr, y2 - 1); g.quadraticCurveTo(kx + w + 1 + gr, ky, x + W + gr, top - 2 - gr); g.closePath(); };
     if (far) { body(2); g.fillStyle = OUT; g.fill(); } else joinLine(g, ap, [() => bodyPath(g, ap, S)], c => { if (c !== OUT) return; body(2); g.fillStyle = c; g.fill(); E(g, x2 + 1.6, y2 - 2.8, 7.4, 4.8, c); }, 0);
-    body(0); g.fillStyle = col; g.fill(); if (!far) { g.save(); body(0); g.clip(); paintPattern(g, ap, 'b', S); g.restore(); }
-    if (pc !== col) { g.save(); body(0); g.clip(); g.fillStyle = pc; g.fillRect(x2 - 9, y2 - 7, 18, 9); g.restore(); }
+    body(0); g.fillStyle = col; g.fill(); if (!far && lb === base) { g.save(); body(0); g.clip(); paintPattern(g, ap, 'b', S); g.restore(); }
+    if (pc !== col) { g.save(); body(0); g.clip(); g.fillStyle = pc; g.fillRect(x2 - 9, y2 - (lb === base ? 7 : 4), 18, 9); g.restore(); }
     if (far) E(g, x2 + 1.6, y2 - 2.8, 7.4, 4.8, OUT); E(g, x2 + 1.6, y2 - 3, 5.4, 3, pc);
     if (!far) { g.fillStyle = OUT; for (const q of [2.4, 4.8]) g.fillRect(Math.round(x2 + q), Math.round(y2 - 3), 1, 3); }
     if (o.outfit && o.outfit.feet) drawFeetOutfit(g, o.outfit.feet, x2 + 1.2, y2 - 2.7, 3.1);   // V9.9.32 옆모습에도 신발
@@ -2411,6 +2473,7 @@ function drawCatSide(g, ap, G, o) {
   // 가까운 쪽 다리
   leg(S.bx + S.brx * 0.6, 0, false); leg(S.bx - S.brx * 0.56, 2, false);
   g.save(); bodyPath(g, ap, S); g.clip(); for (const [lx, W] of [[S.bx + S.brx * 0.6, 6.4], [S.bx - S.brx * 0.56, 8]]) { g.fillStyle = base; g.fillRect(lx - W - 1, S.by - 6, W * 2 + 2, 30); } paintPattern(g, ap, 'b', S); furTexture(g, ap, 'b', S); if (OF.top || OF.bottom) { if (OF.top) drawOutfitBody(g, 'top', OF.top, ap, S); if (OF.bottom) drawOutfitBody(g, 'bottom', OF.bottom, ap, S); } g.restore();   // 다리 윗부분은 몸에 이어지게
+  if (ap._look && ap._look.pung && !OF.bottom) { g.save(); bodyPath(g, ap, S); g.clip(); E(g, S.bx + S.brx * 0.6, S.by + S.bry * 0.85, 7, 8, ap._look.legF); E(g, S.bx - S.brx * 0.6, S.by + S.bry * 0.95, 9.5, 7.5, ap._look.legH); g.restore(); }   // 풍이: 회색 앞다리, 하얀 뒷다리가 몸까지 이어지게
   if (!OF.bottom && !ap.shortLeg) { const sc = lum(base) < 110 ? 'rgba(14,6,16,.4)' : 'rgba(96,58,84,.24)'; g.save(); g.lineCap = 'round'; g.lineWidth = 1.6; g.strokeStyle = sc; g.beginPath(); g.moveTo(S.bx - S.brx * 0.3, S.by - 2); g.quadraticCurveTo(S.bx - S.brx * 0.08, S.by + 4, S.bx - S.brx * 0.26, S.by + S.bry * 0.98); g.stroke(); g.restore(); }   // 엉덩이 선만 은은하게
   if (OF.back === 'cape') poly(g, [[S.hx - 12, S.hy + 5], [S.bx + 4, S.by - S.bry - 2], [S.bx - S.brx - 9, S.by + 9], [S.bx - S.brx + 8, S.by + 11], [S.hx - 7, S.hy + 12]], '#b9a2f0', OUT, 1.6);
   if (OF.back === 'backpack') { g.beginPath(); g.roundRect(S.bx - 9, S.by - S.bry - 5, 16, 13, 5); g.lineWidth = 2.2; g.strokeStyle = OUT; g.stroke(); g.fillStyle = '#ff9fb8'; g.fill(); E(g, S.bx - 1, S.by - S.bry - 3, 4, 2.4, '#7fd6ad'); }
@@ -2432,7 +2495,7 @@ function drawCatSide(g, ap, G, o) {
     const b1 = [ex - w, S.hy - S.ry * 0.62], b2 = [ex + w, S.hy - S.ry * 0.7], ap2 = [ex + lean, S.hy - S.ry - h];
     g.beginPath(); g.moveTo(b1[0], b1[1]); g.lineTo(ap2[0], ap2[1]); g.lineTo(b2[0], b2[1]); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = 4.6; g.strokeStyle = OUT; g.stroke(); g.fillStyle = far ? shade(partColor(ap, 'ear', 0), -0.12) : partColor(ap, 'ear', 1); g.fill();
     if (ap.tuft) { const tl = ap.tuftLen || 5; line(g, [ap2, [ap2[0] + 1, ap2[1] - tl]], 2, OUT); }   // 메인쿤·스라소니 귀털
-    if (!far) { g.beginPath(); g.moveTo(lerp(b1[0], ap2[0], 0.04) + 2, lerp(b1[1], ap2[1], 0.04)); g.lineTo(lerp(b1[0], ap2[0], 0.8), lerp(b1[1], ap2[1], 0.8)); g.lineTo(lerp(b2[0], ap2[0], 0.04) - 2, lerp(b2[1], ap2[1], 0.04)); g.closePath(); g.fillStyle = PINK_IN; g.fill(); }
+    if (!far) { g.beginPath(); g.moveTo(lerp(b1[0], ap2[0], 0.04) + 2, lerp(b1[1], ap2[1], 0.04)); g.lineTo(lerp(b1[0], ap2[0], 0.8), lerp(b1[1], ap2[1], 0.8)); g.lineTo(lerp(b2[0], ap2[0], 0.04) - 2, lerp(b2[1], ap2[1], 0.04)); g.closePath(); g.fillStyle = LK.earIn || PINK_IN; g.fill(); }
   };
   const eh = (ap.ear === 'big' ? 13 : ap.ear === 'fold' ? 4 : 9.5) * (ap._look && ap._look.ear ? ap._look.ear : 1) * (ap.bigEar ? 1.15 : 1);
   ear(S.hx + 10, eh * 1.0, 6.5 * (eh > 12 ? 1.15 : 1), 2, true);
@@ -2445,12 +2508,12 @@ function drawCatSide(g, ap, G, o) {
   const INK = '#2e2226', dk = lum(base) < 105, p = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), w, h); };
   const bigE = LK.face === 'flat' || LK.jewel, blink = (t + ap.ph.blink) % ap.ph.blinkP < 0.13, ex = Math.round(S.hx + S.rx * 0.4), ey = Math.round(S.hy + S.ry * 0.08);
   if (o._eye === undefined ? blink || o.mood === 'happy' && Math.sin(t * 0.7) > 0.6 : o._eye) { p(ex - 4, ey, 1, 1, INK); p(ex - 3, ey + 1, 6, 1, INK); p(ex - 2, ey + 2, 4, 1, INK); p(ex + 3, ey, 1, 1, INK); }
-  else { if (dk) E(g, ex, ey, 5.4, 6, mix(base, '#ffffff', 0.16)); drawEye(p, ex, ey, ap.eyeR || ap.eyeL, bigE ? 9 : 8, bigE ? 10 : 9); }
+  else { if (dk) E(g, ex, ey, 5.4, 6, mix(base, '#ffffff', 0.16)); drawEye(p, ex, ey, ap.eyeR || ap.eyeL, LK.eyeS || (bigE ? 9 : 8), LK.eyeS || (bigE ? 10 : 9)); }
   if (ap.tear) for (let k = 0; k < 9; k++) p(ex + 2 + k * 0.7, ey + 4 + k * 0.7, 2, 2, INK);   // 치타 눈물 줄
   p(ex - 9, S.hy + S.ry * 0.46, 5, 3, dk ? mix(base, '#ff8fab', 0.5) : BLUSH);
   if (o.mood === 'angry') for (let k = 0; k < 7; k++) p(ex - 4 + k, ey - 8 + Math.round(k * 0.5), 2, 2, INK);
   if (o.mood === 'cry' || o.mood === 'sad') p(ex - 1, ey + 5, 2, o.mood === 'cry' ? 9 : 4, '#9ad7fb');
-  { const nx = Math.round(S.hx + S.rx * (mz ? 1.0 : 0.9)), nY = Math.round(S.hy + S.ry * 0.24), mc = dk ? mix(base, '#ffffff', 0.5) : INK; p(nx - 1, nY, LK.round ? 4 : 3, 2, LK.round ? '#c97a7a' : '#f08a9c'); p(nx - 1, nY + 4, 2, 1, mc); p(nx - 4, nY + 5, 3, 1, mc); p(nx - 5, nY + 4, 1, 1, mc); if (LK.noseDot) p(nx - 4, nY, 2, 2, '#5d4b4f'); }
+  { const nx = Math.round(S.hx + S.rx * (mz ? 1.0 : 0.9)), nY = Math.round(S.hy + S.ry * 0.24), mc = dk ? mix(base, '#ffffff', 0.5) : INK; p(nx - 1, nY, LK.round ? 4 : 3, 2, LK.round ? '#c97a7a' : '#f08a9c'); p(nx - 1, nY + 4, 2, 1, mc); p(nx - 4, nY + 5, 3, 1, mc); p(nx - 5, nY + 4, 1, 1, mc); if (LK.nose2) { p(nx - 2, nY, 4, 2, LK.nose2[0]); p(nx - 2, nY, 2, 1, LK.nose2[1]); } if (LK.noseDot) p(nx - 4, nY, 2, 2, '#5d4b4f'); }
   drawBreath(g, ap, S, o, true);
   if (OF.neck) drawOutfitNeck(g, OF.neck, Object.assign({}, S, { hx: S.hx - 4 }));
   if (OF.face === 'glasses') { g.save(); g.strokeStyle = OUT; g.lineWidth = 1.7; g.beginPath(); g.arc(ex - 2, ey, 4.6, 0, 7); g.stroke(); g.restore(); line(g, [[ex - 6.6, ey], [S.hx - 6, ey - 2]], 1.6, OUT); }
@@ -2580,7 +2643,7 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   drawTail(g, ap, G, o);
   drawMane(g, ap, G);
   // 뒷발
-  for (const sd of [-1, 1]) { E(g, G.bx + sd * G.brx * 0.82, G.by + G.bry - 2, 6.6, 4.8, OUT); E(g, G.bx + sd * G.brx * 0.82, G.by + G.bry - 2, 4.6, 2.8, C_(ap, 'base')); }
+  for (const sd of [-1, 1]) { E(g, G.bx + sd * G.brx * 0.82, G.by + G.bry - 2, 6.6, 4.8, OUT); E(g, G.bx + sd * G.brx * 0.82, G.by + G.bry - 2, 4.6, 2.8, (ap._look && ap._look.legH) || C_(ap, 'base')); }
   // 몸통
   bodyPath(g, ap, G, 2.2); g.fillStyle = OUT; g.fill();
   bodyPath(g, ap, G); g.fillStyle = C_(ap, 'base'); g.fill();
@@ -2601,14 +2664,14 @@ function drawCat(ctx, ap, fx, fy, s, o) {
   if (of.neck) drawOutfitNeck(g, of.neck, G);
   if (of.face) drawOutfitFace(g, of.face, ap, G);
   if (of.head) drawOutfitHead(g, of.head, ap, G, o);
-  if (o.five) drawFive(g, [() => bodyPath(g, ap, G)], ap, G.bx + G.brx * 0.72, G.by - 1, G.hx + G.rx * 0.93, G.hy + G.ry * 0.72, o.five, C_(ap, 'base'), partColor(ap, 'paw', 1));
+  if (o.five) drawFive(g, [() => bodyPath(g, ap, G)], ap, G.bx + G.brx * 0.72, G.by - 1, G.hx + G.rx * 0.93, G.hy + G.ry * 0.72, o.five, (ap._look && ap._look.legF) || C_(ap, 'base'), partColor(ap, 'paw', 1));
   if (ap.fx.tailfx === 'starpaw') for (let i = 0; i < 3; i++) { const tw = 0.5 + 0.5 * Math.sin(G.t * 3 + i * 2); g.fillStyle = '#fff3a0'; g.globalAlpha = tw; starPath(g, G.bx - 20 + i * 8, FOOT_Y + 2 - i, 1.8, 4); g.fill(); g.globalAlpha = 1; }
   if (ap.fx.tailfx === 'goldjelly') for (const sd of [-1, 1]) E(g, G.bx + sd * 6.5 * (BODY_MUL[ap.body] || [1])[0], G.by + G.bry + 1.4, 1.6, 0.9, '#ffcf5a');
   }
   drawAura(g, ap, G, true);
   if (of.effect) drawOutfitEffect(g, of.effect, G.t);
   if (o.silhouette) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = o.silhouette; g.fillRect(0, 0, OW, OH); g.globalCompositeOperation = 'source-over'; }
-  const KEEP = [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.45), mix(ap.eyeR || '#6fb6ff', '#ffffff', 0.45), shade(ap.eyeL || '#6fb6ff', -0.34), shade(ap.eyeR || '#6fb6ff', -0.34), '#2e2226', '#f08a9c', '#ff94a2', '#c97a7a'].concat(ap._look && ap._look.choker ? [ap._look.choker, ap._look.pendant, mix(ap._look.choker, '#ffffff', 0.55)] : []).concat([PINK_IN, BLUSH, NOSE]).concat(Object.keys(of).length ? OUTFIT_KEEP : []);   // V9.9.32 작은 옷 조각 색이 털색으로 뭉개지지 않게
+  const KEEP = [ap.eyeL, ap.eyeR, '#ffffff', mix(ap.eyeL || '#6fb6ff', '#ffffff', 0.45), mix(ap.eyeR || '#6fb6ff', '#ffffff', 0.45), shade(ap.eyeL || '#6fb6ff', -0.34), shade(ap.eyeR || '#6fb6ff', -0.34), '#2e2226', '#f08a9c', '#ff94a2', '#c97a7a'].concat(ap._look && ap._look.choker ? [ap._look.choker, ap._look.pendant, mix(ap._look.choker, '#ffffff', 0.55)] : []).concat(ap._look && ap._look.nose2 ? ap._look.nose2 : []).concat([PINK_IN, BLUSH, NOSE]).concat(Object.keys(of).length ? OUTFIT_KEEP : []);   // V9.9.32 작은 옷 조각 색이 털색으로 뭉개지지 않게
   g.setTransform(1, 0, 0, 1, 0, 0); dotify(g, OFF.width, OFF.height, KEEP, Object.keys(of).length ? OUTFIT_KEEP : null); if (!o.silhouette) lightPass(g, OFF.width, OFF.height);
   if (o._raw) { const rg = o._raw.getContext('2d'); rg.clearRect(0, 0, OFF.width, OFF.height); rg.drawImage(OFF, 0, 0); return; }
   placeBig(ctx, OFF, fx, fy, s, o);
@@ -3170,10 +3233,12 @@ function registerCat(p, name) {
    from~to(그 날짜 포함, 휴대폰 날짜 기준) 동안만 받을 수 있고(to가 null이면 다음 고양이가 시작될 때까지), 한 집사는 그 주에 한 번만 받는다. */
 const CAFE_WEEKS = [
   { from: '2026-12-19', to: null, arch: 'mocha', seed: 2024, h: 'cfd6d64b2fc7778cce74b2a1e64ab8111e135cbff134048497903f7860328400' },
-  { from: '2026-12-20', to: null, arch: 'juju', seed: 824, h: '482aac74bca6555372cabbe3126aa0e40a6597d8b9fe0a71103c046e82683ef3' }
+  { from: '2026-12-20', to: null, arch: 'juju', seed: 824, h: '482aac74bca6555372cabbe3126aa0e40a6597d8b9fe0a71103c046e82683ef3' },
+  { from: '2026-12-25', to: null, arch: 'pungi', seed: 230105, h: '172bae62bb0b1ddcff65560259e590a481290335eccc294028b1008056541bfe' }
 ];
 const CAFE_INFO = {   // 카페 고양이 이름·소개 (sex: 'f'|'m', born: 'YYYY-MM-DD' 는 알려 주신 고양이만)
   juju: { name: N('쥬쥬', 'Juju', 'ジュジュ'), sex: 'f', born: '2025-08-24', intro: N('씰 바이 랙돌 · 파란 눈, 얼굴 가운데 하얀 역V, 작은 얼굴, 복슬복슬 중장모', 'Seal bicolor Ragdoll · blue eyes, white inverted V, small face, fluffy semi-long fur', 'シールバイカラーのラグドール・青い目、白い逆V、小さな顔、ふわふわのセミロング') },
+  pungi: { name: N('풍이', 'Pungi', 'プンイ'), sex: 'm', born: '2023-01-05', intro: N('셀커크 렉스 · 곱슬곱슬 긴 털, 회색 얼굴에 하얀 다이아 무늬, 분홍·회색 반반 코, 하얀 가슴 갈기', 'Selkirk Rex · long curly fur, gray face with a white diamond, half-pink half-gray nose, white chest ruff', 'セルカークレックス・くるくるの長い毛、グレーの顔に白いダイヤ模様、ピンクとグレーの鼻、白い胸毛') },
   mocha: { name: N('모카', 'Mocha', 'モカ'), intro: N('블루 바이 스코티시 폴드 · 접힌 귀, 동그란 호박색 눈, 통통한 몸', 'Blue bicolor Scottish Fold · folded ears, round amber eyes, chubby', 'ブルーバイカラーのスコティッシュフォールド・折れ耳、丸い琥珀色の目、ぽっちゃり') }
 };
 const CAFE_RARITY = 1, CAFE_PERS_SEED = 2024;   // CAFE_PERS_SEED: 냥이시대 식구 모두 모카와 같은 성격(=같은 난이도)   // 냥이시대 식구들의 기준 등급: 레어(보상 등은 레어 기준)
