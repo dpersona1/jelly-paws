@@ -384,6 +384,7 @@ dialog.prize.solar{border-color:#ffe09b;background:radial-gradient(circle,#ffefa
 #style9 button:disabled{opacity:.57}
 .prizeBox9{background:radial-gradient(#fffde9,#ffdfbb 60%,#f7b4cb);border:2px solid #7f4a5b;border-radius:20px;display:grid;justify-items:center;gap:10px;padding:18px}
 .prizeBox9 canvas{width:min(26vw,130px);image-rendering:pixelated}
+.gp9{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-width:0}.gp9 canvas{width:72px;height:72px;image-rendering:pixelated}.gp9 b{font-size:12px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.gp9 span{font-size:12px;color:#2f7fb8}
 .prLine{padding:5px;border-bottom:1px dashed #dbb9a9;font-size:14px}
 .prLine b{color:#88507c;margin-right:10px}
 #forge9{display:grid;gap:9px;background:linear-gradient(135deg,#fff4ca,#ffdfed);padding:15px}
@@ -455,6 +456,8 @@ const CONFIG = {
     firstDelay: 2                                                    // 발톱을 확대한 뒤 첫 기술까지 최소 대기(초)
   },
   riddle: { showMs: 4500, penaltySec: 3, bonus: 1.5 },   // 스핑크스: 순서 보여주는 시간, 틀리면 인내심 −3초, 다 맞히면 코인 ×1.5
+  gems: [0, 0, 2, 5, 10, 20, 50],   // V9.18.2 성공하면 받는 다이아(등급별)
+  gemCost: { draw: 10, pick: 30 },   // 무료 뽑기 1회 · 골라 받기(클리퍼·일반 소모품 빼고 뭐든 하나)
   challengeFee:  [0, 0, 0, 0, 0, 0, 0],   // 레전더리 이상 도전비(레전더리 150코인: 성공률 31% 이상이면 이득)
   roulette: [[1, 45], [2, 33], [3, 15], [5, 6], [10, 1]],   // 도전비를 낸 판의 성공 보상 룰렛 [배수, 확률%] — ×10은 1%(100번에 1번), 평균 약 2배
   warnSec: 5,
@@ -515,7 +518,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.18.1';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.18.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -602,7 +605,7 @@ ko: {
   rewardNote: '발톱 5개를 모두 다듬어야 코인을 받아요. 분홍색에 닿거나 인내심이 바닥나거나, 패스·포기하면 0이에요.', realCatT: '진짜 고양이는요', realCat: '실제 고양이는 분홍 혈관에서 넉넉히 떨어져 뾰족한 끝만 살짝 다듬어 주세요. 가까울수록 점수가 높은 건 게임 규칙이에요.',
   howtoSec: [
     ['✂️ 발톱 깎기', ['화면을 밀어 칼날을 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭해요.', '분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
-    ['🪙 보상', ['기본 보상은 난이도에 따라 50~175코인이고, 레어부터는 등급 보너스가 20~1000코인 더해져요.', '인내심이 50% 이상이면 1.5배, 30% 이상이면 1.25배예요.', '100점이면 퍼펙트 보너스 30코인, 3·5·10연승이면 상자 10·25·50코인을 더 받아요.', '실패·패스·포기하면 보상은 0이에요.', '캡슐은 1회 250코인, 10회 2250코인이에요.']],
+    ['🪙 보상', ['기본 보상은 난이도에 따라 50~175코인이고, 레어부터는 등급 보너스가 20~1000코인 더해져요.', '인내심이 50% 이상이면 1.5배, 30% 이상이면 1.25배예요.', '100점이면 퍼펙트 보너스 30코인, 3·5·10연승이면 상자 10·25·50코인을 더 받아요.', '실패·패스·포기하면 보상은 0이에요.', '에픽 이상 고양이에 성공하면 다이아도 받아요. 캡슐 화면에서 원하는 꾸미기를 골라 받을 수 있어요.', '캡슐은 1회 250코인, 10회 2250코인이에요.']],
     ['🐾 고양이 모시기', ['80점 이상이면 고양이를 모시고 이름을 지어 줄 수 있어요.', '하루 한 번 인사·쓰다듬기·놀기로 돌봐 주세요.', '7일 동안 못 돌보면 친밀도가 하루 5씩 줄어요.']],
     ['🌻 방과 햇살정원', ['방에는 일곱 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '오래 못 돌보면 떠나지 않고 정원에서 쉬어요. 대표 고양이만 늘 방에 있어요.']],
     ['🔧 클리퍼와 아이템', ['등급이 높은 고양이일수록 발톱이 단단해요.', '클리퍼는 쓸수록 닳아요. 수리하거나 강화하면 다시 튼튼해져요.', '아이템은 시작 전에 3종까지 넣고, 한 판에 2번까지 써요.']]
@@ -690,7 +693,7 @@ en: {
   rewardNote: 'Trim all 5 claws to earn coins. Touching the pink, running out of patience, passing or giving up gives 0.', realCatT: 'For real cats', realCat: 'With real cats, stay well away from the pink quick and trim only the sharp tip. Scoring more near the pink is just a game rule.',
   howtoSec: [
     ['✂️ Trimming', ['Drag anywhere to line up the blade, let go, then tap to snip at the blade. With a mouse, move and click.', 'Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
-    ['🪙 Rewards', ['Base rewards are 50–175 coins by difficulty, plus a 20–1000 rarity bonus from Rare up.', 'Patience at 50% or more gives ×1.5; 30% or more gives ×1.25.', 'A score of 100 adds 30 coins; 3, 5 and 10 win streaks add a 10, 25 or 50 coin box.', 'Failing, passing or giving up gives 0.', 'Capsules cost 250 coins, or 2250 for 10.']],
+    ['🪙 Rewards', ['Base rewards are 50–175 coins by difficulty, plus a 20–1000 rarity bonus from Rare up.', 'Patience at 50% or more gives ×1.5; 30% or more gives ×1.25.', 'A score of 100 adds 30 coins; 3, 5 and 10 win streaks add a 10, 25 or 50 coin box.', 'Failing, passing or giving up gives 0.', 'Succeed with Epic or higher cats to earn diamonds. Use them on the capsule screen to pick an item you want.', 'Capsules cost 250 coins, or 2250 for 10.']],
     ['🐾 Taking cats in', ['Score 80 or more to take the cat in and name them.', 'Greet, pet and play once a day.', 'After 7 days without care, affinity drops 5 a day.']],
     ['🌻 Room & Sunny Garden', ['Up to seven cats live in your room.', 'The others play in the Sunny Garden. Bring them back anytime.', 'Cats you miss for a long time never leave; they rest in the garden. Only your partner cat always stays in the room.']],
     ['🔧 Clippers & items', ['Higher rarities have harder claws.', 'Clippers wear down. Repair or enhance them to restore durability.', 'Pack up to 3 kinds of items and use 2 per round.']]
@@ -778,7 +781,7 @@ ja: {
   rewardNote: 'ツメ5本すべてを整えるとコインがもらえます。ピンクにふれる・がまん切れ・パス・あきらめは0です。', realCatT: '本物の猫は', realCat: '本物の猫は、ピンクの血管から十分に離して、とがった先だけを整えてください。近いほど高得点なのはゲームのルールです。',
   howtoSec: [
     ['✂️ ツメ切り', ['画面をなぞって刃を合わせ、指を離してからタップすると刃の位置で切れます。マウスは動かしてクリック。', 'ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
-    ['🪙 ごほうび', ['基本報酬は難易度に応じて50~175コイン。レア以上はレア度ボーナス20~1000コインが加わります。', 'がまん50%以上で1.5倍、30%以上で1.25倍。', '100点でパーフェクトボーナス30コイン、3・5・10連勝でボックス10・25・50コイン。', '失敗・パス・あきらめは0。', 'カプセルは1回250コイン、10回2250コイン。']],
+    ['🪙 ごほうび', ['基本報酬は難易度に応じて50~175コイン。レア以上はレア度ボーナス20~1000コインが加わります。', 'がまん50%以上で1.5倍、30%以上で1.25倍。', '100点でパーフェクトボーナス30コイン、3・5・10連勝でボックス10・25・50コイン。', '失敗・パス・あきらめは0。', 'エピック以上の猫で成功するとダイヤももらえます。カプセル画面でほしいアイテムをえらべます。', 'カプセルは1回250コイン、10回2250コイン。']],
     ['🐾 猫をお迎え', ['80点以上で猫をお迎えして名前をつけられます。', '1日1回、あいさつ・なでる・あそぶでお世話してね。', '7日お世話がないと親密度が1日5ずつ下がります。']],
     ['🌻 お部屋とひだまりガーデン', ['お部屋には7匹まで。', 'ほかの子はひだまりガーデンで遊びます。いつでも連れてこられます。', '長くお世話できなくても出ていかず、お庭で休みます。相棒の猫だけはいつもお部屋にいます。']],
     ['🔧 ツメ切りとアイテム', ['レア度が高いほどツメが硬いです。', 'ツメ切りは使うと減ります。修理や強化で元気に戻ります。', 'アイテムは始める前に3種まで入れて、1回に2つまで使えます。']]
@@ -3344,7 +3347,7 @@ function toast(msg, ms = 2200) { const el = $('#toast'); el.textContent = msg; e
 function modal(html, bind) { const m = $('#modal'), b = $('#modalBox'); b.innerHTML = html; m.hidden = false; if (bind) bind(b); return b; }
 function closeModal() { $('#modal').hidden = true; $('#modalBox').innerHTML = ''; }
 function confirmBox(msg, onYes, yes, no) { modal(`<p style="white-space:pre-line">${esc(msg)}</p><div class="row c"><button class="btn pink" id="cfY">${esc(yes || t('yes'))}</button><button class="btn" id="cfN">${esc(no || t('no'))}</button></div>`, b => { $('#cfY', b).onclick = () => { closeModal(); onYes(); }; $('#cfN', b).onclick = closeModal; }); }
-const RAR_ICON = { common: '🐾', rare: '💎', epic: '🔮', legendary: '🌟', mystic: '✴️', secret: '🌈', eternal: '♾️' };
+const RAR_ICON = { common: '🐾', rare: '🔷', epic: '🔮', legendary: '🌟', mystic: '✴️', secret: '🌈', eternal: '♾️' };
 function rarTag(r) { const k = RARITIES[r]; return `<span class="tag rtag r-${k}">${r === 6 ? '✦ ' : ''}${RAR_ICON[k] || ''} ${esc(tsub('rar', k))}${r === 6 ? ' ✦' : ''}</span>`; }   // 등급 배지: 아이콘·색·테두리가 등급마다 다르다
 function starsTxt(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
 function catCanvas(w, h, cls) { return `<canvas class="catcv ${cls || ''}" width="${w}" height="${h}" style="width:${w}px;height:${h}px"></canvas>`; }
@@ -3415,6 +3418,7 @@ function startStage(p, st) {
 function stageScoreSum(st) { return 2*st.claws.reduce((a, c) => a + (c.done ? c.score : 0), 0); }
 function patiencePct(st){return Math.min(100,Math.max(0,Math.floor((st.patience||0)+1e-8)))}
 function patienceRate(pct){return pct>=50?1.5:pct>=30?1.25:1}   // 남은 인내심 50%↑ ×1.5(약 15초 안), 30%↑ ×1.25(약 21초 안)
+function gems9(p) { const n = Math.floor(+p.shards9); return n > 0 ? n : 0; }   // 가진 다이아
 function settle(p, st, outcome) {
  if(outcome==='success' && !(st.claws.length===5 && st.claws.every(c=>c.done&&c.rem<=0)))outcome='skip';
   // 다른 탭/새로고침에서 이미 정산된 판이면 저장본을 따르고 다시 지급하지 않는다
@@ -3452,6 +3456,7 @@ function settle(p, st, outcome) {
       res.mult = m; res.preMult = coins; coins = coins * m;
     }
     if (st.repSnap) { p.items.snack = (p.items.snack || 0) + 1; res.gift = st.repSnap.name; }
+    res.gems = CONFIG.gems[st.rarity] || 0; if (res.gems) p.shards9 = gems9(p) + res.gems;   // V9.18.2 다이아
     res.coins = coins; p.coins += coins; p.score += res.score; p.best = Math.max(p.best, res.score);
     p.stats.success++; dl.score += res.score; dl.success++;
   } else {
@@ -4549,7 +4554,7 @@ SCREENS.salon = {
 function showBag() {
   const p = P();
   modal(`<h3>🎒 ${t('bagTitle')}</h3><table>${ITEM_IDS.map(id => `<tr><td>${esc(tsub('items_', id))}</td><td>×${p.items[id] || 0}</td><td class="small">${esc(tsub('itemDesc', id))}</td></tr>`).join('')}
-    <tr><td>${t('cloth')}</td><td>×${p.cloth}</td><td></td></tr><tr><td>${t('frags')}</td><td>×${p.frags}</td><td></td></tr></table><p class="small" style="margin-top:8px">💡 ${esc(t('itemHowTo'))}</p><div class="row c" style="margin-top:8px"><button class="btn" id="bgX">${t('close')}</button></div>`, b => $('#bgX', b).onclick = closeModal);
+    <tr><td>${t('cloth')}</td><td>×${p.cloth}</td><td></td></tr><tr><td>${t('frags')}</td><td>×${p.frags}</td><td></td></tr><tr><td>💎 ${tr('다이아', 'Diamonds', 'ダイヤ')}</td><td>×${gems9(p)}</td><td class="small">${gemHow9()}</td></tr></table><p class="small" style="margin-top:8px">💡 ${esc(t('itemHowTo'))}</p><div class="row c" style="margin-top:8px"><button class="btn" id="bgX">${t('close')}</button></div>`, b => $('#bgX', b).onclick = closeModal);
 }
 /* 이별 장면: 떠난 고양이마다 정확히 한 번 */
 function runFarewells() {
@@ -4681,7 +4686,7 @@ SCREENS.card = {
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)}) ${repairBtn(p, tool)}</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
-        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${CONFIG.rarityBonus[st.rarity] ? ` + 💎 ${CONFIG.rarityBonus[st.rarity]}` : ''}${(void bonus, '')}<br><span class="small">${t('failPay')}</span></td></tr>
+        <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${CONFIG.rarityBonus[st.rarity] ? ` + 🪙 ${CONFIG.rarityBonus[st.rarity]}` : ''}${CONFIG.gems[st.rarity] ? ` · 💎 ${tr('다이아 ', 'Diamonds ', 'ダイヤ ')}${CONFIG.gems[st.rarity]}` : ''}${(void bonus, '')}<br><span class="small">${t('failPay')}</span></td></tr>
         ${LORE[st.ap.arch] ? `<tr><th>📜 ${tr('전설','Legend','伝説')}</th><td class="small">${loreOf(st.ap.arch)}</td></tr>` : ''}${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${bossDescOf(st.ap.arch)}</b></td></tr>` : ''}
         ${fee ? `<tr><th>${t('feeRow')}</th><td><b>🪙 ${t('feeVal', { c: fee })}</b></td></tr><tr><th>${t('rlRow')}</th><td>🎰 ${t('rlVal')}</td></tr>` : ''}
       </table><div class="small" style="margin-top:6px">⚠ ${esc(t('rewardNote'))}</div></div>
@@ -6125,9 +6130,10 @@ SCREENS.result = {
       el.innerHTML = `<h2>🎉 ${t('success')}</h2>${catCanvas(220, 180)}<button class="btn sm gold" id="hf">🙌 ${t('highfive')}</button>
         <div class="card" style="width:100%;text-align:left"><table>
           <tr><th>${t('resScore')}</th><td><b>${res.score}</b> / 100</td></tr>
-          ${res.base ? `<tr><th>${tr('기본 보상','Base reward','基本報酬')}</th><td>🐾 ${res.base}${res.bonus ? `　·　💎 ${tr('등급 보너스','Rarity bonus','レア度ボーナス')} +${res.bonus}` : ''}</td></tr>` : ''}
+          ${res.base ? `<tr><th>${tr('기본 보상','Base reward','基本報酬')}</th><td>🐾 ${res.base}${res.bonus ? `　·　🪙 ${tr('등급 보너스','Rarity bonus','レア度ボーナス')} +${res.bonus}` : ''}</td></tr>` : ''}
           ${res.patRate ? `<tr><th>${t('hud_pat')}</th><td>${res.pct}%　<b style="color:#14684f">🪙 ${res.beforePat} × ${res.patRate}</b></td></tr>` : ''}
           <tr><th>${t('resCoins')}</th><td><b id="rsCoins">+${res.mult && !st.rlSeen ? res.preMult : res.coins}</b> ${res.mult ? ` <b id="rsMult">× ${st.rlSeen ? res.mult : '?'}</b>` : ''}</td></tr>
+          ${res.gems ? `<tr><th>${tr('다이아', 'Diamonds', 'ダイヤ')}</th><td><b style="color:#2f7fb8">💎 +${res.gems}</b></td></tr>` : ''}
           ${res.perfect ? `<tr><td colspan="2">✨ ${t('resPerfect', { c: CONFIG.perfectBonus })}</td></tr>` : ''}
           ${res.box ? `<tr><td colspan="2">🎁 ${t('resBox', { b: tsub('box_', res.box), c: res.boxCoins })}</td></tr>` : ''}
           ${res.gift ? `<tr><td colspan="2">🍪 ${t('resGift', { n: esc(res.gift) })}</td></tr>` : ''}
@@ -6871,11 +6877,48 @@ function roll9(p,rng=Math.random){
  return out
 }
 function purchase9(p,n){
- const free=n===0&&p.shards9>=30,cost=free?0:n===10?CONFIG.capsule.cost10:CONFIG.capsule.cost
+ const free=n===0&&gems9(p)>=CONFIG.gemCost.draw,cost=free?0:n===10?CONFIG.capsule.cost10:CONFIG.capsule.cost
  if((!free&&n!==1&&n!==10)||p.coins<cost)return []
- if(free)p.shards9-=30
+ if(free)p.shards9=gems9(p)-CONFIG.gemCost.draw
  p.coins-=cost
  const results=Array.from({length:n||1},()=>roll9(p));saveDB();return results
+}
+/* V9.18.2 다이아로 골라 받기: 뭐든 하나씩(전설의 츄르 포함, 클리퍼·일반 소모품 제외). 가진 고양이 용품은 한 벌 더, 가구·벽지·바닥은 없는 것만 */
+function gemHow9(){return tr('에픽 이상 고양이에 성공하면 받아요','Succeed with Epic or higher cats','エピック以上の猫で成功するともらえます')}
+function itemHint9(){return tr('레전더리 이상 고양이에게 실패했을 때 쓰면, 같은 고양이에게 한 번 더 도전할 수 있어요. 여러 개 모아 둘 수 있어요.','After failing with a Legendary or higher cat, use it to try the same cat once more. You can stack several.','レジェンダリー以上の猫で失敗したとき、同じ猫にもう一度挑戦できます。いくつでも持てます。')}
+function pickOwned9(p,kind,id){return kind==='item'?(p.items[id]||0)>0:(kind==='outfit'?p.outfits:kind==='wall'?p.walls9:kind==='floor'?p.floors9:p.furnOwn).includes(id)}
+function pickList9(tab){return tab==='item'?[{kind:'item',id:'treat'}]:tab==='furn'?FURN_CAPSULE.map(id=>({kind:'furn',id})):tab==='base'?[...WALL_IDS.map(id=>({kind:'wall',id})),...FLOOR_IDS.map(id=>({kind:'floor',id}))]:OUTFITS.filter(o=>tab==='hat'?o.slot==='head'||o.slot==='face':o.slot!=='head'&&o.slot!=='face').map(o=>({kind:'outfit',id:o.id}))}
+function pick9(p,kind,id){
+ inventory9(p)
+ if(!['hat','wear','furn','base','item'].some(tab=>pickList9(tab).some(q=>q.kind===kind&&q.id===id))||kind!=='outfit'&&kind!=='item'&&pickOwned9(p,kind,id))return null
+ const cost=CONFIG.gemCost.pick;if(gems9(p)<cost)return null
+ p.shards9=gems9(p)-cost
+ if(kind==='item')p.items[id]=(p.items[id]||0)+1
+ else if(pickOwned9(p,kind,id)){const N=p.outfitN||(p.outfitN={});N[id]=Math.max(1,N[id]||1)+1}
+ else (kind==='outfit'?p.outfits:kind==='wall'?p.walls9:kind==='floor'?p.floors9:p.furnOwn).push(id)
+ saveDB();return {rank:0,kind,id}
+}
+SCREENS.gemPick={
+ render(el,args={}){
+ const p=P();if(!p)return show('nick')
+ inventory9(p)
+ const TABS=[['hat',tr('머리·얼굴','Head & face','頭・顔')],['wear',tr('옷·소품','Wear','服・小物')],['furn',tr('가구','Furniture','家具')],['base',tr('벽지·바닥','Walls & floors','壁紙・床')],['item',tr('츄르','Treat','ちゅ〜る')]]
+ const tab=TABS.some(x=>x[0]===args.tab)?args.tab:'hat',list=pickList9(tab).map(q=>({...q,own:pickOwned9(p,q.kind,q.id)})).sort((a,b)=>a.own-b.own),have=list.filter(q=>q.own).length,gems=gems9(p)
+ el.innerHTML=`<div class="row"><button class="btn sm" id="gpBack">${t('back')}</button><h2 style="flex:1">${tr('골라 받기','Pick an item','えらんでもらう')}</h2><b>💎 ${gems}</b></div>
+ <div class="tabs">${TABS.map(([k,n])=>`<button class="btn ${k===tab?'mint':''}" data-gt="${k}">${n}</button>`).join('')}</div>
+ ${tab==='item'?`<div class="small" style="text-align:center">${esc(itemHint9())}</div>`:`<div class="small" style="text-align:center">${tr('모은 꾸미기','Collected','コレクション')} <b>${have} / ${list.length}</b>${have===list.length?' · '+tr('다 모았어요!','Complete!','コンプリート！'):' · '+gemHow9()}</div>`}
+ <div class="grid3">${list.map((q,i)=>{const c=CONFIG.gemCost.pick,more=q.own&&(q.kind==='outfit'||q.kind==='item');return `<button class="btn gp9" data-gi="${i}" ${q.own&&!more||gems<c?'disabled':''}><canvas width="84" height="84"></canvas><b>${esc(prizeName(q))}</b><span>${more?(q.kind==='item'?tr('보유 ','Owned ','所持 ')+p.items[q.id]+' ·':tr('한 벌 더','One more','もう1着'))+' 💎 '+c:q.own?'✓ '+t('owned'):'💎 '+c}</span></button>`}).join('')}</div>`
+ $$('.gp9 canvas',el).forEach((cv,i)=>art9(cv.getContext('2d'),list[i]))
+ $('#gpBack',el).onclick=()=>show('capsule',{fromRoom:args.fromRoom})
+ $$('[data-gt]',el).forEach(b=>b.onclick=()=>show('gemPick',{tab:b.dataset.gt,fromRoom:args.fromRoom}))
+ $$('[data-gi]',el).forEach(b=>b.onclick=()=>{
+ const q=list[+b.dataset.gi],c=CONFIG.gemCost.pick,nm=prizeName(q)
+ confirmBox(tr(`${nm}\n다이아 ${c}개로 받을까요? (받은 뒤 ${gems-c}개 남아요)`,`${nm}\nGet it for ${c} diamonds? (${gems-c} left)`,`${nm}\nダイヤ${c}個でもらいますか？（残り${gems-c}個）`),()=>{
+ const r=pick9(P(),q.kind,q.id);if(!r)return show('gemPick',{tab,fromRoom:args.fromRoom})
+ Snd.play('perfect');toast('🎁 '+nm+tr(' · 받았어요!',' · Yours!',' · もらいました！'));show('gemPick',{tab,fromRoom:args.fromRoom})
+ },tr('받기','Get it','もらう'))
+ })
+ }
 }
 function art9(g,r){
  if(r.kind==='tool'||(r.kind!=='outfit'&&r.kind!=='furn'&&CONFIG.tools[r.id]))return drawToolIcon(g,r.id)   // V9.9.32 꾸미기 '왕관'이 같은 이름 클리퍼로 그려지던 문제
@@ -6971,13 +7014,15 @@ SCREENS.capsule={
  <div class="prizeBox9"><canvas width="84" height="84"></canvas><b>${best?gradeName(best.rank)+' · '+esc(prizeName(best)):tr('오늘은 어떤 선물일까?','A surprise awaits','何が出るかな？')}</b></div>
  <div class="grid2"><button data-draw="1" class="btn pink" ${p.coins<CONFIG.capsule.cost?'disabled':''}>×1　🪙${CONFIG.capsule.cost}</button><button data-draw="10" class="btn gold" ${p.coins<CONFIG.capsule.cost10?'disabled':''}>×10　🪙${CONFIG.capsule.cost10}</button></div>
  <div class="card mint small pityBox"><b>🎯 ${tr('다음 확정 보상까지','Until next guarantee','次の確定まで')}</b><br>${[0,1,2].map(i=>tr(gradeName(i+1)+' 이상 ',gradeName(i+1)+'+ ',gradeName(i+1)+'以上 ')+'<b>'+Math.max(1,PITY9[i]-(p.misses9?.[i]||0))+'</b>'+tr('회','','回')).join(' · ')} · ${tr('에픽 가구 ','Epic furniture ','エピック家具 ')}<b>${Math.max(1,FURN_PITY9-(p.furnPity9||0))}</b>${tr('회','','回')}</div>
- <div class="row c"><button data-draw="0" class="btn sm" ${(p.shards9||0)<30?'disabled':''}>💎 ${p.shards9||0} / 30 → ×1</button><button class="btn sm mint" id="toRoom9">${t('room')}</button></div>
+ <div class="card" style="text-align:center"><b>💎 ${tr('다이아','Diamonds','ダイヤ')} ${gems9(p)}</b><div class="small">${gemHow9()}</div><div class="grid2" style="margin-top:8px"><button class="btn mint" id="gemPick9">🎁 ${tr('골라 받기','Pick an item','えらんでもらう')}<br><span class="small">💎 ${CONFIG.gemCost.pick}</span></button><button data-draw="0" class="btn" ${gems9(p)<CONFIG.gemCost.draw?'disabled':''}>${tr('무료 뽑기','Free draw','無料ガチャ')} ×1<br><span class="small">💎 ${CONFIG.gemCost.draw}</span></button></div></div>
+ <div class="row c"><button class="btn sm mint" id="toRoom9">${t('room')}</button></div>
  ${results.length?'<div class="card">'+results.map(q=>'<div class="prLine"><b>'+gradeName(q.rank)+'</b> '+esc(prizeName(q))+(q.copies?'　👗 '+tr(q.copies+'벌째',q.copies+' owned',q.copies+'着目'):q.coins?'　'+tr('중복','Dup','重複')+' 🪙 +'+q.coins:q.shards?'　💎 +'+q.shards:q.dup?'　🔧 +1':'')+'</div>').join('')+'</div>':''}
  <div class="card small">${tr('의상 25% · 모자 15% · 액세서리 15% · 가구 15% · 벽지 5% · 바닥 5% · 장비 12% · 수리 키트 5% · 전설의 츄르 0.5% · 코인 2.5%','Clothing 25% · hats 15% · accessories 15% · furniture 15% · walls 5% · floors 5% · tools 12% · kits 5% · treats 0.5% · coins 2.5%','服25%・帽子15%・小物15%・家具15%・壁5%・床5%・道具12%・修理5%・おやつ0.5%・コイン2.5%')}
  <br>${tr('꾸미기 용품은 중복되면 한 벌 더 · 이미 가진 가구·벽지·바닥은 코인으로','Duplicate outfits add a copy · duplicate furniture, walls and floors turn into coins','服は重複でもう1着・家具・壁・床はコインに')}<br><b>${tr('중복 가구·벽지·바닥 코인','Duplicate furniture/wall/floor coins','重複の家具・壁・床のコイン')}</b>: ${dupCoins9.map((c,i)=>gradeName(i)+' 🪙'+c).join(' · ')} <br>${tr('등급별 보장까지 남은 횟수','Draws to guarantee','確定まで')}<br>${PITY9.map((n,i)=>gradeName(i+1)+' '+Math.max(1,n-(p.misses9?.[i]||0))).join(' · ')}<br>${tr('에픽 가구 확정 천장은 레전더리 이상이 나오면 다음 회차로 넘어가요','The epic furniture guarantee carries over when a Legendary or better appears','エピック家具の確定は、レジェンダリー以上が出たら次の回に持ち越し')}</div>`
  const g=el.querySelector('canvas').getContext('2d')
  if(best)art9(g,best);else{g.font='64px system-ui';g.fillText('🎁',2,67)}
  $('#back9',el).onclick=()=>show(args.fromRoom?'room':'salon',{decor:true})
+ $('#gemPick9',el).onclick=()=>show('gemPick',{fromRoom:args.fromRoom})
  $('#toRoom9',el).onclick=()=>show('room',{decor:true})
  $$('[data-draw]',el).forEach(b=>b.onclick=()=>{
  if(!el.isConnected)return
