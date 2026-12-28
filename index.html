@@ -336,11 +336,11 @@ button.dodgeNow[hidden]{display:none!important}
 .pick{padding:6px 10px;text-align:left;font-size:13px}
 .pick span:nth-child(2){flex:1}
 .pick b{color:#37695f}
-#items .pocket{padding:2px 0 4px}
+#items .pocket{padding:2px 0 4px}#items .left9{font-size:11px;color:#835369}.left9 i{font-style:normal}
 #items .orb{width:34px;height:34px;font-size:20px}
 #items .pocket strong{font-size:13px}
 #sc-card>*{flex-shrink:0}
-@media(max-height:660px){#play #items .pocket{display:flex;justify-content:center;align-items:center;gap:2px;padding:14px 0 3px;min-height:48px}#items .orb{height:24px;width:24px;font-size:15px}#items .pocket strong{font-size:11px}}
+@media(max-height:660px){#play #items .pocket{display:flex;justify-content:center;align-items:center;gap:2px;padding:14px 0 3px;min-height:48px}#items .orb{height:24px;width:24px;font-size:15px}#items .pocket strong{font-size:11px}#items .left9{position:absolute;right:5px;bottom:0;font-size:10px}.left9 i,#play #uses{display:none}#items .pocket strong{padding-right:16px}}
 
 dialog.gacha9{inset:0;margin:auto;width:min(94vw,420px);height:min(86dvh,600px);border:3px solid #7a5544;border-radius:28px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fffaf2,#ffe3ea 60%,#f3d6ff);color:#4e3226;text-align:center}
 dialog.gacha9::backdrop{background:rgba(60,35,50,.55)}
@@ -498,7 +498,7 @@ const CONFIG = {
   scoreMult: [[10, 0.8], [8, 0.9], [6, 1.0], [4, 1.3], [0, 1.6]],   // 자른 위치의 힘 배율 [점수 이상, 배율] — 발톱 끝은 쉽게(×1.6), 분홍 가까이는 단단하게(×0.8)
   bloomSec: 1,   // 이터널 오로라: 안쪽 퍼펙트로 발톱을 마칠 때마다 인내심 +1초
   kitRatio: 0.3, dupToFrags: 2,
-  items: { snack: 30, chickenSec: 3, hourglassSec: 5, perStage: 2 },
+  items: { snack: 30, chickenSec: 3, hourglassSec: 5, perItem: 2 },   // V9.18.4 한 판에 아이템 종류마다 2번씩
   capsule: {cost:250,cost10:2250,pity:99},
   cloverMult: 2.0, rareMulCap: 4,
   perks: { steady: 0.15, time: 3, coin: 0.2, rare: 1.3, power: 3, block: 1, precise: 1.1 },
@@ -519,7 +519,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.18.3';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.18.4';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -609,12 +609,12 @@ ko: {
     ['🪙 보상', ['기본 보상은 난이도에 따라 50~175코인이고, 레어부터는 등급 보너스가 20~1000코인 더해져요.', '인내심이 50% 이상이면 1.5배, 30% 이상이면 1.25배예요.', '100점이면 퍼펙트 보너스 30코인, 3·5·10연승이면 상자 10·25·50코인을 더 받아요.', '실패·패스·포기하면 보상은 0이에요.', '에픽 이상 고양이에 성공하면 다이아도 받아요. 캡슐 화면에서 원하는 꾸미기를 골라 받을 수 있어요.', '캡슐은 1회 250코인, 10회 2250코인이에요.']],
     ['🐾 고양이 모시기', ['80점 이상이면 고양이를 모시고 이름을 지어 줄 수 있어요.', '하루 한 번 인사·쓰다듬기·놀기로 돌봐 주세요.', '7일 동안 못 돌보면 친밀도가 하루 5씩 줄어요.']],
     ['🌻 방과 햇살정원', ['방에는 일곱 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '오래 못 돌보면 떠나지 않고 정원에서 쉬어요. 대표 고양이만 늘 방에 있어요.']],
-    ['🔧 클리퍼와 아이템', ['등급이 높은 고양이일수록 발톱이 단단해요.', '클리퍼는 쓸수록 닳아요. 수리하거나 강화하면 다시 튼튼해져요.', '아이템은 시작 전에 3종까지 넣고, 한 판에 2번까지 써요.']]
+    ['🔧 클리퍼와 아이템', ['등급이 높은 고양이일수록 발톱이 단단해요.', '클리퍼는 쓸수록 닳아요. 수리하거나 강화하면 다시 튼튼해져요.', '아이템은 시작 전에 3종까지 넣고, 한 판에 종류마다 2번씩 써요.']]
   ],
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
-  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 24 회복', magnifier: '사용하면 남은 발톱 전체에 안전선 표시 · 숨은 분홍 살도 보여요', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '다섯 발톱을 모두 깎아야 받아요 · 실패·패스·포기는 0', legendPerk: '(레전더리 대표 ×1.5)',
+  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 24 회복', magnifier: '사용하면 남은 발톱 전체에 안전선 표시 · 숨은 분홍 살도 보여요', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 종류마다 2번씩 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '다섯 발톱을 모두 깎아야 받아요 · 실패·패스·포기는 0', legendPerk: '(레전더리 대표 ×1.5)',
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
@@ -702,7 +702,7 @@ en: {
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
-  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 24 patience', magnifier: 'Use to show guide lines on all remaining claws, hidden pink included', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Paid only when all five claws are done · failing, passing or giving up gives 0', legendPerk: '(Legendary partner ×1.5)',
+  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 24 patience', magnifier: 'Use to show guide lines on all remaining claws, hidden pink included', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Each item can be used twice per round.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Paid only when all five claws are done · failing, passing or giving up gives 0', legendPerk: '(Legendary partner ×1.5)',
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
@@ -790,7 +790,7 @@ ja: {
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
-  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん24回復', magnifier: '使うと残りのツメ全部に安全線を表示・かくれたピンクも見える', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '5本すべて整えるともらえます · 失敗・パス・あきらめは0', legendPerk: '（レジェンダリー相棒×1.5）',
+  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん24回復', magnifier: '使うと残りのツメ全部に安全線を表示・かくれたピンクも見える', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで種類ごとに2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '5本すべて整えるともらえます · 失敗・パス・あきらめは0', legendPerk: '（レジェンダリー相棒×1.5）',
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
@@ -5154,7 +5154,7 @@ function coach(st,n){
  st.taught=n
  const L3=(ko,en,ja)=>thumbText(ko,en,ja)
  const step=[
- [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 0.6초 꾹 누른 뒤 손을 떼면 발톱이 확대돼요.','Hold one small pink toe bean for 0.6s, then let go to zoom in on the claw.','前足の小さなピンクの肉球を0.6秒長押しして指を離すと、ツメが拡大するよ。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 총 2회 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Items below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに合計2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
+ [L3('젤리 하나를 꾹 눌러요','Press and hold one toe bean','肉球をひとつ長押し'),L3('앞발의 작은 분홍 젤리 하나를 0.6초 꾹 누른 뒤 손을 떼면 발톱이 확대돼요.','Hold one small pink toe bean for 0.6s, then let go to zoom in on the claw.','前足の小さなピンクの肉球を0.6秒長押しして指を離すと、ツメが拡大するよ。'),L3('다섯 개를 모두 깎고 100점 중 80점 이상이면 집사가 돼요. 아래 아이템은 터치 또는 Q·W·E로 한 판에 종류마다 2번씩 쓸 수 있어요.','Trim all five and score 80 of 100 to become this cat\'s keeper. Each item below can be used twice per round by tapping or with Q·W·E.','5本ぜんぶ切って100点中80点以上ならお世話係になれるよ。下のアイテムはタップかQ・W・Eで1回のプレイに種類ごとに2回使えるよ。'),L3('젤리 눌러보기','Try it','押してみる')],
  [L3('분홍색을 피해요','Avoid the pink','ピンクをよけよう'),L3('흰 발톱을 분홍색 가까이에서 깎을수록 높은 점수예요. 대신 끝은 한 번에 잘리고, 안쪽일수록 단단해서 여러 번 톡 해야 해요. 분홍색에 닿으면 바로 실패해요.','The closer you trim to the pink, the higher the score, but the tip always snips in one go while deeper spots are tougher and take more snips. Touch the pink and the round ends.','ピンクの近くで白い爪を切るほど高得点。でも先っぽは1回で切れて、奥ほど硬くて何回も切る必要があるよ。ピンクにふれると即失敗だよ。'),L3('화면을 손가락으로 밀면 클리퍼가 움직여요. 분홍색 오른쪽 흰 발톱에 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭하면 돼요. 0.25초 안에 연달아 누르면 잘리지 않고 인내심만 줄어요. 발이 움직이면 잠시 기다려도 돼요.','Drag anywhere to move the clipper. Line it up on the white claw right of the pink, let go, then tap to snip at the blade. With a mouse, move and click. Pressing again within 0.25s does not cut and only lowers patience. If the paw moves, it is fine to wait.','画面を指でなぞると爪切りが動くよ。ピンクの右の白いツメに合わせて、指を離してからタップすると刃の位置で切れるよ。マウスは動かしてクリックしてね。0.25秒以内に連打すると切れずに、がまんだけ減るよ。足が動いたら少し待ってもOK。'),L3('첫 발톱 깎기','Trim the first claw','最初の爪を切る')],
  [L3('첫 발톱 성공!','First claw done!','最初の爪、成功！'),L3('지금 '+stageScoreSum(st)+'점이에요. 발톱당 최고 20점, 다섯 개 합계 80점이 목표예요.','You have '+stageScoreSum(st)+' pts. Each claw is worth up to 20; aim for 80 across all five.','いま'+stageScoreSum(st)+'点。爪1本で最高20点、5本合計80点が目標だよ。'),L3('완주하면 코인을 받아요. 남은 인내심이 50% 이상이면 1.5배, 30~49%면 1.25배예요. 빨리빨리 깎을수록 이득이에요. 젤리를 처음 꾹 누르는 동안은 인내심이 줄지 않아요.','Finish to earn coins: ×1.5 with 50%+ patience left, ×1.25 with 30–49%. The faster, the better. Patience does not drop while you first hold a toe bean.','完走するとコインがもらえるよ。残りの忍耐が50%以上なら1.5倍、30〜49%なら1.25倍。テキパキ切るほどお得だよ。最初に肉球を長押ししている間は忍耐が減らないよ。'),L3('계속하기','Continue','続ける')]
  ][n]
@@ -5313,17 +5313,18 @@ function effect(id){
  return ({snack:tr('인내심 +30','Patience +30','がまん +30'),chicken:tr('3초 진정','Calm 3s','3秒静止'),yarn:tr('다음 방해 1회 방어','Blocks next disturbance','次のじゃま1回防御'),magnifier:tr('발톱 전체 안전선','Guide on all claws','全部のツメにガイド'),hourglass:tr('인내심 +24','Patience +24','がまん +24'),treat:tr('전설 이상 1회 재도전','Legend+ retry','伝説以上の再挑戦')})[id]
 }
 function badge(id){return '<span class="orb" style="--tone:'+icons[id][1]+'">'+icons[id][0]+'</span>'}
+function itemLeft9(st,id){return Math.max(0,CONFIG.items.perItem-((st.used9&&st.used9[id])||0))}   // 이번 판에 이 아이템을 더 쓸 수 있는 횟수
 function slot(id,i,live=false){
  const p=P(),n=p.items[id]||0,empty=tr('빈칸','Empty','空き')
- return `<button type="button" class="pocket" data-i="${i}" ${live&&(!n||p.stage.itemsUsed>=CONFIG.items.perStage)?'disabled':''} title="${id?itemName(id)+' · '+tsub('itemDesc',id)+' · ×'+n:empty}">
+ return `<button type="button" class="pocket" data-i="${i}" ${live&&(!n||!itemLeft9(p.stage,id)||id==='magnifier'&&p.stage.claws.every(c=>c.done||c.mag))?'disabled':''} title="${id?itemName(id)+' · '+tsub('itemDesc',id)+' · ×'+n:empty}">
  <small>${live?PACK.keys[i].toUpperCase():i+1}</small>${id?badge(id)+'<em>×'+n+'</em>':'<span class="orb">＋</span>'}
- <strong>${id?effect(id):empty}</strong>${live?'':'<span>'+(id?itemName(id):tr('선택','Pick','選択'))+'</span>'}</button>`
+ <strong>${id?effect(id):empty}</strong>${live?(id?'<span class="left9"><i>'+tr('남은 ','','のこり')+'</i>'+itemLeft9(p.stage,id)+'/'+CONFIG.items.perItem+'</span>':''):'<span>'+(id?itemName(id):tr('선택','Pick','選択'))+'</span>'}</button>`
 }
 function mountKit(el){
  const p=P(),list=kit(p)
  el.innerHTML=`<div class="packHead"><b>${tr('아이템 최대 '+PACK.size+'종','Up to '+PACK.size+' items','最大'+PACK.size+'種類')}</b><strong>${tr('장착','Equipped','装備')} ${list.filter(Boolean).length}/${PACK.size}</strong></div>
  <div class="belt">${list.map((id,i)=>slot(id,i)).join('')}</div>
- <div class="packNote">${tr('칸을 눌러 교체 · 한 판에 총 2회 사용','Tap to change · 2 uses per round','タップで変更 · 合計2回まで')}</div><div class="packNote small">${list.filter(Boolean).map(id=>itemName(id)+': '+tsub('itemDesc',id)).join(' · ')}</div>
+ <div class="packNote">${tr('칸을 눌러 교체 · 한 판에 종류마다 2번씩','Tap to change · 2 uses of each per round','タップで変更 · 種類ごとに2回まで')}</div><div class="packNote small">${list.filter(Boolean).map(id=>itemName(id)+': '+tsub('itemDesc',id)).join(' · ')}</div>
  <button class="btn sm" id="stock">🛒 ${tr('소모품 상점','Shop','ショップ')} · 🪙 ${p.coins}</button>`
  el.querySelectorAll('.pocket').forEach(b=>b.onclick=()=>chooseSlot(+b.dataset.i,el))
  el.querySelector('#stock').onclick=()=>shop(()=>mountKit(el))
@@ -5356,7 +5357,7 @@ function shop(done){
 function renderItems(){
  const p=P(),st=p.stage,box=$('#items');if(!box||!st)return
  const slots=st.slots||(st.slots=kit(p).slice())
- $('#uses').textContent=t('itemLeft',{n:CONFIG.items.perStage-st.itemsUsed,m:CONFIG.items.perStage})
+ $('#uses').textContent=tr('아이템마다 '+CONFIG.items.perItem+'번씩',CONFIG.items.perItem+' uses each','種類ごとに'+CONFIG.items.perItem+'回')
  box.innerHTML=slots.map((id,i)=>slot(id,i,true)).join('')
  box.querySelectorAll('button').forEach((b,i)=>b.onclick=e=>{e.stopPropagation();useItem(slots[i])})
 }
@@ -5401,13 +5402,13 @@ function useItem(id) {
   const p = P(), st = p.stage; if (!st || Game.ending || st.state !== 'play') return;
   if(st.paused||!id||!st.slots?.includes(id))return
   if((id==='magnifier'&&st.claws.every(c=>c.done||c.mag))||(id==='chicken'&&st.calmUntil>Clock.now())||(id==='yarn'&&st.yarn>0))return toast(t('itemNoUse'))
-  if(st.patience<=0)return endStage('patience');if(['snack','hourglass'].includes(id)&&st.patience>=99)return toast(thumbText('인내심이 가득해요','Patience is full','がまんは満タンです'));if (st.itemsUsed >= CONFIG.items.perStage || !(p.items[id] > 0)) return toast(t('itemNoUse'));
+  if(st.patience<=0)return endStage('patience');if(['snack','hourglass'].includes(id)&&st.patience>=99)return toast(thumbText('인내심이 가득해요','Patience is full','がまんは満タンです'));if (!itemLeft9(st, id) || !(p.items[id] > 0)) return toast(t('itemNoUse'));
   if (id === 'snack') { const pb = PERS_BASE[st.pers.base]; st.patience = Math.min(100, st.patience + Math.round(CONFIG.items.snack * (pb.snack || 1))); }
   else if (id === 'chicken') st.calmUntil = Clock.now() + CONFIG.items.chickenSec * 1000;
   else if (id === 'yarn') st.yarn = (st.yarn || 0) + 1;
   else if (id === 'hourglass') st.patience=Math.min(100,st.patience+24);
   else if (id === 'magnifier') { st.claws.forEach(c => { if (!c.done) c.mag = true; }); st.magNext = false; }   // V9.12.1 남은 발톱 전체에 안전선
-  p.items[id]--; st.itemsUsed++; saveDB(); Snd.play('pop'); toast(t('itemUsed', { i: tsub('items_', id) })); renderItems();
+  p.items[id]--; st.itemsUsed++; (st.used9 || (st.used9 = {}))[id] = (st.used9[id] || 0) + 1; saveDB(); Snd.play('pop'); toast(t('itemUsed', { i: tsub('items_', id) })); renderItems();
 }
 function setT(el, v) { v = String(v); if (!el || el.dataset.v === v) return; el.dataset.v = v; el.textContent = v; if (!el.closest('#play')&&typeof pixelizeText==='function') pixelizeText(el); }   // 바뀔 때만, 그 자리에서 바로 도트 글자로(깜빡임·흔들림 방지)
 function updateHud(p, st) {
