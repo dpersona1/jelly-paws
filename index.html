@@ -483,7 +483,8 @@ const CONFIG = {
   },
   toolTypes: { clipper: { pow: 1, sway: 1, wear: 1 }, scissors: { pow: 1.25, sway: 1.35, wear: 1 }, nipper: { pow: 1.2, hard: 1.5, sway: 1, wear: 1.6 } },
   catnip: { calm: 0.5, time: 0.3, maxRoll: 0.04 },   // 캣닙 100일 때 움직임 −50%, 시간 +30% / 레전더리는 4% 확률로 100
-  skills: { reveal: 3, sleep: 5 },                    // 분홍 살 보이기 3초, 잠재우기 5초
+  skills: { reveal: 5, sleep: 5 },                    // 분홍 살 보이기 5초, 잠재우기 5초
+  quickPeek: [null, null, 1.4, 1.2, 1, 0.8, 0.7],     // V9.18.3 에픽 이상: 확대한 직후 이만큼(초)만 분홍 살을 보여 주고 숨긴다. null = 늘 보임
 
   toolOrder: ['peach', 'mint', 'acorn', 'puff', 'moon', 'rainbow', 'gummy', 'star', 'meteor', 'crown', 'fairy'],
   upgradeMax: 10,
@@ -518,7 +519,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.18.2';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.18.3';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -604,7 +605,7 @@ ko: {
   farewellTitle: '안녕, 고마웠어', depart: '집 나간 고양이',
   rewardNote: '발톱 5개를 모두 다듬어야 코인을 받아요. 분홍색에 닿거나 인내심이 바닥나거나, 패스·포기하면 0이에요.', realCatT: '진짜 고양이는요', realCat: '실제 고양이는 분홍 혈관에서 넉넉히 떨어져 뾰족한 끝만 살짝 다듬어 주세요. 가까울수록 점수가 높은 건 게임 규칙이에요.',
   howtoSec: [
-    ['✂️ 발톱 깎기', ['화면을 밀어 칼날을 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭해요.', '분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.']],
+    ['✂️ 발톱 깎기', ['화면을 밀어 칼날을 맞추고, 손을 뗐다가 톡 치면 칼날 자리에서 잘려요. 마우스는 움직여 맞추고 클릭해요.', '분홍에 가까울수록 점수가 높아요(발톱당 최대 20점).', '너무 빠르게 연달아 누르면 잘리지 않고 인내심만 줄어요.', '1레벨에는 점선 안내가 나와요. 2레벨부터는 확대경을 쓴 발톱에만 나와요.', '에픽 이상 고양이는 발톱을 확대한 직후에만 분홍 살이 잠깐 보여요. 자리를 기억했다가 감으로 잘라요. 자신이 없으면 발톱 가운데보다 바깥쪽이 안전해요.']],
     ['🪙 보상', ['기본 보상은 난이도에 따라 50~175코인이고, 레어부터는 등급 보너스가 20~1000코인 더해져요.', '인내심이 50% 이상이면 1.5배, 30% 이상이면 1.25배예요.', '100점이면 퍼펙트 보너스 30코인, 3·5·10연승이면 상자 10·25·50코인을 더 받아요.', '실패·패스·포기하면 보상은 0이에요.', '에픽 이상 고양이에 성공하면 다이아도 받아요. 캡슐 화면에서 원하는 꾸미기를 골라 받을 수 있어요.', '캡슐은 1회 250코인, 10회 2250코인이에요.']],
     ['🐾 고양이 모시기', ['80점 이상이면 고양이를 모시고 이름을 지어 줄 수 있어요.', '하루 한 번 인사·쓰다듬기·놀기로 돌봐 주세요.', '7일 동안 못 돌보면 친밀도가 하루 5씩 줄어요.']],
     ['🌻 방과 햇살정원', ['방에는 일곱 마리까지 지내요.', '다른 고양이는 햇살정원에서 뛰어놀아요. 언제든 방으로 데려올 수 있어요.', '오래 못 돌보면 떠나지 않고 정원에서 쉬어요. 대표 고양이만 늘 방에 있어요.']],
@@ -613,12 +614,12 @@ ko: {
   diffNames: ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'],
   rar: { common: '일반', rare: '레어', epic: '에픽', legendary: '레전더리', mystic: '미스틱', secret: '시크릿', eternal: '이터널' },
   items_: { snack: '간식', chicken: '닭가슴살', yarn: '털실', hourglass: '모래시계', magnifier: '확대경', clover: '클로버', kit: '수리 키트' },
-  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 24 회복', magnifier: '사용하면 남은 발톱 전체에 안전선 표시', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '다섯 발톱을 모두 깎아야 받아요 · 실패·패스·포기는 0', legendPerk: '(레전더리 대표 ×1.5)',
+  itemDesc: { snack: '사용하면 인내심 30 회복', chicken: '사용하면 3초 동안 고양이가 얌전해요', yarn: '사용하면 다음 방해 행동 1회 방어', hourglass: '사용하면 인내심 24 회복', magnifier: '사용하면 남은 발톱 전체에 안전선 표시 · 숨은 분홍 살도 보여요', clover: '살롱에서 사용 · 다음 만남 희귀 확률 UP', kit: '수리 창에서 사용 · 최대 내구도 30% 회복' }, itemHowTo: '사용 방법: 도전 전에 아이템 칸(최대 3종)에 넣고, 플레이 중 칸을 누르거나 Q·W·E 키로 써요. 한 판에 모두 합쳐 2번까지 쓸 수 있어요.', itemLeft: '이번 판 아이템 {n}/{m}회', rkRank: '순위', rkName: '집사 이름', rkBest: '최고 점수', rkTotal: '누적 점수', rkPlays: '도전 횟수', noDaily: '아직 날짜별 기록이 없어요. 고양이를 만나 첫 기록을 남겨 보세요!', meetToday: '고양이 만나러 가기 🐾', failPay: '다섯 발톱을 모두 깎아야 받아요 · 실패·패스·포기는 0', legendPerk: '(레전더리 대표 ×1.5)',
   tools_: { nyang: '냥이시대 집사 클리퍼', peach: '일반 복숭아 클리퍼', mint: '레어 민트링 클리퍼', acorn: '레어 도토리 가위', puff: '레어 솜방망이 니퍼', moon: '에픽 달빛 클리퍼', rainbow: '에픽 무지개 가위', gummy: '에픽 젤리곰 니퍼', star: '레전더리 황금별 클리퍼', meteor: '레전더리 별똥 가위', crown: '레전더리 왕관 니퍼', fairy: '레전더리 캣닙 요정 클리퍼' },
   toolShort_peach: '복숭아', toolShort_mint: '민트링', toolShort_acorn: '도토리', toolShort_puff: '솜방망이', toolShort_moon: '달빛', toolShort_rainbow: '무지개', toolShort_gummy: '젤리곰', toolShort_star: '황금별', toolShort_meteor: '별똥', toolShort_crown: '왕관', toolShort_nyang: '냥이시대', toolShort_nova: '별빛', toolShort_aurora: '오로라', toolShort_fairy: '캣닙요정',
   type_clipper: '클리퍼', type_scissors: '가위', type_nipper: '니퍼', nipLbl: '캣닙', 
     passive_guard: '별빛 수호', passive_bloom: '오로라 꽃', passiveDesc_guard: '레전더리 기술을 한 판에 1번 자동으로 막아요', passiveDesc_bloom: '안쪽 퍼펙트로 자를 때마다 인내심 +1초', passiveGo_guard: '🌟 별빛 수호! 기술을 막았어요', skill_reveal: '분홍 살 보기', skill_perfect: '자동 퍼펙트', skill_shield: '왕관 방패', skill_sleep: '캣닙 잠재우기', skillZoom: '발톱을 확대한 뒤에 쓸 수 있어요',
-  skillGo_reveal: '⭐ 3초 동안 진짜 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
+  skillGo_reveal: '⭐ 5초 동안 숨은 분홍 살이 보여요!', skillGo_perfect: '☄️ 다음 한 번은 자동으로 퍼펙트!', skillGo_shield: '👑 기믹·방해를 한 번 막아 줘요', skillGo_sleep: '🌿 캣닙 냄새에 고양이가 스르르…', skillBlocked: '👑 왕관 방패가 막았다!', boss_tapThaw: '(톡톡 치면 빨리 녹아요)',
   box_: { bronze: '브론즈', silver: '실버', gold: '골드' },
   fur_: { short: '단모', medium: '중모', long: '장모', xlong: '초장모' }, tex_: { straight: '곧은 털', fluffy: '솜털', curly: '곱슬', shaggy: '복슬털' },
   special: '특수 외형', mutation: '작은 돌연변이', unknownName: '이름 없음 (완주 후 짓기)', idNo: '개체 번호',
@@ -692,7 +693,7 @@ en: {
   farewellTitle: 'Goodbye, thank you', depart: 'Left home',
   rewardNote: 'Trim all 5 claws to earn coins. Touching the pink, running out of patience, passing or giving up gives 0.', realCatT: 'For real cats', realCat: 'With real cats, stay well away from the pink quick and trim only the sharp tip. Scoring more near the pink is just a game rule.',
   howtoSec: [
-    ['✂️ Trimming', ['Drag anywhere to line up the blade, let go, then tap to snip at the blade. With a mouse, move and click.', 'Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.']],
+    ['✂️ Trimming', ['Drag anywhere to line up the blade, let go, then tap to snip at the blade. With a mouse, move and click.', 'Closer to the pink scores more (up to 20 per claw).', 'Tapping too fast does not cut and only lowers patience.', 'Level 1 shows a dotted guide. From level 2 it appears only on claws you used a magnifier on.', 'With Epic or higher cats the pink shows only for a moment after zooming in. Remember the spot and trust your feel. The outer half of the claw is always safe.']],
     ['🪙 Rewards', ['Base rewards are 50–175 coins by difficulty, plus a 20–1000 rarity bonus from Rare up.', 'Patience at 50% or more gives ×1.5; 30% or more gives ×1.25.', 'A score of 100 adds 30 coins; 3, 5 and 10 win streaks add a 10, 25 or 50 coin box.', 'Failing, passing or giving up gives 0.', 'Succeed with Epic or higher cats to earn diamonds. Use them on the capsule screen to pick an item you want.', 'Capsules cost 250 coins, or 2250 for 10.']],
     ['🐾 Taking cats in', ['Score 80 or more to take the cat in and name them.', 'Greet, pet and play once a day.', 'After 7 days without care, affinity drops 5 a day.']],
     ['🌻 Room & Sunny Garden', ['Up to seven cats live in your room.', 'The others play in the Sunny Garden. Bring them back anytime.', 'Cats you miss for a long time never leave; they rest in the garden. Only your partner cat always stays in the room.']],
@@ -701,12 +702,12 @@ en: {
   diffNames: ['Very easy', 'Easy', 'Normal', 'Hard', 'Very hard'],
   rar: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', mystic: 'Mystic', secret: 'Secret', eternal: 'Eternal' },
   items_: { snack: 'Snack', chicken: 'Chicken', yarn: 'Yarn', hourglass: 'Hourglass', magnifier: 'Magnifier', clover: 'Clover', kit: 'Repair kit' },
-  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 24 patience', magnifier: 'Use to show guide lines on all remaining claws', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Paid only when all five claws are done · failing, passing or giving up gives 0', legendPerk: '(Legendary partner ×1.5)',
+  itemDesc: { snack: 'Use to restore 30 patience', chicken: 'Use to calm the cat for 3s', yarn: 'Use to block the next disturbance once', hourglass: 'Use to restore 24 patience', magnifier: 'Use to show guide lines on all remaining claws, hidden pink included', clover: 'Use in the salon · rare chance UP next', kit: 'Use in repair · restores 30% durability' }, itemHowTo: 'How to use: put items in your slots (up to 3) before a round, then tap a slot or press Q·W·E during play. Up to 2 uses per round in total.', itemLeft: 'Items this round {n}/{m}', rkRank: 'Rank', rkName: 'Butler', rkBest: 'Best', rkTotal: 'Total', rkPlays: 'Plays', noDaily: 'No daily records yet. Meet a cat to make your first one!', meetToday: 'Go meet a cat 🐾', failPay: 'Paid only when all five claws are done · failing, passing or giving up gives 0', legendPerk: '(Legendary partner ×1.5)',
   tools_: { nyang: 'Nyangisidae Butler Clipper', peach: 'Basic Peach Clipper', mint: 'Rare Mint Ring Clipper', acorn: 'Rare Acorn Scissors', puff: 'Rare Puff Nipper', moon: 'Epic Moonlight Clipper', rainbow: 'Epic Rainbow Scissors', gummy: 'Epic Gummy Bear Nipper', star: 'Legendary Gold Star Clipper', meteor: 'Legendary Meteor Scissors', crown: 'Legendary Crown Nipper', fairy: 'Legendary Catnip Fairy Clipper' },
   toolShort_peach: 'Peach', toolShort_mint: 'Mint', toolShort_acorn: 'Acorn', toolShort_puff: 'Puff', toolShort_moon: 'Moon', toolShort_rainbow: 'Rainbow', toolShort_gummy: 'Gummy', toolShort_star: 'Star', toolShort_meteor: 'Meteor', toolShort_crown: 'Crown', toolShort_nyang: 'Nyang', toolShort_nova: 'Nova', toolShort_aurora: 'Aurora', toolShort_fairy: 'Fairy',
   type_clipper: 'Clipper', type_scissors: 'Scissors', type_nipper: 'Nipper', nipLbl: 'Catnip', 
     passive_guard: 'Starlight Guard', passive_bloom: 'Aurora Bloom', passiveDesc_guard: 'Blocks one legendary trick per round automatically', passiveDesc_bloom: '+1s patience for every deep perfect cut', passiveGo_guard: '🌟 Starlight Guard blocked it!', skill_reveal: 'See the quick', skill_perfect: 'Auto perfect', skill_shield: 'Crown shield', skill_sleep: 'Catnip nap', skillZoom: 'Use it after zooming in on a claw',
-  skillGo_reveal: '⭐ The real quick shows for 3s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
+  skillGo_reveal: '⭐ The hidden quick shows for 5s!', skillGo_perfect: '☄️ Next cut is an automatic perfect!', skillGo_shield: '👑 Blocks one trick or disturbance', skillGo_sleep: '🌿 The catnip makes the cat drowsy…', skillBlocked: '👑 The crown shield blocked it!', boss_tapThaw: '(tap to thaw faster)',
   box_: { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
   fur_: { short: 'Shorthair', medium: 'Medium hair', long: 'Longhair', xlong: 'Extra long' }, tex_: { straight: 'Straight', fluffy: 'Fluffy', curly: 'Curly', shaggy: 'Shaggy' },
   special: 'Special look', mutation: 'Tiny mutation', unknownName: 'No name (name after clearing)', idNo: 'ID',
@@ -780,7 +781,7 @@ ja: {
   farewellTitle: 'さよなら、ありがとう', depart: '家出した猫',
   rewardNote: 'ツメ5本すべてを整えるとコインがもらえます。ピンクにふれる・がまん切れ・パス・あきらめは0です。', realCatT: '本物の猫は', realCat: '本物の猫は、ピンクの血管から十分に離して、とがった先だけを整えてください。近いほど高得点なのはゲームのルールです。',
   howtoSec: [
-    ['✂️ ツメ切り', ['画面をなぞって刃を合わせ、指を離してからタップすると刃の位置で切れます。マウスは動かしてクリック。', 'ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。']],
+    ['✂️ ツメ切り', ['画面をなぞって刃を合わせ、指を離してからタップすると刃の位置で切れます。マウスは動かしてクリック。', 'ピンクに近いほど高得点(1本最大20点)。', '速すぎる連打は切れず、がまんだけが減ります。', 'レベル1では点線が出ます。レベル2からは虫めがねを使ったツメだけに出ます。', 'エピック以上の猫は、拡大した直後だけピンクが見えます。場所をおぼえて感覚で切りましょう。ツメの外側半分はいつも安全です。']],
     ['🪙 ごほうび', ['基本報酬は難易度に応じて50~175コイン。レア以上はレア度ボーナス20~1000コインが加わります。', 'がまん50%以上で1.5倍、30%以上で1.25倍。', '100点でパーフェクトボーナス30コイン、3・5・10連勝でボックス10・25・50コイン。', '失敗・パス・あきらめは0。', 'エピック以上の猫で成功するとダイヤももらえます。カプセル画面でほしいアイテムをえらべます。', 'カプセルは1回250コイン、10回2250コイン。']],
     ['🐾 猫をお迎え', ['80点以上で猫をお迎えして名前をつけられます。', '1日1回、あいさつ・なでる・あそぶでお世話してね。', '7日お世話がないと親密度が1日5ずつ下がります。']],
     ['🌻 お部屋とひだまりガーデン', ['お部屋には7匹まで。', 'ほかの子はひだまりガーデンで遊びます。いつでも連れてこられます。', '長くお世話できなくても出ていかず、お庭で休みます。相棒の猫だけはいつもお部屋にいます。']],
@@ -789,12 +790,12 @@ ja: {
   diffNames: ['とてもかんたん', 'かんたん', 'ふつう', 'むずかしい', 'とてもむずかしい'],
   rar: { common: 'ノーマル', rare: 'レア', epic: 'エピック', legendary: 'レジェンダリー', mystic: 'ミスティック', secret: 'シークレット', eternal: 'エターナル' },
   items_: { snack: 'おやつ', chicken: 'ささみ', yarn: '毛糸', hourglass: '砂時計', magnifier: '虫めがね', clover: 'クローバー', kit: '修理キット' },
-  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん24回復', magnifier: '使うと残りのツメ全部に安全線を表示', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '5本すべて整えるともらえます · 失敗・パス・あきらめは0', legendPerk: '（レジェンダリー相棒×1.5）',
+  itemDesc: { snack: '使うとがまん30回復', chicken: '使うと3秒おとなしくなる', yarn: '使うと次のじゃま行動を1回防ぐ', hourglass: '使うとがまん24回復', magnifier: '使うと残りのツメ全部に安全線を表示・かくれたピンクも見える', clover: 'サロンで使用・次の出会いのレア確率UP', kit: '修理画面で使用・最大耐久度の30%回復' }, itemHowTo: '使い方：挑戦前にアイテム枠（最大3種）に入れ、プレイ中に枠をタップするかQ・W・Eキーで使います。1回のプレイで合計2回まで。', itemLeft: 'このプレイのアイテム {n}/{m}回', rkRank: '順位', rkName: 'しもべの名前', rkBest: '最高スコア', rkTotal: '累計スコア', rkPlays: '挑戦回数', noDaily: 'まだ日付別の記録がありません。猫に会って最初の記録を残そう！', meetToday: '猫に会いに行く 🐾', failPay: '5本すべて整えるともらえます · 失敗・パス・あきらめは0', legendPerk: '（レジェンダリー相棒×1.5）',
   tools_: { nyang: 'ニャンイシデ執事の爪切り', peach: 'ふつうのピーチ爪切り', mint: 'レア ミントリング爪切り', acorn: 'レア どんぐりハサミ', puff: 'レア ふわふわニッパー', moon: 'エピック 月あかり爪切り', rainbow: 'エピック にじハサミ', gummy: 'エピック グミベアニッパー', star: 'レジェンダリー 金の星爪切り', meteor: 'レジェンダリー 流れ星ハサミ', crown: 'レジェンダリー 王冠ニッパー', fairy: 'レジェンダリー またたび妖精爪切り' },
   toolShort_peach: 'ピーチ', toolShort_mint: 'ミント', toolShort_acorn: 'どんぐり', toolShort_puff: 'ふわふわ', toolShort_moon: '月あかり', toolShort_rainbow: 'にじ', toolShort_gummy: 'グミ', toolShort_star: '金の星', toolShort_meteor: '流れ星', toolShort_crown: '王冠', toolShort_nyang: 'ニャンイシデ', toolShort_nova: '星明かり', toolShort_aurora: 'オーロラ', toolShort_fairy: '妖精',
   type_clipper: '爪切り', type_scissors: 'ハサミ', type_nipper: 'ニッパー', nipLbl: 'またたび', 
     passive_guard: '星のまもり', passive_bloom: 'オーロラの花', passiveDesc_guard: 'レジェンドの技を1回だけ自動でふせぐよ', passiveDesc_bloom: '奥でパーフェクトするたびにがまん+1秒', passiveGo_guard: '🌟 星のまもり！技をふせいだ', skill_reveal: 'ピンクが見える', skill_perfect: '自動パーフェクト', skill_shield: '王冠シールド', skill_sleep: 'またたびねんね', skillZoom: '爪を拡大してから使えます',
-  skillGo_reveal: '⭐ 3秒間、本当のピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
+  skillGo_reveal: '⭐ 5秒間、かくれたピンクが見える！', skillGo_perfect: '☄️ 次の1回は自動でパーフェクト！', skillGo_shield: '👑 ギミック・じゃまを1回防ぐ', skillGo_sleep: '🌿 またたびでねこがうとうと…', skillBlocked: '👑 王冠シールドが防いだ！', boss_tapThaw: '（トントンで早く溶ける）',
   box_: { bronze: 'ブロンズ', silver: 'シルバー', gold: 'ゴールド' },
   fur_: { short: '短毛', medium: '中毛', long: '長毛', xlong: '超長毛' }, tex_: { straight: 'ストレート', fluffy: 'ふわ毛', curly: 'カール', shaggy: 'もこもこ' },
   special: '特殊な姿', mutation: '小さな突然変異', unknownName: '名前なし（完走後につける）', idNo: '個体番号',
@@ -4685,6 +4686,7 @@ SCREENS.card = {
         <tr><th>${t('card_hard')}</th><td>${st.claws[0].hard}</td></tr>
         <tr><th>${t('card_tool')}</th><td>${esc(tsub('tools_', tool))} (${t('power')} ${effPower(p, tool, 0)}) ${repairBtn(p, tool)}</td></tr>
         <tr><th>${t('card_cuts')}</th><td>${t('perClaw', { n: st.level <= 1 ? '1' : preview9(p,tool,st.rarity,st.claws[0].hard) })} × 5</td></tr>
+        ${CONFIG.quickPeek[st.rarity] != null && !st.cafe ? `<tr><th>${tr('분홍 살','Pink quick','ピンク')}</th><td>👀 ${tr(`확대한 뒤 ${CONFIG.quickPeek[st.rarity]}초만 보여요`,`Shows for ${CONFIG.quickPeek[st.rarity]}s after zoom`,`拡大後${CONFIG.quickPeek[st.rarity]}秒だけ見えます`)}</td></tr>` : ''}
         <tr><th>${t('hud_pat')}</th><td>100 · ${thumbText('서서히 줄어들어요','Drains gradually','少しずつ減ります')}</td></tr>
         <tr><th>${t('card_reward')}</th><td>${t('reward', { c: CONFIG.diffCoins[stars - 1] })}${CONFIG.rarityBonus[st.rarity] ? ` + 🪙 ${CONFIG.rarityBonus[st.rarity]}` : ''}${CONFIG.gems[st.rarity] ? ` · 💎 ${tr('다이아 ', 'Diamonds ', 'ダイヤ ')}${CONFIG.gems[st.rarity]}` : ''}${(void bonus, '')}<br><span class="small">${t('failPay')}</span></td></tr>
         ${LORE[st.ap.arch] ? `<tr><th>📜 ${tr('전설','Legend','伝説')}</th><td class="small">${loreOf(st.ap.arch)}</td></tr>` : ''}${BOSS_OF[st.ap.arch] ? `<tr><th>${t('bossRow')}</th><td><b>${bossDescOf(st.ap.arch)}</b></td></tr>` : ''}
@@ -4826,7 +4828,7 @@ function drawClawShape(c, x0, cy, L, hw, quick, bend, o) {
   c.beginPath(); top.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); for (let i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath();
   c.fillStyle = 'rgba(255,251,242,.78)'; c.fill();
   // 분홍 조직(실제 판정 영역): 뿌리 ~ quick
-  c.save(); c.clip(); const q = Math.min(quick, end); c.fillStyle = '#ff8fab'; c.beginPath();
+  c.save(); c.clip(); const q = Math.min(quick, end); if (o.seen !== undefined) c.globalAlpha *= o.seen; c.fillStyle = '#ff8fab'; c.beginPath();
   for (let i = 0; i <= 20; i++) { const s = i / 20 * q; c.lineTo(x0 + s * L, cy + clawCenterY(s, bend) - clawHalf(s, hw) * 0.62); }
   for (let i = 20; i >= 0; i--) { const s = i / 20 * q; c.lineTo(x0 + s * L, cy + clawCenterY(s, bend) + clawHalf(s, hw) * 0.62); }
   c.closePath(); c.fill(); c.fillStyle = '#ff8fab'; c.fillRect(x0 + q * L - 1, cy + clawCenterY(q, bend) - clawHalf(q, hw) * 0.62, 1, clawHalf(q, hw) * 1.24);
@@ -5474,7 +5476,7 @@ function onUp() {
   }
   if (st.magNext) { st.claws[H.i].mag = true; st.magNext = false; } saveDB();
   // 손을 뗀 이벤트 자체는 절단을 일으키지 않는다 → 확대 전환 + 입력 무시 구간
-  Game.phase = 'zoom'; Game.bladeX=294;Game.bladeY=CLAW.y+16;Game.zoomT = 0; Game.zoomT0=performance.now()/1000; Game.ignoreUntil = Game.zoomT0 + 0.35; Game.beh = { mode: 'idle', until: performance.now() / 1000 + 1.2, ox: 0, oy: 0, tx: 0, ty: 0 };
+  Game.phase = 'zoom'; Game.bladeX=294;Game.bladeY=CLAW.y+16;Game.zoomT = 0; Game.zoomT0=performance.now()/1000; Game.peekT=Game.peekAt=0; Game.ignoreUntil = Game.zoomT0 + 0.35; Game.beh = { mode: 'idle', until: performance.now() / 1000 + 1.2, ox: 0, oy: 0, tx: 0, ty: 0 };
   toast(t('released'));
 }
 function scoreAt(cl, localX) {
@@ -5607,6 +5609,12 @@ const LORE = {
 function loreOf(arch) { const l = LORE[arch]; return l ? tr(l[0], l[1], l[2]) : ''; }
 function bossActive(kind) { const B = Game.boss; return B && B.kind === kind && B.state === 'act'; }
 function bossMirror(x) { return x; }
+/* V9.18.3 분홍 살이 얼마나 보이나(1 다 보임 ~ 0 숨음). 판정 자리는 그대로, 그림만 숨긴다 */
+function quickSeen(st, cl, nowS, guide) {
+  const s = CONFIG.quickPeek[st.rarity];
+  if (s == null || st.cafe || guide || cl.done || cl.mag || Game.ending || revealing(nowS) || bossActive('devil')) return 1;   // 악마냥의 속임수는 가짜를 보여 주는 기술이라 그때는 그린다
+  return clamp(1 - ((Game.peekT || 0) - 0.3 - s) / 0.25, 0, 1);
+}
 function bossQuick(cl, nowS) {   // 악마의 속임수: 분홍 살이 실제보다 짧아 보인다. 가끔 진짜 위치가 번쩍 보임
   if (!bossActive('devil') || revealing(performance.now() / 1000)) return cl.quick; const C = CONFIG.boss.devil, k = (nowS - Game.boss.t0) % C.peek;
   return k < 0.14 ? cl.quick : Math.max(0.12, cl.quick - C.fake);
@@ -6030,7 +6038,7 @@ function drawPlay(c, p, st, nowS) {
   c.setTransform(PLAYS, 0, 0, PLAYS, 0, 0); c.clearRect(0, 0, LW, LH);
   const [shx, shy] = shakeOff(nowS); c.setTransform(PLAYS, 0, 0, PLAYS, shx * PLAYS, shy * PLAYS);
   playBg(c, nowS); CatSpr.left = 1; if (!Game.spr || Game.spr.st !== st) Game.spr = { st };
-  const showGuide = st.level === 1 || LAB;   // 연습장은 늘 안내선
+  const showGuide = st.level === 1 || LAB && !(DEV && CONFIG.quickPeek[st.rarity] != null);   // 연습장은 늘 안내선
   if (Game.phase === 'paw' || Game.ending && Game.ending.outcome !== 'hurt' && Game.phase !== 'zoom') {
     const H = Game.hold;
     if(!st.riddle)drawCat(c, st.ap, 50, Math.max(68,PAW_CY()-pawSize()*1.02), .78, { cache: Game.spr, t: nowS, mood: H ? 'normal' : 'happy', lookX: 1.5 });
@@ -6048,7 +6056,10 @@ function drawPlay(c, p, st, nowS) {
     // 발(털) + 발톱
     const fur = partColor(st.ap, 'paw', 0);
     drawZoomToe(c, st.ap, fur, ox, oy, st.sel);
-    if (cl) drawClawShape(c, CLAW.x0 + ox, CLAW.y + oy, CLAW.L, CLAW.hw, bossQuick(cl, nowS), cl.bend, { cutAt: cl.done || (Game.ending && Game.ending.outcome === 'hurt') ? cl.cutAt : null, cracks: cl.cracks });
+    Game.peekT = (Game.peekT || 0) + (Game.peekAt ? clamp(nowS - Game.peekAt, 0, 0.1) : 0); Game.peekAt = nowS;   // 화면에 실제로 보인 시간만 센다(멈칫하거나 일시정지한 동안은 빼고)
+    const seen = cl ? quickSeen(st, cl, nowS, showGuide) : 1;
+    if (cl) drawClawShape(c, CLAW.x0 + ox, CLAW.y + oy, CLAW.L, CLAW.hw, bossQuick(cl, nowS), cl.bend, { cutAt: cl.done || (Game.ending && Game.ending.outcome === 'hurt') ? cl.cutAt : null, cracks: cl.cracks, seen });
+    if (seen === 0 && !st.hidTold) { st.hidTold = true; Game.msg = { txt: tr('분홍 살이 숨었어요! 감으로 톡', 'The pink is hidden! Trust your feel', 'ピンクがかくれた！感覚でパチン'), until: nowS + 1.8 }; }
     if (cl && (cl.ice || bossActive('ice')) && !cl.done) drawIceBlock(c, CLAW.x0 + ox, CLAW.y + oy, cl);
     // 분리되는 조각
     Game.pieces = Game.pieces.filter(pc => nowS - pc.t0 < 1.4);
