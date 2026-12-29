@@ -519,7 +519,7 @@ CONFIG.tools.nyang = { tier: 3, type: 'clipper', power: CONFIG.tools.star.power,
 CONFIG.toolOrder.splice(CONFIG.toolOrder.indexOf('star'), 0, 'nyang');
 const RARITIES = ['common', 'rare', 'epic', 'legendary', 'mystic', 'secret', 'eternal'];
 const DAY = 86400000, HOUR = 3600000;
-const GAME_VER='9.18.4';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
+const GAME_VER='9.18.5';   // 게임 버전: 새 버전 알림에 쓴다(올릴 때마다 올린다)
 const DEV=false;   /* 개발자 테스트는 내 PC(파일로 열기·localhost)에서만. jellypaws.kr에서 #dev는 본게임으로 열린다 */const LAB=location.hash==='#test'||DEV;const SAVE_KEY=DEV?'jellyPaws.v9.dev':LAB?'jellyPaws.v9.trial':'jellyPaws.v9.game';   // #dev: 개발자 밸런스 테스트(따로 저장)
 
 /* ---------- utils ---------- */
@@ -3522,9 +3522,10 @@ function registerCat(p, name) {
 /* ── 냥이시대 카페 QR: 매주 바뀌는 비밀 코드의 ‘지문(SHA-256)’만 게임에 둔다. 코드 자체는 사장님 PC에만 있다. ──
    from~to(그 날짜 포함, 휴대폰 날짜 기준) 동안만 받을 수 있고(to가 null이면 다음 고양이가 시작될 때까지), 한 집사는 그 주에 한 번만 받는다. */
 const CAFE_WEEKS = [
-  { from: '2026-12-19', to: null, arch: 'mocha', seed: 2024, h: 'cfd6d64b2fc7778cce74b2a1e64ab8111e135cbff134048497903f7860328400' },
+  { from: '2026-12-19', to: '2026-12-28', arch: 'mocha', seed: 2024, h: 'cfd6d64b2fc7778cce74b2a1e64ab8111e135cbff134048497903f7860328400' },
   { from: '2026-12-20', to: null, arch: 'juju', seed: 824, h: '482aac74bca6555372cabbe3126aa0e40a6597d8b9fe0a71103c046e82683ef3' },
-  { from: '2026-12-25', to: null, arch: 'pungi', seed: 230105, h: '172bae62bb0b1ddcff65560259e590a481290335eccc294028b1008056541bfe' }
+  { from: '2026-12-25', to: null, arch: 'pungi', seed: 230105, h: '172bae62bb0b1ddcff65560259e590a481290335eccc294028b1008056541bfe' },
+  { from: '2026-12-29', to: '2027-01-11', arch: 'mocha', seed: 2024, h: 'a70eecb541530ca4a393f47bebfb03d315cb425cedec23514e1e36e1ec192913' }   // 2주 한정
 ];
 const CAFE_INFO = {   // 카페 고양이 이름·소개 (sex: 'f'|'m', born: 'YYYY-MM-DD' 는 알려 주신 고양이만)
   juju: { name: N('쥬쥬', 'Juju', 'ジュジュ'), sex: 'f', born: '2025-08-24', intro: N('씰 바이 랙돌 · 파란 눈, 얼굴 가운데 하얀 역V, 작은 얼굴, 복슬복슬 중장모', 'Seal bicolor Ragdoll · blue eyes, white inverted V, small face, fluffy semi-long fur', 'シールバイカラーのラグドール・青い目、白い逆V、小さな顔、ふわふわのセミロング') },
